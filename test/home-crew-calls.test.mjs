@@ -83,3 +83,21 @@ test('portada aligerada: una tarjeta del día, los últimos hilos en lista y acc
   assert.match(discover, /\{children\}/)
   assert.doesNotMatch(discover, /styles\.moreText/)
 })
+
+// 29/11/2026 a las 23:00 la igualá de las 16:30 seguía como «Hoy 16:30».
+test('las igualás de hoy ya pasadas salen de la portada, con su mudá a continuación', async () => {
+  const { isCrewCallOver } = await import('../lib/home-crew-calls.js')
+  const now = new Date('2026-11-29T22:00:00Z')
+  const today = [
+    event({ id: 'humildad', title: 'Igualá de la Humildad', date: '2026-11-29', startTime: '16:30', eventTypeLabel: 'Igualá', brotherhoodId: 'h' }),
+    event({ id: 'humildad-muda', title: 'Mudá', date: '2026-11-29', timeText: 'A continuación', eventTypeLabel: 'Mudá', brotherhoodId: 'h' }),
+    event({ id: 'noche', title: 'Ensayo de noche', date: '2026-11-29', startTime: '22:00', endTime: '23:30', eventTypeLabel: 'Ensayo', brotherhoodId: 'n' }),
+    event({ id: 'manana', title: 'Igualá de mañana', date: '2026-11-30', startTime: '21:00', eventTypeLabel: 'Igualá', brotherhoodId: 'm' }),
+  ]
+  assert.equal(isCrewCallOver(today[0], now), true)
+  assert.equal(isCrewCallOver(today[2], now), false)
+  const calls = buildHomeCrewCalls(today, { now })
+  assert.deepEqual(calls.cards.map((card) => card.key), ['noche', 'manana'])
+  assert.equal(calls.total, 2)
+  assert.equal(buildHomeCrewCalls(today.slice(0, 2), { now }), null)
+})

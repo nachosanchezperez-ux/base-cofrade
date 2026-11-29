@@ -142,3 +142,30 @@ test('la portada antepone besamanos, certámenes y salidas al resto de cultos de
   // Nunca se mezcla un día con otro.
   assert.deepEqual(temporal.closestItems.map((entry) => entry.key), ['besamanos', 'certamen', 'procesion'])
 })
+
+// Portada del 29/11/2026 a las 23:00: el concierto de las 13:00 seguía como
+// primera «Próxima cita» mientras «Hoy» decía que no quedaba nada.
+test('«Próximas citas» no incluye actos de hoy cuya hora ya pasó', () => {
+  const temporal = buildHomeTemporalAgenda({
+    today: '2026-11-29',
+    now: new Date('2026-11-29T22:00:00Z'),
+    items: [
+      item({ key: 'concierto', date: '2026-11-29', startTime: '13:00' }),
+      item({ key: 'culto-sin-hora', date: '2026-11-29' }),
+      item({ key: 'triduo', date: '2026-12-01', startTime: '20:00' }),
+      item({ key: 'besamanos', date: '2026-12-04' }),
+    ],
+  })
+  assert.deepEqual(temporal.remainingTodayItems.map((entry) => entry.key), ['culto-sin-hora'])
+  assert.deepEqual(temporal.closestItems.map((entry) => entry.key), ['culto-sin-hora', 'triduo', 'besamanos'])
+  assert.ok(!temporal.closestItems.some((entry) => entry.key === 'concierto'))
+})
+
+test('un acto de hoy que aún no ha empezado sigue entre las próximas citas', () => {
+  const temporal = buildHomeTemporalAgenda({
+    today: '2026-11-29',
+    now: new Date('2026-11-29T10:00:00Z'),
+    items: [item({ key: 'concierto', date: '2026-11-29', startTime: '13:00' })],
+  })
+  assert.deepEqual(temporal.closestItems.map((entry) => entry.key), ['concierto'])
+})
