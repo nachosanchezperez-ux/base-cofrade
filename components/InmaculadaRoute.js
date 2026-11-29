@@ -31,11 +31,11 @@ function StopCard({ stop, selected, onToggle }) {
           ? <Image src={stop.imagePath} alt="" fill sizes="64px" />
           : stop.crestPath
             ? <Image src={stop.crestPath} alt="" fill sizes="64px" className={styles.crest} />
-            : <span className={styles.initial}>{(stop.brotherhood || stop.title).charAt(0)}</span>}
+            : <span className={styles.initial}>{(stop.brotherhood || stop.displayTitle || stop.title).charAt(0)}</span>}
       </span>
       <span className={styles.body}>
-        {stop.isExtraordinary ? <span className={styles.badge}>Extraordinario</span> : null}
-        <strong className={styles.stopTitle}>{stop.title}</strong>
+        {stop.isMagno || stop.isExtraordinary ? <span className={styles.badge}>{stop.isMagno ? 'Besamanos Magno' : 'Extraordinario'}</span> : null}
+        <strong className={styles.stopTitle}>{stop.displayTitle || stop.title}</strong>
         {stop.brotherhoodHref
           ? <Link className={styles.brotherhood} href={stop.brotherhoodHref}>{stop.brotherhood}</Link>
           : stop.brotherhood ? <span className={styles.brotherhood}>{stop.brotherhood}</span> : null}

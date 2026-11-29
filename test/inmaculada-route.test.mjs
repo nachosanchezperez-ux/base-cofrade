@@ -65,3 +65,18 @@ test('las procesiones de esos días se destacan en su jornada', () => {
   assert.equal(sixth.count, 0)
   assert.equal(route.days.length, 2)
 })
+
+test('las tarjetas no repiten «Besamanos»: muestran la imagen', async () => {
+  const { kissingStopTitle, routeProcessionTitle } = await import('../lib/inmaculada-route.js')
+  assert.equal(kissingStopTitle('Besamanos a Nuestra Señora de Guía'), 'Nuestra Señora de Guía')
+  assert.equal(kissingStopTitle('Besamanos a la Pura y Limpia Concepción'), 'La Pura y Limpia Concepción')
+  assert.equal(kissingStopTitle('Solemne Besamanos a Madre de Dios de la Palma'), 'Madre de Dios de la Palma')
+  assert.equal(kissingStopTitle('Devoto Besamanos de María Santísima de la Concepción'), 'María Santísima de la Concepción')
+  assert.equal(kissingStopTitle('Besamanos de Santa Lucía'), 'Santa Lucía')
+  assert.equal(kissingStopTitle('Besamanos Magno de Estepa · la Inmaculada Concepción'), 'La Inmaculada Concepción')
+  assert.equal(kissingStopTitle('Besamanos Magno de Estepa · Nuestra Señora del Valle'), 'Nuestra Señora del Valle')
+  assert.equal(kissingStopTitle('Besamanos extraordinario del 425 aniversario'), 'Besamanos extraordinario del 425 aniversario')
+  assert.equal(kissingStopTitle('Besamanos'), 'Besamanos')
+  assert.equal(routeProcessionTitle('Procesión de la Inmaculada · Lebrija · 2026'), 'Procesión de la Inmaculada · Lebrija')
+  assert.equal(routeProcessionTitle('Procesión de la Pura y Limpia del Postigo 2026'), 'Procesión de la Pura y Limpia del Postigo')
+})
