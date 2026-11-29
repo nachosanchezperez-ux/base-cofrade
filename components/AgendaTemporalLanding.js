@@ -10,7 +10,7 @@ import styles from './AgendaTemporalLanding.module.css'
 // Con pocas citas no hay nada que filtrar: la lista va directamente tras el periodo.
 const FILTERS_FROM = 4
 
-const PERIOD_LABEL = { today: 'Hoy', tomorrow: 'Mañana', weekend: 'Fin de semana', advent: 'Adviento y Navidad' }
+const PERIOD_LABEL = { today: 'Hoy', tomorrow: 'Mañana', weekend: 'Fin de semana', advent: 'Adviento y Navidad', rosaries: 'Rosarios', besamanos: 'Besamanos' }
 const PERIOD_PHRASE = { today: 'hoy', tomorrow: 'mañana', weekend: 'este fin de semana', advent: 'este Adviento todavía' }
 const OTHER_PERIODS = [
   { key: 'today', href: '/agenda-cofrade/hoy', label: 'Ver hoy' },
@@ -71,7 +71,7 @@ function EmptyPeriod({ landing }) {
   return (
     <section className={styles.empty} aria-labelledby="agenda-periodo-vacio">
       <div className="shell">
-        <h2 id="agenda-periodo-vacio">No hay citas documentadas para {PERIOD_PHRASE[landing.period]}</h2>
+        <h2 id="agenda-periodo-vacio">{landing.emptyHeading || `No hay citas documentadas para ${PERIOD_PHRASE[landing.period]}`}</h2>
         {landing.dateCaption ? <time>{landing.dateCaption}</time> : null}
         <p>Prueba con otro día o consulta todos los próximos actos de Sevilla y su provincia.</p>
         <div className={styles.emptyActions}>
@@ -131,6 +131,19 @@ export default function AgendaTemporalLanding({ landing }) {
       </header>
 
       <AgendaTemporalNav active={landing.period} />
+
+      {landing.related?.length ? (
+        <nav className={styles.keyDays} aria-label="Relacionado">
+          <div className="shell">
+            {landing.related.map((item) => (
+              <Link href={item.href} key={item.href}>
+                <strong>{item.label}</strong>
+                <small>{item.copy}</small>
+              </Link>
+            ))}
+          </div>
+        </nav>
+      ) : null}
 
       {count ? (
         <>
