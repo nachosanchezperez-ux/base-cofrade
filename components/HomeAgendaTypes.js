@@ -81,20 +81,21 @@ function OutingGrid({ day }) {
 }
 
 function Kissing({ kissing }) {
-  const columns = { gridTemplateColumns: `minmax(92px, 32%) repeat(${kissing.days.length}, minmax(0, 1fr))` }
+  const columns = { gridTemplateColumns: `repeat(${kissing.days.length}, minmax(0, 1fr))` }
   return (
     <div className={styles.kissing}>
-      <div className={styles.kissRow} style={columns} aria-hidden="true">
-        <span />
-        {kissing.days.map((day) => <span key={day.date} className={styles.kissDay} data-feast={day.isFeast ? 'true' : undefined}>{day.label}</span>)}
+      <div className={styles.kissDays} style={columns} aria-hidden="true">
+        {kissing.days.map((day) => <span key={day.date} data-feast={day.isFeast ? 'true' : undefined}>{day.label}</span>)}
       </div>
       <ul>
         {kissing.rows.map((row) => (
           <li key={row.key}>
-            <Link href={row.href} className={styles.kissRow} style={columns}>
-              <span className={styles.kissName}><strong>{row.label}</strong><small>{row.organizer}</small></span>
-              <span className={styles.kissBar} style={{ ...tone(row), gridColumn: `${row.from + 1} / ${row.to + 2}` }}>
-                {row.tag || `${row.dateLabel.split(' ').slice(0, 2).join(' ')}`}
+            <Link href={row.href} className={styles.kissRow}>
+              <span className={styles.kissName}><strong>{row.label}</strong>{row.organizer ? <small>{row.organizer}</small> : null}</span>
+              <span className={styles.kissTrack} style={columns}>
+                <span className={styles.kissBar} style={{ ...tone(row), gridColumn: `${row.from} / ${row.to + 1}` }}>
+                  {row.tag || row.dateLabel.split(' ').slice(0, 2).join(' ')}
+                </span>
               </span>
             </Link>
           </li>
@@ -102,7 +103,7 @@ function Kissing({ kissing }) {
       </ul>
       <div className={styles.kissFoot}>
         {kissing.routeHref ? <Link href={kissing.routeHref}>Ruta de besamanos de la Inmaculada →</Link> : null}
-        <Link href="/agenda-cofrade/besamanos">Todos los besamanos ({kissing.total}{kissing.more ? '+' : ''}) →</Link>
+        <Link href="/agenda-cofrade/besamanos">Todos los besamanos →</Link>
       </div>
     </div>
   )

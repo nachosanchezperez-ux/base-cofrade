@@ -47,7 +47,7 @@ test('varias salidas el mismo día van en parrilla horaria, sin inventar horas',
   assert.equal(byTown.Lebrija.bar.open, true)
   assert.equal(byTown.Umbrete.bar, null)
   assert.equal(day.nowLine, null)
-  assert.equal(byTown.Estepa.title, 'Procesión de la Inmaculada · Estepa')
+  assert.equal(byTown.Estepa.title, 'Procesión de la Inmaculada')
 })
 
 test('el día de hoy la parrilla marca la hora actual y cuenta las que están en la calle', () => {
