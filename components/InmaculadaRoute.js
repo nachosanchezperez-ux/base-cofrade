@@ -1,0 +1,132 @@
+'use client'
+
+import { useEffect, useMemo, useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { MAPS_ROUTE_MAX_STOPS, mapsRouteUrl } from '@/lib/inmaculada-route'
+import styles from './InmaculadaRoute.module.css'
+
+// «Mi ruta» de la Inmaculada (29/11/2026): días en pestañas, paradas por
+// localidad y selección propia que se abre en Google Maps (a pie). La
+// selección se recuerda en este navegador; si el almacenamiento falla, se
+// queda en memoria.
+function storageKey(year) {
+  return `hc-ruta-inmaculada-${year}`
+}
+
+function readSaved(year) {
+  try {
+    const value = JSON.parse(window.localStorage.getItem(storageKey(year)) || '[]')
+    return Array.isArray(value) ? value : []
+  } catch {
+    return []
+  }
+}
+
+function StopCard({ stop, selected, onToggle }) {
+  return (
+    <li className={styles.stop} data-selected={selected ? 'true' : undefined}>
+      <span className={styles.visual} aria-hidden="true">
+        {stop.imagePath
+          ? <Image src={stop.imagePath} alt="" fill sizes="64px" />
+          : stop.crestPath
+            ? <Image src={stop.crestPath} alt="" fill sizes="64px" className={styles.crest} />
+            : <span className={styles.initial}>{(stop.brotherhood || stop.title).charAt(0)}</span>}
+      </span>
+      <span className={styles.body}>
+        {stop.isExtraordinary ? <span className={styles.badge}>Extraordinario</span> : null}
+        <strong className={styles.stopTitle}>{stop.title}</strong>
+        {stop.brotherhoodHref
+          ? <Link className={styles.brotherhood} href={stop.brotherhoodHref}>{stop.brotherhood}</Link>
+          : stop.brotherhood ? <span className={styles.brotherhood}>{stop.brotherhood}</span> : null}
+        <span className={styles.meta}>
+          {stop.place ? <span>{stop.place}</span> : null}
+          <b className={stop.timeText && !/confirmar/i.test(stop.timeText) ? styles.time : styles.timePending}>
+            {stop.timeText || 'Horario por confirmar'}
+          </b>
+        </span>
+        <span className={styles.actions}>
+          {stop.mapsUrl ? <a className={styles.action} href={stop.mapsUrl} target="_blank" rel="noopener noreferrer">Cómo llegar</a> : null}
+          <button type="button" className={styles.toggle} aria-pressed={selected} onClick={() => onToggle(stop.id)}>
+            {selected ? '✓ En mi ruta' : '+ Añadir a mi ruta'}
+          </button>
+        </span>
+      </span>
+    </li>
+  )
+}
+
+export default function InmaculadaRoute({ route, today = '' }) {
+  const { days, window: range } = route
+  const initialDay = days.find((day) => day.date === today)?.date
+    || days.find((day) => day.date >= today)?.date
+    || days.find((day) => day.isFeast)?.date
+    || days[0].date
+  const [activeDay, setActiveDay] = useState(initialDay)
+  const [selected, setSelected] = useState([])
+
+  useEffect(() => { setSelected(readSaved(range.year)) }, [range.year])
+  useEffect(() => {
+    try { window.localStorage.setItem(storageKey(range.year), JSON.stringify(selected)) } catch { /* sin almacenamiento */ }
+  }, [selected, range.year])
+
+  const stopsById = useMemo(() => new Map(days.flatMap((day) => day.towns.flatMap((town) => town.stops)).map((stop) => [stop.id, stop])), [days])
+  const chosen = selected.map((id) => stopsById.get(id)).filter(Boolean)
+  const day = days.find((item) => item.date === activeDay) || days[0]
+  const toggle = (id) => setSelected((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id])
+  const routeUrl = mapsRouteUrl(chosen)
+
+  return (
+    <div className={styles.route}>
+      <nav className={styles.days} aria-label="Días de la ruta">
+        <div className={`shell ${styles.daysInner}`}>
+          {days.map((item) => (
+            <button
+              key={item.date}
+              type="button"
+              className={styles.dayChip}
+              aria-pressed={item.date === day.date}
+              data-feast={item.isFeast ? 'true' : undefined}
+              onClick={() => setActiveDay(item.date)}
+            >
+              <span>{item.info.weekdayLabel.split(',')[0]}</span>
+              <b>{Number(item.info.day)}</b>
+              <small>{item.count} besamanos</small>
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <section className="shell" aria-labelledby={`ruta-dia-${day.date}`}>
+        <h2 id={`ruta-dia-${day.date}`} className={styles.dayTitle}>
+          {day.info.weekdayLabel}{day.isFeast ? <span className={styles.feast}> · La Inmaculada</span> : null}
+        </h2>
+        {day.towns.map((town) => (
+          <div key={town.municipality} className={styles.town}>
+            <h3 className={styles.townTitle}>{town.municipality} <span>{town.stops.length}</span></h3>
+            <ul className={styles.stops}>
+              {town.stops.map((stop) => (
+                <StopCard key={stop.id} stop={stop} selected={selected.includes(stop.id)} onToggle={toggle} />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      {chosen.length ? (
+        <div className={styles.bar} role="region" aria-label="Mi ruta">
+          <div className={`shell ${styles.barInner}`}>
+            <span className={styles.barText}>
+              <b>Mi ruta · {chosen.length} {chosen.length === 1 ? 'parada' : 'paradas'}</b>
+              {chosen.length > MAPS_ROUTE_MAX_STOPS
+                ? <small>Google Maps abre las {MAPS_ROUTE_MAX_STOPS} primeras</small>
+                : <small>A pie, en el orden en que las elegiste</small>}
+            </span>
+            <a className={styles.barOpen} href={routeUrl} target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+            <button type="button" className={styles.barClear} onClick={() => setSelected([])}>Vaciar</button>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  )
+}

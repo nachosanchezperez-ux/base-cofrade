@@ -1,0 +1,326 @@
+/*
+ * «Mi ruta» de la Inmaculada · días en pestañas (deslizables en el móvil),
+ * paradas en tarjetas y barra fija con la ruta elegida. Escala común:
+ * cuerpo 15–16 px, metadatos ≥ 13 px, botones de 44 px.
+ */
+.route {
+  padding-top: 0;
+}
+
+.days {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid #dfe4ea;
+  background: #fff;
+}
+
+.daysInner {
+  display: flex;
+  gap: 8px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.daysInner::-webkit-scrollbar {
+  display: none;
+}
+
+.dayChip {
+  display: grid;
+  flex: none;
+  justify-items: center;
+  gap: 1px;
+  min-width: 70px;
+  min-height: 64px;
+  padding: 6px 10px;
+  border: 1px solid #dfe4ea;
+  border-radius: 12px;
+  color: #112339;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dayChip span {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.dayChip b {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.dayChip small {
+  color: #4f5b66;
+  font-size: 12px;
+}
+
+.dayChip[data-feast='true'] {
+  border-color: #b8913c;
+}
+
+.dayChip[aria-pressed='true'] {
+  border-color: #0d2949;
+  color: #fff;
+  background: #0d2949;
+}
+
+.dayChip[aria-pressed='true'] small {
+  color: rgba(255, 255, 255, .86);
+}
+
+:global(#hc-app) .dayTitle {
+  margin: 20px 0 4px;
+  color: #112339;
+  font-size: clamp(22px, 5.6vw, 30px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.feast {
+  color: #8a6a24;
+}
+
+.town {
+  margin-top: 16px;
+}
+
+:global(#hc-app) .townTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: #112339;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.townTitle span {
+  padding: 1px 9px;
+  border-radius: 999px;
+  color: #112339;
+  background: #eef2f5;
+  font-size: 13px;
+}
+
+.stops {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 760px) {
+  .stops {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1150px) {
+  .stops {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.stop {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #dfe4ea;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.stop[data-selected='true'] {
+  border-color: #0d2949;
+  box-shadow: inset 0 0 0 1px #0d2949;
+}
+
+.visual {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #eef2f5;
+}
+
+.visual img {
+  object-fit: cover;
+}
+
+.visual .crest {
+  padding: 6px;
+  object-fit: contain;
+}
+
+.initial {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #0d2949;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.body {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.badge {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #6b4f14;
+  background: #f6ecd2;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.stopTitle {
+  color: #112339;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.brotherhood {
+  color: #173d66;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.meta {
+  display: grid;
+  gap: 1px;
+  color: #4f5b66;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.time {
+  color: #112339;
+  font-weight: 800;
+}
+
+.timePending {
+  color: #6b5a3a;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.action,
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action {
+  border: 1px solid #c9d3dc;
+  color: #112339;
+  background: #fff;
+}
+
+.toggle {
+  border: 1px solid #0d2949;
+  color: #0d2949;
+  background: #fff;
+}
+
+.toggle[aria-pressed='true'] {
+  color: #fff;
+  background: #0d2949;
+}
+
+.bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  border-top: 1px solid #dfe4ea;
+  background: #fff;
+  box-shadow: 0 -8px 24px rgba(12, 34, 59, .12);
+}
+
+.barInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.barText {
+  display: grid;
+  flex: 1 1 160px;
+  color: #112339;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.barText small {
+  color: #4f5b66;
+  font-size: 13px;
+}
+
+.barOpen,
+.barClear {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.barOpen {
+  border: 0;
+  color: #fff;
+  background: #b71f37;
+}
+
+.barClear {
+  border: 1px solid #c9d3dc;
+  color: #112339;
+  background: #fff;
+}
+
+/* Móvil: la barra de «Mi ruta» va encima de la barra inferior de la app. */
+@media (max-width: 859px) {
+  .bar {
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+}

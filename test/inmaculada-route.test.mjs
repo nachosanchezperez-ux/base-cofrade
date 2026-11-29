@@ -1,0 +1,54 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { buildInmaculadaRoute, homeInmaculadaRoute, inmaculadaWindow, mapsRouteUrl, mapsSearchUrl, MAPS_ROUTE_MAX_STOPS } from '../lib/inmaculada-route.js'
+
+const item = (id, date, extra = {}) => ({
+  id, category: 'devotions', categoryLabel: 'Besamanos', title: `Besamanos ${id}`, organizer: `Hdad. ${id}`, organizerHref: `/hermandades/${id}`,
+  date, endDate: '', place: `Templo ${id}`, municipality: 'Sevilla', daySchedules: [], timeText: '', ...extra,
+})
+
+test('ventana del 4 al 13 de diciembre; pasado el 13, la del año siguiente', () => {
+  assert.deepEqual(inmaculadaWindow('2026-11-29'), { year: 2026, start: '2026-12-04', end: '2026-12-13', feast: '2026-12-08', homeVisible: true })
+  assert.equal(inmaculadaWindow('2026-12-14').year, 2027)
+  assert.equal(inmaculadaWindow('2026-11-20').homeVisible, false)
+  assert.equal(inmaculadaWindow(''), null)
+})
+
+test('cada día del besamanos es una parada, con el horario de ese día', () => {
+  const route = buildInmaculadaRoute([
+    item('negritos', '2026-12-06', { endDate: '2026-12-08', daySchedules: [
+      { celebrationDate: '2026-12-06', timeText: '10:00–14:00 y 17:00–21:00' },
+      { celebrationDate: '2026-12-08', timeText: '10:00–21:00' },
+    ] }),
+    item('estepa', '2026-12-05', { municipality: 'Estepa', categoryLabel: 'Besamanos extraordinario', endDate: '2026-12-06' }),
+    item('fuera', '2026-11-28'),
+    { ...item('rosario', '2026-12-08'), category: 'rosaries', categoryLabel: 'Rosario' },
+    item('cancelado', '2026-12-08', { isCancelled: true }),
+  ], '2026-11-29')
+  assert.deepEqual(route.days.map((day) => day.date), ['2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08'])
+  assert.equal(route.total, 5)
+  assert.equal(route.feastCount, 1)
+  const feast = route.days.find((day) => day.isFeast)
+  assert.equal(feast.towns[0].stops[0].timeText, '10:00–21:00')
+  const sixth = route.days.find((day) => day.date === '2026-12-06')
+  assert.deepEqual(sixth.towns.map((town) => town.municipality), ['Sevilla', 'Estepa'])
+  assert.equal(sixth.towns[1].stops[0].isExtraordinary, true)
+})
+
+test('enlaces de Google Maps: lugar y ruta a pie con un máximo de paradas', () => {
+  assert.equal(mapsSearchUrl({ place: 'San Martín', municipality: 'Sevilla' }), 'https://www.google.com/maps/search/?api=1&query=San%20Mart%C3%ADn%2C%20Sevilla')
+  const stops = Array.from({ length: 12 }, (_, index) => ({ place: `T${index}`, municipality: 'Sevilla' }))
+  const url = new URL(mapsRouteUrl(stops))
+  assert.equal(url.searchParams.get('travelmode'), 'walking')
+  assert.equal(url.searchParams.get('destination'), `T${MAPS_ROUTE_MAX_STOPS - 1}, Sevilla`)
+  assert.equal(url.searchParams.get('waypoints').split('|').length, MAPS_ROUTE_MAX_STOPS - 1)
+  assert.equal(mapsRouteUrl([]), '')
+})
+
+test('el acceso de la portada solo aparece en temporada y con besamanos', () => {
+  const items = [item('a', '2026-12-08')]
+  assert.equal(homeInmaculadaRoute(items, '2026-11-29').total, 1)
+  assert.equal(homeInmaculadaRoute(items, '2026-12-08').isFeastToday, true)
+  assert.equal(homeInmaculadaRoute(items, '2026-11-10'), null)
+  assert.equal(homeInmaculadaRoute([], '2026-11-29'), null)
+})

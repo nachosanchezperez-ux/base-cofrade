@@ -1,5 +1,6 @@
 import HomeFeaturedOuting from '@/components/HomeFeaturedOuting'
 import HomeHero from '@/components/HomeHero'
+import HomeInmaculadaRoute from '@/components/HomeInmaculadaRoute'
 import HomeAgendaNow from '@/components/HomeAgendaNow'
 import HomeCrewCalls from '@/components/HomeCrewCalls'
 import HomeDiscover from '@/components/HomeDiscover'
@@ -30,6 +31,7 @@ export default function HomePageV2({
   news = [],
   crewCalls = null,
   pulse = [],
+  inmaculadaRoute = null,
 }) {
   // La procesión en curso con su horario y bandas, salvo que ya figure entre los
   // destacados del Panel (selectHomeFeaturedOuting evita la repetición).
@@ -49,6 +51,8 @@ export default function HomePageV2({
   return (
     <div className={styles.home}>
       <HomeHero pulse={pulse} />
+
+      <HomeInmaculadaRoute route={inmaculadaRoute} />
 
       {agendaNow ? (
         <HomeAgendaNow agenda={agendaNow}>
