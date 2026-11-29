@@ -51,7 +51,8 @@ test('la agenda no usa H2 de interfaz', async () => {
   const { TEMPORAL_AGENDA_PAGES } = await import('../lib/agenda-temporal-landing.js')
   for (const page of Object.values(TEMPORAL_AGENDA_PAGES)) {
     assert.match(page.heading, /Sevilla y su provincia$/)
-    assert.match(page.listHeading, /^Todos los actos cofrades /)
+    // Páginas por tipo (rosarios, besamanos): «Próximos … en Sevilla y su provincia».
+    assert.match(page.listHeading, page.kind ? /^Próximos .+ en Sevilla y su provincia$/ : /^Todos los actos cofrades /)
     assert.match(page.filterHeading, / por zona y tipo$/)
   }
   for (const [file, text] of [

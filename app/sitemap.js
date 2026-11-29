@@ -147,6 +147,17 @@ const staticEntries = [
     priority: 0.88,
   },
   {
+    // Páginas por tipo de acto (29/11/2026): padre de las fichas de rosarios.
+    url: absoluteUrl('/agenda-cofrade/rosarios'),
+    changeFrequency: 'daily',
+    priority: 0.86,
+  },
+  {
+    url: absoluteUrl('/agenda-cofrade/besamanos'),
+    changeFrequency: 'daily',
+    priority: 0.86,
+  },
+  {
     // Ruta anual de besamanos de la Inmaculada (29/11/2026).
     url: absoluteUrl('/agenda-cofrade/besamanos-inmaculada'),
     changeFrequency: 'daily',

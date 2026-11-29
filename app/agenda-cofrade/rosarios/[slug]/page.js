@@ -152,7 +152,7 @@ export default async function RosaryDetailPage({ params }) {
       <JsonLd data={breadcrumbJsonLd([
         { name: 'Inicio', path: '/' },
         { name: 'Agenda Cofrade', path: '/agenda-cofrade' },
-        { name: 'Rosarios', path: '/agenda-cofrade#rosarios' },
+        { name: 'Rosarios', path: '/agenda-cofrade/rosarios' },
         { name: item.title, path: canonicalPath },
       ])} />
       {/* Sin fecha (actos históricos) no se publica un Event inválido. */}
@@ -165,7 +165,7 @@ export default async function RosaryDetailPage({ params }) {
             items={[
               { label: 'Inicio', href: '/' },
               { label: 'Agenda Cofrade', href: '/agenda-cofrade' },
-              { label: 'Rosarios', href: '/agenda-cofrade?categoria=rosaries#agenda' },
+              { label: 'Rosarios', href: '/agenda-cofrade/rosarios' },
               { label: item.title },
             ]}
             tone="dark"
