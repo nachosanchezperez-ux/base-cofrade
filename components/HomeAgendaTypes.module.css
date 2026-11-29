@@ -1,0 +1,90 @@
+/* Agenda por tipo de acto de la portada (portada v2) · mobile-first.
+   Cada acto lleva el color de su hermandad (--c fondo, --f texto legible). */
+.section { padding: 6px 0 30px; background: #fff; }
+.title { margin: 0 0 12px; color: var(--home-ink); font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+
+.links { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 18px; padding: 0 16px 2px; }
+.links a { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--home-border); border-radius: 999px; color: var(--home-ink); font-size: 14px; font-weight: 750; }
+.links a i { width: 10px; height: 10px; border-radius: 50%; background: var(--home-blue); }
+.links a[data-kind='kissing'] i { background: #b08d3c; }
+.links a[data-kind='rosaries'] i { background: #c26a1c; }
+.links a[data-kind='concerts'] i { background: var(--home-red); }
+
+.block { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.blockHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.blockHead h3 { margin: 0; color: var(--home-muted); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.blockHead a { color: var(--home-red); font-size: 14px; font-weight: 750; min-height: 44px; display: inline-flex; align-items: center; }
+
+.bands { display: flex; flex-wrap: wrap; gap: 6px; }
+.bands span { border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 750; background: color-mix(in srgb, var(--f, #fff) 18%, transparent); }
+
+/* Una salida: tarjeta a todo color con la barra salida → entrada. */
+.outing { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 22px; background: var(--c); color: var(--f); }
+.outingTop { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.outingTitle { font-size: 22px; font-weight: 850; line-height: 1.12; letter-spacing: -.02em; }
+.outingMeta { font-size: 13px; font-weight: 600; opacity: .88; }
+.span { display: flex; flex-direction: column; gap: 6px; }
+.spanTimes { display: flex; justify-content: space-between; font-size: 14px; font-weight: 800; }
+.spanBar { position: relative; display: flex; justify-content: space-between; align-items: center; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--f) 25%, transparent); }
+.spanBar i { width: 10px; height: 10px; border-radius: 50%; background: var(--f); }
+.spanBar[data-open='true'] i:last-child { background: transparent; border: 2px dashed var(--f); box-sizing: border-box; }
+.live, .livePill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; background: var(--home-red); color: #fff; }
+.live i, .livePill i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: homeTypesPulse 1.8s infinite; }
+@keyframes homeTypesPulse { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
+@media (prefers-reduced-motion: reduce) { .live i, .livePill i { animation: none; } }
+
+/* Varias salidas el mismo día: parrilla horaria con la línea de «ahora». */
+.grid { border: 1px solid var(--home-border); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.gridHead { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+.gridHead > span { display: flex; flex-direction: column; gap: 2px; }
+.gridHead small { color: var(--home-red); font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+.gridHead strong { color: var(--home-ink); font-size: 20px; font-weight: 850; letter-spacing: -.02em; }
+.gridBody { position: relative; --name: 96px; }
+.gridBody ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.hours { display: flex; justify-content: space-between; margin-left: var(--name); padding-bottom: 4px; color: var(--home-muted); font-size: 12px; font-weight: 700; }
+.nowLine { position: absolute; top: 18px; bottom: 0; left: calc(var(--name) + (100% - var(--name)) * var(--now, 0)); width: 2px; background: var(--home-red); z-index: 1; pointer-events: none; }
+.row { display: flex; align-items: center; min-height: 44px; color: var(--home-ink); }
+.rowName { width: var(--name); flex: 0 0 var(--name); display: flex; flex-direction: column; line-height: 1.15; padding-right: 6px; }
+.rowName strong { font-size: 13px; font-weight: 800; }
+.rowName small { color: var(--home-muted); font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track { position: relative; flex: 1; height: 28px; border-radius: 14px; background: var(--home-surface); }
+.bar { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 8px; border-radius: 14px; background: var(--c); color: var(--f); font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; }
+.bar[data-open='true'] { background: repeating-linear-gradient(90deg, var(--c) 0 10px, color-mix(in srgb, var(--c) 55%, #fff) 10px 14px); }
+.trackEmpty { flex: 1; display: flex; align-items: center; height: 28px; padding-left: 10px; border: 1.5px dashed var(--home-border); border-radius: 14px; color: var(--home-muted); font-size: 12px; font-weight: 700; }
+.more { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; color: var(--home-red); font-size: 14px; font-weight: 750; }
+
+/* Besamanos: una barra por besamanos con los días que dura. */
+.kissing { border: 1px solid var(--home-border); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.kissing ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.kissRow { display: grid; align-items: center; min-height: 44px; color: var(--home-ink); }
+.kissDay { text-align: center; color: var(--home-muted); font-size: 12px; font-weight: 800; letter-spacing: .03em; }
+.kissDay[data-feast='true'] { color: var(--home-red); }
+.kissName { display: flex; flex-direction: column; line-height: 1.15; padding-right: 6px; min-width: 0; }
+.kissName strong { font-size: 13px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.kissName small { color: var(--home-muted); font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kissBar { height: 28px; border-radius: 14px; background: var(--c); color: var(--f); font-size: 12px; font-weight: 800; display: flex; align-items: center; padding: 0 9px; white-space: nowrap; overflow: hidden; }
+.kissFoot { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.kissFoot a { min-height: 44px; display: inline-flex; align-items: center; color: var(--home-red); font-size: 14px; font-weight: 750; }
+
+/* Rosarios: al alba en claro; vespertinos con el color de la hermandad. */
+.rail { list-style: none; margin: 0 -16px; padding: 0 16px 2px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rail li { flex: 0 0 min(78%, 280px); scroll-snap-align: start; }
+.rosary { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 22px; background: var(--c); color: var(--f); }
+.rosary[data-mood='dawn'] { background: #fff3e2; color: #4a2c10; }
+.rosary small { font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; opacity: .85; }
+.bigTime { font-size: 32px; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
+.bigTime span { font-size: 15px; font-weight: 750; letter-spacing: 0; }
+.rosaryTitle { font-size: 16px; font-weight: 800; line-height: 1.2; }
+.rosaryMeta { font-size: 13px; font-weight: 600; opacity: .85; }
+
+.concert { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 22px; background: var(--home-ink); color: #fff; }
+.concertIcon { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 14px; background: var(--home-red); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; }
+.concert > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.concert small { color: var(--home-on-blue); font-size: 12px; font-weight: 800; letter-spacing: .05em; }
+.concert strong { font-size: 17px; font-weight: 850; line-height: 1.2; }
+
+@media (min-width: 1024px) {
+  .block { margin-bottom: 30px; }
+  .rail li { flex-basis: 300px; }
+  .gridBody { --name: 150px; }
+}
