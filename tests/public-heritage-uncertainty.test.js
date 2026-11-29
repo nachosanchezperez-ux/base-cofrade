@@ -5,6 +5,7 @@ import vm from 'node:vm'
 import { isBrotherhoodEditorialHeritageType } from '../lib/brotherhood-heritage-types.js'
 import { meetsPublicEditorialMinimum, publicEditorialRobots, publicText } from '../lib/supabase/public-entity-page.js'
 import { loadPublicRowsInBatches, loadPublicRowsInPages } from '../lib/supabase/public-query-batches.js'
+import { freshestUpdatedAt, latestChildUpdates } from '../lib/sitemap-child-freshness.js'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const narrative = 'Imagen de autoría no documentada. La bibliografía local recoge su vinculación al círculo de un escultor por afinidades estilísticas.'
@@ -34,7 +35,7 @@ async function inspect({ status = 'published', source = true, assetType = 'Simpe
   } } }
   const context = vm.createContext({ createPublicClient: () => client, console,
     isBrotherhoodEditorialHeritageType, meetsPublicEditorialMinimum, publicEditorialRobots,
-    loadPublicRowsInBatches, loadPublicRowsInPages, process: { env: { VERCEL_ENV: 'preview' } },
+    loadPublicRowsInBatches, loadPublicRowsInPages, freshestUpdatedAt, latestChildUpdates, process: { env: { VERCEL_ENV: 'preview' } },
     brotherhoodSeoTitle: ()=>'Corporación', brotherhoodSeoDescription: ()=>summary, pageTitle: v=>v })
   vm.runInContext(read('lib/supabase/public-indexability.js').replace(/^import 'server-only'\n/gm,'')
     .replace(/^import[\s\S]*?from '[^']+'\n/gm,'').replace(/^export /gm,''),context)
