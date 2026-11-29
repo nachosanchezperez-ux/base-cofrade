@@ -15,6 +15,9 @@ import { sectionTitleFontSize } from '../lib/section-social-copy.js'
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 
 const miercoles = { ...programmeDay('miercoles-santo') }
+// Desde el 28/11 (#1457) todas las jornadas tienen orden: la «pendiente» se
+// simula sobre el Lunes Santo para seguir probando ese estado.
+const pendingDay = { ...programmeDay('lunes-santo'), status: 'pending', order: 'alfa' }
 const baratillo = {
   key: 'el-baratillo',
   slug: 'el-baratillo',
@@ -49,7 +52,7 @@ test('título y descripción propios por jornada, sin duplicados', () => {
     assert.ok(daySeo(day).title.includes(`${day.name} 2027`), day.id)
     assert.doesNotMatch(daySeo(day).description, /Aprobado por el Consejo/)
   }
-  assert.match(daySeo(programmeDay('lunes-santo')).description, /aún no ha aprobado/)
+  assert.match(daySeo(pendingDay).description, /aún no ha aprobado/)
   assert.match(daySeo(programmeDay('viernes-de-dolores')).title, /hora de salida/)
 })
 
@@ -74,8 +77,7 @@ test('vísperas: salida procesional; jornada pendiente: lo dice', () => {
   assert.match(programmeEventName(vd, { ...baratillo, sentenceName: 'la Hermandad de Pino Montano' }), /^Salida procesional de la Hermandad de Pino Montano/)
   const sinHora = programmeEventDescription(vd, { ...baratillo, departure: '', arrival: '', position: null })
   assert.equal(sinHora, 'Horario de 2027 pendiente de publicación.')
-  const lunes = programmeDay('lunes-santo')
-  assert.match(programmeEventDescription(lunes, { ...baratillo, position: null }), /aún no ha aprobado el orden de paso/)
+  assert.match(programmeEventDescription(pendingDay, { ...baratillo, position: null }), /aún no ha aprobado el orden de paso/)
   assert.match(programmeEventDescription(programmeDay('martes-santo'), baratillo), /orden de 2026, a falta del de 2027/)
 })
 
@@ -84,7 +86,7 @@ test('ItemList del orden de paso por jornada, sin orden en la jornada pendiente'
   assert.equal(list.itemListOrder, 'https://schema.org/ItemListOrderAscending')
   assert.equal(list.itemListElement[0].position, 1)
   assert.equal(list.name, 'Orden de paso del Miércoles Santo 2027')
-  assert.equal(programmeItemListJsonLd(programmeDay('lunes-santo'), []).itemListOrder, 'https://schema.org/ItemListUnordered')
+  assert.equal(programmeItemListJsonLd(pendingDay, []).itemListOrder, 'https://schema.org/ItemListUnordered')
   const graph = programmeDayJsonLd(miercoles, [baratillo])['@graph']
   assert.deepEqual(graph.map((node) => node['@type']), ['ItemList', 'Event'])
 })

@@ -1,0 +1,72 @@
+/* Acceso de temporada de la portada · tarjeta azul con la fecha en oro. */
+.strip {
+  padding: 14px 0 4px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(150deg, #0d2949 0%, #173d66 100%);
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(12, 34, 59, .14);
+}
+
+.card:hover,
+.card:focus-visible {
+  background: linear-gradient(150deg, #0b2440 0%, #12355a 100%);
+}
+
+.date {
+  display: grid;
+  justify-items: center;
+  min-width: 56px;
+  padding: 6px 8px;
+  border: 1px solid rgba(241, 207, 134, .55);
+  border-radius: 12px;
+  color: #f1cf86;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  line-height: 1.1;
+}
+
+.date b {
+  color: #fff;
+  font-size: 26px;
+  letter-spacing: 0;
+}
+
+.copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.eyebrow {
+  color: #f1cf86;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.lead {
+  color: rgba(255, 255, 255, .88);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.arrow {
+  font-size: 22px;
+  font-weight: 800;
+}

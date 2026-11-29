@@ -147,6 +147,12 @@ const staticEntries = [
     priority: 0.88,
   },
   {
+    // Ruta anual de besamanos de la Inmaculada (29/11/2026).
+    url: absoluteUrl('/agenda-cofrade/besamanos-inmaculada'),
+    changeFrequency: 'daily',
+    priority: 0.86,
+  },
+  {
     url: absoluteUrl('/extraordinarias'),
     changeFrequency: 'daily',
     priority: 0.9,
