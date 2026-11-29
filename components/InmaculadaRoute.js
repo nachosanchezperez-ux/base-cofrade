@@ -91,7 +91,7 @@ export default function InmaculadaRoute({ route, today = '' }) {
             >
               <span>{item.info.weekdayLabel.split(',')[0]}</span>
               <b>{Number(item.info.day)}</b>
-              <small>{item.count} besamanos</small>
+              <small>{item.count} besamanos{item.processions?.length ? ' · procesión' : ''}</small>
             </button>
           ))}
         </div>
@@ -101,6 +101,16 @@ export default function InmaculadaRoute({ route, today = '' }) {
         <h2 id={`ruta-dia-${day.date}`} className={styles.dayTitle}>
           {day.info.weekdayLabel}{day.isFeast ? <span className={styles.feast}> · La Inmaculada</span> : null}
         </h2>
+        {day.processions?.map((procession) => (
+          <Link key={procession.id} className={styles.procession} href={procession.href || '#'}>
+            <span className={styles.processionKind}>{procession.kind}</span>
+            <strong>{procession.title}</strong>
+            <span className={styles.processionMeta}>
+              {procession.timeText ? <b>{procession.timeText}</b> : null}
+              {procession.place ? <span>Desde {procession.place}</span> : null}
+            </span>
+          </Link>
+        ))}
         {day.towns.map((town) => (
           <div key={town.municipality} className={styles.town}>
             <h3 className={styles.townTitle}>{town.municipality} <span>{town.stops.length}</span></h3>

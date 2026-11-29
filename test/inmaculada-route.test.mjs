@@ -52,3 +52,16 @@ test('el acceso de la portada solo aparece en temporada y con besamanos', () => 
   assert.equal(homeInmaculadaRoute(items, '2026-11-10'), null)
   assert.equal(homeInmaculadaRoute([], '2026-11-29'), null)
 })
+
+test('las procesiones de esos días se destacan en su jornada', () => {
+  const route = buildInmaculadaRoute([
+    item('a', '2026-12-08'),
+    { id: 'p', category: 'processions', categoryLabel: 'Procesión de Gloria', title: 'Procesión de la Pura y Limpia', date: '2026-12-06', startTime: '17:00', endTime: '20:30', organizer: 'Pura y Limpia', href: '/x' },
+    { id: 'q', category: 'processions', title: 'Fuera de fechas', date: '2026-12-20' },
+  ], '2026-11-29')
+  const sixth = route.days.find((day) => day.date === '2026-12-06')
+  assert.equal(sixth.processions[0].title, 'Procesión de la Pura y Limpia')
+  assert.equal(sixth.processions[0].timeText, '17:00 – 20:30')
+  assert.equal(sixth.count, 0)
+  assert.equal(route.days.length, 2)
+})
