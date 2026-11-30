@@ -1,9 +1,10 @@
 import { connection } from 'next/server'
 import CrewEventDirectory from '@/components/CrewEventDirectory'
+import { compactCrewEventForClient } from '@/lib/crew-event-client'
 import AgendaCofradeNav from '@/components/AgendaCofradeNav'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbJsonLd, collectionPageJsonLd, pageTitle } from '@/lib/seo'
-import { getCrewEventDirectory } from '@/lib/supabase/public-directory-cache'
+import { getCrewEventDirectoryWithPhotos } from '@/lib/supabase/public-directory-cache'
 import styles from './crew-events-page.module.css'
 import introStyles from '@/components/CalendarIntro.module.css'
 import { pluralWord } from '@/lib/plural'
@@ -23,7 +24,7 @@ export const metadata = {
 
 export default async function CrewEventsPage() {
   await connection()
-  const events = await getCrewEventDirectory()
+  const events = await getCrewEventDirectoryWithPhotos()
   const upcoming = events.filter((item) => item.isUpcoming)
   const brotherhoodCount = new Set(events.map((item) => item.brotherhoodId)).size
   const stepCount = new Set(events.flatMap((item) => item.steps.map((step) => step.id))).size
@@ -56,7 +57,7 @@ export default async function CrewEventsPage() {
       <AgendaCofradeNav activeSection="crew" />
 
       <div className="shell">
-        <CrewEventDirectory events={events} />
+        <CrewEventDirectory events={events.map(compactCrewEventForClient)} />
 
         <section className={styles.scope} aria-labelledby="que-incluye-calendario-costaleros">
           <span className="eyebrow">Alcance</span>

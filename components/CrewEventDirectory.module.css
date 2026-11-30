@@ -68,3 +68,82 @@
   .months{gap:18px}
   .monthHeading{padding:8px 0}
 }
+
+/* Tarjeta visual (#igualas-visual, 30/11/2026): foto del Paso (o de su titular)
+   con la fecha debajo, localidad y hora arriba y el capataz destacado. Sin foto,
+   el escudo de la Hermandad en el mismo hueco. En móvil, los datos del Paso
+   ocupan todo el ancho bajo la cabecera. */
+.card{grid-template-columns:132px minmax(0,1fr);grid-template-areas:"visual head" "visual body";gap:0 20px;align-items:start}
+.cardVisual{grid-area:visual;display:grid;gap:6px;width:132px}
+.cardHead{grid-area:head;min-width:0}
+.cardBody{grid-area:body;min-width:0}
+.visualMedia{width:132px;height:165px;overflow:hidden;border-radius:14px;background:#f3efe9}
+.visualMedia>img{display:block;width:100%;height:100%}
+.cardVisual[data-kind="crest"] .visualMedia{display:grid;place-items:center;height:118px;border:1px solid #e6e9ec;background:#f7f9fb}
+.cardVisual[data-kind="crest"] .visualMedia>img{width:78px;height:78px;object-fit:contain}
+.dateBadge{display:grid;justify-items:center;padding:7px 4px 8px;border-radius:12px;background:#f3f6f9;color:#123a67;line-height:1}
+.dateBadge small{color:#7b8996;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.dateDay{display:flex;align-items:baseline;gap:5px;margin-top:3px}
+.dateDay strong{font-size:1.6rem;letter-spacing:-.04em}
+.dateDay span{color:#b71f37;font-size:12px;font-weight:800;letter-spacing:.08em}
+.cardVisual[data-kind="empty"] .dateBadge{padding:14px 4px}
+.cardTopline .status{min-height:24px;padding:0 8px;white-space:nowrap}
+.where{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin:8px 0 0;color:#123a67;line-height:1.3}
+#hc-app .where{font-size:14px}
+.where svg{flex:0 0 auto;color:#b71f37}
+.where strong{font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+.where>span[aria-hidden]{color:#9aa7b2}
+.whenTime{font-weight:800}
+.card h3{margin:6px 0 3px}
+.card .relations{display:grid;grid-template-columns:none;gap:6px;margin-top:12px}
+.card .relations>p{margin:0;padding:0;border-radius:0;background:none;color:#42596d;font-size:14px;line-height:1.4}
+.card .relations b{display:inline;margin:0 6px 0 0;color:#8794a0;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.card .relations>p span{display:inline;padding:0;background:none;font:inherit;color:inherit}
+.card .relations .foreman{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 0;justify-self:start;padding:8px 18px 8px 10px;border-left:3px solid #b71f37;border-radius:0 10px 10px 0;background:#f5f8fa;color:#123a67;font-size:16px;font-weight:800}
+.card .relations .foreman b{color:#b71f37}
+.card .relations .foreman a{color:#123a67}
+.card .cardFooter{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid #e8edf1}
+#hc-app .photoCredit{flex:1 1 auto;min-width:0;margin-right:auto;color:#7b8996;font-size:12px;font-weight:600;line-height:1.35}
+.card .cardShare{flex:0 0 auto;margin:0}
+
+@media(max-width:900px){
+  .card{grid-template-columns:110px minmax(0,1fr)}
+  .cardVisual{width:110px}
+  .visualMedia{width:110px;height:138px}
+}
+@media(max-width:720px){
+  .card{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"visual head" "body body";gap:0 12px;padding:12px}
+  .cardVisual{width:96px;gap:5px}
+  .visualMedia{width:96px;height:120px;border-radius:11px}
+  .cardVisual[data-kind="crest"] .visualMedia{height:84px}
+  .cardVisual[data-kind="crest"] .visualMedia>img{width:58px;height:58px}
+  .dateBadge{padding:5px 4px 6px;border-radius:10px}
+  .dateDay strong{font-size:1.35rem}
+  #hc-app .where{margin-top:5px;font-size:13px}
+  .card h3{margin:4px 0 2px}
+  .card .relations{gap:5px;margin-top:10px}
+  .card .relations>p{font-size:13px}
+  .card .relations .foreman{justify-self:stretch;padding:7px 10px;font-size:15px}
+  .card .cardFooter{margin-top:8px;padding-top:8px}
+  .card .detailLink{display:none}
+}
+
+/* Con foto del Paso (#igualas-foto-paso): la foto manda. En PC, columna ancha
+   apaisada; en móvil, a todo el ancho arriba. La fecha va sobre la esquina. */
+.card[data-photo]{grid-template-columns:280px minmax(0,1fr)}
+.cardVisual[data-kind="photo"]{position:relative;width:280px}
+.cardVisual[data-kind="photo"] .visualMedia{width:280px;height:auto;aspect-ratio:4/3}
+.cardVisual[data-kind="photo"] .visualMedia>img{object-position:var(--photo-position,50% 40%)}
+.cardVisual[data-kind="photo"] .dateBadge{position:absolute;left:10px;bottom:10px;min-width:62px;padding:6px 8px 7px;background:#fff;box-shadow:0 6px 18px rgba(15,39,66,.28)}
+@media(max-width:900px){
+  .card[data-photo]{grid-template-columns:220px minmax(0,1fr)}
+  .cardVisual[data-kind="photo"],.cardVisual[data-kind="photo"] .visualMedia{width:220px}
+}
+@media(max-width:720px){
+  .card[data-photo]{grid-template-columns:minmax(0,1fr);grid-template-areas:"visual" "head" "body";padding:0 0 12px;overflow:hidden}
+  .card[data-photo] .cardHead,.card[data-photo] .cardBody{padding:0 12px}
+  .card[data-photo] .cardHead{padding-top:10px}
+  .cardVisual[data-kind="photo"],.cardVisual[data-kind="photo"] .visualMedia{width:100%}
+  .cardVisual[data-kind="photo"] .visualMedia{aspect-ratio:3/2;border-radius:0}
+  .cardVisual[data-kind="photo"] .visualMedia>img{object-position:var(--photo-position-mobile,var(--photo-position,50% 40%))}
+}

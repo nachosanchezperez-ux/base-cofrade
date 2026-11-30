@@ -12,6 +12,7 @@ import { CREW_EVENT_TYPES, crewEventDisplayStatus } from '@/lib/crew-events'
 import { trackEvent } from '@/lib/analytics/client'
 import styles from './CrewEventDirectory.module.css'
 import { hasCrewEventPage } from '@/lib/crew-event-url-policy'
+import { crewPhotoCaption } from '@/lib/crew-event-photo'
 
 const AGENDA_TYPE = 'igualas_ensayos'
 
@@ -83,50 +84,104 @@ function EntityNames({ items }) {
   ))
 }
 
+function PinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+    </svg>
+  )
+}
+
+// Foto de la convocatoria, del titular que va en el Paso o del propio Paso; si
+// no hay, el escudo de la Hermandad. La fecha va debajo, sin tapar la imagen
+// (#igualas-visual).
+function CardVisual({ event }) {
+  const photo = event.photo
+  const weekday = String(event.dateParts.weekdayLabel || '').slice(0, 3)
+  const kind = photo ? 'photo' : (event.crestPath ? 'crest' : 'empty')
+  const date = (
+    <time className={styles.dateBadge} dateTime={event.date}>
+      {weekday ? <small>{weekday}</small> : null}
+      <span className={styles.dateDay}><strong>{event.dateParts.day}</strong><span>{event.dateParts.month}</span></span>
+    </time>
+  )
+  if (photo) {
+    // Foto grande (a todo el ancho en móvil): 480 × 360 con srcset 1x/2x.
+    return (
+      <div className={styles.cardVisual} data-kind="photo" style={{ '--photo-position': photo.position || '50% 40%', '--photo-position-mobile': photo.mobilePosition || photo.position || '50% 40%' }}>
+        <div className={styles.visualMedia}>
+          <Image
+            src={photo.path}
+            alt={photo.alt || (photo.name ? `Fotografía de ${photo.name}` : '')}
+            width={480}
+            height={360}
+            unoptimized={/\.svg(\?|$)/i.test(photo.path)}
+            style={{ objectFit: photo.fit === 'contain' ? 'contain' : 'cover' }}
+          />
+        </div>
+        {date}
+      </div>
+    )
+  }
+  return (
+    <div className={styles.cardVisual} data-kind={kind}>
+      {event.crestPath ? (
+        <div className={styles.visualMedia}>
+          <Image src={event.crestPath} alt="" width={96} height={96} unoptimized={/\.svg(\?|$)/i.test(event.crestPath)} />
+        </div>
+      ) : null}
+      {date}
+    </div>
+  )
+}
+
+// En la tarjeta, «En enero de 2027» repite la fecha: solo se avisa de lo cercano
+// (hoy, mañana, en N días…) o de un cambio (aplazada, suspendida).
+function CardStatus({ event }) {
+  const { status, label } = crewEventDisplayStatus(event)
+  if (/^en [a-záéíóú]+ de \d{4}$/i.test(String(label || '').trim())) return null
+  return <span className={styles.status} data-status={status}>{label}</span>
+}
+
 function EventCard({ event, isMine = false }) {
   const time = event.timeText || event.startTime || 'Hora por confirmar'
   const primaryAgent = event.agents.find((item) => item.isPrimary) || event.agents[0]
   const hasPage = hasCrewEventPage(event.detailHref)
+  const caption = crewPhotoCaption(event.photo)
   return (
-    <article className={styles.card} id={event.anchor}>
-      <time className={styles.dateBlock} dateTime={event.date}>
-        <strong>{event.dateParts.day}</strong>
-        <span>{event.dateParts.month}</span>
-        <small>{event.dateParts.year}</small>
-      </time>
+    <article className={styles.card} id={event.anchor} data-photo={event.photo ? 'true' : undefined}>
+      <CardVisual event={event} />
 
-      <div className={styles.cardMain}>
+      <div className={styles.cardHead}>
         <div className={styles.cardTopline}>
           <span>{event.eventTypeLabel}</span>
-          <EventStatus event={event} />
+          <CardStatus event={event} />
           {isMine ? <small className={followStyles.badge} title="Sigues a esta hermandad"><span aria-hidden="true">★</span> Tu hermandad</small> : null}
         </div>
+        <p className={styles.where}>
+          <PinIcon />
+          <strong>{event.municipality}</strong>
+          <span aria-hidden="true">·</span>
+          <span className={styles.whenTime}>{time}</span>
+        </p>
         <h3>{hasPage ? <Link href={event.detailHref} onClick={() => trackCrewOpen(event)}>{event.title}</Link> : event.title}</h3>
         {event.brotherhoodHref ? (
           <Link className={styles.brotherhood} href={event.brotherhoodHref} onClick={() => trackCrewBrotherhood(event)} data-analytics-skip-entity="true">{event.brotherhoodName}</Link>
         ) : <strong className={styles.brotherhood}>{event.brotherhoodName}</strong>}
-
-        <div className={styles.relations} data-analytics-related-section="iguala_hilo" data-analytics-source-type="iguala">
-          {event.steps.length ? <span><b>Paso</b><EntityNames items={event.steps} /></span> : null}
-          {primaryAgent ? <span><b>{primaryAgent.roleName}</b><EntityNames items={[primaryAgent]} /></span> : null}
-        </div>
-
-        <div className={styles.cardFooter}>
-          <div className={styles.facts}>
-            <span><b>Hora</b>{time}</span>
-            <span><b>Localidad</b>{event.municipality}</span>
-            {event.location ? <span><b>Lugar</b>{event.location}</span> : null}
-          </div>
-          {hasPage ? <Link className={styles.detailLink} href={event.detailHref} onClick={() => trackCrewOpen(event)}>Ver convocatoria <span>→</span></Link> : null}
-        </div>
-        <ShareActions compact iconsOnly className={styles.cardShare} share={crewEventShare(event, { hasPage })} contentType="iguala" analytics={{ event_type: event.eventType || event.eventTypeLabel, municipality: event.municipality }} />
       </div>
 
-      {event.crestPath ? (
-        <div className={styles.cardCrest} aria-hidden="true">
-          <Image src={event.crestPath} alt="" width={78} height={78} sizes="78px" />
+      <div className={styles.cardBody}>
+        <div className={styles.relations} data-analytics-related-section="iguala_hilo" data-analytics-source-type="iguala">
+          {primaryAgent ? <p className={styles.foreman}><b>{primaryAgent.roleName || 'Capataz'}</b><EntityNames items={[primaryAgent]} /></p> : null}
+          {event.steps.length ? <p className={styles.stepLine}><b>Paso</b><EntityNames items={event.steps} /></p> : null}
+          {event.location ? <p className={styles.placeLine}><b>Lugar</b>{event.location}</p> : null}
         </div>
-      ) : null}
+        <div className={styles.cardFooter}>
+          {caption ? <small className={styles.photoCredit}>{caption}</small> : null}
+          {hasPage ? <Link className={styles.detailLink} href={event.detailHref} onClick={() => trackCrewOpen(event)}>Ver convocatoria <span>→</span></Link> : null}
+          <ShareActions compact iconsOnly className={styles.cardShare} share={crewEventShare(event, { hasPage })} contentType="iguala" analytics={{ event_type: event.eventType || event.eventTypeLabel, municipality: event.municipality }} />
+        </div>
+      </div>
     </article>
   )
 }
@@ -186,9 +241,12 @@ export default function CrewEventDirectory({ events }) {
     })
   }
 
-  function setTrackedFilter(setter, filterType, value) {
+  // El filtro guarda el valor (id) y la analítica recibe el nombre legible.
+  // Antes el nombre iba también al estado y Hermandad, Paso, Capataz y
+  // Localidad dejaban el calendario vacío (#igualas-filtros).
+  function setTrackedFilter(setter, filterType, value, label = value) {
     setter(value)
-    trackFilter(filterType, value)
+    trackFilter(filterType, label)
   }
 
   function clearFilters() {
@@ -240,7 +298,7 @@ export default function CrewEventDirectory({ events }) {
             <ShareActions share={crewEventShare(featured, { hasPage: hasCrewEventPage(featured.detailHref) })} contentType="iguala" analytics={{ event_type: featured.eventType || featured.eventTypeLabel, municipality: featured.municipality, placement: 'featured' }} />
           </div>
           {featured.crestPath ? (
-            <Image className={styles.featuredCrest} src={featured.crestPath} alt={`Escudo de ${featured.brotherhoodName}`} width={150} height={150} sizes="150px" />
+            <Image className={styles.featuredCrest} src={featured.crestPath} alt={`Escudo de ${featured.brotherhoodName}`} width={150} height={150} />
           ) : null}
         </article>
       ) : null}
@@ -271,10 +329,10 @@ export default function CrewEventDirectory({ events }) {
         <div className={styles.filters}>
           <SelectFilter label="Mes" value={month} onChange={(value) => setTrackedFilter(setMonth, 'mes', value)} options={months} allLabel="Todos" />
           <SelectFilter label="Tipo" value={type} onChange={(value) => setTrackedFilter(setType, 'tipo_evento', value)} options={typeOptions} allLabel="Todas" />
-          <SelectFilter label="Hermandad" value={brotherhood} onChange={(value) => setTrackedFilter(setBrotherhood, 'hermandad', brotherhoods.find((item) => item.value === value)?.label || value)} options={brotherhoods} allLabel="Todas" />
-          <SelectFilter label="Paso" value={step} onChange={(value) => setTrackedFilter(setStep, 'paso', steps.find((item) => item.value === value)?.label || value)} options={steps} allLabel="Todos" />
-          <SelectFilter label="Capataz" value={agent} onChange={(value) => setTrackedFilter(setAgent, 'capataz', agents.find((item) => item.value === value)?.label || value)} options={agents} allLabel="Todos" />
-          <SelectFilter label="Localidad" value={municipality} onChange={(value) => setTrackedFilter(setMunicipality, 'municipio', municipalities.find((item) => item.value === value)?.label || value)} options={municipalities} allLabel="Todas" />
+          <SelectFilter label="Hermandad" value={brotherhood} onChange={(value) => setTrackedFilter(setBrotherhood, 'hermandad', value, brotherhoods.find((item) => item.value === value)?.label || value)} options={brotherhoods} allLabel="Todas" />
+          <SelectFilter label="Paso" value={step} onChange={(value) => setTrackedFilter(setStep, 'paso', value, steps.find((item) => item.value === value)?.label || value)} options={steps} allLabel="Todos" />
+          <SelectFilter label="Capataz" value={agent} onChange={(value) => setTrackedFilter(setAgent, 'capataz', value, agents.find((item) => item.value === value)?.label || value)} options={agents} allLabel="Todos" />
+          <SelectFilter label="Localidad" value={municipality} onChange={(value) => setTrackedFilter(setMunicipality, 'municipio', value, municipalities.find((item) => item.value === value)?.label || value)} options={municipalities} allLabel="Todas" />
         </div>
 
         <div className={styles.resultHead}>
