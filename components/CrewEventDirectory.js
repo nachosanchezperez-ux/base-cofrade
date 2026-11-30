@@ -187,9 +187,12 @@ export default function CrewEventDirectory({ events }) {
     })
   }
 
-  function setTrackedFilter(setter, filterType, value) {
+  // El filtro guarda el valor (id) y la analítica recibe el nombre legible.
+  // Antes el nombre iba también al estado y Hermandad, Paso, Capataz y
+  // Localidad dejaban el calendario vacío (#igualas-filtros).
+  function setTrackedFilter(setter, filterType, value, label = value) {
     setter(value)
-    trackFilter(filterType, value)
+    trackFilter(filterType, label)
   }
 
   function clearFilters() {
@@ -272,10 +275,10 @@ export default function CrewEventDirectory({ events }) {
         <div className={styles.filters}>
           <SelectFilter label="Mes" value={month} onChange={(value) => setTrackedFilter(setMonth, 'mes', value)} options={months} allLabel="Todos" />
           <SelectFilter label="Tipo" value={type} onChange={(value) => setTrackedFilter(setType, 'tipo_evento', value)} options={typeOptions} allLabel="Todas" />
-          <SelectFilter label="Hermandad" value={brotherhood} onChange={(value) => setTrackedFilter(setBrotherhood, 'hermandad', brotherhoods.find((item) => item.value === value)?.label || value)} options={brotherhoods} allLabel="Todas" />
-          <SelectFilter label="Paso" value={step} onChange={(value) => setTrackedFilter(setStep, 'paso', steps.find((item) => item.value === value)?.label || value)} options={steps} allLabel="Todos" />
-          <SelectFilter label="Capataz" value={agent} onChange={(value) => setTrackedFilter(setAgent, 'capataz', agents.find((item) => item.value === value)?.label || value)} options={agents} allLabel="Todos" />
-          <SelectFilter label="Localidad" value={municipality} onChange={(value) => setTrackedFilter(setMunicipality, 'municipio', municipalities.find((item) => item.value === value)?.label || value)} options={municipalities} allLabel="Todas" />
+          <SelectFilter label="Hermandad" value={brotherhood} onChange={(value) => setTrackedFilter(setBrotherhood, 'hermandad', value, brotherhoods.find((item) => item.value === value)?.label || value)} options={brotherhoods} allLabel="Todas" />
+          <SelectFilter label="Paso" value={step} onChange={(value) => setTrackedFilter(setStep, 'paso', value, steps.find((item) => item.value === value)?.label || value)} options={steps} allLabel="Todos" />
+          <SelectFilter label="Capataz" value={agent} onChange={(value) => setTrackedFilter(setAgent, 'capataz', value, agents.find((item) => item.value === value)?.label || value)} options={agents} allLabel="Todos" />
+          <SelectFilter label="Localidad" value={municipality} onChange={(value) => setTrackedFilter(setMunicipality, 'municipio', value, municipalities.find((item) => item.value === value)?.label || value)} options={municipalities} allLabel="Todas" />
         </div>
 
         <div className={styles.resultHead}>
