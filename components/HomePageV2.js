@@ -3,6 +3,7 @@ import HomeHero from '@/components/HomeHero'
 import HomeInmaculadaRoute from '@/components/HomeInmaculadaRoute'
 import HomeAgendaNow from '@/components/HomeAgendaNow'
 import HomeCrewCalls from '@/components/HomeCrewCalls'
+import HomeAgendaTypes from '@/components/HomeAgendaTypes'
 import HomeDiscover from '@/components/HomeDiscover'
 import HomeUpdatesLink from '@/components/HomeUpdatesLink'
 import HomeTodayV2 from '@/components/HomeTodayV2'
@@ -33,6 +34,7 @@ export default function HomePageV2({
   crewCalls = null,
   pulse = [],
   inmaculadaRoute = null,
+  agendaTypes = null,
 }) {
   // La procesión en curso con su horario y bandas, salvo que ya figure entre los
   // destacados del Panel (selectHomeFeaturedOuting evita la repetición).
@@ -60,6 +62,9 @@ export default function HomePageV2({
           <HomeCrewCalls calls={crewCalls} embedded />
         </HomeAgendaNow>
       ) : <HomeCrewCalls calls={crewCalls} />}
+
+      {/* Portada v2 (29/11/2026): salidas, besamanos, rosarios y conciertos, cada uno con su forma. */}
+      <HomeAgendaTypes types={agendaTypes} />
 
       {highlights.length ? (
         <section

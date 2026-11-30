@@ -1,0 +1,176 @@
+import Link from 'next/link'
+import styles from './HomeAgendaTypes.module.css'
+
+// Agenda de la portada por tipo de acto (portada v2, 29/11/2026). Componente de
+// servidor, sin JavaScript en el navegador: todo es HTML enlazado que Google lee.
+// Modelo: lib/home-agenda-types.js.
+
+function tone(card) {
+  return { '--c': card.color.bg, '--f': card.color.fg }
+}
+
+function Bands({ bands = [] }) {
+  if (!bands.length) return null
+  return (
+    <span className={styles.bands}>
+      {bands.map((band) => <span key={band.name}><i aria-hidden="true">♪</i> {band.name}</span>)}
+    </span>
+  )
+}
+
+function OutingCard({ day, card }) {
+  return (
+    <Link href={card.href} className={styles.outing} style={tone(card)}>
+      <span className={styles.outingTop}>
+        <span>{day.label}{card.isExtraordinary ? ' · Extraordinaria' : ''}</span>
+        {card.isLive ? <b className={styles.live}><i aria-hidden="true" />En la calle</b> : null}
+      </span>
+      <span className={styles.outingTitle}>{card.title}</span>
+      <span className={styles.outingMeta}>{[card.organizer, card.municipality].filter(Boolean).join(' · ')}</span>
+      {card.start ? (
+        <span className={styles.span}>
+          <span className={styles.spanTimes}><span>Salida {card.start}</span>{card.end ? <span>Entrada {card.end}</span> : null}</span>
+          <span className={styles.spanBar} data-open={card.end ? undefined : 'true'} aria-hidden="true"><i /><i /></span>
+        </span>
+      ) : <span className={styles.outingMeta}>{card.timeText || 'Hora por confirmar'}</span>}
+      <Bands bands={card.bands} />
+    </Link>
+  )
+}
+
+function OutingGrid({ day }) {
+  return (
+    <div className={styles.grid}>
+      <div className={styles.gridHead}>
+        <span>
+          <small>{day.label}</small>
+          <strong>{day.total} salidas</strong>
+        </span>
+        {day.liveCount ? <b className={styles.livePill}><i aria-hidden="true" />{day.liveCount} en la calle</b> : null}
+      </div>
+      <div className={styles.gridBody} style={day.nowLine !== null ? { '--now': day.nowLine / 100 } : undefined}>
+        <div className={styles.hours} aria-hidden="true">{day.hours.map((hour) => <span key={hour}>{hour}</span>)}</div>
+        {day.nowLine !== null ? <i className={styles.nowLine} aria-hidden="true" /> : null}
+        <ul>
+          {day.cards.map((card) => (
+            <li key={card.key}>
+              <Link href={card.href} className={styles.row}>
+                <span className={styles.rowName}>
+                  <strong>{card.municipality || card.organizer}</strong>
+                  <small>{card.title}</small>
+                </span>
+                {card.bar ? (
+                  <span className={styles.track}>
+                    <span
+                      className={styles.bar}
+                      data-open={card.bar.open ? 'true' : undefined}
+                      style={{ ...tone(card), left: `${card.bar.left}%`, width: `${card.bar.width}%` }}
+                    >
+                      {card.start}{card.end ? `–${card.end}` : ''}
+                    </span>
+                  </span>
+                ) : <span className={styles.trackEmpty}>Hora por confirmar</span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {day.more ? <Link className={styles.more} href={day.href}>Ver el día completo · {day.more} más</Link> : null}
+    </div>
+  )
+}
+
+function Kissing({ kissing }) {
+  const columns = { gridTemplateColumns: `repeat(${kissing.days.length}, minmax(0, 1fr))` }
+  return (
+    <div className={styles.kissing}>
+      <div className={styles.kissDays} style={columns} aria-hidden="true">
+        {kissing.days.map((day) => <span key={day.date} data-feast={day.isFeast ? 'true' : undefined}>{day.label}</span>)}
+      </div>
+      <ul>
+        {kissing.rows.map((row) => (
+          <li key={row.key}>
+            <Link href={row.href} className={styles.kissRow}>
+              <span className={styles.kissName}><strong>{row.label}</strong>{row.organizer ? <small>{row.organizer}</small> : null}</span>
+              <span className={styles.kissTrack} style={columns}>
+                <span className={styles.kissBar} style={{ ...tone(row), gridColumn: `${row.from} / ${row.to + 1}` }}>
+                  {row.tag || row.dateLabel.split(' ').slice(0, 2).join(' ')}
+                </span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <div className={styles.kissFoot}>
+        {kissing.routeHref ? <Link href={kissing.routeHref}>Ruta de besamanos de la Inmaculada →</Link> : null}
+        <Link href="/agenda-cofrade/besamanos">Todos los besamanos →</Link>
+      </div>
+    </div>
+  )
+}
+
+export default function HomeAgendaTypes({ types }) {
+  if (!types) return null
+  const { outings, rosaries, kissing, concerts, links } = types
+  return (
+    <section className={styles.section} aria-labelledby="agenda-tipos-title">
+      <div className="shell">
+        <h2 id="agenda-tipos-title" className={styles.title}>Salidas, besamanos y rosarios</h2>
+        <nav className={styles.links} aria-label="Agenda por tipo de acto">
+          {links.map((link) => <Link key={link.key} href={link.href} data-kind={link.key}><i aria-hidden="true" />{link.label}</Link>)}
+        </nav>
+
+        {outings.length ? (
+          <div className={styles.block}>
+            <div className={styles.blockHead}><h3>Salidas procesionales</h3><Link href="/procesiones-de-gloria">Glorias →</Link></div>
+            {outings.map((day) => (day.mode === 'card'
+              ? <OutingCard key={day.date} day={day} card={day.cards[0]} />
+              : <OutingGrid key={day.date} day={day} />))}
+          </div>
+        ) : null}
+
+        {kissing ? (
+          <div className={styles.block}>
+            <div className={styles.blockHead}><h3>Besamanos</h3><Link href="/agenda-cofrade/besamanos">Todos →</Link></div>
+            <Kissing kissing={kissing} />
+          </div>
+        ) : null}
+
+        {rosaries.length ? (
+          <div className={styles.block}>
+            <div className={styles.blockHead}><h3>Rosarios</h3><Link href="/agenda-cofrade/rosarios">Todos →</Link></div>
+            <ul className={styles.rail}>
+              {rosaries.map((card) => (
+                <li key={card.key}>
+                  <Link href={card.href} className={styles.rosary} data-mood={card.mood} style={card.mood === 'evening' ? tone(card) : undefined}>
+                    <small>{card.moodLabel} · {card.dateLabel}</small>
+                    <strong className={styles.bigTime}>{card.start || 'Hora por confirmar'}{card.end ? <span> → {card.end}</span> : null}</strong>
+                    <span className={styles.rosaryTitle}>{card.title}</span>
+                    <span className={styles.rosaryMeta}>{[card.organizer, card.municipality].filter(Boolean).join(' · ')}</span>
+                    <Bands bands={card.bands} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
+        {concerts.length ? (
+          <div className={styles.block}>
+            <div className={styles.blockHead}><h3>Conciertos</h3></div>
+            {concerts.map((card) => (
+              <Link key={card.key} href={card.href} className={styles.concert}>
+                <span className={styles.concertIcon} aria-hidden="true">♪</span>
+                <span>
+                  <small>{card.dateLabel}{card.start ? ` · ${card.start}` : ''}</small>
+                  <strong>{card.title}</strong>
+                  <span>{[card.place, card.municipality].filter(Boolean).join(' · ')}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </section>
+  )
+}
