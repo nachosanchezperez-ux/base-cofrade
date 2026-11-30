@@ -2,38 +2,52 @@ import Link from 'next/link'
 import agendaStyles from './HomeAgendaNow.module.css'
 import styles from './HomeCrewCalls.module.css'
 
-// Igualás y ensayos en la portada. Mismas filas que la Agenda cofrade (hoja de
-// calendario + hora en rojo) para que se lean igual. Compacto: tres filas y un
-// único enlace al calendario, sin texto de presentación.
-// Jerarquía (#1253): convocatorias secundarias en filas compactas, por debajo
-// de las citas de la Agenda.
-function CrewRow({ card }) {
+// Igualás y ensayos en la portada (portada v2, paso 3): calendario de dos
+// semanas con la intensidad de cada día y tarjetas con el color de la hermandad,
+// el paso, la hora en grande y el lugar. Componente de servidor, sin JS.
+const WEEK = ['L', 'M', 'X', 'J', 'V', 'S', 'D']
+
+function CrewCalendar({ days = [] }) {
+  if (!days.length) return null
+  const busy = days.filter((day) => day.count).length
+  return (
+    <div className={styles.calendar}>
+      <div className={styles.calendarGrid} aria-hidden="true">
+        {WEEK.map((label) => <span key={label} className={styles.weekday}>{label}</span>)}
+        {days.map((day) => (
+          <span
+            key={day.date}
+            className={styles.day}
+            data-level={day.count > 1 ? '2' : day.count ? '1' : '0'}
+            data-today={day.isToday ? 'true' : undefined}
+            data-past={day.isPast ? 'true' : undefined}
+          >{day.day}</span>
+        ))}
+      </div>
+      <p className={styles.calendarNote}>{busy ? `${busy} ${busy === 1 ? 'día' : 'días'} con convocatoria en estas dos semanas` : 'Sin convocatorias en estas dos semanas'}</p>
+    </div>
+  )
+}
+
+function CrewCard({ card }) {
   const { day, weekday, month } = card.dateParts || {}
   const time = card.time || {}
+  const color = card.color || { bg: '#112339', fg: '#FFFFFF' }
   return (
-    <li className={agendaStyles.row} data-variant="compact">
-      <Link href={card.href} className={agendaStyles.rowLink}>
-        <time className={`${agendaStyles.leaf} ${styles.leaf}`} dateTime={card.date}>
-          <span className={agendaStyles.leafWeekday}>{weekday}</span>
-          <strong className={agendaStyles.leafDay}>{day || '—'}</strong>
-          <span className={agendaStyles.leafMonth}>{month}</span>
-        </time>
-        <span className={agendaStyles.body}>
-          <span className={agendaStyles.when}>
-            {card.urgency ? <b className={styles.urgency}>{card.urgency}</b> : null}
-            {card.isPostponed ? <b className={styles.urgency}>Aplazada</b> : null}
-            {time.main ? <strong className={agendaStyles.time}>{time.main}</strong> : null}
-            {time.detail ? <span className={agendaStyles.timeDetail}>{time.detail}</span> : null}
-            {!time.main && !time.detail ? <span className={agendaStyles.timeDetail}>Hora por confirmar</span> : null}
-          </span>
-          <span className={agendaStyles.title}>{card.title}</span>
-          {card.organizer ? <span className={agendaStyles.organizer}>{card.organizer}</span> : null}
-          <span className={agendaStyles.meta}>
-            {card.type ? <span className={agendaStyles.type}>{card.type}</span> : null}
-            {card.municipality ? <span>{card.municipality}</span> : null}
-            {card.agent ? <span>{card.agent}</span> : null}
-          </span>
+    <li>
+      <Link href={card.href} className={styles.card} style={{ '--c': color.bg, '--f': color.fg }}>
+        <span className={styles.cardTop}>
+          <time dateTime={card.date} className={styles.when} data-soon={card.urgency === 'Hoy' || card.urgency === 'Mañana' ? 'true' : undefined}>
+            {card.urgency || `${weekday} ${day} ${month}`}
+          </time>
+          {card.step ? <span className={styles.step}>{card.step}</span> : null}
         </span>
+        <strong className={styles.time}>{time.main || time.detail || 'Hora por confirmar'}</strong>
+        <span className={styles.who}>{card.organizer || card.title}</span>
+        <span className={styles.meta}>{card.type}{card.municipality ? ` · ${card.municipality}` : ''}</span>
+        {card.place ? <span className={styles.place}>{card.place}</span> : null}
+        {card.agent ? <span className={styles.agent}>{card.agent}</span> : null}
+        {card.isPostponed ? <b className={styles.postponed}>Aplazada</b> : null}
       </Link>
     </li>
   )
@@ -47,9 +61,12 @@ export default function HomeCrewCalls({ calls, embedded = false }) {
     </Link>
   )
   const list = (
-    <ul className={agendaStyles.list}>
-      {calls.cards.map((card) => <CrewRow card={card} key={card.key} />)}
-    </ul>
+    <>
+      <CrewCalendar days={calls.calendar} />
+      <ul className={styles.rail}>
+        {calls.cards.map((card) => <CrewCard card={card} key={card.key} />)}
+      </ul>
+    </>
   )
 
   // Portada de 5 bloques: apartado dentro de «Agenda cofrade».
