@@ -42,8 +42,9 @@ function Card({ item }) {
         <Top item={item} />
         <span className={styles.tag}>{item.tag}</span>
         <ul className={styles.names}>
-          {item.links.slice(0, 3).map((link) => <li key={link.id}><Link href={link.href} prefetch={false}>{link.label}</Link></li>)}
+          {item.links.slice(0, 2).map((link) => <li key={link.id}><Link href={link.href} prefetch={false}>{link.label}</Link></li>)}
         </ul>
+        {item.links.length > 2 ? <span className={styles.detail}>y {item.links.length - 2} más</span> : null}
         <span className={styles.detail}>{item.detail}</span>
       </div>
     )
