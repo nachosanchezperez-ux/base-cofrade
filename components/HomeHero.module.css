@@ -260,3 +260,37 @@
     min-height: 36px;
   }
 }
+
+/* Portada v2 (paso 6, 30/11/2026): accesos rápidos bajo el buscador y, en móvil,
+   sin «El archivo en cifras» (las cifras vivas van en la tarjeta 2027 y las
+   secciones en «Descubre»): la Agenda asoma una pantalla antes. */
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.quick a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.quick a:hover,
+.quick a:focus-visible {
+  background: rgba(255, 255, 255, .12);
+}
+
+@media (max-width: 767px) {
+  .archive {
+    display: none;
+  }
+}

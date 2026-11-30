@@ -236,3 +236,61 @@
     font-size: 13px;
   }
 }
+
+/* Portada v2 (paso 6): tarjeta compacta en móvil. Reloj e hitos arriba; las
+   cifras de la semana en una rejilla de dos columnas. */
+@media (max-width: 899px) {
+  .lead {
+    gap: 8px;
+    padding: 14px 14px 14px;
+  }
+
+  :global(#hc-app) .title {
+    font-size: 22px;
+  }
+
+  .dates {
+    display: none;
+  }
+
+  .clockBox {
+    padding: 10px 12px;
+  }
+
+  .side {
+    gap: 8px;
+    padding: 12px 14px 8px;
+  }
+
+  :global(#hc-app) .sideTitle {
+    font-size: 15px;
+  }
+
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .figureLink {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-height: 44px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+  }
+
+  .figure {
+    font-size: 20px;
+  }
+
+  .figureLabel {
+    font-size: 13px;
+  }
+
+  .arrow {
+    display: none;
+  }
+}
