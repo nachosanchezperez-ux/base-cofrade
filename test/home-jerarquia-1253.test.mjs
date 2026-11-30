@@ -9,7 +9,10 @@ test('agenda: la primera cita es la principal; reserva e igualás, compactas', (
   const agenda = read('components/HomeAgendaNow.js')
   assert.match(agenda, /current\.cards\.map\(\(card, index\) => <AgendaRow card=\{card\} key=\{card\.key\} variant=\{index === 0 \? 'lead' : undefined\} \/>\)/)
   assert.match(agenda, /agenda\.upcoming\.map\(\(card, index\) => <AgendaRow card=\{card\} key=\{card\.key\} variant=\{index === 0 \? 'lead' : 'compact'\} \/>\)/)
-  assert.match(read('components/HomeCrewCalls.js'), /<li className=\{agendaStyles\.row\} data-variant="compact">/)
+  // Portada v2 (30/11/2026): las igualás pasan a calendario de dos semanas + tarjetas por hermandad.
+  const crew = read('components/HomeCrewCalls.js')
+  assert.match(crew, /<CrewCalendar days=\{calls\.calendar\} \/>/)
+  assert.match(crew, /<CrewCard card=\{card\} key=\{card\.key\} \/>/)
   const css = read('components/HomeAgendaNow.module.css')
   assert.match(css, /\.row\[data-variant="lead"\] \.time \{\s*font-size: 28px;/)
   assert.match(css, /\.row\[data-variant="compact"\] \.time \{\s*font-size: 16px;/)
