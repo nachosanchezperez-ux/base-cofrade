@@ -153,15 +153,6 @@ export default function HomeAgendaTypes({ types }) {
           </div>
         ) : null}
 
-        </div>
-        <div className={styles.column}>
-        {kissing ? (
-          <div className={styles.block}>
-            <div className={styles.blockHead}><h3>Besamanos</h3><Link href="/agenda-cofrade/besamanos">Todos →</Link></div>
-            <Kissing kissing={kissing} />
-          </div>
-        ) : null}
-
         {rosaries.length ? (
           <div className={styles.block}>
             <div className={styles.blockHead}><h3>Rosarios</h3><Link href="/agenda-cofrade/rosarios">Todos →</Link></div>
@@ -179,6 +170,15 @@ export default function HomeAgendaTypes({ types }) {
                 </li>
               ))}
             </ul>
+          </div>
+        ) : null}
+
+        </div>
+        <div className={styles.column}>
+        {kissing ? (
+          <div className={styles.block}>
+            <div className={styles.blockHead}><h3>Besamanos</h3><Link href="/agenda-cofrade/besamanos">Todos →</Link></div>
+            <Kissing kissing={kissing} />
           </div>
         ) : null}
 

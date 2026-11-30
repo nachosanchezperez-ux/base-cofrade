@@ -90,7 +90,7 @@
 .concert small { color: var(--home-on-blue); font-size: 12px; font-weight: 800; letter-spacing: .05em; }
 .concert strong { font-size: 17px; font-weight: 850; line-height: 1.2; }
 
-/* PC (paso 6): salidas a la izquierda; besamanos, rosarios y conciertos a la derecha. */
+/* PC (paso 6): salidas y rosarios a la izquierda; besamanos y conciertos a la derecha. */
 .columns { display: block; }
 .column { min-width: 0; }
 
