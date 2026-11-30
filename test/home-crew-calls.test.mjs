@@ -101,3 +101,36 @@ test('las igualás de hoy ya pasadas salen de la portada, con su mudá a continu
   assert.equal(calls.total, 2)
   assert.equal(buildHomeCrewCalls(today.slice(0, 2), { now }), null)
 })
+
+// Portada v2, paso 3: calendario de dos semanas, paso y color de la hermandad.
+test('el paso de la convocatoria se resume en una etiqueta corta', async () => {
+  const { crewStepLabel } = await import('../lib/home-crew-calls.js')
+  assert.equal(crewStepLabel([{ name: 'Paso de palio de María Santísima de la Salud' }]), 'Palio')
+  assert.equal(crewStepLabel([{ name: 'Paso de misterio de la Paz' }, { name: 'Paso de palio de la Paz' }]), 'Misterio y palio')
+  assert.equal(crewStepLabel([{ name: 'Paso de Cristo del Señor de la Salud' }]), 'Cristo')
+  assert.equal(crewStepLabel([]), '')
+  assert.equal(compactCrewEvent({ id: 'a', steps: [{ name: 'Paso de palio' }], placeName: 'Casa Hermandad' }).step, 'Palio')
+})
+
+test('calendario de dos semanas desde el lunes, con el número de convocatorias de cada día', () => {
+  const calls = buildHomeCrewCalls([
+    event({ id: 'a', date: '2026-11-30', startTime: '21:00', eventTypeLabel: 'Igualá', brotherhoodId: 'a' }),
+    event({ id: 'b', date: '2026-12-12', startTime: '10:00', eventTypeLabel: 'Igualá', brotherhoodId: 'b' }),
+    event({ id: 'c', date: '2026-12-12', startTime: '10:00', eventTypeLabel: 'Igualá', brotherhoodId: 'c' }),
+  ], { today: '2026-12-02', now: new Date('2026-12-02T08:00:00Z') })
+  assert.equal(calls.calendar.length, 14)
+  assert.equal(calls.calendar[0].date, '2026-11-30')
+  assert.equal(calls.calendar[0].isPast, true)
+  assert.equal(calls.calendar[0].count, 0)
+  assert.equal(calls.calendar[2].isToday, true)
+  assert.equal(calls.calendar.find((day) => day.date === '2026-12-12').count, 2)
+})
+
+test('cada tarjeta lleva el color de su hermandad (o el azul de Hilo)', () => {
+  const colorsById = new Map([['s', ['#FFFFFF', '#1F5A3A']]])
+  const calls = buildHomeCrewCalls(events, { today: '2026-10-16', colorsById })
+  assert.equal(calls.cards[0].color.bg, '#1F5A3A')
+  assert.equal(calls.cards[1].color.bg, '#112339')
+  const component = readFileSync(new URL('../components/HomeCrewCalls.js', import.meta.url), 'utf8')
+  assert.doesNotMatch(component, /'use client'/)
+})

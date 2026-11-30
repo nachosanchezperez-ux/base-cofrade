@@ -4,24 +4,6 @@
   background: #fbfaf8;
 }
 
-/* Hoja de calendario en granate para distinguirla de la Agenda general. */
-.leaf.leaf {
-  border-top-color: var(--home-wine);
-  background: #fff;
-}
-
-.urgency {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #f8e9ec;
-  color: var(--home-wine);
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.4;
-}
-
 /* Dentro del bloque «Agenda cofrade»: un apartado, no un bloque propio. */
 .embedded {
   scroll-margin-top: calc(var(--hc-app-header-height, 70px) + 14px);
@@ -53,4 +35,34 @@
     padding-top: 0;
     border-top: 0;
   }
+}
+
+/* Portada v2 (paso 3): calendario de dos semanas y tarjetas con el color de la hermandad. */
+.calendar { margin: 12px 0 14px; padding: 14px; border-radius: 20px; background: var(--home-ink); color: #fff; }
+.calendarGrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; text-align: center; }
+.weekday { color: var(--home-on-blue); font-size: 12px; font-weight: 700; }
+.day { display: flex; align-items: center; justify-content: center; height: 32px; border-radius: 10px; background: rgba(255, 255, 255, .07); color: #a9bbd0; font-size: 13px; font-weight: 800; }
+.day[data-level='1'] { background: rgba(224, 72, 95, .5); color: #fff; }
+.day[data-level='2'] { background: var(--home-red); color: #fff; }
+.day[data-past='true'] { opacity: .45; }
+.day[data-today='true'] { outline: 2px solid #fff; outline-offset: -2px; }
+.calendarNote { margin: 10px 0 0; color: var(--home-on-blue); font-size: 12px; font-weight: 600; }
+
+.rail { list-style: none; margin: 0; padding: 0 0 2px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rail li { flex: 0 0 min(72%, 240px); scroll-snap-align: start; }
+.card { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 20px; background: var(--c); color: var(--f); }
+.cardTop { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.when { border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; background: color-mix(in srgb, var(--f) 16%, transparent); }
+.when[data-soon='true'] { background: var(--home-red); color: #fff; }
+.step { border: 1.5px solid color-mix(in srgb, var(--f) 60%, transparent); border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 800; }
+.time { font-size: 30px; font-weight: 900; line-height: 1; letter-spacing: -.03em; margin-top: 4px; }
+.who { font-size: 16px; font-weight: 800; line-height: 1.2; }
+.meta, .place, .agent { font-size: 12px; font-weight: 600; opacity: .85; line-height: 1.3; }
+.place { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.agent { font-weight: 750; opacity: .95; }
+.postponed { align-self: flex-start; border-radius: 999px; padding: 3px 9px; background: #fff; color: var(--home-wine); font-size: 12px; font-weight: 800; }
+
+@media (min-width: 1024px) {
+  .rail { flex-direction: column; overflow: visible; }
+  .rail li { flex-basis: auto; }
 }
