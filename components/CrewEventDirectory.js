@@ -99,28 +99,38 @@ function CardVisual({ event }) {
   const photo = event.photo
   const weekday = String(event.dateParts.weekdayLabel || '').slice(0, 3)
   const kind = photo ? 'photo' : (event.crestPath ? 'crest' : 'empty')
-  return (
-    <div className={styles.cardVisual} data-kind={kind}>
-      {photo ? (
+  const date = (
+    <time className={styles.dateBadge} dateTime={event.date}>
+      {weekday ? <small>{weekday}</small> : null}
+      <span className={styles.dateDay}><strong>{event.dateParts.day}</strong><span>{event.dateParts.month}</span></span>
+    </time>
+  )
+  if (photo) {
+    // Foto grande (a todo el ancho en móvil): 480 × 360 con srcset 1x/2x.
+    return (
+      <div className={styles.cardVisual} data-kind="photo" style={{ '--photo-position': photo.position || '50% 40%', '--photo-position-mobile': photo.mobilePosition || photo.position || '50% 40%' }}>
         <div className={styles.visualMedia}>
           <Image
             src={photo.path}
             alt={photo.alt || (photo.name ? `Fotografía de ${photo.name}` : '')}
-            width={132}
-            height={165}
+            width={480}
+            height={360}
             unoptimized={/\.svg(\?|$)/i.test(photo.path)}
-            style={{ objectFit: photo.fit === 'contain' ? 'contain' : 'cover', objectPosition: photo.position || '50% 30%' }}
+            style={{ objectFit: photo.fit === 'contain' ? 'contain' : 'cover' }}
           />
         </div>
-      ) : event.crestPath ? (
+        {date}
+      </div>
+    )
+  }
+  return (
+    <div className={styles.cardVisual} data-kind={kind}>
+      {event.crestPath ? (
         <div className={styles.visualMedia}>
           <Image src={event.crestPath} alt="" width={96} height={96} unoptimized={/\.svg(\?|$)/i.test(event.crestPath)} />
         </div>
       ) : null}
-      <time className={styles.dateBadge} dateTime={event.date}>
-        {weekday ? <small>{weekday}</small> : null}
-        <span className={styles.dateDay}><strong>{event.dateParts.day}</strong><span>{event.dateParts.month}</span></span>
-      </time>
+      {date}
     </div>
   )
 }
@@ -139,7 +149,7 @@ function EventCard({ event, isMine = false }) {
   const hasPage = hasCrewEventPage(event.detailHref)
   const caption = crewPhotoCaption(event.photo)
   return (
-    <article className={styles.card} id={event.anchor}>
+    <article className={styles.card} id={event.anchor} data-photo={event.photo ? 'true' : undefined}>
       <CardVisual event={event} />
 
       <div className={styles.cardHead}>

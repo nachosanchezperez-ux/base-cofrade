@@ -22,13 +22,14 @@ test('las imágenes del Paso se ordenan: titular antes que procesional; nunca se
   assert.deepEqual(byStep.get('misterio').map((item) => item.id), ['cristo-titular', 'cristo'])
 })
 
-test('orden de la foto: convocatoria, titular del Paso principal, Paso; si no, nada', () => {
+test('orden de la foto: convocatoria, Paso, titular del Paso; si no, nada', () => {
   const titularsByStep = new Map([['palio', [{ id: 'virgen', rank: 0 }]], ['misterio', [{ id: 'cristo', rank: 0 }]]])
   const imageNames = new Map([['virgen', 'María Santísima de la Estrella'], ['cristo', 'Cristo']])
   const covers = new Map([['virgen', cover('/v.jpg')], ['cristo', cover('/c.jpg')], ['palio', cover('/p.jpg')]])
 
   assert.equal(pickCrewEventPhoto(event, { covers: new Map([...covers, ['ev', cover('/cartel.jpg')]]), titularsByStep, imageNames }).source, 'event')
-  const titular = pickCrewEventPhoto(event, { covers, titularsByStep, imageNames })
+  assert.equal(pickCrewEventPhoto(event, { covers, titularsByStep, imageNames }).source, 'step')
+  const titular = pickCrewEventPhoto(event, { covers: new Map([['virgen', cover('/v.jpg')], ['cristo', cover('/c.jpg')]]), titularsByStep, imageNames })
   assert.equal(titular.path, '/v.jpg')
   assert.equal(titular.name, 'María Santísima de la Estrella')
   assert.equal(titular.position, '50% 30%')

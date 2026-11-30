@@ -127,3 +127,23 @@
   .card .cardFooter{margin-top:8px;padding-top:8px}
   .card .detailLink{display:none}
 }
+
+/* Con foto del Paso (#igualas-foto-paso): la foto manda. En PC, columna ancha
+   apaisada; en móvil, a todo el ancho arriba. La fecha va sobre la esquina. */
+.card[data-photo]{grid-template-columns:280px minmax(0,1fr)}
+.cardVisual[data-kind="photo"]{position:relative;width:280px}
+.cardVisual[data-kind="photo"] .visualMedia{width:280px;height:auto;aspect-ratio:4/3}
+.cardVisual[data-kind="photo"] .visualMedia>img{object-position:var(--photo-position,50% 40%)}
+.cardVisual[data-kind="photo"] .dateBadge{position:absolute;left:10px;bottom:10px;min-width:62px;padding:6px 8px 7px;background:#fff;box-shadow:0 6px 18px rgba(15,39,66,.28)}
+@media(max-width:900px){
+  .card[data-photo]{grid-template-columns:220px minmax(0,1fr)}
+  .cardVisual[data-kind="photo"],.cardVisual[data-kind="photo"] .visualMedia{width:220px}
+}
+@media(max-width:720px){
+  .card[data-photo]{grid-template-columns:minmax(0,1fr);grid-template-areas:"visual" "head" "body";padding:0 0 12px;overflow:hidden}
+  .card[data-photo] .cardHead,.card[data-photo] .cardBody{padding:0 12px}
+  .card[data-photo] .cardHead{padding-top:10px}
+  .cardVisual[data-kind="photo"],.cardVisual[data-kind="photo"] .visualMedia{width:100%}
+  .cardVisual[data-kind="photo"] .visualMedia{aspect-ratio:3/2;border-radius:0}
+  .cardVisual[data-kind="photo"] .visualMedia>img{object-position:var(--photo-position-mobile,var(--photo-position,50% 40%))}
+}

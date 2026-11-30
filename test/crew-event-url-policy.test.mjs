@@ -37,7 +37,7 @@ test('la ficha redirige las convocatorias no conservadas y el sitemap solo lista
 
 test('el calendario ancla cada tarjeta y abre el histórico si el enlace apunta a una celebrada', () => {
   const directory = read('components/CrewEventDirectory.js')
-  assert.match(directory, /<article className=\{styles\.card\} id=\{event\.anchor\}>/)
+  assert.match(directory, /<article className=\{styles\.card\} id=\{event\.anchor\}[ >]/)
   assert.match(directory, /if \(!target\.isUpcoming\) setPhase\('archive'\)/)
   assert.match(directory, /\{hasPage \? <Link href=\{event\.detailHref\}/)
 })
