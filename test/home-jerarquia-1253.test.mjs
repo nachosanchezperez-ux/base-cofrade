@@ -23,7 +23,8 @@ test('El Hilo se mueve en portada: una principal con foto y titulares secundario
   assert.match(block, /const \[lead, \.\.\.secondary\] = items/)
   assert.match(block, /<LeadStory item=\{lead\}/)
   assert.match(block, /data-home-news="secondary"/)
-  assert.match(block, /href="\/el-hilo-se-mueve">Ver todas</)
+  // Portada v2 (paso 4): el bloque se llama «Novedades» y enlaza El Hilo se mueve por su nombre.
+  assert.match(block, /href="\/el-hilo-se-mueve">El Hilo se mueve →</)
   // Escudos y enlace a las fichas en todas las noticias.
   assert.equal((block.match(/<Crest item=\{item\}/g) || []).length, 3)
   assert.equal((block.match(/item\.discover\.href/g) || []).length, 2)
@@ -55,7 +56,7 @@ test('Descubre: la ficha del día es el único bloque azul; marcha y juego en bl
   assert.match(read('components/HomeDiscover.module.css'), /\.moreLink \{\s*display: inline-flex;[\s\S]*border-radius: 999px;/)
   assert.match(read('lib/home-discover.js'), /'\/igualas-y-ensayos'/)
   // Últimos hilos: filas ligeras por días, sin tarjetas con sombra.
-  assert.doesNotMatch(read('components/HomeKnowledgeThreads.module.css'), /box-shadow: 0 \d+px/)
+  assert.doesNotMatch(read('components/HomeRecentUploads.module.css'), /box-shadow: 0 \d+px/)
   // Sin bloques nuevos: los mismos cinco de la portada.
   const home = read('components/HomePageV2.js')
   assert.equal((home.match(/<(HomeHero|HomeAgendaNow|section|HomeUpdatesLink|HomeDiscover)\b/g) || []).length, 5)

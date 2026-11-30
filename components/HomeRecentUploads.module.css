@@ -1,0 +1,26 @@
+/* «Recién subido a la central» (portada v2): tarjetas ligeras que se pasan con el dedo. */
+.block { margin: 18px 0 6px; }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.head h3 { margin: 0; color: var(--home-muted); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.all { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: var(--home-red); font: inherit; font-size: 14px; font-weight: 750; cursor: pointer; white-space: nowrap; }
+
+.rail { list-style: none; margin: 0; padding: 0 0 2px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rail > li { flex: 0 0 min(46%, 190px); scroll-snap-align: start; }
+.card { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--home-border); border-radius: 18px; background: #fff; color: var(--home-ink); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 2px; }
+.visual { position: relative; width: 40px; height: 40px; flex: 0 0 auto; overflow: hidden; border-radius: 50%; background: var(--home-surface); }
+.visual[data-kind='identity'] { border-radius: 10px; background: transparent; }
+.initial { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--home-ink); color: #fff; font-size: 15px; font-weight: 900; }
+.card[data-new] .initial { background: var(--home-red); }
+.when { border-radius: 6px; padding: 3px 7px; background: var(--home-surface); color: var(--home-text); font-size: 12px; font-weight: 800; }
+.when[data-today='true'] { background: var(--home-red); color: #fff; }
+.tag { color: var(--home-muted); font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.card[data-new] .tag { color: var(--home-red); }
+.title { font-size: 15px; font-weight: 800; line-height: 1.2; }
+.detail { color: var(--home-muted); font-size: 12px; font-weight: 600; line-height: 1.3; }
+.names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+.names a { display: block; padding: 4px 0; color: var(--home-ink); font-size: 14px; font-weight: 800; line-height: 1.2; }
+
+@media (min-width: 1024px) {
+  .rail > li { flex-basis: 210px; }
+}

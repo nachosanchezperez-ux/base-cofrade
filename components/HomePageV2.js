@@ -8,7 +8,7 @@ import { withoutHighlightedOutings } from '@/lib/home-agenda-types'
 import HomeDiscover from '@/components/HomeDiscover'
 import HomeUpdatesLink from '@/components/HomeUpdatesLink'
 import HomeTodayV2 from '@/components/HomeTodayV2'
-import HomeKnowledgeThreads from '@/components/HomeKnowledgeThreads'
+import HomeRecentUploads from '@/components/HomeRecentUploads'
 import { buildHomeArchiveFigures } from '@/lib/home-archive'
 import { buildHomeAgendaNow, homeLiveFocus, selectHomeFeaturedOuting } from '@/lib/home-agenda-now'
 import styles from '@/app/home.module.css'
@@ -86,11 +86,12 @@ export default function HomePageV2({
         </section>
       ) : null}
 
-      <HomeUpdatesLink news={news} />
+      <HomeUpdatesLink news={news}>
+        <HomeRecentUploads threads={discoveryThreads} />
+      </HomeUpdatesLink>
 
       <HomeDiscover stats={exploreStats}>
         <HomeTodayV2 today={today} content={todayContent} embedded />
-        <HomeKnowledgeThreads threads={discoveryThreads} embedded />
       </HomeDiscover>
     </div>
   )
