@@ -8,6 +8,7 @@ import { withoutHighlightedOutings } from '@/lib/home-agenda-types'
 import HomeDiscover from '@/components/HomeDiscover'
 import HomeUpdatesLink from '@/components/HomeUpdatesLink'
 import HomeTodayV2 from '@/components/HomeTodayV2'
+import HomeMarchOfDay from '@/components/HomeMarchOfDay'
 import HomeRecentUploads from '@/components/HomeRecentUploads'
 import { buildHomeArchiveFigures } from '@/lib/home-archive'
 import { buildHomeAgendaNow, homeLiveFocus, selectHomeFeaturedOuting } from '@/lib/home-agenda-now'
@@ -90,8 +91,11 @@ export default function HomePageV2({
         <HomeRecentUploads threads={discoveryThreads} />
       </HomeUpdatesLink>
 
+      {/* Portada v2 (paso 5): la marcha del día, protagonista y con bloque propio. */}
+      <HomeMarchOfDay march={todayContent?.march} />
+
       <HomeDiscover stats={exploreStats}>
-        <HomeTodayV2 today={today} content={todayContent} embedded />
+        <HomeTodayV2 today={today} content={todayContent ? { ...todayContent, march: null } : todayContent} embedded />
       </HomeDiscover>
     </div>
   )

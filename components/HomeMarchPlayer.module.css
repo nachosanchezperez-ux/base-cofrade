@@ -102,3 +102,8 @@
     width: 100%;
   }
 }
+
+/* Portada v2 (paso 5): botón grande de la marcha del día. */
+.heroButton { flex: 0 0 auto; width: 64px; height: 64px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #b71f37; color: #fff; cursor: pointer; box-shadow: 0 0 0 6px rgba(183, 31, 55, .22); }
+.heroButton:hover { background: #9c1a2f; }
+.hero { flex: 1 1 100%; padding: 0; justify-content: flex-start; }

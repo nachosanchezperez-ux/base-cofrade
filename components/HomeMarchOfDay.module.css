@@ -1,0 +1,28 @@
+/* Marcha del día (portada v2): tarjeta azul marino, botón rojo, onda. */
+.section { padding: 26px 0 30px; background: #fff; }
+.heading { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: var(--home-ink); font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.heading::before { content: ''; width: 22px; height: 3px; border-radius: 2px; background: var(--home-red); box-shadow: -4px 0 0 1px var(--home-red); }
+.card { display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: 24px; background: var(--home-ink); color: #fff; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.titles { flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.title { margin: 0; font-size: 28px; font-weight: 900; line-height: 1.05; letter-spacing: -.02em; }
+.title a { color: #fff; }
+.byline { margin: 0; color: var(--home-on-blue); font-size: 14px; font-weight: 600; }
+.byline a { color: #fff; font-weight: 750; }
+.wave { display: flex; align-items: flex-end; gap: 3px; height: 36px; }
+.wave i { flex: 1; border-radius: 2px; background: rgba(255, 255, 255, .26); }
+.wave i:nth-child(-n+12) { background: #e0485f; }
+.band { display: flex; align-items: center; gap: 10px; margin: 0; color: #c9d4e3; font-size: 14px; line-height: 1.3; }
+.band a, .band strong { color: #fff; font-weight: 800; }
+.bandLogo { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.bandLogo img { width: 30px; height: 30px; object-fit: contain; }
+.note { margin: 0; color: #c9d4e3; font-size: 13px; line-height: 1.4; }
+.note strong { color: #fff; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; color: #fff; font-size: 13px; font-weight: 800; }
+.links a[data-primary='true'] { border-color: #fff; background: #fff; color: var(--home-ink); }
+
+@media (min-width: 1024px) {
+  .card { padding: 28px; }
+  .title { font-size: 34px; }
+}

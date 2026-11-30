@@ -12,7 +12,7 @@ export default function HomeMarchPlayer({ videoId, listenUrl, title, variant = '
   const [isPlaying, setIsPlaying] = useState(false);
   const spotifyTrackId = spotifyTrackIdFromUrl(listenUrl);
   const canEmbed = Boolean(videoId || spotifyTrackId);
-  const rootClass = `${styles.root} ${variant === 'inverse' ? styles.inverse : ''}`;
+  const rootClass = `${styles.root} ${variant === 'inverse' || variant === 'hero' ? styles.inverse : ''} ${variant === 'hero' ? styles.hero : ''}`;
 
   if (!videoId && !listenUrl) return null;
 
@@ -23,6 +23,16 @@ export default function HomeMarchPlayer({ videoId, listenUrl, title, variant = '
           Escuchar en la plataforma ↗
         </a>
       </div>
+    );
+  }
+
+  if (!isPlaying && variant === 'hero') {
+    // Portada v2: botón grande de reproducir; el reproductor externo no se carga
+    // hasta pulsarlo (fachada: nada de YouTube ni Spotify en la carga inicial).
+    return (
+      <button className={styles.heroButton} type="button" onClick={() => setIsPlaying(true)} aria-label={`Escuchar ${title}`}>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+      </button>
     );
   }
 
