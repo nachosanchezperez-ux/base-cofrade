@@ -98,3 +98,34 @@ test('la portada pinta el bloque en el servidor, tras la agenda inmediata', () =
   assert.ok(home.indexOf('<HomeAgendaNow') < home.indexOf('<HomeAgendaTypes'))
   assert.doesNotMatch(component, /'use client'/)
 })
+
+// 30/11/2026: el Postigo salía en «Salidas» y en «Destacados».
+test('una salida destacada no se repite en Salidas; la parrilla con una sola pasa a tarjeta', async () => {
+  const { withoutHighlightedOutings } = await import('../lib/home-agenda-types.js')
+  const types = buildHomeAgendaTypes({ items, today: '2026-11-30', now, colorsById })
+  const without = withoutHighlightedOutings(types, new Set(['postigo', 'lebrija']))
+  assert.equal(without.outings.length, 1)
+  assert.equal(without.outings[0].date, '2026-12-08')
+  assert.equal(without.outings[0].total, 2)
+  const onlyOne = withoutHighlightedOutings(types, new Set(['postigo', 'lebrija', 'umbrete']))
+  assert.equal(onlyOne.outings[0].mode, 'card')
+  const none = withoutHighlightedOutings(types, new Set(['postigo', 'lebrija', 'umbrete', 'estepa']))
+  assert.equal(none.outings.length, 0)
+  assert.ok(!none.links.some((link) => link.key === 'outings'))
+  assert.equal(withoutHighlightedOutings(types, new Set()), types)
+})
+
+test('rosarios y salidas llevan la foto del acto o del titular y el escudo de la banda', async () => {
+  const { bandSlugs, withBandLogos } = await import('../lib/home-agenda-types.js')
+  const withPhoto = [...items, item({ id: 'esperanza', key: 'rosaries:esperanza', category: 'rosaries', title: 'Rosario de la Esperanza', date: '2026-12-13', startTime: '18:00', imagePath: 'https://x/esperanza.jpg', imageKind: 'photo', imageAlt: 'Fotografía de la Esperanza', music: [{ name: 'Oliva de Salteras', href: '/bandas/oliva-de-salteras' }] })]
+  const types = buildHomeAgendaTypes({ items: withPhoto, today: '2026-11-30', now, colorsById })
+  const rosary = types.rosaries.find((card) => card.id === 'esperanza')
+  assert.deepEqual(rosary.photo, { path: 'https://x/esperanza.jpg', alt: 'Fotografía de la Esperanza', fit: 'cover' })
+  assert.equal(types.rosaries.find((card) => card.id === 'arahal').photo, null)
+  assert.deepEqual(bandSlugs(types).sort(), ['maestro-tejera', 'oliva-de-salteras'])
+  const logos = withBandLogos(types, { 'oliva-de-salteras': { logoPath: 'https://x/oliva.png', background: '' } })
+  assert.equal(logos.rosaries.find((card) => card.id === 'esperanza').bands[0].logoPath, 'https://x/oliva.png')
+  const component = read('components/HomeAgendaTypes.js')
+  assert.match(component, /<Photo photo=\{card\.photo\} \/>/)
+  assert.match(component, /band\.logoPath/)
+})

@@ -4,6 +4,7 @@ import HomeInmaculadaRoute from '@/components/HomeInmaculadaRoute'
 import HomeAgendaNow from '@/components/HomeAgendaNow'
 import HomeCrewCalls from '@/components/HomeCrewCalls'
 import HomeAgendaTypes from '@/components/HomeAgendaTypes'
+import { withoutHighlightedOutings } from '@/lib/home-agenda-types'
 import HomeDiscover from '@/components/HomeDiscover'
 import HomeUpdatesLink from '@/components/HomeUpdatesLink'
 import HomeTodayV2 from '@/components/HomeTodayV2'
@@ -64,7 +65,7 @@ export default function HomePageV2({
       ) : <HomeCrewCalls calls={crewCalls} />}
 
       {/* Portada v2 (29/11/2026): salidas, besamanos, rosarios y conciertos, cada uno con su forma. */}
-      <HomeAgendaTypes types={agendaTypes} />
+      <HomeAgendaTypes types={withoutHighlightedOutings(agendaTypes, new Set(highlights.map((item) => item.outing?.id).filter(Boolean)))} />
 
       {highlights.length ? (
         <section

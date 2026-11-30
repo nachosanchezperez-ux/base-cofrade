@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import styles from './HomeAgendaTypes.module.css'
 
@@ -9,11 +10,31 @@ function tone(card) {
   return { '--c': card.color.bg, '--f': card.color.fg }
 }
 
+// Banda: su escudo y el nombre, sin burbuja; sin escudo, una nota musical.
 function Bands({ bands = [] }) {
   if (!bands.length) return null
   return (
     <span className={styles.bands}>
-      {bands.map((band) => <span key={band.name}><i aria-hidden="true">♪</i> {band.name}</span>)}
+      {bands.map((band) => (
+        <span key={band.name} className={styles.band}>
+          {band.logoPath ? (
+            <span className={styles.bandLogo} style={band.logoBackground ? { background: band.logoBackground } : undefined} aria-hidden="true">
+              <Image src={band.logoPath} alt="" width={30} height={30} unoptimized={/\.svg(?:$|\?)/i.test(band.logoPath)} />
+            </span>
+          ) : <i aria-hidden="true">♪</i>}
+          <span>{band.name}</span>
+        </span>
+      ))}
+    </span>
+  )
+}
+
+// Foto del acto o de su imagen titular (no se carga hasta acercarse: lazy).
+function Photo({ photo }) {
+  if (!photo?.path) return null
+  return (
+    <span className={styles.photo} data-fit={photo.fit}>
+      <Image src={photo.path} alt={photo.alt} fill sizes="(max-width: 767px) 78vw, 300px" style={{ objectFit: photo.fit }} />
     </span>
   )
 }
@@ -21,6 +42,7 @@ function Bands({ bands = [] }) {
 function OutingCard({ day, card }) {
   return (
     <Link href={card.href} className={styles.outing} style={tone(card)}>
+      <Photo photo={card.photo} />
       <span className={styles.outingTop}>
         <span>{day.label}{card.isExtraordinary ? ' · Extraordinaria' : ''}</span>
         {card.isLive ? <b className={styles.live}><i aria-hidden="true" />En la calle</b> : null}
@@ -143,6 +165,7 @@ export default function HomeAgendaTypes({ types }) {
               {rosaries.map((card) => (
                 <li key={card.key}>
                   <Link href={card.href} className={styles.rosary} data-mood={card.mood} style={card.mood === 'evening' ? tone(card) : undefined}>
+                    <Photo photo={card.photo} />
                     <small>{card.moodLabel} · {card.dateLabel}</small>
                     <strong className={styles.bigTime}>{card.start || 'Hora por confirmar'}{card.end ? <span> → {card.end}</span> : null}</strong>
                     <span className={styles.rosaryTitle}>{card.title}</span>
