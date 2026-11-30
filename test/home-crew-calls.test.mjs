@@ -67,7 +67,9 @@ test('la portada enlaza al calendario y no crea URLs nuevas', () => {
 test('portada de 5 bloques: igualás dentro de la Agenda y Descubre reúne hoy e hilos', () => {
   const home = readFileSync(new URL('../components/HomePageV2.js', import.meta.url), 'utf8')
   assert.match(home, /<HomeAgendaNow agenda=\{agendaNow\}>\s*<HomeCrewCalls calls=\{crewCalls\} embedded \/>/)
-  assert.match(home, /<HomeDiscover stats=\{exploreStats\}>\s*<HomeTodayV2 [^>]*embedded \/>\s*<HomeKnowledgeThreads [^>]*embedded \/>/)
+  // Portada v2 (paso 4): los últimos hilos pasan a «Novedades», junto a El Hilo se mueve.
+  assert.match(home, /<HomeDiscover stats=\{exploreStats\}>\s*<HomeTodayV2 [^>]*embedded \/>\s*<\/HomeDiscover>/)
+  assert.match(home, /<HomeUpdatesLink news=\{news\}>\s*<HomeRecentUploads threads=\{discoveryThreads\} \/>\s*<\/HomeUpdatesLink>/)
   assert.ok(home.indexOf('<HomeUpdatesLink') < home.indexOf('<HomeDiscover'))
   const sections = (home.match(/<(HomeHero|HomeAgendaNow|section|HomeUpdatesLink|HomeDiscover)\b/g) || []).length
   assert.equal(sections, 5)
@@ -76,9 +78,11 @@ test('portada de 5 bloques: igualás dentro de la Agenda y Descubre reúne hoy e
 test('portada aligerada: una tarjeta del día, los últimos hilos en lista y accesos secundarios como enlaces de texto', () => {
   const today = readFileSync(new URL('../components/HomeTodayV2.js', import.meta.url), 'utf8')
   assert.match(today, /const secondaryCards = embedded \? \[\] :/)
-  const threads = readFileSync(new URL('../components/HomeKnowledgeThreads.js', import.meta.url), 'utf8')
-  // Últimos hilos: una lista corta por días (lib/home-latest-threads.js), no tarjetas.
-  assert.match(threads, /latestThreadsByDay\(threads\)/)
+  const threads = readFileSync(new URL('../components/HomeRecentUploads.js', import.meta.url), 'utf8')
+  // Portada v2 (paso 4): tarjetas que enlazan cada una a su ficha, con cuándo se subió.
+  assert.match(threads, /<Link className=\{styles\.card\} href=\{item\.href\}/)
+  assert.match(threads, /item\.dateLabel/)
+  assert.doesNotMatch(threads, /'use client'/)
   const discover = readFileSync(new URL('../components/HomeDiscover.js', import.meta.url), 'utf8')
   assert.match(discover, /\{children\}/)
   assert.doesNotMatch(discover, /styles\.moreText/)

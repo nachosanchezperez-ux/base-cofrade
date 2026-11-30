@@ -105,7 +105,9 @@ function SecondaryStory({ item, today }) {
   )
 }
 
-export default function HomeUpdatesLink({ news = [] }) {
+// Portada v2 (paso 4): «Novedades» reúne las noticias de El Hilo se mueve y, en
+// children, lo recién subido a la central (HomeRecentUploads).
+export default function HomeUpdatesLink({ news = [], children = null }) {
   const items = Array.isArray(news) ? news : []
   const today = madridToday()
   const [lead, ...secondary] = items
@@ -116,21 +118,24 @@ export default function HomeUpdatesLink({ news = [] }) {
         <div className={styles.head}>
           <h2 id="noticias-title" className={styles.title}>
             <i className={styles.pulse} aria-hidden="true" />
-            El Hilo se mueve
+            Novedades
           </h2>
-          <Link className={styles.all} href="/el-hilo-se-mueve">Ver todas</Link>
+          <Link className={styles.all} href="/el-hilo-se-mueve">El Hilo se mueve →</Link>
         </div>
 
         {lead ? (
-          <div className={`${styles.layout} ${secondary.length ? '' : styles.layoutSingle}`}>
-            <LeadStory item={lead} today={today} />
-            {secondary.length ? (
-              <ul className={styles.secondaryList}>
-                {secondary.map((item) => <SecondaryStory item={item} today={today} key={item.id} />)}
-              </ul>
-            ) : null}
-          </div>
-        ) : (
+          <>
+            <div className={`${styles.layout} ${secondary.length ? '' : styles.layoutSingle}`}>
+              <LeadStory item={lead} today={today} />
+              {secondary.length ? (
+                <ul className={styles.secondaryList}>
+                  {secondary.map((item) => <SecondaryStory item={item} today={today} key={item.id} />)}
+                </ul>
+              ) : null}
+            </div>
+            {children}
+          </>
+        ) : children ? children : (
           <p className={styles.fallback}>
             <Link href={HOME_SECONDARY_LINKS[0].href}>{HOME_SECONDARY_LINKS[0].detail}</Link>
           </p>
