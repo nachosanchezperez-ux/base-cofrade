@@ -109,6 +109,11 @@ test('el paso de la convocatoria se resume en una etiqueta corta', async () => {
   assert.equal(crewStepLabel([{ name: 'Paso de misterio de la Paz' }, { name: 'Paso de palio de la Paz' }]), 'Misterio y palio')
   assert.equal(crewStepLabel([{ name: 'Paso de Cristo del Señor de la Salud' }]), 'Cristo')
   assert.equal(crewStepLabel([]), '')
+  // «Señora» no es «Señor»: la Virgen sin palio no se etiqueta como Cristo.
+  assert.equal(crewStepLabel([{ name: 'Paso de Nuestra Señora de la Soledad de La Algaba' }]), 'Virgen')
+  assert.equal(crewStepLabel([{ name: 'Paso del Santo Entierro de Coria del Río' }, { name: 'Paso de Nuestra Señora de la Soledad Coronada · Viernes Santo' }]), 'Virgen')
+  assert.equal(crewStepLabel([{ name: 'Paso de misterio del Señor de la Sagrada Cena' }]), 'Misterio')
+  assert.equal(crewStepLabel([{ name: 'Paso de la Piedad de San José de Coria del Río' }]), '')
   assert.equal(compactCrewEvent({ id: 'a', steps: [{ name: 'Paso de palio' }], placeName: 'Casa Hermandad' }).step, 'Palio')
 })
 
