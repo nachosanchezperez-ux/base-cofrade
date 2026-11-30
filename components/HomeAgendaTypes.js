@@ -142,19 +142,14 @@ export default function HomeAgendaTypes({ types }) {
           {links.map((link) => <Link key={link.key} href={link.href} data-kind={link.key}><i aria-hidden="true" />{link.label}</Link>)}
         </nav>
 
+        <div className={styles.columns}>
+        <div className={styles.column}>
         {outings.length ? (
           <div className={styles.block}>
             <div className={styles.blockHead}><h3>Salidas procesionales</h3><Link href="/procesiones-de-gloria">Glorias →</Link></div>
             {outings.map((day) => (day.mode === 'card'
               ? <OutingCard key={day.date} day={day} card={day.cards[0]} />
               : <OutingGrid key={day.date} day={day} />))}
-          </div>
-        ) : null}
-
-        {kissing ? (
-          <div className={styles.block}>
-            <div className={styles.blockHead}><h3>Besamanos</h3><Link href="/agenda-cofrade/besamanos">Todos →</Link></div>
-            <Kissing kissing={kissing} />
           </div>
         ) : null}
 
@@ -178,6 +173,15 @@ export default function HomeAgendaTypes({ types }) {
           </div>
         ) : null}
 
+        </div>
+        <div className={styles.column}>
+        {kissing ? (
+          <div className={styles.block}>
+            <div className={styles.blockHead}><h3>Besamanos</h3><Link href="/agenda-cofrade/besamanos">Todos →</Link></div>
+            <Kissing kissing={kissing} />
+          </div>
+        ) : null}
+
         {concerts.length ? (
           <div className={styles.block}>
             <div className={styles.blockHead}><h3>Conciertos</h3></div>
@@ -193,6 +197,8 @@ export default function HomeAgendaTypes({ types }) {
             ))}
           </div>
         ) : null}
+        </div>
+        </div>
       </div>
     </section>
   )

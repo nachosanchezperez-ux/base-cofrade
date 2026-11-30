@@ -6,6 +6,13 @@ import styles from './HomeHero.module.css'
 // Cabecera de la portada (28/11/2026): identidad, buscador y «El archivo en
 // cifras» en la banda azul; debajo, la tarjeta «Semana Santa 2027» con el reloj,
 // los hitos y las cifras de la semana.
+const QUICK_LINKS = [
+  { href: '/igualas-y-ensayos', label: 'Igualás' },
+  { href: '/crucetas-musicales', label: 'Crucetas' },
+  { href: '/virgenes-coronadas', label: 'Coronadas' },
+  { href: '/semana-santa-sevilla-2027', label: 'Programa 2027' },
+]
+
 export default function HomeHero({ pulse = [], archive = [] }) {
   return (
     <>
@@ -26,6 +33,11 @@ export default function HomeHero({ pulse = [], archive = [] }) {
               <h2 className={styles.searchTitle}>Tira del hilo: busca una ficha o pregunta</h2>
               <HiloSearch homeCompact />
             </div>
+
+            {/* Portada v2 (paso 6): accesos rápidos a lo más consultado. */}
+            <nav className={styles.quick} aria-label="Accesos rápidos">
+              {QUICK_LINKS.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+            </nav>
           </div>
 
           {archive.length ? (

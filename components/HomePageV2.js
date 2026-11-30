@@ -57,7 +57,8 @@ export default function HomePageV2({
     <div className={styles.home}>
       <HomeHero pulse={pulse} archive={buildHomeArchiveFigures(exploreStats)} />
 
-      <HomeInmaculadaRoute route={inmaculadaRoute} />
+      {/* La Ruta de la Inmaculada ya se enlaza desde «Besamanos» (paso 6): sin banda aparte. */}
+      {agendaTypes?.kissing?.routeHref ? null : <HomeInmaculadaRoute route={inmaculadaRoute} />}
 
       {agendaNow ? (
         <HomeAgendaNow agenda={agendaNow}>
