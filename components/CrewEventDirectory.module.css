@@ -116,3 +116,7 @@
   .card .cardFooter{margin-top:8px;padding-top:0;border-top:0}
   .card .detailLink{display:none}
 }
+/* Sin foto ni escudo: la fecha ocupa el hueco. */
+.cardVisual[data-kind="empty"]{display:grid;place-items:center;background:#eef3f7}
+.cardVisual[data-kind="empty"] .dateBadge{position:static;transform:scale(1.15);box-shadow:none}
+@media(min-width:721px){.card .relations .foreman{justify-self:start;padding-right:18px}}
