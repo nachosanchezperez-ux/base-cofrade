@@ -12,6 +12,7 @@ import { CREW_EVENT_TYPES, crewEventDisplayStatus } from '@/lib/crew-events'
 import { trackEvent } from '@/lib/analytics/client'
 import styles from './CrewEventDirectory.module.css'
 import { hasCrewEventPage } from '@/lib/crew-event-url-policy'
+import { crewPhotoCaption } from '@/lib/crew-event-photo'
 
 const AGENDA_TYPE = 'igualas_ensayos'
 
@@ -83,17 +84,50 @@ function EntityNames({ items }) {
   ))
 }
 
+function PinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+    </svg>
+  )
+}
+
+// Foto de la convocatoria, del titular que va en el Paso o del propio Paso; si
+// no hay, el escudo de la Hermandad. La fecha va sobre la imagen (#igualas-visual).
+function CardVisual({ event }) {
+  const photo = event.photo
+  const weekday = String(event.dateParts.weekdayLabel || '').slice(0, 3)
+  return (
+    <div className={styles.cardVisual} data-kind={photo ? 'photo' : (event.crestPath ? 'crest' : 'empty')}>
+      {photo ? (
+        <Image
+          src={photo.path}
+          alt={photo.alt || (photo.name ? `Fotografía de ${photo.name}` : '')}
+          width={132}
+          height={165}
+          unoptimized={/\.svg(\?|$)/i.test(photo.path)}
+          style={{ objectFit: photo.fit === 'contain' ? 'contain' : 'cover', objectPosition: photo.position || '50% 30%' }}
+        />
+      ) : event.crestPath ? (
+        <Image src={event.crestPath} alt="" width={96} height={96} unoptimized={/\.svg(\?|$)/i.test(event.crestPath)} />
+      ) : null}
+      <time className={styles.dateBadge} dateTime={event.date}>
+        {weekday ? <small>{weekday}</small> : null}
+        <strong>{event.dateParts.day}</strong>
+        <span>{event.dateParts.month}</span>
+      </time>
+    </div>
+  )
+}
+
 function EventCard({ event, isMine = false }) {
   const time = event.timeText || event.startTime || 'Hora por confirmar'
   const primaryAgent = event.agents.find((item) => item.isPrimary) || event.agents[0]
   const hasPage = hasCrewEventPage(event.detailHref)
+  const caption = crewPhotoCaption(event.photo)
   return (
     <article className={styles.card} id={event.anchor}>
-      <time className={styles.dateBlock} dateTime={event.date}>
-        <strong>{event.dateParts.day}</strong>
-        <span>{event.dateParts.month}</span>
-        <small>{event.dateParts.year}</small>
-      </time>
+      <CardVisual event={event} />
 
       <div className={styles.cardMain}>
         <div className={styles.cardTopline}>
@@ -101,33 +135,29 @@ function EventCard({ event, isMine = false }) {
           <EventStatus event={event} />
           {isMine ? <small className={followStyles.badge} title="Sigues a esta hermandad"><span aria-hidden="true">★</span> Tu hermandad</small> : null}
         </div>
+        <p className={styles.where}>
+          <PinIcon />
+          <strong>{event.municipality}</strong>
+          <span aria-hidden="true">·</span>
+          <span className={styles.whenTime}>{time}</span>
+        </p>
         <h3>{hasPage ? <Link href={event.detailHref} onClick={() => trackCrewOpen(event)}>{event.title}</Link> : event.title}</h3>
         {event.brotherhoodHref ? (
           <Link className={styles.brotherhood} href={event.brotherhoodHref} onClick={() => trackCrewBrotherhood(event)} data-analytics-skip-entity="true">{event.brotherhoodName}</Link>
         ) : <strong className={styles.brotherhood}>{event.brotherhoodName}</strong>}
 
         <div className={styles.relations} data-analytics-related-section="iguala_hilo" data-analytics-source-type="iguala">
-          {event.steps.length ? <span><b>Paso</b><EntityNames items={event.steps} /></span> : null}
-          {primaryAgent ? <span><b>{primaryAgent.roleName}</b><EntityNames items={[primaryAgent]} /></span> : null}
+          {primaryAgent ? <p className={styles.foreman}><b>{primaryAgent.roleName || 'Capataz'}</b><EntityNames items={[primaryAgent]} /></p> : null}
+          {event.steps.length ? <p className={styles.stepLine}><b>Paso</b><EntityNames items={event.steps} /></p> : null}
+          {event.location ? <p className={styles.placeLine}><b>Lugar</b>{event.location}</p> : null}
         </div>
+        {caption ? <p className={styles.photoCredit}>{caption}</p> : null}
 
         <div className={styles.cardFooter}>
-          <div className={styles.facts}>
-            <span><b>Hora</b>{time}</span>
-            <span><b>Localidad</b>{event.municipality}</span>
-            {event.location ? <span><b>Lugar</b>{event.location}</span> : null}
-          </div>
           {hasPage ? <Link className={styles.detailLink} href={event.detailHref} onClick={() => trackCrewOpen(event)}>Ver convocatoria <span>→</span></Link> : null}
+          <ShareActions compact iconsOnly className={styles.cardShare} share={crewEventShare(event, { hasPage })} contentType="iguala" analytics={{ event_type: event.eventType || event.eventTypeLabel, municipality: event.municipality }} />
         </div>
-        <ShareActions compact iconsOnly className={styles.cardShare} share={crewEventShare(event, { hasPage })} contentType="iguala" analytics={{ event_type: event.eventType || event.eventTypeLabel, municipality: event.municipality }} />
       </div>
-
-      {event.crestPath ? (
-        <div className={styles.cardCrest} aria-hidden="true">
-          {/* Sin «sizes»: srcset 1x/2x (antes 16 anchos por escudo, ≈3 KB de HTML cada uno). */}
-          <Image src={event.crestPath} alt="" width={78} height={78} />
-        </div>
-      ) : null}
     </article>
   )
 }
