@@ -69,13 +69,25 @@ function eventMedia(item) {
 }
 
 function EventMedia({ item, media }) {
-  const image = (
+  const unoptimized = !OPTIMIZABLE.test(media.src) || /\.svg(\?|$)/i.test(media.src)
+  // Miniaturas (escudo o titular) a tamaño fijo: srcset 1x/2x en vez de los 16
+  // anchos que genera «fill» con «sizes» (≈2,5 KB de HTML por miniatura).
+  const image = media.variant === 'thumb' ? (
+    <Image
+      src={media.src}
+      alt={media.alt}
+      width={104}
+      height={104}
+      unoptimized={unoptimized}
+      style={{ display: 'block', width: '100%', height: '100%', boxSizing: 'border-box', objectFit: media.fit === 'contain' ? 'contain' : 'cover' }}
+    />
+  ) : (
     <Image
       src={media.src}
       alt={media.alt}
       fill
       sizes={media.variant === 'feature' ? '(max-width: 720px) 100vw, 260px' : '(max-width: 720px) 76px, 104px'}
-      unoptimized={!OPTIMIZABLE.test(media.src) || /\.svg(\?|$)/i.test(media.src)}
+      unoptimized={unoptimized}
       style={{ objectFit: media.fit === 'contain' ? 'contain' : 'cover' }}
     />
   )

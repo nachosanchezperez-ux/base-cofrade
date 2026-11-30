@@ -124,7 +124,8 @@ function EventCard({ event, isMine = false }) {
 
       {event.crestPath ? (
         <div className={styles.cardCrest} aria-hidden="true">
-          <Image src={event.crestPath} alt="" width={78} height={78} sizes="78px" />
+          {/* Sin «sizes»: srcset 1x/2x (antes 16 anchos por escudo, ≈3 KB de HTML cada uno). */}
+          <Image src={event.crestPath} alt="" width={78} height={78} />
         </div>
       ) : null}
     </article>
@@ -240,7 +241,7 @@ export default function CrewEventDirectory({ events }) {
             <ShareActions share={crewEventShare(featured, { hasPage: hasCrewEventPage(featured.detailHref) })} contentType="iguala" analytics={{ event_type: featured.eventType || featured.eventTypeLabel, municipality: featured.municipality, placement: 'featured' }} />
           </div>
           {featured.crestPath ? (
-            <Image className={styles.featuredCrest} src={featured.crestPath} alt={`Escudo de ${featured.brotherhoodName}`} width={150} height={150} sizes="150px" />
+            <Image className={styles.featuredCrest} src={featured.crestPath} alt={`Escudo de ${featured.brotherhoodName}`} width={150} height={150} />
           ) : null}
         </article>
       ) : null}
