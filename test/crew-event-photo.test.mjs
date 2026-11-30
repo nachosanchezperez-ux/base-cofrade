@@ -51,5 +51,6 @@ test('la página carga las fotos por lotes y la tarjeta las pinta con la fecha e
   assert.match(directory, /function CardVisual\(\{ event \}\)/)
   assert.match(directory, /className=\{styles\.dateBadge\}/)
   assert.match(directory, /className=\{styles\.foreman\}/)
+  assert.match(directory, /function CardStatus\(\{ event \}\)/)
   assert.match(directory, /className=\{styles\.where\}/)
 })
