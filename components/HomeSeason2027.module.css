@@ -245,7 +245,8 @@
     padding: 14px 14px 14px;
   }
 
-  :global(#hc-app) .card .title {
+  /* Supera la regla global de h2 en móvil (#hc-app > main > … h2). */
+  :global(#hc-app main #temporada-title).title {
     font-size: 24px;
   }
 
