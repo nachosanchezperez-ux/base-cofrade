@@ -13,6 +13,7 @@ import { trackEvent } from '@/lib/analytics/client'
 import styles from './CrewEventDirectory.module.css'
 import { hasCrewEventPage } from '@/lib/crew-event-url-policy'
 import { crewPhotoCaption } from '@/lib/crew-event-photo'
+import { crewTwoWeekCalendar, previewMonthGroups, shortCrewStepName } from '@/lib/crew-directory-view'
 
 const AGENDA_TYPE = 'igualas_ensayos'
 
@@ -143,6 +144,43 @@ function CardStatus({ event }) {
   return <span className={styles.status} data-status={status}>{label}</span>
 }
 
+const WEEK = ['L', 'M', 'X', 'J', 'V', 'S', 'D']
+
+// Dos semanas arriba (#igualas-fase-c): cada día con convocatoria filtra la lista.
+function TwoWeekCalendar({ days = [], selected = '', onSelect }) {
+  if (!days.length) return null
+  const busy = days.filter((day) => day.count).length
+  return (
+    <section className={styles.twoWeeks} aria-labelledby="igualas-dos-semanas">
+      <div className={styles.twoWeeksHead}>
+        <h2 id="igualas-dos-semanas">Estas dos semanas</h2>
+        <span>{busy ? `${busy} ${busy === 1 ? 'día' : 'días'} con convocatoria` : 'Sin convocatorias'}</span>
+      </div>
+      <div className={styles.twoWeeksGrid}>
+        {WEEK.map((label) => <span key={label} className={styles.twoWeeksWeekday} aria-hidden="true">{label}</span>)}
+        {days.map((day) => (day.count ? (
+          <button
+            type="button"
+            key={day.date}
+            className={styles.twoWeeksDay}
+            data-level={day.count > 1 ? '2' : '1'}
+            data-today={day.isToday ? 'true' : undefined}
+            aria-pressed={selected === day.date}
+            aria-label={`Día ${day.day}: ${day.count} ${day.count === 1 ? 'convocatoria' : 'convocatorias'}`}
+            onClick={() => onSelect(selected === day.date ? '' : day.date)}
+          >
+            <strong>{day.day}</strong><small>{day.count}</small>
+          </button>
+        ) : (
+          <span key={day.date} className={styles.twoWeeksDay} data-today={day.isToday ? 'true' : undefined} data-past={day.isPast ? 'true' : undefined}>
+            <strong>{day.day}</strong>
+          </span>
+        )))}
+      </div>
+    </section>
+  )
+}
+
 function EventCard({ event, isMine = false }) {
   const time = event.timeText || event.startTime || 'Hora por confirmar'
   const primaryAgent = event.agents.find((item) => item.isPrimary) || event.agents[0]
@@ -173,7 +211,7 @@ function EventCard({ event, isMine = false }) {
       <div className={styles.cardBody}>
         <div className={styles.relations} data-analytics-related-section="iguala_hilo" data-analytics-source-type="iguala">
           {primaryAgent ? <p className={styles.foreman}><b>{primaryAgent.roleName || 'Capataz'}</b><EntityNames items={[primaryAgent]} /></p> : null}
-          {event.steps.length ? <p className={styles.stepLine}><b>Paso</b><EntityNames items={event.steps} /></p> : null}
+          {event.steps.length ? <p className={styles.stepLine}><b>Paso</b><EntityNames items={event.steps.map((entry) => ({ ...entry, name: shortCrewStepName(entry.name) }))} /></p> : null}
           {event.location ? <p className={styles.placeLine}><b>Lugar</b>{event.location}</p> : null}
         </div>
         <div className={styles.cardFooter}>
@@ -186,8 +224,10 @@ function EventCard({ event, isMine = false }) {
   )
 }
 
-export default function CrewEventDirectory({ events }) {
+export default function CrewEventDirectory({ events, today = '' }) {
   const [phase, setPhase] = useState('upcoming')
+  const [day, setDay] = useState('')
+  const [expanded, setExpanded] = useState(() => new Set())
 
   // Links from Hermandades, Agenda or hubs point to /igualas-y-ensayos#convocatoria-…;
   // a past convocatoria is only rendered under «Celebradas», so open that tab.
@@ -197,6 +237,8 @@ export default function CrewEventDirectory({ events }) {
     const target = events.find((item) => item.anchor === anchor)
     if (!target) return
     if (!target.isUpcoming) setPhase('archive')
+    // El mes de la convocatoria se abre entero para que el enlace la encuentre.
+    setExpanded((current) => new Set([...current, target.monthKey]))
     window.requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ block: 'start' }))
   }, [events])
   const [month, setMonth] = useState('all')
@@ -228,10 +270,14 @@ export default function CrewEventDirectory({ events }) {
     && (agent === 'all' || item.agents.some((entry) => entry.id === agent))
     && (municipality === 'all' || item.municipalityId === municipality)
     && (!mineOnly || isMine(item))
+    && (!day || item.date === day)
   ))
-  const groups = groupByMonth(filtered)
-  const hasFilters = mineOnly || [month, type, brotherhood, step, agent, municipality].some((value) => value !== 'all')
+  const hasFilters = Boolean(day) || mineOnly || [month, type, brotherhood, step, agent, municipality].some((value) => value !== 'all')
   const featured = upcoming[0] || null
+  // La destacada no se repite como primera tarjeta de la lista sin filtros.
+  const listed = phase === 'upcoming' && !hasFilters && featured ? filtered.filter((item) => item.id !== featured.id) : filtered
+  const groups = previewMonthGroups(groupByMonth(listed), { expanded, showAll: hasFilters })
+  const calendarDays = useMemo(() => crewTwoWeekCalendar(upcoming, today), [upcoming, today])
 
   function trackFilter(filterType, filterValue) {
     trackEvent('agenda_filter', {
@@ -250,6 +296,7 @@ export default function CrewEventDirectory({ events }) {
   }
 
   function clearFilters() {
+    setDay('')
     setMonth('all')
     setType('all')
     setBrotherhood('all')
@@ -274,8 +321,18 @@ export default function CrewEventDirectory({ events }) {
 
   return (
     <div className={styles.directory}>
+      <TwoWeekCalendar
+        days={calendarDays}
+        selected={day}
+        onSelect={(value) => {
+          setDay(value)
+          if (value) setPhase('upcoming')
+          trackFilter('dia', value || 'todos')
+          if (value) window.requestAnimationFrame(() => document.getElementById('calendario-igualas-ensayos')?.scrollIntoView({ block: 'start', behavior: 'smooth' }))
+        }}
+      />
       {featured ? (
-        <article className={styles.featured}>
+        <article className={styles.featured} id={phase === 'upcoming' && !hasFilters ? featured.anchor : undefined}>
           <div className={styles.featuredDate}>
             <time dateTime={featured.date}>
               <strong>{featured.dateParts.day}</strong>
@@ -336,7 +393,7 @@ export default function CrewEventDirectory({ events }) {
         </div>
 
         <div className={styles.resultHead}>
-          <div><strong>{filtered.length} convocatoria{filtered.length === 1 ? '' : 's'}</strong><span>{phase === 'upcoming' ? 'por celebrar' : 'en el histórico'}</span></div>
+          <div><strong>{filtered.length} convocatoria{filtered.length === 1 ? '' : 's'}</strong><span>{day ? `el ${Number(day.slice(8, 10))} de ${new Intl.DateTimeFormat('es-ES', { month: 'long', timeZone: 'UTC' }).format(new Date(`${day}T12:00:00Z`))}` : phase === 'upcoming' ? 'por celebrar' : 'en el histórico'}</span></div>
           {hasFilters ? <button type="button" onClick={clearFilters}>Limpiar filtros</button> : null}
         </div>
 
@@ -345,7 +402,14 @@ export default function CrewEventDirectory({ events }) {
             {groups.map((group) => (
               <section className={styles.monthGroup} key={group.key} aria-labelledby={`crew-events-${group.key}`}>
                 <div className={styles.monthHeading}><h3 id={`crew-events-${group.key}`}>{group.label}</h3><span>{group.items.length}</span></div>
-                <div className={styles.list}>{group.items.map((event) => <EventCard event={event} key={event.id} isMine={isMine(event)} />)}</div>
+                <div className={styles.list}>
+                  {group.shown.map((event) => <EventCard event={event} key={event.id} isMine={isMine(event)} />)}
+                  {group.hidden ? (
+                    <button type="button" className={styles.moreButton} onClick={() => setExpanded((current) => new Set([...current, group.key]))}>
+                      Ver las {group.hidden} restantes de {group.label.split(' ')[0].toLocaleLowerCase('es')}
+                    </button>
+                  ) : null}
+                </div>
               </section>
             ))}
           </div>

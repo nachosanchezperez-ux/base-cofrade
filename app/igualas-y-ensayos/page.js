@@ -1,6 +1,7 @@
 import { connection } from 'next/server'
 import CrewEventDirectory from '@/components/CrewEventDirectory'
 import { compactCrewEventForClient } from '@/lib/crew-event-client'
+import { madridDateKey } from '@/lib/crew-directory-view'
 import AgendaCofradeNav from '@/components/AgendaCofradeNav'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbJsonLd, collectionPageJsonLd, pageTitle } from '@/lib/seo'
@@ -57,7 +58,7 @@ export default async function CrewEventsPage() {
       <AgendaCofradeNav activeSection="crew" />
 
       <div className="shell">
-        <CrewEventDirectory events={events.map(compactCrewEventForClient)} />
+        <CrewEventDirectory events={events.map(compactCrewEventForClient)} today={madridDateKey()} />
 
         <section className={styles.scope} aria-labelledby="que-incluye-calendario-costaleros">
           <span className="eyebrow">Alcance</span>
