@@ -150,7 +150,7 @@
 .jointList .card { box-shadow: none; }
 @media (max-width: 720px) {
   .days { gap: 22px; }
-  .dayHeading { position: sticky; top: calc(var(--hc-app-header-height) + 52px); z-index: 5; padding: 8px 2px 6px; background: #f6f4ef; }
+  .dayHeading { padding: 4px 2px 6px; }
   .dayGroup .card { grid-template-columns: minmax(0,1fr) 64px !important; grid-template-rows: auto; }
   .dayGroup .dateBlock { display: none !important; }
   .dayGroup .visual { grid-column: 2; grid-row: 1; align-self: start; height: 64px; min-height: 64px; margin: 12px 12px 0 0; border: 0; border-radius: 10px; }
@@ -167,4 +167,8 @@
   .dayGroup .eventDetails > summary { min-height: 44px; padding: 8px 12px; }
   .dayGroup .eventDetails[open] > summary { margin-bottom: 8px; }
   .jointList .cardBody { padding: 10px 12px; }
+  /* Calendario, WhatsApp y compartir en una fila de iconos (el nombre accesible se mantiene). */
+  .dayGroup .cardBody a[aria-label^="Añadir al calendario"] > span { display: none; }
+  .dayGroup .cardBody a[aria-label^="Añadir al calendario"] { flex: 0 0 auto; width: 44px; min-width: 44px; padding: 0; justify-content: center; }
+  .dayGroup .eventDetails { margin-top: 8px; }
 }
