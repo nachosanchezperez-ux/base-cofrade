@@ -147,3 +147,29 @@
   .cardVisual[data-kind="photo"] .visualMedia{aspect-ratio:3/2;border-radius:0}
   .cardVisual[data-kind="photo"] .visualMedia>img{object-position:var(--photo-position-mobile,var(--photo-position,50% 40%))}
 }
+
+/* Fase C (#igualas-fase-c): dos semanas arriba, «ver más» por mes. */
+.twoWeeks{display:grid;gap:10px;padding:14px;border:1px solid #dce5ec;border-radius:18px;background:#fff;box-shadow:0 9px 24px #123a670a}
+.twoWeeksHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+:global(#hc-app main) .twoWeeksHead :global(#igualas-dos-semanas){margin:0;color:#123a67;font-family:inherit;font-size:17px;font-weight:850;line-height:1.2;letter-spacing:-.01em}
+.twoWeeksHead span{color:#6e7f8f;font-size:13px;font-weight:700}
+.twoWeeksGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.twoWeeksWeekday{color:#8794a0;font-size:12px;font-weight:800;text-align:center}
+.twoWeeksDay{display:grid;place-items:center;align-content:center;gap:1px;min-height:46px;padding:4px 0;border:1px solid transparent;border-radius:11px;background:#f5f8fa;color:#42596d;font:inherit;line-height:1}
+.twoWeeksDay strong{font-size:15px;font-weight:800}
+.twoWeeksDay small{color:inherit;font-size:12px;font-weight:800}
+.twoWeeksDay[data-past]{background:transparent;color:#b5c0c9}
+.twoWeeksDay[data-today]{border-color:#123a67}
+button.twoWeeksDay{cursor:pointer}
+button.twoWeeksDay[data-level="1"]{background:#e7eef5;color:#123a67}
+button.twoWeeksDay[data-level="2"]{background:#123a67;color:#fff}
+button.twoWeeksDay[aria-pressed="true"]{background:#b71f37;color:#fff;border-color:#b71f37}
+button.twoWeeksDay:focus-visible{outline:3px solid #123a6733;outline-offset:2px}
+.moreButton{justify-self:start;min-height:44px;padding:0 16px;border:1px solid #d4dfe7;border-radius:999px;background:#fff;color:#123a67;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.moreButton:hover{border-color:#123a67}
+@media(max-width:720px){
+  .twoWeeks{padding:12px;border-radius:14px}
+  .twoWeeksGrid{gap:4px}
+  .twoWeeksDay{min-height:42px;border-radius:9px}
+  .moreButton{justify-self:stretch}
+}
