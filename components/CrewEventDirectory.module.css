@@ -151,7 +151,7 @@
 /* Fase C (#igualas-fase-c): dos semanas arriba, «ver más» por mes. */
 .twoWeeks{display:grid;gap:10px;padding:14px;border:1px solid #dce5ec;border-radius:18px;background:#fff;box-shadow:0 9px 24px #123a670a}
 .twoWeeksHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-:global(#hc-app main) .twoWeeksHead h2{margin:0;color:#123a67;font-family:inherit;font-size:17px;font-weight:850;line-height:1.2;letter-spacing:-.01em}
+:global(#hc-app main) .twoWeeksHead :global(#igualas-dos-semanas){margin:0;color:#123a67;font-family:inherit;font-size:17px;font-weight:850;line-height:1.2;letter-spacing:-.01em}
 .twoWeeksHead span{color:#6e7f8f;font-size:13px;font-weight:700}
 .twoWeeksGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .twoWeeksWeekday{color:#8794a0;font-size:12px;font-weight:800;text-align:center}
