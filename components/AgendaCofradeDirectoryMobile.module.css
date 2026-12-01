@@ -151,10 +151,12 @@
 @media (max-width: 720px) {
   .days { gap: 22px; }
   .dayHeading { padding: 4px 2px 6px; }
-  .dayGroup .card { grid-template-columns: minmax(0,1fr) 64px !important; grid-template-rows: auto; }
+  /* Una sola columna: el escudo o la foto, pequeños, en la esquina superior. */
+  .dayGroup .card { position: relative; grid-template-columns: minmax(0,1fr) !important; grid-template-rows: auto; }
   .dayGroup .dateBlock { display: none !important; }
-  .dayGroup .visual { grid-column: 2; grid-row: 1; align-self: start; height: 64px; min-height: 64px; margin: 12px 12px 0 0; border: 0; border-radius: 10px; }
+  .dayGroup .visual { position: absolute; top: 12px; right: 12px; width: 56px; height: 56px; min-height: 56px; border: 0; border-radius: 10px; }
   .dayGroup .cardBody { grid-column: 1; grid-row: 1; padding: 12px 14px; }
+  .dayGroup .card:not(.jointCard) > .cardBody > :not([role="group"]):not(.eventDetails):not(.cardFacts) { padding-right: 62px; }
   .dayGroup .jointCard .cardBody { grid-column: 1 / -1; }
   .dayGroup .cardBody h4 { font-size: 18px; line-height: 1.25; }
   .dayGroup .cardBody > .schedule { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; padding: 0; background: none; }
