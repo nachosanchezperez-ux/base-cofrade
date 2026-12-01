@@ -35,7 +35,7 @@ export default function HomeHero({ pulse = [], archive = [] }) {
             </div>
 
             {/* Portada v2 (paso 6): accesos rápidos a lo más consultado. */}
-            <nav className={styles.quick} aria-label="Accesos rápidos">
+            <nav className={styles.quick} aria-label="Atajos de la portada">
               {QUICK_LINKS.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
             </nav>
           </div>
