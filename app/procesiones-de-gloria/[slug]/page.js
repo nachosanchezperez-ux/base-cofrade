@@ -11,7 +11,7 @@ import JsonLd from '@/components/JsonLd'
 import AgendaCofradeNav from '@/components/AgendaCofradeNav'
 import AgendaRelationLinks from '@/components/AgendaRelationLinks'
 import ProcessionRoute from '@/components/ProcessionRoute'
-import { gloryDisplayTitle } from '@/lib/glory-display'
+import { gloryDisplayTitle, gloryRepeatsBrotherhood } from '@/lib/glory-display'
 import { buildProcessionRoute } from '@/lib/procession-route'
 import { isActOnStreet } from '@/lib/procession-live-status'
 import { getGloryDetail } from '@/lib/supabase/glory-directory'
@@ -272,8 +272,8 @@ export default async function GloryDetailPage({ params }) {
             </div>
             <h1>{displayTitle}</h1>
             {item.brotherhoodHref
-              ? <Link className={styles.brotherhood} href={item.brotherhoodHref}>{item.brotherhoodName}</Link>
-              : <strong className={styles.brotherhood}>{item.brotherhoodName}</strong>}
+              ? <Link className={styles.brotherhood} href={item.brotherhoodHref}>{gloryRepeatsBrotherhood(displayTitle, item.brotherhoodName) ? 'Ficha de la hermandad →' : item.brotherhoodName}</Link>
+              : gloryRepeatsBrotherhood(displayTitle, item.brotherhoodName) ? null : <strong className={styles.brotherhood}>{item.brotherhoodName}</strong>}
             {item.description ? <p className={styles.lead}>{item.description}</p> : null}
 
             <div className={styles.keyFacts}>

@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
-import { gloryDisplayTitle } from '@/lib/glory-display'
+import { gloryDisplayTitle, gloryRepeatsBrotherhood } from '@/lib/glory-display'
 import { trackEvent } from '@/lib/analytics/client'
 import BrotherhoodDirectoryCrestImage from './BrotherhoodDirectoryCrestImage'
 import styles from './GloryDirectory.module.css'
@@ -146,9 +146,9 @@ export default function GloryDirectory({ outings }) {
             <h2><Link href={featured.detailHref} onClick={() => trackGloryOpen(featured)}>{gloryDisplayTitle(featured.title, featured.year)}</Link></h2>
             {featured.brotherhoodHref ? (
               <Link className={styles.brotherhoodLink} href={featured.brotherhoodHref} onClick={() => trackGloryBrotherhood(featured)} data-analytics-skip-entity="true">
-                {featured.brotherhoodName}
+                {gloryRepeatsBrotherhood(gloryDisplayTitle(featured.title, featured.year), featured.brotherhoodName) ? 'Ficha de la hermandad →' : featured.brotherhoodName}
               </Link>
-            ) : (
+            ) : gloryRepeatsBrotherhood(gloryDisplayTitle(featured.title, featured.year), featured.brotherhoodName) ? null : (
               <strong className={styles.brotherhoodLink}>{featured.brotherhoodName}</strong>
             )}
             <p className={styles.location}>{featured.municipality || 'Localidad por confirmar'}</p>
@@ -276,8 +276,8 @@ export default function GloryDirectory({ outings }) {
                         </div>
                         <h4><Link href={outing.detailHref} onClick={() => trackGloryOpen(outing)}>{gloryDisplayTitle(outing.title, outing.year)}</Link></h4>
                         {outing.brotherhoodHref ? (
-                          <Link className={styles.organizer} href={outing.brotherhoodHref} onClick={() => trackGloryBrotherhood(outing)} data-analytics-skip-entity="true">{outing.brotherhoodName}</Link>
-                        ) : (
+                          <Link className={styles.organizer} href={outing.brotherhoodHref} onClick={() => trackGloryBrotherhood(outing)} data-analytics-skip-entity="true">{gloryRepeatsBrotherhood(gloryDisplayTitle(outing.title, outing.year), outing.brotherhoodName) ? 'Ficha de la hermandad →' : outing.brotherhoodName}</Link>
+                        ) : gloryRepeatsBrotherhood(gloryDisplayTitle(outing.title, outing.year), outing.brotherhoodName) ? null : (
                           <strong className={styles.organizer}>{outing.brotherhoodName}</strong>
                         )}
 
