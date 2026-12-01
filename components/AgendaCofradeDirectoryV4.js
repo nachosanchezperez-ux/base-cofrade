@@ -30,6 +30,7 @@ import concertStyles from './AgendaCofradeDirectoryV4Concerts.module.css'
 import routeStyles from './AgendaCofradeDirectoryV4Routes.module.css'
 import visualStyles from './AgendaCofradeDirectoryV4Visuals.module.css'
 import mobileStyles from './AgendaCofradeDirectoryMobile.module.css'
+import { agendaJointPart, agendaJointSummary, groupAgendaDays } from '@/lib/agenda-day-groups'
 
 const AGENDA_TYPE = 'agenda_cofrade'
 
@@ -98,6 +99,15 @@ function periodDisplayDate(item, period, today) {
 function compareDisplayItems(first, second) {
   return `${first?.temporalDate || first?.date || '9999-12-31'}|${agendaPriorityTier(first)}|${first?.startTime || '23:59'}`
     .localeCompare(`${second?.temporalDate || second?.date || '9999-12-31'}|${agendaPriorityTier(second)}|${second?.startTime || '23:59'}`)
+}
+
+// Un acto dentro de una tarjeta conjunta: se abre también el desplegable que lo contiene.
+function openAncestors(element) {
+  let parent = element?.parentElement?.closest('details')
+  while (parent) {
+    parent.open = true
+    parent = parent.parentElement?.closest('details')
+  }
 }
 
 function groupByMonth(items) {
@@ -463,7 +473,7 @@ export default function AgendaCofradeDirectoryV4({
 
   function openEvent(item) {
     const detail = document.getElementById(`${agendaEventAnchor(item)}-detail`)
-    if (detail) { detail.open = true; detail.querySelector('summary')?.focus() }
+    if (detail) { openAncestors(detail); detail.open = true; detail.querySelector('summary')?.focus() }
   }
 
   useEffect(() => {
@@ -477,7 +487,7 @@ export default function AgendaCofradeDirectoryV4({
       setVisibleCount(Number.POSITIVE_INFINITY)
       window.requestAnimationFrame(() => {
         const detail = document.getElementById(`${id}-detail`)
-        if (detail) { detail.open = true; detail.querySelector('summary')?.focus(); document.getElementById(id)?.scrollIntoView({ block: 'start' }) }
+        if (detail) { openAncestors(detail); detail.open = true; detail.querySelector('summary')?.focus(); document.getElementById(id)?.scrollIntoView({ block: 'start' }) }
       })
     }
     openSharedEvent()
@@ -702,6 +712,115 @@ export default function AgendaCofradeDirectoryV4({
       root?.removeEventListener('click', onClick, true)
     }
   }, [saveView])
+  function renderCard(item, { title = item.title } = {}) {
+                    const displayDateInfo = item.temporalDateInfo || item.dateInfo || agendaTemporalDateInfo(item.date)
+                    const cardLiveState = ['processions', 'transfers', 'rosaries'].includes(item.category)
+                      ? getProcessionLiveState({
+                          date: item.date,
+                          endDate: item.endDate,
+                          startTime: item.startTime,
+                          endTime: item.endTime,
+                        }, liveNow)
+                      : { state: 'upcoming', isLive: false }
+
+                    return (
+                    <article className={`${styles.card} ${visualStyles.visualCard} ${mobileStyles.card} ${item.category === 'concerts' ? concertStyles.concertCard : ''} ${cardLiveState.isLive ? styles.cardLive : ''}`} key={item.key} id={agendaEventAnchor(item)} data-category={item.category} data-live={cardLiveState.isLive ? 'true' : undefined}>
+                      <time className={`${styles.dateBlock} ${mobileStyles.dateBlock}`} dateTime={item.temporalDate || item.date || undefined}>
+                        <em className={mobileStyles.weekday}>{displayDateInfo.weekdayLabel?.split(',')[0]?.split(' ')[0]}</em>
+                        <strong>{displayDateInfo.day}</strong>
+                        <span>{displayDateInfo.month}</span>
+                        {displayDateInfo.year && String(displayDateInfo.year) !== currentYear ? <small>{displayDateInfo.year}</small> : null}
+                      </time>
+                      <div className={`${styles.cardBody} ${mobileStyles.cardBody}`}><EventScheduleNotice item={item} />
+                        {isOutingEvent(item) && !item.timeText ? (
+                          <div className={mobileStyles.outingTimes}>
+                            <div><span>Salida</span><strong>{item.startTime || scheduleTimeHint(item.schedule, 'departure') || 'Por confirmar'}</strong><small>{schedulePrecision(item.schedule, 'departure')}</small></div>
+                            <div><span>Entrada</span><strong>{item.endTime || scheduleTimeHint(item.schedule, 'arrival') || 'Por confirmar'}</strong><small>{schedulePrecision(item.schedule, 'arrival')}</small></div>
+                          </div>
+                        ) : (() => {
+                          // Sin hora concreta («Según calendario anual», «Por confirmar»), el
+                          // horario va como texto normal: no merece el mayor peso de la tarjeta.
+                          const scheduleText = item.timeText || (item.startTime ? `${item.startTime}${item.endTime ? `–${item.endTime}` : ''} h` : 'Por confirmar')
+                          const literal = !/\d{1,2}[:.]\d{2}/.test(scheduleText)
+                          return <span className={mobileStyles.schedule} data-literal={literal ? 'true' : undefined}><b>Horario</b><strong>{scheduleText}</strong></span>
+                        })()}
+                        <div className={styles.cardTopline}>
+                          <span data-category={item.category}>{item.categoryLabel}</span>
+                          {item.isExtraordinary && item.category === 'rosaries' ? <b>Extraordinario</b> : null}
+                          {cardLiveState.isLive ? <small className={styles.liveBadge}><i aria-hidden="true" /> En curso</small> : null}
+                          {isMine(item) ? <small className={followStyles.badge} title="Sigues a esta hermandad"><span aria-hidden="true">★</span> Tu hermandad</small> : null}
+                        </div>
+                        <h4><button type="button" className={mobileStyles.eventTitle} onClick={() => openEvent(item)} aria-controls={`${agendaEventAnchor(item)}-detail`}>{title}</button></h4>
+                        {item.organizer ? <p className={`${styles.organizer} ${mobileStyles.organizer}`}>{item.organizer}</p> : null}
+                        {item.endDate && item.endDate !== item.date ? <p className={mobileStyles.dateRange}>Del {shortDate(item.date)} al {shortDate(item.endDate)}{item.endDate.slice(0, 4) !== currentYear ? ` de ${item.endDate.slice(0, 4)}` : ''}</p> : null}
+                        <div className={`${styles.cardFacts} ${mobileStyles.cardFacts}`}>
+                          <span><b>Localidad</b>{item.municipality || 'Por confirmar'}</span>
+                          {item.place ? <span><b>Lugar</b>{item.place}</span> : null}
+                        </div>
+                        <ShareActions compact calendarFirst share={agendaItemShare(item)} contentType="agenda" analytics={{ event_type: item.category, municipality: item.municipality }} calendarHref={item.date ? `/calendario/acto/${agendaEventAnchor(item)}.ics` : ''} />
+                        <details id={`${agendaEventAnchor(item)}-detail`} className={mobileStyles.eventDetails} onToggle={(event) => { if (event.currentTarget.open) trackAgendaEventOpen(item) }}>
+                          <summary><span>{item.routeText ? 'Detalles y recorrido' : 'Detalles del acto'}</span><b aria-hidden="true">+</b></summary>
+                          <div className={mobileStyles.eventDetailBody}>
+                            {item.daySchedules?.length > 1 ? (
+                              <section className={mobileStyles.daySchedules} aria-label="Horarios por día">
+                                <h5>Horarios por día</h5>
+                                {item.daySchedules.map((day, index) => (
+                                  <p key={`${day.celebrationDate}-${index}`}><time dateTime={day.celebrationDate}>{agendaTemporalDateInfo(day.celebrationDate).weekdayLabel}</time><strong>{day.timeText || (day.startTime ? `${day.startTime}${day.endTime ? `–${day.endTime}` : ''} h` : 'Por confirmar')}</strong></p>
+                                ))}
+                              </section>
+                            ) : null}
+                            {item.schedule?.length ? <section className={mobileStyles.eventTimetable}><h5>Horarios del acto</h5>{item.schedule.map((row) => <div key={row.id}><strong>{row.time || row.timeText || 'Por confirmar'}</strong><span>{row.label}<small>{agendaScheduleDateLabel(row, item)}</small>{row.notes ? <small>{row.notes}</small> : null}</span></div>)}</section> : null}
+                            {item.music?.length ? <section className={mobileStyles.eventMusic}><h5>Acompañamiento musical</h5>{item.music.map((band, index) => <p key={band.id || index}>{band.href ? <Link href={band.href}>{band.name}</Link> : <strong>{band.name}</strong>}{band.context ? <small>{band.context}</small> : null}</p>)}</section> : null}
+                            {agendaDirectionsHref(item.place, item.municipality) ? <a href={agendaDirectionsHref(item.place, item.municipality)} target="_blank" rel="noreferrer">{isOutingEvent(item) ? 'Cómo llegar a la salida' : 'Cómo llegar'} ↗</a> : null}
+                            {item.summary && item.summary !== item.routeText ? <p>{item.summary}</p> : null}
+                            {item.imageCredit ? <p className={mobileStyles.photoCredit}>{item.imageKind === 'poster' ? item.imageCredit.replace(/^Fotografía/, 'Cartel') : item.imageCredit}</p> : null}
+                            {item.routeText && ['processions', 'transfers', 'rosaries', 'romeries'].includes(item.category) ? <EventRoute item={item} inline /> : null}
+                            {item.category === 'concerts' ? <ConcertRepertoire item={item} inline /> : null}
+                            <a href={`#${agendaEventAnchor(item)}`}>Enlace a este acto</a>
+                            <AgendaEventThread item={item} includeMunicipality />
+                            <EventFollow item={item} />
+                            <EventActions item={item} />
+                          </div>
+                        </details>
+                      </div>
+                      <EventVisual item={item} />
+                    </article>
+                    )
+  }
+
+  // Actos conjuntos (#agenda-por-dia): una tarjeta con lo común y, desplegadas,
+  // las tarjetas de cada imagen (conservan su ancla para los enlaces compartidos).
+  function renderJointCard(joint) {
+    const summary = agendaJointSummary(joint.items)
+    const noun = /besamanos|besapi[eé]s/i.test(joint.title) ? (summary.count === 1 ? 'imagen' : 'imágenes') : 'actos'
+    return (
+      <article className={`${styles.card} ${mobileStyles.card} ${mobileStyles.jointCard}`} key={joint.key} id={joint.key} data-category={summary.category}>
+        <div className={`${styles.cardBody} ${mobileStyles.cardBody}`}>
+          <div className={styles.cardTopline}>
+            <span data-category={summary.category}>{summary.categoryLabel}</span>
+            <b>Acto conjunto</b>
+          </div>
+          <h4>{joint.title}</h4>
+          <p className={`${styles.organizer} ${mobileStyles.organizer}`}>
+            {summary.count} {noun}{summary.organizerCount > 1 ? ` · ${summary.organizerCount} hermandades` : ''}
+          </p>
+          {summary.endDate && summary.endDate !== summary.date ? <p className={mobileStyles.dateRange}>Del {shortDate(summary.date)} al {shortDate(summary.endDate)}</p> : null}
+          <div className={`${styles.cardFacts} ${mobileStyles.cardFacts}`}>
+            {summary.timeText ? <span><b>Horario</b>{summary.timeText}</span> : null}
+            <span><b>Localidad</b>{summary.municipality || 'Varias'}</span>
+            {summary.place ? <span><b>Lugar</b>{summary.place}</span> : null}
+          </div>
+          <details className={`${mobileStyles.eventDetails} ${mobileStyles.jointDetails}`}>
+            <summary><span>Ver {noun === 'actos' ? 'los' : 'las'} {summary.count} {noun}</span><b aria-hidden="true">+</b></summary>
+            <div className={`${styles.cards} ${mobileStyles.jointList}`}>
+              {joint.items.map((item) => renderCard(item, { title: agendaJointPart(item.title) }))}
+            </div>
+          </details>
+        </div>
+      </article>
+    )
+  }
+
   const shownGroups = useMemo(() => groupByMonth(filtered.slice(0, visibleCount)), [filtered, visibleCount])
   const hiddenCount = Math.max(0, filtered.length - visibleCount)
   const showMonth = (key) => {
@@ -969,82 +1088,18 @@ export default function AgendaCofradeDirectoryV4({
                     ))}
                   </div>
                 </div>
-                <div className={styles.cards}>
-                  {group.visibleItems.map((item) => {
-                    const displayDateInfo = item.temporalDateInfo || item.dateInfo || agendaTemporalDateInfo(item.date)
-                    const cardLiveState = ['processions', 'transfers', 'rosaries'].includes(item.category)
-                      ? getProcessionLiveState({
-                          date: item.date,
-                          endDate: item.endDate,
-                          startTime: item.startTime,
-                          endTime: item.endTime,
-                        }, liveNow)
-                      : { state: 'upcoming', isLive: false }
-
-                    return (
-                    <article className={`${styles.card} ${visualStyles.visualCard} ${mobileStyles.card} ${item.category === 'concerts' ? concertStyles.concertCard : ''} ${cardLiveState.isLive ? styles.cardLive : ''}`} key={item.key} id={agendaEventAnchor(item)} data-category={item.category} data-live={cardLiveState.isLive ? 'true' : undefined}>
-                      <time className={`${styles.dateBlock} ${mobileStyles.dateBlock}`} dateTime={item.temporalDate || item.date || undefined}>
-                        <em className={mobileStyles.weekday}>{displayDateInfo.weekdayLabel?.split(',')[0]?.split(' ')[0]}</em>
-                        <strong>{displayDateInfo.day}</strong>
-                        <span>{displayDateInfo.month}</span>
-                        {displayDateInfo.year && String(displayDateInfo.year) !== currentYear ? <small>{displayDateInfo.year}</small> : null}
-                      </time>
-                      <div className={`${styles.cardBody} ${mobileStyles.cardBody}`}><EventScheduleNotice item={item} />
-                        {isOutingEvent(item) && !item.timeText ? (
-                          <div className={mobileStyles.outingTimes}>
-                            <div><span>Salida</span><strong>{item.startTime || scheduleTimeHint(item.schedule, 'departure') || 'Por confirmar'}</strong><small>{schedulePrecision(item.schedule, 'departure')}</small></div>
-                            <div><span>Entrada</span><strong>{item.endTime || scheduleTimeHint(item.schedule, 'arrival') || 'Por confirmar'}</strong><small>{schedulePrecision(item.schedule, 'arrival')}</small></div>
-                          </div>
-                        ) : (() => {
-                          // Sin hora concreta («Según calendario anual», «Por confirmar»), el
-                          // horario va como texto normal: no merece el mayor peso de la tarjeta.
-                          const scheduleText = item.timeText || (item.startTime ? `${item.startTime}${item.endTime ? `–${item.endTime}` : ''} h` : 'Por confirmar')
-                          const literal = !/\d{1,2}[:.]\d{2}/.test(scheduleText)
-                          return <span className={mobileStyles.schedule} data-literal={literal ? 'true' : undefined}><b>Horario</b><strong>{scheduleText}</strong></span>
-                        })()}
-                        <div className={styles.cardTopline}>
-                          <span data-category={item.category}>{item.categoryLabel}</span>
-                          {item.isExtraordinary && item.category === 'rosaries' ? <b>Extraordinario</b> : null}
-                          {cardLiveState.isLive ? <small className={styles.liveBadge}><i aria-hidden="true" /> En curso</small> : null}
-                          {isMine(item) ? <small className={followStyles.badge} title="Sigues a esta hermandad"><span aria-hidden="true">★</span> Tu hermandad</small> : null}
-                        </div>
-                        <h4><button type="button" className={mobileStyles.eventTitle} onClick={() => openEvent(item)} aria-controls={`${agendaEventAnchor(item)}-detail`}>{item.title}</button></h4>
-                        {item.organizer ? <p className={`${styles.organizer} ${mobileStyles.organizer}`}>{item.organizer}</p> : null}
-                        {item.endDate && item.endDate !== item.date ? <p className={mobileStyles.dateRange}>Del {shortDate(item.date)} al {shortDate(item.endDate)}{item.endDate.slice(0, 4) !== currentYear ? ` de ${item.endDate.slice(0, 4)}` : ''}</p> : null}
-                        <div className={`${styles.cardFacts} ${mobileStyles.cardFacts}`}>
-                          <span><b>Localidad</b>{item.municipality || 'Por confirmar'}</span>
-                          {item.place ? <span><b>Lugar</b>{item.place}</span> : null}
-                        </div>
-                        <ShareActions compact calendarFirst share={agendaItemShare(item)} contentType="agenda" analytics={{ event_type: item.category, municipality: item.municipality }} calendarHref={item.date ? `/calendario/acto/${agendaEventAnchor(item)}.ics` : ''} />
-                        <details id={`${agendaEventAnchor(item)}-detail`} className={mobileStyles.eventDetails} onToggle={(event) => { if (event.currentTarget.open) trackAgendaEventOpen(item) }}>
-                          <summary><span>{item.routeText ? 'Información y recorrido' : 'Información del evento'}</span><b aria-hidden="true">+</b></summary>
-                          <div className={mobileStyles.eventDetailBody}>
-                            {item.daySchedules?.length > 1 ? (
-                              <section className={mobileStyles.daySchedules} aria-label="Horarios por día">
-                                <h5>Horarios por día</h5>
-                                {item.daySchedules.map((day, index) => (
-                                  <p key={`${day.celebrationDate}-${index}`}><time dateTime={day.celebrationDate}>{agendaTemporalDateInfo(day.celebrationDate).weekdayLabel}</time><strong>{day.timeText || (day.startTime ? `${day.startTime}${day.endTime ? `–${day.endTime}` : ''} h` : 'Por confirmar')}</strong></p>
-                                ))}
-                              </section>
-                            ) : null}
-                            {item.schedule?.length ? <section className={mobileStyles.eventTimetable}><h5>Horarios del acto</h5>{item.schedule.map((row) => <div key={row.id}><strong>{row.time || row.timeText || 'Por confirmar'}</strong><span>{row.label}<small>{agendaScheduleDateLabel(row, item)}</small>{row.notes ? <small>{row.notes}</small> : null}</span></div>)}</section> : null}
-                            {item.music?.length ? <section className={mobileStyles.eventMusic}><h5>Acompañamiento musical</h5>{item.music.map((band, index) => <p key={band.id || index}>{band.href ? <Link href={band.href}>{band.name}</Link> : <strong>{band.name}</strong>}{band.context ? <small>{band.context}</small> : null}</p>)}</section> : null}
-                            {agendaDirectionsHref(item.place, item.municipality) ? <a href={agendaDirectionsHref(item.place, item.municipality)} target="_blank" rel="noreferrer">{isOutingEvent(item) ? 'Cómo llegar a la salida' : 'Cómo llegar'} ↗</a> : null}
-                            {item.summary && item.summary !== item.routeText ? <p>{item.summary}</p> : null}
-                            {item.imageCredit ? <p className={mobileStyles.photoCredit}>{item.imageKind === 'poster' ? item.imageCredit.replace(/^Fotografía/, 'Cartel') : item.imageCredit}</p> : null}
-                            {item.routeText && ['processions', 'transfers', 'rosaries', 'romeries'].includes(item.category) ? <EventRoute item={item} inline /> : null}
-                            {item.category === 'concerts' ? <ConcertRepertoire item={item} inline /> : null}
-                            <a href={`#${agendaEventAnchor(item)}`}>Enlace a este acto</a>
-                            <AgendaEventThread item={item} includeMunicipality />
-                            <EventFollow item={item} />
-                            <EventActions item={item} />
-                          </div>
-                        </details>
+                <div className={mobileStyles.days}>
+                  {groupAgendaDays(group.visibleItems).map((day) => (
+                    <div className={mobileStyles.dayGroup} key={day.key}>
+                      <p className={mobileStyles.dayHeading}>
+                        <time dateTime={day.date || undefined}>{day.label}</time>
+                        <span>{day.count} {day.count === 1 ? 'acto' : 'actos'}</span>
+                      </p>
+                      <div className={styles.cards}>
+                        {day.entries.map((entry) => (entry.kind === 'joint' ? renderJointCard(entry) : renderCard(entry.item)))}
                       </div>
-                      <EventVisual item={item} />
-                    </article>
-                    )
-                  })}
+                    </div>
+                  ))}
                 </div>
               </section>
             )

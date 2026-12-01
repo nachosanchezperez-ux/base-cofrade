@@ -134,3 +134,51 @@
 .directory .eventDetailBody > p.photoCredit{color:#6b7c89;font-size:12px;font-weight:650;line-height:1.35}
 /* «Localidad» y «Lugar» no se parten («Luga / r») cuando el dato es largo. */
 .directory .cardFacts b { flex: 0 0 auto; white-space: nowrap; }
+
+/* Agenda por días (#agenda-por-dia, 01/12/2026): la fecha va una vez en la
+   cabecera del día; en móvil la tarjeta ya no la repite y es más compacta. Los
+   actos conjuntos (un besamanos con varias imágenes) van en una sola tarjeta. */
+.days { display: grid; gap: 18px; }
+.dayGroup { display: grid; gap: 8px; min-width: 0; }
+.dayHeading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; padding: 0 2px 6px; border-bottom: 2px solid #123a67; color: #123a67; }
+.dayHeading time { font-size: 17px; font-weight: 850; letter-spacing: -.01em; }
+.dayHeading span { flex: 0 0 auto; color: #6a7783; font-size: 12px; font-weight: 750; }
+.jointCard .cardTopline > b { padding: 3px 7px; border-radius: 999px; background: #eef3f7; color: #123a67; font-size: 12px; text-transform: uppercase; }
+.jointCard h4 { margin: 0; }
+.jointDetails > summary { color: #123a67; }
+.jointList { display: grid; gap: 8px; padding-top: 4px; }
+.jointList .card { box-shadow: none; }
+@media (max-width: 720px) {
+  .days { gap: 22px; }
+  .dayHeading { padding: 4px 2px 6px; }
+  /* Una sola columna: el escudo o la foto, pequeños, en la esquina superior. */
+  .dayGroup .card { position: relative; grid-template-columns: minmax(0,1fr) !important; grid-template-rows: auto; }
+  .dayGroup .dateBlock { display: none !important; }
+  .dayGroup .visual { position: absolute; top: 12px; right: 12px; width: 56px; height: 56px; min-height: 56px; border: 0; border-radius: 10px; }
+  .dayGroup .cardBody { grid-column: 1; grid-row: 1; padding: 12px 14px; }
+  .dayGroup .card:not(.jointCard) > .cardBody > :not([role="group"]):not(.eventDetails):not(.cardFacts) { padding-right: 62px; }
+  .dayGroup .jointCard .cardBody { grid-column: 1 / -1; }
+  .dayGroup .cardBody h4 { font-size: 18px; line-height: 1.25; }
+  .dayGroup .cardBody > .schedule { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; padding: 0; background: none; }
+  .dayGroup .cardBody > .schedule strong { font-size: 18px; }
+  .dayGroup .cardBody > .schedule[data-literal="true"] strong { font-size: 14px; }
+  .dayGroup .outingTimes { gap: 6px; margin-bottom: 8px; }
+  .dayGroup .outingTimes > div { padding: 8px 10px; }
+  .dayGroup .outingTimes strong { font-size: 18px; }
+  .dayGroup .cardFacts { gap: 3px; margin-top: 8px; }
+  .dayGroup .eventDetails > summary { min-height: 44px; padding: 8px 12px; }
+  .dayGroup .eventDetails[open] > summary { margin-bottom: 8px; }
+  .jointList .cardBody { padding: 10px 12px; }
+  /* Calendario, WhatsApp y compartir en una fila de iconos (el nombre accesible se mantiene). */
+  .dayGroup .cardBody a[aria-label^="Añadir al calendario"] > span { display: none; }
+  .dayGroup .cardBody a[aria-label^="Añadir al calendario"] { flex: 0 0 auto; width: 44px; min-width: 44px; padding: 0; justify-content: center; }
+  .dayGroup .eventDetails { margin-top: 8px; }
+  /* Iconos y «Información del evento» en la misma fila (móvil); al abrirse, el detalle
+     ocupa todo el ancho. */
+  .dayGroup .card:not(.jointCard) > .cardBody { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: 8px; align-items: center; }
+  .dayGroup .card:not(.jointCard) > .cardBody > * { grid-column: 1 / -1; }
+  .dayGroup .card:not(.jointCard) > .cardBody > [role="group"] { grid-column: 1; margin-top: 8px; }
+  .dayGroup .card:not(.jointCard) > .cardBody > .eventDetails { grid-column: 2; margin-top: 8px; }
+  .dayGroup .card:not(.jointCard) > .cardBody > .eventDetails[open] { grid-column: 1 / -1; }
+  .dayGroup .card:not(.jointCard) > .cardBody > .eventDetails > summary { font-size: 13px; }
+}
