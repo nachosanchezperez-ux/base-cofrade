@@ -759,7 +759,7 @@ export default function AgendaCofradeDirectoryV4({
                         </div>
                         <ShareActions compact calendarFirst share={agendaItemShare(item)} contentType="agenda" analytics={{ event_type: item.category, municipality: item.municipality }} calendarHref={item.date ? `/calendario/acto/${agendaEventAnchor(item)}.ics` : ''} />
                         <details id={`${agendaEventAnchor(item)}-detail`} className={mobileStyles.eventDetails} onToggle={(event) => { if (event.currentTarget.open) trackAgendaEventOpen(item) }}>
-                          <summary><span>{item.routeText ? 'Información y recorrido' : 'Información del evento'}</span><b aria-hidden="true">+</b></summary>
+                          <summary><span>{item.routeText ? 'Detalles y recorrido' : 'Detalles del acto'}</span><b aria-hidden="true">+</b></summary>
                           <div className={mobileStyles.eventDetailBody}>
                             {item.daySchedules?.length > 1 ? (
                               <section className={mobileStyles.daySchedules} aria-label="Horarios por día">
