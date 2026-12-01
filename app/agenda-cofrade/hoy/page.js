@@ -3,6 +3,8 @@ import AgendaTemporalLanding from '@/components/AgendaTemporalLanding'
 import { buildAgendaTemporalLanding, TEMPORAL_AGENDA_PAGES } from '@/lib/agenda-temporal-landing'
 import { socialMetadata } from '@/lib/seo'
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade'
+import { getCrewEventDirectory } from '@/lib/supabase/public-directory-cache'
+import { crewCallsForPeriod } from '@/lib/agenda-crew-period'
 
 export const revalidate = 300
 
@@ -16,7 +18,11 @@ export const metadata = {
 
 export default async function TemporalAgendaPage() {
   await connection()
-  const agendaData = await getAgendaCofrade()
+  // Las igualás no bloquean la página: si su calendario falla, se omiten.
+  const [agendaData, crewEvents] = await Promise.all([
+    getAgendaCofrade(),
+    getCrewEventDirectory().catch(() => []),
+  ])
   const landing = buildAgendaTemporalLanding({
     period: 'today',
     items: agendaData.items,
@@ -24,5 +30,7 @@ export default async function TemporalAgendaPage() {
     now: new Date(),
   })
 
-  return <AgendaTemporalLanding landing={landing} />
+  const crewCalls = crewCallsForPeriod(crewEvents, { period: 'today', today: agendaData.today, now: new Date() })
+
+  return <AgendaTemporalLanding landing={landing} crewCalls={crewCalls} />
 }

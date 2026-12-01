@@ -67,11 +67,44 @@ function KeyDays({ days = [] }) {
   )
 }
 
-function EmptyPeriod({ landing }) {
+// Igualás y ensayos del periodo (Hoy, Mañana, Fin de semana): vienen del
+// calendario de cuadrillas, no de la Agenda, y antes no aparecían aquí.
+function CrewCalls({ calls = [], period }) {
+  if (!calls.length) return null
+  const showDay = period === 'weekend'
+  return (
+    <section className={styles.crewCalls} aria-labelledby="agenda-periodo-igualas">
+      <div className="shell">
+        <header>
+          <h2 id="agenda-periodo-igualas">Igualás y ensayos {PERIOD_PHRASE[period]}</h2>
+          <Link href="/igualas-y-ensayos">Calendario completo <span aria-hidden="true">→</span></Link>
+        </header>
+        <ul>
+          {calls.map((call) => (
+            <li key={call.id}>
+              <Link href={call.href}>
+                <time dateTime={call.date}>{showDay && call.weekday ? <small>{call.weekday}</small> : null}{call.time}</time>
+                <span>
+                  <strong>{call.title}</strong>
+                  <small>{[call.type, call.brotherhood, call.municipality].filter(Boolean).join(' · ')}{call.isPostponed ? ' · Aplazada' : ''}</small>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function EmptyPeriod({ landing, hasCrewCalls = false }) {
+  const heading = hasCrewCalls
+    ? `No hay cultos ni salidas documentados para ${PERIOD_PHRASE[landing.period]}`
+    : `No hay citas documentadas para ${PERIOD_PHRASE[landing.period]}`
   return (
     <section className={styles.empty} aria-labelledby="agenda-periodo-vacio">
       <div className="shell">
-        <h2 id="agenda-periodo-vacio">{landing.emptyHeading || `No hay citas documentadas para ${PERIOD_PHRASE[landing.period]}`}</h2>
+        <h2 id="agenda-periodo-vacio">{landing.emptyHeading || heading}</h2>
         {landing.dateCaption ? <time>{landing.dateCaption}</time> : null}
         <p>Prueba con otro día o consulta todos los próximos actos de Sevilla y su provincia.</p>
         <div className={styles.emptyActions}>
@@ -85,7 +118,7 @@ function EmptyPeriod({ landing }) {
   )
 }
 
-export default function AgendaTemporalLanding({ landing }) {
+export default function AgendaTemporalLanding({ landing, crewCalls = [] }) {
   // El enlace visible de cada cita (eventHref), sin repetir los de varios días.
   const structuredItems = [...new Map(landing.items
     .filter((item) => item.eventHref)
@@ -145,13 +178,15 @@ export default function AgendaTemporalLanding({ landing }) {
         </nav>
       ) : null}
 
+      <CrewCalls calls={crewCalls} period={landing.period} />
+
       {count ? (
         <>
           <KeyDays days={landing.keyDays} />
           {count >= FILTERS_FROM && landing.queryPeriod ? <PeriodFilters landing={landing} /> : null}
           <AgendaTemporalEventList landing={landing} />
         </>
-      ) : <EmptyPeriod landing={landing} />}
+      ) : <EmptyPeriod landing={landing} hasCrewCalls={crewCalls.length > 0} />}
 
       {landing.municipalities.length ? (
         <section className={styles.localGuides} aria-labelledby="agenda-temporal-municipios">

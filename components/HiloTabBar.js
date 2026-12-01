@@ -46,7 +46,7 @@ export default function HiloTabBar() {
   const current = activeTab(pathname)
 
   return (
-    <nav className={styles.bar} aria-label="Accesos rápidos" data-hilo-tabbar>
+    <nav className={styles.bar} aria-label="Barra de navegación" data-hilo-tabbar>
       <ul className={styles.list}>
         {TAB_ITEMS.map((item) => (
           <li key={item.key}>
