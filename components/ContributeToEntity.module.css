@@ -1,0 +1,63 @@
+/* Sin recuadro: una línea de cierre con dos enlaces. Escala de app/typography.css (cuerpo 16 px). */
+.contribute {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 8px;
+  margin-bottom: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #dfe5ea;
+  color: #3a4a5a;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.contribute p {
+  margin: 0;
+  max-width: 62ch;
+}
+
+.contribute strong {
+  color: var(--hc-navy);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--hc-navy);
+  border: 1px solid var(--hc-navy);
+}
+
+.actions a:first-child {
+  background: var(--hc-navy);
+  color: var(--hc-white);
+}
+
+.actions a:focus-visible {
+  outline: 3px solid var(--hc-red);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .actions,
+  .actions a {
+    width: 100%;
+  }
+
+  .actions a {
+    justify-content: center;
+  }
+}

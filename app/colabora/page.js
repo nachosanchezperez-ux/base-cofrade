@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { createContributionFormTicket, contributionReadiness } from '@/lib/contributions/security'
 import { socialMetadata } from '@/lib/seo'
+import { contributionPrefill } from '@/lib/contributions/prefill'
 import ContributionForm from './ContributionForm'
 import styles from './page.module.css';
 
@@ -50,12 +51,13 @@ function ClosedContributionsPage() {
   )
 }
 
-export default function ColaboraPage() {
+export default async function ColaboraPage({ searchParams }) {
   const readiness = contributionReadiness()
   const isDeploymentPreview = process.env.VERCEL_ENV === 'preview'
   if (!readiness.enabled && !isDeploymentPreview) return <ClosedContributionsPage />
 
   const formTicket = readiness.enabled ? createContributionFormTicket() : ''
+  const prefill = contributionPrefill(await searchParams)
 
   return (
     <div className={styles.page}>
@@ -88,6 +90,7 @@ export default function ColaboraPage() {
 
         <div className={styles.formLayout}>
           <ContributionForm
+            prefill={prefill}
             enabled={readiness.enabled}
             formTicket={formTicket}
             turnstileSiteKey={readiness.siteKey}

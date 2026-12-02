@@ -17,9 +17,9 @@ const TYPES = [
   ['suggestion', 'Sugerencia general', 'Has encontrado una incidencia o propones mejorar la web.'],
 ]
 
-export default function ContributionForm({ enabled, formTicket, turnstileSiteKey }) {
+export default function ContributionForm({ enabled, formTicket, turnstileSiteKey, prefill = null }) {
   const [state, formAction, pending] = useActionState(submitContributionAction, INITIAL_STATE)
-  const [type, setType] = useState('correction')
+  const [type, setType] = useState(prefill?.type || 'correction')
   const [fileMessage, setFileMessage] = useState('')
   const [hasPhotos, setHasPhotos] = useState(false)
 
@@ -85,7 +85,8 @@ export default function ContributionForm({ enabled, formTicket, turnstileSiteKey
       ) : null}
       {state.status === 'error' ? <div className={styles.errorNotice} role="alert">{state.message}</div> : null}
 
-      <form action={formAction} className={styles.form} aria-busy={pending}>
+      <form action={formAction} className={styles.form} aria-busy={pending} id="aportacion">
+        {prefill?.subject ? <p className={styles.prefillNotice}>Sobre <strong>{prefill.subject}</strong>. Ya hemos rellenado la ficha; cuéntanos qué falta o qué hay que corregir.</p> : null}
         <input type="hidden" name="form_ticket" value={formTicket} />
         <label className={styles.trap} aria-hidden="true">
           No rellenar este campo
@@ -114,11 +115,11 @@ export default function ContributionForm({ enabled, formTicket, turnstileSiteKey
         <div className={styles.fieldGrid}>
           <label className={styles.fieldWide}>
             <span>Título breve *</span>
-            <input name="title" required minLength={5} maxLength={140} disabled={pending} placeholder="Ej. Corrección de la fecha fundacional" />
+            <input name="title" required minLength={5} maxLength={140} disabled={pending} defaultValue={prefill?.title || undefined} placeholder="Ej. Corrección de la fecha fundacional" />
           </label>
           <label className={styles.fieldWide}>
             <span>URL de la ficha o página relacionada {type === 'correction' ? '*' : '(opcional)'}</span>
-            <input name="page_url" type="url" required={type === 'correction'} maxLength={2048} disabled={pending} placeholder="https://hilocofrade.es/…" />
+            <input name="page_url" type="url" required={type === 'correction'} maxLength={2048} disabled={pending} defaultValue={prefill?.pageUrl || undefined} placeholder="https://hilocofrade.es/…" />
           </label>
           <label className={styles.fieldWide}>
             <span>Explicación detallada *</span>
