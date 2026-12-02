@@ -4,28 +4,19 @@ import styles from './HomeInmaculada.module.css'
 
 // Destacado de la Inmaculada (02/12/2026): del 25 de noviembre al 13 de
 // diciembre, todo lo de la Inmaculada en Sevilla y su provincia en un bloque
-// propio: procesiones, rosarios y cultos del día 8 y la ruta de besamanos.
+// propio: salidas (procesiones y rosarios) y besamanos, sin misas ni cultos.
 // Componente de servidor, sin JS.
-// En «El día 8» todas son del mismo día: a la izquierda va la hora.
-function Row({ entry, byTime = false }) {
-  const clock = /^\d{2}:\d{2}$/.test(entry.time) ? entry.time : ''
+function Row({ entry }) {
   return (
     <li>
       <Link className={styles.row} href={entry.href}>
-        {byTime ? (
-          <time className={styles.rowDate} dateTime={entry.date}>
-            <small>{clock ? 'Hora' : 'Día 8'}</small>
-            <b className={styles.rowClock}>{clock || '—'}</b>
-          </time>
-        ) : (
-          <time className={styles.rowDate} dateTime={entry.date}>
-            <small>{entry.weekday.slice(0, 3)}</small>
-            <b>{entry.day}</b>
-          </time>
-        )}
+        <time className={styles.rowDate} dateTime={entry.date}>
+          <small>{entry.weekday.slice(0, 3)}</small>
+          <b>{entry.day}</b>
+        </time>
         <span className={styles.rowBody}>
           <strong>{entry.title}</strong>
-          <span>{[byTime ? (clock ? '' : entry.time) : entry.time, entry.municipality].filter(Boolean).join(' · ')}</span>
+          <span>{[entry.time, entry.municipality].filter(Boolean).join(' · ')}</span>
         </span>
       </Link>
     </li>
@@ -37,10 +28,9 @@ export default function HomeInmaculada({ data = null }) {
   const { counts } = data
   const countdown = data.isFeastToday ? 'Hoy' : data.daysToFeast > 0 ? `Faltan ${plural(data.daysToFeast, 'día', 'días')}` : 'Octava'
   const chips = [
-    counts.processions ? { label: plural(counts.processions, 'procesión', 'procesiones'), href: '#inmaculada-procesiones' } : null,
-    counts.kissing ? { label: plural(counts.kissing, 'besamanos y besapiés', 'besamanos y besapiés'), href: data.routeHref } : null,
+    counts.processions ? { label: plural(counts.processions, 'procesión', 'procesiones'), href: '#inmaculada-salidas' } : null,
     counts.rosaries ? { label: plural(counts.rosaries, 'rosario de la aurora', 'rosarios de la aurora'), href: '/agenda-cofrade/rosarios' } : null,
-    counts.cults ? { label: plural(counts.cults, 'culto a la Inmaculada', 'cultos a la Inmaculada'), href: '/agenda-cofrade/adviento' } : null,
+    counts.kissing ? { label: plural(counts.kissing, 'besamanos y besapiés', 'besamanos y besapiés'), href: data.routeHref } : null,
   ].filter(Boolean)
 
   return (
@@ -68,16 +58,17 @@ export default function HomeInmaculada({ data = null }) {
           </div>
 
           <div className={styles.lists}>
-            {data.processions.length ? (
-              <div id="inmaculada-procesiones">
-                <h3 className={styles.listTitle}>Procesiones</h3>
-                <ul className={styles.rows}>{data.processions.map((entry) => <Row entry={entry} key={entry.id} />)}</ul>
+            {data.outings.length ? (
+              <div id="inmaculada-salidas">
+                <h3 className={styles.listTitle}>Salidas</h3>
+                <ul className={styles.rows}>{data.outings.map((entry) => <Row entry={entry} key={entry.id} />)}</ul>
               </div>
             ) : null}
-            {data.feast.length ? (
+            {data.kissing.length ? (
               <div>
-                <h3 className={styles.listTitle}>El día 8</h3>
-                <ul className={styles.rows}>{data.feast.map((entry) => <Row entry={entry} key={entry.id} byTime />)}</ul>
+                <h3 className={styles.listTitle}>Besamanos de la Inmaculada</h3>
+                <ul className={styles.rows}>{data.kissing.map((entry) => <Row entry={entry} key={entry.id} />)}</ul>
+                {counts.kissing > data.kissing.length ? <Link className={styles.more} href={data.routeHref}>Ver los {counts.kissing} besamanos y besapiés de la ruta <span aria-hidden="true">→</span></Link> : null}
               </div>
             ) : null}
           </div>

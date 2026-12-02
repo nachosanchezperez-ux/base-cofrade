@@ -33,7 +33,6 @@
   :global(#hc-app main) .titleRow :global(#inmaculada-title) { font-size: 26px; }
   .lists { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
 }
-.rowClock { font-size: 16px !important; letter-spacing: -.02em; }
 
 /* Móvil: las cifras en una fila deslizable, los dos botones juntos y tres citas
    del día 8 (el resto, en la agenda de Adviento). */
@@ -44,3 +43,4 @@
   .primary, .secondary { justify-content: center; padding: 0 10px; font-size: 13px; }
   .lists > div:last-child .rows li:nth-child(n+4) { display: none; }
 }
+.more { display: inline-flex; gap: 6px; margin-top: 8px; color: #f1cf86; font-size: 13px; font-weight: 800; text-decoration: none; }
