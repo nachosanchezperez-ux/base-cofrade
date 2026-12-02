@@ -1,6 +1,6 @@
 import HomeFeaturedOuting from '@/components/HomeFeaturedOuting'
 import HomeHero from '@/components/HomeHero'
-import HomeInmaculadaRoute from '@/components/HomeInmaculadaRoute'
+import HomeInmaculada from '@/components/HomeInmaculada'
 import HomeAgendaNow from '@/components/HomeAgendaNow'
 import HomeCrewCalls from '@/components/HomeCrewCalls'
 import HomeAgendaTypes from '@/components/HomeAgendaTypes'
@@ -35,7 +35,7 @@ export default function HomePageV2({
   news = [],
   crewCalls = null,
   pulse = [],
-  inmaculadaRoute = null,
+  inmaculada = null,
   agendaTypes = null,
 }) {
   // La procesión en curso con su horario y bandas, salvo que ya figure entre los
@@ -57,8 +57,8 @@ export default function HomePageV2({
     <div className={styles.home}>
       <HomeHero pulse={pulse} archive={buildHomeArchiveFigures(exploreStats)} />
 
-      {/* La Ruta de la Inmaculada ya se enlaza desde «Besamanos» (paso 6): sin banda aparte. */}
-      {agendaTypes?.kissing?.routeHref ? null : <HomeInmaculadaRoute route={inmaculadaRoute} />}
+      {/* Destacado de la Inmaculada (02/12/2026): del 25 de noviembre al 13 de diciembre. */}
+      <HomeInmaculada data={inmaculada} />
 
       {agendaNow ? (
         <HomeAgendaNow agenda={agendaNow}>

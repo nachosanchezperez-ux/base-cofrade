@@ -40,7 +40,7 @@ export default async function HomePage() {
     news,
     crewCalls,
     pulse,
-    inmaculadaRoute,
+    inmaculada,
     agendaTypes,
   } = await getHomeSnapshot()
 
@@ -58,7 +58,7 @@ export default async function HomePage() {
       news={news}
       crewCalls={crewCalls}
       pulse={pulse}
-      inmaculadaRoute={inmaculadaRoute}
+      inmaculada={inmaculada}
       agendaTypes={agendaTypes}
     />
   )
