@@ -6,17 +6,26 @@ import styles from './HomeInmaculada.module.css'
 // diciembre, todo lo de la Inmaculada en Sevilla y su provincia en un bloque
 // propio: procesiones, rosarios y cultos del día 8 y la ruta de besamanos.
 // Componente de servidor, sin JS.
-function Row({ entry }) {
+// En «El día 8» todas son del mismo día: a la izquierda va la hora.
+function Row({ entry, byTime = false }) {
+  const clock = /^\d{2}:\d{2}$/.test(entry.time) ? entry.time : ''
   return (
     <li>
       <Link className={styles.row} href={entry.href}>
-        <time className={styles.rowDate} dateTime={entry.date}>
-          <small>{entry.weekday.slice(0, 3)}</small>
-          <b>{entry.day}</b>
-        </time>
+        {byTime ? (
+          <time className={styles.rowDate} dateTime={entry.date}>
+            <small>{clock ? 'Hora' : 'Día 8'}</small>
+            <b className={styles.rowClock}>{clock || '—'}</b>
+          </time>
+        ) : (
+          <time className={styles.rowDate} dateTime={entry.date}>
+            <small>{entry.weekday.slice(0, 3)}</small>
+            <b>{entry.day}</b>
+          </time>
+        )}
         <span className={styles.rowBody}>
           <strong>{entry.title}</strong>
-          <span>{[entry.time, entry.municipality].filter(Boolean).join(' · ')}</span>
+          <span>{[byTime ? (clock ? '' : entry.time) : entry.time, entry.municipality].filter(Boolean).join(' · ')}</span>
         </span>
       </Link>
     </li>
@@ -68,7 +77,7 @@ export default function HomeInmaculada({ data = null }) {
             {data.feast.length ? (
               <div>
                 <h3 className={styles.listTitle}>El día 8</h3>
-                <ul className={styles.rows}>{data.feast.map((entry) => <Row entry={entry} key={entry.id} />)}</ul>
+                <ul className={styles.rows}>{data.feast.map((entry) => <Row entry={entry} key={entry.id} byTime />)}</ul>
               </div>
             ) : null}
           </div>
