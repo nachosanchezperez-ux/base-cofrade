@@ -181,7 +181,7 @@ button.twoWeeksDay:focus-visible{outline:3px solid #123a6733;outline-offset:2px}
 @media(min-width:1100px){
   .directory{grid-template-columns:minmax(320px,400px) minmax(0,1fr);column-gap:22px;align-items:stretch}
   .directory>*{grid-column:1/-1}
-  .directory>.twoWeeks{grid-column:1;align-content:start}
+  .directory>.twoWeeks{grid-column:1;align-self:start}
   .directory>.twoWeeks+.featured{grid-column:2}
   .twoWeeks .twoWeeksDay{min-height:52px}
   .featured{grid-template-columns:150px minmax(0,1fr)}

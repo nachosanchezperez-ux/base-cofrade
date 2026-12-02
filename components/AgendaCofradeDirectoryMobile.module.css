@@ -191,7 +191,7 @@
 @media (min-width: 900px) {
   .days { gap: 28px; }
   .dayHeading time { font-size: 19px; }
-  .dayCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .dayCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 12px; align-items: start; }
   .dayCards > .jointCard:has(details[open]) { grid-column: 1 / -1; }
   .jointCard:has(details[open]) .jointList { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .dayGroup .visual { width: 72px; height: 72px; min-height: 72px; top: 14px; right: 14px; }
