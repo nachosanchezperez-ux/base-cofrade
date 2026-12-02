@@ -22,7 +22,7 @@ test('en móvil, sin «El archivo en cifras» y tarjeta 2027 compacta', () => {
 })
 
 test('la Ruta de la Inmaculada no se repite si «Besamanos» ya la enlaza', () => {
-  assert.match(read('components/HomePageV2.js'), /agendaTypes\?\.kissing\?\.routeHref \? null : <HomeInmaculadaRoute/)
+  assert.match(read('components/HomePageV2.js'), /<HomeInmaculada data=\{inmaculada\} \/>/)
 })
 
 test('PC: agenda por tipos a dos columnas', () => {

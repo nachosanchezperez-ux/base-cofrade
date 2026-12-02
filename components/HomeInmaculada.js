@@ -1,0 +1,79 @@
+import Link from 'next/link'
+import { plural } from '@/lib/plural'
+import styles from './HomeInmaculada.module.css'
+
+// Destacado de la Inmaculada (02/12/2026): del 25 de noviembre al 13 de
+// diciembre, todo lo de la Inmaculada en Sevilla y su provincia en un bloque
+// propio: salidas (procesiones y rosarios) y besamanos, sin misas ni cultos.
+// Componente de servidor, sin JS.
+function Row({ entry }) {
+  return (
+    <li>
+      <Link className={styles.row} href={entry.href}>
+        <time className={styles.rowDate} dateTime={entry.date}>
+          <small>{entry.weekday.slice(0, 3)}</small>
+          <b>{entry.day}</b>
+        </time>
+        <span className={styles.rowBody}>
+          <strong>{entry.title}</strong>
+          <span>{[entry.time, entry.municipality].filter(Boolean).join(' · ')}</span>
+        </span>
+      </Link>
+    </li>
+  )
+}
+
+export default function HomeInmaculada({ data = null }) {
+  if (!data) return null
+  const { counts } = data
+  const countdown = data.isFeastToday ? 'Hoy' : data.daysToFeast > 0 ? `Faltan ${plural(data.daysToFeast, 'día', 'días')}` : 'Octava'
+  const chips = [
+    counts.processions ? { label: plural(counts.processions, 'procesión', 'procesiones'), href: '#inmaculada-salidas' } : null,
+    counts.rosaries ? { label: plural(counts.rosaries, 'rosario de la aurora', 'rosarios de la aurora'), href: '/agenda-cofrade/rosarios' } : null,
+    counts.kissing ? { label: plural(counts.kissing, 'besamanos y besapiés', 'besamanos y besapiés'), href: data.routeHref } : null,
+  ].filter(Boolean)
+
+  return (
+    <section className={styles.section} id="inmaculada" aria-labelledby="inmaculada-title">
+      <div className="shell">
+        <div className={styles.card}>
+          <div className={styles.intro}>
+            <p className={styles.eyebrow}>Puente de la Inmaculada · del 4 al 13 de diciembre</p>
+            <div className={styles.titleRow}>
+              <span className={styles.feast} aria-hidden="true"><b>8</b>DIC</span>
+              <div>
+                <h2 id="inmaculada-title" className={styles.title}>La Inmaculada en Sevilla y su provincia</h2>
+                <p className={styles.countdown}>{countdown}</p>
+              </div>
+            </div>
+            {chips.length ? (
+              <ul className={styles.chips}>
+                {chips.map((chip) => <li key={chip.label}><Link href={chip.href}>{chip.label}</Link></li>)}
+              </ul>
+            ) : null}
+            <div className={styles.actions}>
+              {counts.kissing ? <Link className={styles.primary} href={data.routeHref}>Ruta de besamanos <span aria-hidden="true">→</span></Link> : null}
+              <Link className={styles.secondary} href="/agenda-cofrade/adviento">Agenda de Adviento <span aria-hidden="true">→</span></Link>
+            </div>
+          </div>
+
+          <div className={styles.lists}>
+            {data.outings.length ? (
+              <div id="inmaculada-salidas">
+                <h3 className={styles.listTitle}>Salidas</h3>
+                <ul className={styles.rows}>{data.outings.map((entry) => <Row entry={entry} key={entry.id} />)}</ul>
+              </div>
+            ) : null}
+            {data.kissing.length ? (
+              <div>
+                <h3 className={styles.listTitle}>Besamanos de la Inmaculada</h3>
+                <ul className={styles.rows}>{data.kissing.map((entry) => <Row entry={entry} key={entry.id} />)}</ul>
+                {counts.kissing > data.kissing.length ? <Link className={styles.more} href={data.routeHref}>Ver los {counts.kissing} besamanos y besapiés de la ruta <span aria-hidden="true">→</span></Link> : null}
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
