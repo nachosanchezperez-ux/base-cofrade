@@ -534,7 +534,8 @@
 @media (min-width: 1024px) {
   .columns[data-aside] {
     display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    /* Versión PC (#version-pc): mitad y mitad, con las igualás de dos en dos. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 36px;
     align-items: start;
   }

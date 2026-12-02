@@ -148,7 +148,9 @@
 .jointDetails > summary { color: #123a67; }
 .jointList { display: grid; gap: 8px; padding-top: 4px; }
 .jointList .card { box-shadow: none; }
-@media (max-width: 720px) {
+/* Tarjeta compacta (móvil y, desde el 02/12/2026, también PC): una columna,
+   el escudo o la foto en la esquina superior. */
+@media all {
   .days { gap: 22px; }
   .dayHeading { padding: 4px 2px 6px; }
   /* Una sola columna: el escudo o la foto, pequeños, en la esquina superior. */
@@ -181,4 +183,22 @@
   .dayGroup .card:not(.jointCard) > .cardBody > .eventDetails { grid-column: 2; margin-top: 8px; }
   .dayGroup .card:not(.jointCard) > .cardBody > .eventDetails[open] { grid-column: 1 / -1; }
   .dayGroup .card:not(.jointCard) > .cardBody > .eventDetails > summary { font-size: 13px; }
+}
+
+/* Versión PC (#version-pc, 02/12/2026): las tarjetas de cada día en rejilla
+   (2 columnas desde 900 px, 3 desde 1280 px). El acto conjunto abierto ocupa
+   toda la fila para que sus tarjetas también vayan en rejilla. */
+@media (min-width: 900px) {
+  .days { gap: 28px; }
+  .dayHeading time { font-size: 19px; }
+  .dayCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .dayCards > .jointCard:has(details[open]) { grid-column: 1 / -1; }
+  .jointCard:has(details[open]) .jointList { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .dayGroup .visual { width: 72px; height: 72px; min-height: 72px; top: 14px; right: 14px; }
+  .dayGroup .card:not(.jointCard) > .cardBody > :not([role="group"]):not(.eventDetails):not(.cardFacts) { padding-right: 80px; }
+  .dayGroup .cardBody { padding: 14px 16px; }
+}
+@media (min-width: 1280px) {
+  .dayCards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .jointCard:has(details[open]) .jointList { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

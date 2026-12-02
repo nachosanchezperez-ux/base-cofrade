@@ -173,3 +173,35 @@ button.twoWeeksDay:focus-visible{outline:3px solid #123a6733;outline-offset:2px}
   .twoWeeksDay{min-height:42px;border-radius:9px}
   .moreButton{justify-self:stretch}
 }
+
+/* Versión PC (#version-pc, 02/12/2026). Desde 1100 px: «Estas dos semanas» y la
+   próxima convocatoria lado a lado, los seis filtros en una fila y las
+   convocatorias de cada mes en dos columnas, con la tarjeta compacta del móvil
+   (la foto del Paso arriba, a todo el ancho de la tarjeta). */
+@media(min-width:1100px){
+  .directory{grid-template-columns:minmax(320px,400px) minmax(0,1fr);column-gap:22px;align-items:stretch}
+  .directory>*{grid-column:1/-1}
+  .directory>.twoWeeks{grid-column:1;align-content:start}
+  .directory>.twoWeeks+.featured{grid-column:2}
+  .twoWeeks .twoWeeksDay{min-height:52px}
+  .featured{grid-template-columns:150px minmax(0,1fr)}
+  .featuredDate{min-height:0;padding:28px 24px}
+  .featuredDate strong{font-size:clamp(3rem,5vw,4.4rem)}
+  .featuredCopy{padding:28px 130px 28px 28px}
+  .featuredCopy h2{font-size:clamp(1.6rem,2.4vw,2.3rem)}
+  .featuredCrest{width:96px;right:24px}
+  .filters{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .list>.moreButton{grid-column:1/-1;justify-self:center}
+  .card{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"visual head" "body body";gap:0 14px;padding:16px}
+  .cardVisual{width:96px;gap:5px}
+  .visualMedia{width:96px;height:120px;border-radius:11px}
+  .cardVisual[data-kind="crest"] .visualMedia{height:84px}
+  .cardVisual[data-kind="crest"] .visualMedia>img{width:58px;height:58px}
+  .card .relations .foreman{justify-self:stretch}
+  .card[data-photo]{grid-template-columns:minmax(0,1fr);grid-template-areas:"visual" "head" "body";padding:0 0 14px;overflow:hidden}
+  .card[data-photo] .cardHead,.card[data-photo] .cardBody{padding:0 16px}
+  .card[data-photo] .cardHead{padding-top:12px}
+  .cardVisual[data-kind="photo"],.cardVisual[data-kind="photo"] .visualMedia{width:100%}
+  .cardVisual[data-kind="photo"] .visualMedia{aspect-ratio:3/2;border-radius:0}
+}
