@@ -1095,7 +1095,7 @@ export default function AgendaCofradeDirectoryV4({
                         <time dateTime={day.date || undefined}>{day.label}</time>
                         <span>{day.count} {day.count === 1 ? 'acto' : 'actos'}</span>
                       </p>
-                      <div className={styles.cards}>
+                      <div className={`${styles.cards} ${mobileStyles.dayCards}`}>
                         {day.entries.map((entry) => (entry.kind === 'joint' ? renderJointCard(entry) : renderCard(entry.item)))}
                       </div>
                     </div>

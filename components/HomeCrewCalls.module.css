@@ -66,3 +66,14 @@
   .rail { flex-direction: column; overflow: visible; }
   .rail li { flex-basis: auto; }
 }
+
+/* Versión PC (#version-pc, 02/12/2026): en la columna lateral las tarjetas van
+   de dos en dos y algo más compactas, para que la columna no triplique la altura
+   de la Agenda. */
+@media (min-width: 1024px) {
+  .rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card { gap: 4px; padding: 13px 14px; border-radius: 16px; }
+  .time { font-size: 24px; }
+  .who { font-size: 15px; }
+  .place { -webkit-line-clamp: 1; }
+}

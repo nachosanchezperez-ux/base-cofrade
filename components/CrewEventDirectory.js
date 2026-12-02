@@ -348,7 +348,7 @@ export default function CrewEventDirectory({ events, today = '' }) {
             <div className={styles.featuredFacts}>
               <span><b>Fecha</b>{featured.dateParts.weekdayLabel}</span>
               <span><b>Hora</b>{featured.timeText || featured.startTime || 'Por confirmar'}</span>
-              <span><b>Paso</b>{featured.steps.length ? <EntityNames items={featured.steps} /> : 'Por confirmar'}</span>
+              <span><b>Paso</b>{featured.steps.length ? <EntityNames items={featured.steps.map((entry) => ({ ...entry, name: shortCrewStepName(entry.name) }))} /> : 'Por confirmar'}</span>
               <span><b>Capataz</b>{featured.agents.length ? <EntityNames items={featured.agents} /> : 'Por confirmar'}</span>
             </div>
             {hasCrewEventPage(featured.detailHref) ? <Link className={styles.primaryAction} href={featured.detailHref} onClick={() => trackCrewOpen(featured)}>Ver convocatoria <span>→</span></Link> : <a className={styles.primaryAction} href={`#${featured.anchor}`}>Ver en el calendario <span>→</span></a>}
