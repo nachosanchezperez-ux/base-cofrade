@@ -2,8 +2,10 @@ import { connection } from 'next/server'
 import Link from 'next/link'
 import SiteBreadcrumb from '@/components/SiteBreadcrumb'
 import InmaculadaRoute from '@/components/InmaculadaRoute'
-import { breadcrumbJsonLd, socialMetadata } from '@/lib/seo'
-import { buildInmaculadaRoute, INMACULADA_ROUTE_PATH } from '@/lib/inmaculada-route'
+import { absoluteUrl, breadcrumbJsonLd, socialMetadata } from '@/lib/seo'
+import { agendaEventListJsonLd } from '@/lib/agenda-event-jsonld'
+import JsonLd from '@/components/JsonLd'
+import { buildInmaculadaRoute, inmaculadaRouteEventItems, INMACULADA_ROUTE_PATH } from '@/lib/inmaculada-route'
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade'
 import styles from './besamanos-inmaculada.module.css'
 
@@ -12,7 +14,7 @@ import styles from './besamanos-inmaculada.module.css'
 // besamanos y besapiés del 4 al 13 de diciembre, día a día y por localidad.
 export const revalidate = 300
 
-const TITLE = 'Ruta de besamanos de la Inmaculada en Sevilla y su provincia'
+const TITLE = 'Ruta de besamanos de la Inmaculada en Sevilla'
 const DESCRIPTION = 'Todos los besamanos y besapiés del puente de la Inmaculada en Sevilla y su provincia, día a día: horarios, templos y tu propia ruta en Google Maps.'
 
 export const metadata = {
@@ -27,6 +29,7 @@ export default async function InmaculadaRoutePage() {
   const agendaData = await getAgendaCofrade()
   const route = buildInmaculadaRoute(agendaData.items, agendaData.today)
   const year = route?.window.year || ''
+  const eventList = agendaEventListJsonLd(inmaculadaRouteEventItems(agendaData.items, agendaData.today), { name: TITLE, url: absoluteUrl(INMACULADA_ROUTE_PATH), limit: 60 })
   const crumbs = [
     { label: 'Inicio', href: '/' },
     { label: 'Agenda cofrade', href: '/agenda-cofrade' },
@@ -39,6 +42,7 @@ export default async function InmaculadaRoutePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs.map((item) => ({ name: item.label, path: item.href })))) }}
       />
+      {eventList ? <JsonLd data={eventList} /> : null}
       <header className={styles.hero}>
         <div className="shell">
           <SiteBreadcrumb items={crumbs} tone="dark" />
