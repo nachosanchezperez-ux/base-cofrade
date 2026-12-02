@@ -58,6 +58,7 @@ import JsonLd from '@/components/JsonLd';
 import OfficialLinks from '@/components/OfficialLinks';
 import SectionTitle from '@/components/SectionTitle';
 import SourcesBlock from '@/components/SourcesBlock';
+import ContributeToEntity from '@/components/ContributeToEntity';
 import { holyWeekDay } from '@/lib/brotherhood-directory';
 import { brotherhoodUpcomingAgenda } from '@/lib/brotherhood-agenda';
 import { agendaMunicipalityHref } from '@/lib/agenda-relations';
@@ -1073,6 +1074,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
 
       {chapters ? null : reading && h.enlacesOficiales?.length ? <div className={`shell ${readingStyles.documentation}`}><details className={readingStyles.disclosure}><summary>Web y redes oficiales <span>{h.enlacesOficiales.length}</span><b aria-hidden="true">+</b></summary><OfficialLinks links={h.enlacesOficiales} /></details></div> : <OfficialLinks links={h.enlacesOficiales} />}
       <SourcesBlock sources={h.fuentesFicha} />
+      <ContributeToEntity path={`/hermandades/${h.slug}`} name={h.nombrePopular} entityLabel="esta hermandad" />
     </div>
   );
 }

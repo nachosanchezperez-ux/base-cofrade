@@ -4,6 +4,7 @@ import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
 import SourcesBlock from '@/components/SourcesBlock'
+import ContributeToEntity from '@/components/ContributeToEntity'
 import OfficialLinks from '@/components/OfficialLinks'
 import RelationalEntityHero from '@/components/RelationalEntityHero'
 import FollowBandButton from '@/components/FollowBandButton'
@@ -586,6 +587,7 @@ export default async function BandDetailPage({ params }) {
 
       <OfficialLinks links={band.interestLinks} />
       <SourcesBlock sources={band.sources} />
+      <ContributeToEntity path={`/bandas/${band.slug}`} name={band.popularName} entityLabel="esta banda" />
       </EntityChapter> : null}
       </EntityChapters>
     </div>
