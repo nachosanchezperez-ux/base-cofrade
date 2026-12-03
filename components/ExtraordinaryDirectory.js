@@ -317,7 +317,9 @@ export default function ExtraordinaryDirectory({ outings }) {
   const nextId = view === 'upcoming' ? filtered[0]?.id : null
   const regionLabel = province === 'andalucia'
     ? 'Andalucía'
-    : province === 'sevilla' && sevillaScope === 'capital'
+    : province === 'sevilla' && sevillaScope === 'all'
+      ? 'Sevilla capital y provincia'
+      : province === 'sevilla' && sevillaScope === 'capital'
       ? 'Sevilla capital'
       : province === 'sevilla' && sevillaScope === 'province'
         ? 'Provincia de Sevilla'
@@ -395,7 +397,7 @@ export default function ExtraordinaryDirectory({ outings }) {
 
         {province === 'sevilla' ? (
           <div className={`${styles.segmented} ${styles.territoryTabs}`} role="group" aria-label="Sevilla capital o provincia">
-            {[['all', 'Toda Sevilla'], ['capital', 'Capital'], ['province', 'Provincia']].map(([value, label]) => (
+            {[['all', 'Todas'], ['capital', 'Capital'], ['province', 'Provincia']].map(([value, label]) => (
               <button
                 type="button"
                 key={value}
