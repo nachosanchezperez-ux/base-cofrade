@@ -157,11 +157,6 @@
   overflow: hidden;
 }
 
-.bandLogo img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-}
 
 .bandEmpty {
   color: #5a6578;
