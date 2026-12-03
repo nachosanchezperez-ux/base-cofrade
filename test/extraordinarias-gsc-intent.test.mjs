@@ -10,11 +10,11 @@ test('Extraordinarias alinea el title con la consulta principal observada en GSC
   const seo = read('lib/seo-calendar.js')
   const page = read('app/extraordinarias/page.js')
 
-  assert.match(seo, /Extraordinarias Sevilla \$\{year\}: calendario/)
-  assert.match(seo, /Procesiones y salidas extraordinarias de Sevilla en \$\{year\}:/)
-  assert.match(page, /Procesiones y salidas extraordinarias de Sevilla \{currentYear\}/)
-  // Entradilla más corta en móvil (26/10/2026), con la misma consulta de GSC.
-  assert.match(page, /extraordinarias de Sevilla en \{currentYear\}/)
+  // 03/12/2026: calendario de Andalucía conservando la consulta «Extraordinarias Sevilla».
+  assert.match(seo, /Extraordinarias Sevilla y Andalucía \$\{year\}/)
+  assert.match(seo, /Procesiones y salidas extraordinarias de Sevilla y Andalucía en \$\{year\}:/)
+  assert.match(page, /Salidas extraordinarias \{currentYear\} en Sevilla y Andalucía/)
+  assert.match(page, /Sevilla capital y provincia al detalle/)
 })
 
 test('las fichas extraordinarias incorporan la Hermandad cuando aporta intención de búsqueda', () => {

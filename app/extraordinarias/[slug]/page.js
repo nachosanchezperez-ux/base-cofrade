@@ -7,7 +7,7 @@ import { isActOnStreet } from '@/lib/procession-live-status'
 import Link from 'next/link'
 import { cache } from 'react'
 import { notFound, permanentRedirect } from 'next/navigation'
-import { agendaEventDetailHref, isPreservedAgendaEventPath } from '@/lib/agenda-event-url-policy'
+import { extraordinaryDetailHref, isPreservedAgendaEventPath } from '@/lib/agenda-event-url-policy'
 import JsonLd from '@/components/JsonLd'
 import AgendaCofradeNav from '@/components/AgendaCofradeNav'
 import AgendaRelationLinks from '@/components/AgendaRelationLinks'
@@ -183,7 +183,7 @@ function MusicRows({ items }) {
 export async function generateMetadata({ params }) {
   const { slug } = await params
   const item = await getExtraordinary(slug)
-  if (item && !isPreservedAgendaEventPath(`/extraordinarias/${slug}`)) permanentRedirect(agendaEventDetailHref(item, 'extraordinarias'))
+  if (item && !isPreservedAgendaEventPath(`/extraordinarias/${slug}`)) permanentRedirect(extraordinaryDetailHref({ id: item.id, slug: item.slug, outingType: item.outingType }))
 
   if (!item) {
     return {
@@ -231,7 +231,7 @@ export async function generateMetadata({ params }) {
 export default async function ExtraordinaryDetailPage({ params }) {
   const { slug } = await params
   const item = await getExtraordinary(slug)
-  if (item && !isPreservedAgendaEventPath(`/extraordinarias/${slug}`)) permanentRedirect(agendaEventDetailHref(item, 'extraordinarias'))
+  if (item && !isPreservedAgendaEventPath(`/extraordinarias/${slug}`)) permanentRedirect(extraordinaryDetailHref({ id: item.id, slug: item.slug, outingType: item.outingType }))
   if (!item) notFound()
 
   const canonicalPath = `/extraordinarias/${item.slug}`
@@ -301,7 +301,7 @@ export default async function ExtraordinaryDetailPage({ params }) {
       address: {
         '@type': 'PostalAddress',
         addressLocality: item.municipality,
-        addressRegion: 'Sevilla',
+        addressRegion: item.province || 'Sevilla',
         addressCountry: 'ES',
       },
     },
