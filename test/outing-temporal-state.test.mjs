@@ -130,6 +130,6 @@ test('el archivo distingue fecha pasada de celebración confirmada', () => {
   assert.match(directory, /const isCelebrated = temporal\.isCelebrated/)
   assert.match(directory, /isPast: temporal\.isPast/)
   assert.match(component, /if \(item\.isPast\) return 'Fecha pasada'/)
-  assert.match(component, /\(item\.isCelebrated \|\| item\.isPast\)/)
+  assert.match(component, /visible\.filter\(\(item\) => item\.isCelebrated \|\| item\.isPast\)/)
   assert.match(page, /item\.isCelebrated \|\| item\.isPast/)
 })

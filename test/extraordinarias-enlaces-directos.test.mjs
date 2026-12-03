@@ -15,8 +15,10 @@ test('las tarjetas enlazan al destino final, no a una URL que redirige', () => {
   const preservedSlug = preserved.split('/').pop()
   assert.equal(extraordinaryDetailHref({ id: 'a', slug: preservedSlug }), preserved)
 
+  // 03/12/2026 (Andalucía): una salida sin página conservada se comparte con el
+  // ancla de su tarjeta en /extraordinarias, que sigue en el archivo al pasar.
   const redirected = extraordinaryDetailHref({ id: 'uuid-1', slug: 'via-lucis-ancilla-mairena-2026', outingType: 'Vía Lucis' })
-  assert.match(redirected, /^\/agenda-cofrade#/)
+  assert.equal(redirected, '/extraordinarias#via-lucis-ancilla-mairena-2026')
   assert.equal(isStandaloneExtraordinaryPath(redirected), false)
 
   assert.equal(extraordinaryDetailHref({ id: 'uuid-2', slug: '', anchor: 'uuid-2' }), '/extraordinarias#uuid-2')

@@ -11,6 +11,8 @@ import { breadcrumbJsonLd, collectionPageJsonLd, pageTitle } from '@/lib/seo'
 import { isStandaloneExtraordinaryPath } from '@/lib/agenda-event-url-policy'
 import { extraordinarySeoCopy, madridYear } from '@/lib/seo-calendar'
 import { plural, pluralWord } from '@/lib/plural'
+import { agendaEventListJsonLd } from '@/lib/agenda-event-jsonld'
+import { extraordinaryCalendarYear } from '@/lib/extraordinary-andalucia'
 
 export const revalidate = 300
 
@@ -42,8 +44,37 @@ function isCoronation(item) {
   return normalizeText([item.title, item.reason, item.outingType].filter(Boolean).join(' ')).includes('coron')
 }
 
+// Año de la temporada: desde diciembre, el siguiente (madridYear() en enero-noviembre).
+function calendarYear() {
+  return Math.max(madridYear(), extraordinaryCalendarYear())
+}
+
+// Próximas con fecha exacta como Event de schema.org (sin horas inventadas).
+function upcomingEventsJsonLd(items, name) {
+  return agendaEventListJsonLd(items
+    .filter((item) => item.datePrecision === 'day')
+    .map((item) => ({
+      key: item.id,
+      title: item.title,
+      date: item.date,
+      endDate: item.returnDate || '',
+      startTime: item.confirmation === 'pending' ? '' : item.departureTime,
+      endTime: item.confirmation === 'pending' ? '' : item.returnTime,
+      eventHref: item.detailHref,
+      municipality: item.municipality,
+      region: item.province,
+      place: item.origin,
+      organizer: item.brotherhoodName,
+      organizerHref: item.brotherhoodHref,
+      summary: item.reason,
+      eventStatus: item.eventStatus,
+      scheduleChange: item.scheduleChange,
+      isPast: !item.isUpcoming,
+    })), { name, url: '/extraordinarias', limit: 40 })
+}
+
 export function generateMetadata() {
-  const { title, description } = extraordinarySeoCopy(madridYear())
+  const { title, description } = extraordinarySeoCopy(calendarYear())
   return {
     title,
     description,
@@ -55,16 +86,19 @@ export function generateMetadata() {
 
 export default async function ExtraordinariasPage() {
   await connection()
-  const currentYear = madridYear()
+  const currentYear = calendarYear()
   const { title, description } = extraordinarySeoCopy(currentYear)
-  const outings = await getExtraordinaryDirectory()
+  const outings = await getExtraordinaryDirectory({ region: 'andalucia' })
   const visibleOutings = outings.filter((item) => !item.isCancelled)
   const upcomingOutings = visibleOutings.filter((item) => item.isUpcoming)
   const upcomingCount = upcomingOutings.length
   // Mismas cifras que los botones «Próximas» y «Celebradas» del directorio.
   const celebratedCount = visibleOutings.filter((item) => item.isCelebrated || item.isPast).length
-  const capitalCount = upcomingOutings.filter((item) => item.scope === 'capital').length
-  const provinceCount = upcomingOutings.filter((item) => item.scope === 'province').length
+  const capitalCount = upcomingOutings.filter((item) => item.territory === 'capital').length
+  const provinceCount = upcomingOutings.filter((item) => item.territory === 'province').length
+  const regionCount = upcomingOutings.filter((item) => item.territory === 'andalucia').length
+  const sevillaCount = capitalCount + provinceCount
+  const eventsJsonLd = upcomingEventsJsonLd(upcomingOutings, `Próximas salidas extraordinarias en Andalucía`)
   const monthGroups = groupUpcomingByMonth(upcomingOutings)
   const coronations = upcomingOutings.filter(isCoronation)
   const directoryJsonLd = collectionPageJsonLd({
@@ -87,20 +121,21 @@ export default async function ExtraordinariasPage() {
         { name: 'Extraordinarias', path: '/extraordinarias' },
       ])} />
       <JsonLd data={directoryJsonLd} />
+      {eventsJsonLd ? <JsonLd data={eventsJsonLd} /> : null}
 
       <div className="shell">
         <header className={`${styles.pageIntro} ${introStyles.compactIntro}`}>
           <div>
-            <span className="eyebrow">Sevilla capital y provincia</span>
-            <h1>Procesiones y salidas extraordinarias de Sevilla {currentYear}</h1>
+            <span className="eyebrow">Sevilla y Andalucía</span>
+            <h1>Salidas extraordinarias {currentYear} en Sevilla y Andalucía</h1>
           </div>
           <div className={styles.introCopy}>
-            <p>Las extraordinarias de Sevilla en {currentYear}, en la capital y la provincia: fechas, horarios, recorridos y música.</p>
+            <p>El calendario de procesiones y salidas extraordinarias de Andalucía, con Sevilla capital y provincia al detalle: fechas, horarios, recorridos y música confirmados.</p>
             <span
               className={styles.introMeta}
-              aria-label={`${plural(upcomingCount, 'próxima', 'próximas')}: ${capitalCount} en Sevilla capital y ${provinceCount} en la provincia. ${plural(celebratedCount, 'celebrada', 'celebradas')}.`}
+              aria-label={`${plural(upcomingCount, 'próxima', 'próximas')}: ${capitalCount} en Sevilla capital, ${provinceCount} en la provincia de Sevilla y ${regionCount} en el resto de Andalucía. ${plural(celebratedCount, 'celebrada', 'celebradas')} en el archivo.`}
             >
-              <strong>{upcomingCount}</strong> {pluralWord(upcomingCount, 'próxima', 'próximas')} · {plural(celebratedCount, 'celebrada', 'celebradas')}
+              <strong>{upcomingCount}</strong> {pluralWord(upcomingCount, 'próxima', 'próximas')} · {sevillaCount} en Sevilla{regionCount ? ` · ${regionCount} en el resto de Andalucía` : ''} · {plural(celebratedCount, 'celebrada', 'celebradas')}
             </span>
           </div>
         </header>
@@ -115,7 +150,7 @@ export default async function ExtraordinariasPage() {
           <section className={seoStyles.temporal} aria-labelledby="proximas-extraordinarias-meses">
             <header>
               <span className="eyebrow">Accesos rápidos</span>
-              <h2 id="proximas-extraordinarias-meses">Próximas extraordinarias de Sevilla por meses</h2>
+              <h2 id="proximas-extraordinarias-meses">Próximas extraordinarias por meses</h2>
               <p>Abre solo el mes que te interese para consultar sus guías.</p>
             </header>
             <div className={seoStyles.monthGrid}>
@@ -128,8 +163,8 @@ export default async function ExtraordinariasPage() {
                   <div className={seoStyles.monthLinks}>
                     {group.items.map((outing) => (
                       <Link href={outing.detailHref} key={outing.id}>
-                        <span>{outing.dateParts?.day ? `${outing.dateParts.day} · ` : ''}{outing.title}</span>
-                        <small>{outing.municipality}</small>
+                        <span>{outing.datePrecision === 'day' && outing.dateParts?.day ? `${outing.dateParts.day} · ` : ''}{outing.title}</span>
+                        <small>{[outing.municipality, outing.territory === 'andalucia' ? outing.province : ''].filter(Boolean).join(' · ')}</small>
                       </Link>
                     ))}
                   </div>
@@ -143,13 +178,13 @@ export default async function ExtraordinariasPage() {
           <section className={seoStyles.coronations} aria-labelledby="coronaciones-extraordinarias-sevilla">
             <header>
               <span className="eyebrow">Citas destacadas</span>
-              <h2 id="coronaciones-extraordinarias-sevilla">Próximas coronaciones y salidas extraordinarias</h2>
+              <h2 id="coronaciones-extraordinarias-sevilla">Próximas coronaciones</h2>
             </header>
             <div className={seoStyles.coronationLinks}>
               {coronations.map((outing) => (
                 <Link href={outing.detailHref} key={outing.id}>
                   <strong>{outing.title}</strong>
-                  <span>{outing.dateParts?.label || outing.monthLabel} · {outing.municipality}</span>
+                  <span>{outing.datePrecision === 'day' ? (outing.dateParts?.label || outing.monthLabel) : outing.monthLabel} · {[outing.municipality, outing.territory === 'andalucia' ? outing.province : ''].filter(Boolean).join(' · ')}</span>
                 </Link>
               ))}
             </div>
@@ -158,9 +193,9 @@ export default async function ExtraordinariasPage() {
 
         <section className={seoStyles.guide} aria-labelledby="guia-extraordinarias-sevilla">
           <span className="eyebrow">Cómo leer la agenda</span>
-          <h2 id="guia-extraordinarias-sevilla">Qué encontrarás en cada extraordinaria</h2>
-          <p>Las próximas citas aparecen primero y las ya celebradas permanecen disponibles como archivo. Cada guía reúne únicamente los datos confirmados: motivo, horarios, itinerario, acompañamiento musical y fuentes.</p>
-          <p>Cuando un dato todavía no está publicado, se mantiene pendiente en lugar de completarlo sin documentación.</p>
+          <h2 id="guia-extraordinarias-sevilla">Qué encontrarás en el calendario</h2>
+          <p>Las próximas citas aparecen primero y las ya celebradas pasan al archivo. Sevilla capital y provincia son el núcleo documental de Hilo Cofrade; el calendario recoge también las salidas extraordinarias del resto de Andalucía, aunque su hermandad no tenga todavía ficha.</p>
+          <p>Cada cita reúne solo datos confirmados: motivo, imagen, horarios, itinerario y música. Si la fecha o la hora no están confirmadas, se indica «Por confirmar» en lugar de completarlas sin documentación. Cada tarjeta tiene su propio enlace para compartirla.</p>
         </section>
       </div>
     </section>

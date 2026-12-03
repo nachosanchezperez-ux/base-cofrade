@@ -56,7 +56,9 @@ test('el directorio y la ficha pública de Extraordinarias entran por loaders p�
   assert.doesNotMatch(detailPage, /@\/lib\/supabase\/(?:server|client)/)
 })
 
-test('directorio y detalle conservan filtros de publicación y alcance de Sevilla', async () => {
+// 03/12/2026: el calendario regional lee Andalucía; Sevilla sigue siendo el
+// ámbito por defecto del directorio (Agenda, portada, Tira y sitemap).
+test('directorio y detalle conservan filtros de publicación y alcance territorial', async () => {
   const directory = await source('lib/supabase/extraordinary-directory.js')
   const detail = await source('lib/supabase/extraordinary-detail.js')
 
@@ -64,7 +66,8 @@ test('directorio y detalle conservan filtros de publicación y alcance de Sevill
   assert.match(directory, /\.eq\('province', 'Sevilla'\)/)
   assert.match(detail, /from\('extraordinary_outings_directory'\)/)
   assert.match(detail, /\.eq\('slug', slug\)/)
-  assert.match(detail, /\.eq\('province', 'Sevilla'\)/)
+  assert.match(directory, /\.in\('province', ANDALUSIAN_PROVINCE_NAMES\)/)
+  assert.match(detail, /\.in\('province', ANDALUSIAN_PROVINCE_NAMES\)/)
   assert.doesNotMatch(directory, /@\/lib\/supabase\/server(?:['"]|\/)/)
   assert.doesNotMatch(detail, /@\/lib\/supabase\/server(?:['"]|\/)/)
 })

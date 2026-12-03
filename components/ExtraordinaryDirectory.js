@@ -1,23 +1,41 @@
 'use client'
 
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import styles from './ExtraordinaryDirectory.module.css'
+import ShareActions from '@/components/ShareActions'
 import { trackEvent } from '@/lib/analytics/client'
 import { plural } from '@/lib/plural'
+import { composeShareMessage, shareAbsoluteUrl } from '@/lib/share'
+import {
+  ANDALUSIAN_PROVINCES,
+  EXTRAORDINARY_KINDS,
+  calendarFiltersSearch,
+  matchesCalendarFilters,
+  provinceName,
+  readCalendarFilters,
+} from '@/lib/extraordinary-andalucia'
 
 const AGENDA_TYPE = 'extraordinarias'
+
+// Calendario de extraordinarias de Andalucía (03/12/2026). Sevilla va primero y
+// con su detalle de capital y provincia; el resto de provincias andaluzas se
+// muestran sin exigir ficha de Hermandad, imagen, paso o banda.
+// Los filtros viven en la URL (?provincia=&anio=&tipo=&vista=) con replaceState:
+// se pueden compartir, pero no crean páginas nuevas (canonical /extraordinarias).
 
 function statusLabel(item) {
   if (item.isCancelled) return 'Cancelada'
   if (item.isCelebrated) return 'Celebrada'
   if (item.isPast) return 'Fecha pasada'
+  if (item.datePrecision !== 'day') return 'Fecha por concretar'
   return item.urgencyLabel || 'Próxima'
 }
 
 function territoryLabel(item) {
-  if (item.scope === 'capital') return 'Sevilla capital'
-  return item.municipality ? `${item.municipality} · Provincia` : 'Provincia de Sevilla'
+  if (item.territory === 'capital') return 'Sevilla capital'
+  if (item.territory === 'province') return item.municipality ? `${item.municipality} · Sevilla` : 'Provincia de Sevilla'
+  return [item.municipality, item.province].filter(Boolean).join(' · ') || 'Andalucía'
 }
 
 function groupByMonth(items) {
@@ -42,6 +60,26 @@ function monthAnchor(key) {
   return `extraordinarias-${String(key || 'sin-fecha').replace(/[^a-z0-9-]/gi, '-')}`
 }
 
+function cardDate(item) {
+  if (item.datePrecision === 'year') return { day: '—', month: String(item.year || '') }
+  if (item.datePrecision === 'month') return { day: '—', month: item.dateParts?.month || '' }
+  return { day: item.dateParts?.day || '—', month: item.dateParts?.month || '' }
+}
+
+function shareFor(item) {
+  const url = shareAbsoluteUrl(item.detailHref)
+  if (!url) return null
+  return composeShareMessage({
+    kicker: item.outingType || 'Salida extraordinaria',
+    title: item.title,
+    organizer: item.brotherhoodName,
+    date: item.datePrecision === 'day' ? item.dateParts?.weekdayLabel : item.monthLabel,
+    time: item.datePrecision === 'day' && item.departureTime && item.confirmation !== 'pending' ? `${item.departureTime} h` : '',
+    place: territoryLabel(item),
+    url,
+  })
+}
+
 function trackExtraordinaryOpen(outing) {
   trackEvent('agenda_event_open', {
     event_name: outing.title,
@@ -62,41 +100,229 @@ function trackExtraordinaryBrotherhood(outing) {
   })
 }
 
+function hasDetails(item) {
+  return Boolean(
+    item.scheduleSteps?.length
+    || item.routeSummary
+    || (item.allMusic?.length || 0) > (item.music?.length || 0)
+    || item.description
+    || item.publicNotes
+    || item.isStandalone
+  )
+}
+
+function ExtraordinaryCard({ outing, isNext, isOpen, onToggle, highlighted }) {
+  const music = outing.music || []
+  const date = cardDate(outing)
+  const timeConfirmed = outing.datePrecision === 'day' && outing.confirmation !== 'pending'
+  const share = shareFor(outing)
+  const otherMusic = (outing.allMusic || []).filter((band) => !music.some((item) => item.id === band.id))
+
+  return (
+    <article
+      className={styles.card}
+      id={outing.anchor}
+      data-scope={outing.territory}
+      data-highlight={highlighted ? 'true' : undefined}
+    >
+      <time className={styles.dateBlock} dateTime={outing.datePrecision === 'day' ? outing.date : String(outing.date || '').slice(0, outing.datePrecision === 'month' ? 7 : 4)}>
+        <strong>{date.day}</strong>
+        <span>{date.month}</span>
+      </time>
+
+      <div className={styles.cardMain}>
+        <div className={styles.cardTopline}>
+          <span className={styles.territoryBadge} data-scope={outing.territory}>{territoryLabel(outing)}</span>
+          <span className={styles.cardStatus}>
+            {outing.confirmation === 'pending' ? <small data-status="pending">Por confirmar</small> : null}
+            <small data-status={outing.eventStatus} data-next={isNext ? 'true' : undefined}>{isNext && outing.datePrecision === 'day' ? (outing.urgencyLabel || 'PRÓXIMA') : statusLabel(outing)}</small>
+          </span>
+        </div>
+
+        <h4>
+          {outing.isStandalone
+            ? <Link href={outing.detailHref} onClick={() => trackExtraordinaryOpen(outing)}>{outing.title}</Link>
+            : outing.title}
+        </h4>
+        {outing.brotherhoodName ? (
+          outing.brotherhoodHref ? (
+            <Link className={styles.organizer} href={outing.brotherhoodHref} prefetch={false} onClick={() => trackExtraordinaryBrotherhood(outing)} data-analytics-skip-entity="true">{outing.brotherhoodName}</Link>
+          ) : <strong className={styles.organizer}>{outing.brotherhoodName}</strong>
+        ) : null}
+
+        {outing.images?.length ? (
+          <p className={styles.imageLine}>
+            {outing.images.map((image, index) => (
+              <span key={`${image.name}-${index}`}>
+                {index ? ' · ' : ''}
+                {image.href ? <Link href={image.href} prefetch={false}>{image.name}</Link> : image.name}
+              </span>
+            ))}
+          </p>
+        ) : null}
+
+        {outing.reason ? <p className={styles.reason}>{outing.reason}</p> : null}
+
+        {timeConfirmed && (outing.departureTime || outing.returnTime || outing.origin) ? (
+          <div className={styles.cardFacts}>
+            {outing.departureTime ? <span><b>Salida</b>{outing.departureTime}</span> : null}
+            {outing.returnTime ? <span><b>Entrada</b>{outing.returnTime}</span> : null}
+            {outing.origin ? <span><b>Lugar</b>{outing.origin}</span> : null}
+          </div>
+        ) : null}
+
+        {music.length ? (
+          <div className={styles.musicLine}>
+            <b>Música</b>
+            <span>{music.map((band) => band.name).join(' · ')}</span>
+          </div>
+        ) : null}
+
+        {isOpen ? (
+          <div className={styles.cardDetails} id={`${outing.anchor}-detalle`}>
+            {outing.description ? <p>{outing.description}</p> : null}
+            {outing.scheduleSteps?.length ? (
+              <ol className={styles.steps} aria-label="Horario">
+                {outing.scheduleSteps.map((step, index) => (
+                  <li key={`${step.label}-${index}`}><b>{step.time || '—'}</b><span>{step.label}</span></li>
+                ))}
+              </ol>
+            ) : null}
+            {outing.routeSummary ? <p><b>Recorrido</b> {outing.routeSummary}</p> : null}
+            {otherMusic.length ? <p><b>Más música</b> {otherMusic.map((band) => band.context ? `${band.name} (${band.context})` : band.name).join(' · ')}</p> : null}
+            {outing.publicNotes ? <p className={styles.note}>{outing.publicNotes}</p> : null}
+            {outing.isStandalone ? (
+              <Link className={styles.cardDetailLink} href={outing.detailHref} onClick={() => trackExtraordinaryOpen(outing)}>
+                Guía completa <span>→</span>
+              </Link>
+            ) : null}
+          </div>
+        ) : null}
+
+        <div className={styles.cardActions}>
+          {hasDetails(outing) ? (
+            <button
+              type="button"
+              className={styles.cardDetailLink}
+              aria-expanded={isOpen}
+              aria-controls={`${outing.anchor}-detalle`}
+              onClick={() => onToggle(outing)}
+            >
+              {isOpen ? 'Menos detalles' : 'Ver detalles'} <span aria-hidden="true">{isOpen ? '↑' : '↓'}</span>
+            </button>
+          ) : <span />}
+          {share ? (
+            <ShareActions
+              share={share}
+              iconsOnly
+              contentType="extraordinaria"
+              analytics={{ municipality: outing.municipality, agenda_type: AGENDA_TYPE }}
+              className={styles.share}
+            />
+          ) : null}
+        </div>
+      </div>
+    </article>
+  )
+}
+
 export default function ExtraordinaryDirectory({ outings }) {
-  const [status, setStatus] = useState('upcoming')
-  const [territory, setTerritory] = useState('all')
+  const [view, setView] = useState('upcoming')
+  const [province, setProvince] = useState('andalucia')
+  const [sevillaScope, setSevillaScope] = useState('all')
   const [year, setYear] = useState('all')
+  const [kind, setKind] = useState('all')
+  const [openId, setOpenId] = useState('')
+  const [highlightId, setHighlightId] = useState('')
+  const ready = useRef(false)
 
-  const upcoming = useMemo(() => outings.filter((item) => item.isUpcoming && !item.isCancelled), [outings])
-  const celebrated = useMemo(() => outings.filter((item) => (item.isCelebrated || item.isPast) && !item.isCancelled), [outings])
-  const years = useMemo(() => [...new Set(
-    celebrated.map((item) => item.year).filter(Boolean)
-  )].sort((a, b) => b - a), [celebrated])
+  const visible = useMemo(() => outings.filter((item) => !item.isCancelled), [outings])
+  const upcoming = useMemo(() => visible.filter((item) => item.isUpcoming), [visible])
+  const archive = useMemo(() => [...visible.filter((item) => item.isCelebrated || item.isPast)].reverse(), [visible])
+  const viewSource = view === 'upcoming' ? upcoming : archive
 
-  const statusSource = status === 'upcoming' ? upcoming : [...celebrated].reverse()
-  const yearSource = useMemo(() => (
-    status === 'celebrated' && year !== 'all'
-      ? statusSource.filter((item) => String(item.year) === year)
-      : statusSource
-  ), [status, statusSource, year])
+  // Tarjeta compartida (#ancla): se busca en Próximas o en el Archivo, se
+  // quitan los filtros que la ocultarían y se abre resaltada.
+  const openSharedCard = useCallback(() => {
+    const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''))
+    const shared = hash ? visible.find((item) => item.anchor === hash) : null
+    if (!shared) return false
+    setView(upcoming.includes(shared) ? 'upcoming' : 'archive')
+    setProvince('andalucia')
+    setSevillaScope('all')
+    setYear('all')
+    setKind('all')
+    setOpenId(shared.id)
+    setHighlightId(shared.id)
+    window.setTimeout(() => document.getElementById(shared.anchor)?.scrollIntoView({ block: 'start' }), 60)
+    return true
+  }, [visible, upcoming])
 
-  const territoryCounts = useMemo(() => ({
-    all: yearSource.length,
-    capital: yearSource.filter((item) => item.scope === 'capital').length,
-    province: yearSource.filter((item) => item.scope === 'province').length,
-  }), [yearSource])
+  // Lectura inicial: la tarjeta compartida o, si no hay, los filtros de la URL.
+  useEffect(() => {
+    if (!openSharedCard()) {
+      const initial = readCalendarFilters(window.location.search)
+      setView(initial.view)
+      setProvince(initial.province)
+      setYear(initial.year)
+      setKind(initial.kind)
+    }
+    ready.current = true
+    window.addEventListener('hashchange', openSharedCard)
+    return () => window.removeEventListener('hashchange', openSharedCard)
+  }, [openSharedCard])
 
-  const filtered = useMemo(() => yearSource.filter((item) => (
-    territory === 'all' || item.scope === territory
-  )), [territory, yearSource])
+  useEffect(() => {
+    if (!ready.current) return
+    const search = calendarFiltersSearch({ province, year, kind, view })
+    const url = `${window.location.pathname}${search}${window.location.hash}`
+    if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+      window.history.replaceState(window.history.state, '', url)
+    }
+  }, [province, year, kind, view])
+
+  const provinceCounts = useMemo(() => {
+    const counts = { andalucia: 0 }
+    for (const item of viewSource) {
+      if (!matchesCalendarFilters(item, { year, kind })) continue
+      counts.andalucia += 1
+      counts[item.provinceKey] = (counts[item.provinceKey] || 0) + 1
+    }
+    return counts
+  }, [viewSource, year, kind])
+
+  const years = useMemo(() => [...new Set(viewSource.map((item) => item.year).filter(Boolean))]
+    .sort((a, b) => (view === 'upcoming' ? a - b : b - a)), [viewSource, view])
+
+  const kindCounts = useMemo(() => {
+    const counts = {}
+    for (const item of viewSource) {
+      if (!matchesCalendarFilters(item, { province, year, sevillaScope })) continue
+      counts[item.kind] = (counts[item.kind] || 0) + 1
+    }
+    return counts
+  }, [viewSource, province, year, sevillaScope])
+
+  const filtered = useMemo(() => viewSource.filter((item) => matchesCalendarFilters(item, {
+    province, year, kind, sevillaScope,
+  })), [viewSource, province, year, kind, sevillaScope])
+
+  const sevillaCounts = useMemo(() => ({
+    all: viewSource.filter((item) => matchesCalendarFilters(item, { province: 'sevilla', year, kind })).length,
+    capital: viewSource.filter((item) => matchesCalendarFilters(item, { province: 'sevilla', year, kind, sevillaScope: 'capital' })).length,
+    province: viewSource.filter((item) => matchesCalendarFilters(item, { province: 'sevilla', year, kind, sevillaScope: 'province' })).length,
+  }), [viewSource, year, kind])
 
   const monthGroups = useMemo(() => groupByMonth(filtered), [filtered])
-  const nextId = status === 'upcoming' ? filtered[0]?.id : null
-  const territorySummary = territory === 'capital'
-    ? 'Sevilla capital'
-    : territory === 'province'
-      ? 'Provincia de Sevilla'
-      : 'Sevilla capital y provincia'
+  const nextId = view === 'upcoming' ? filtered[0]?.id : null
+  const regionLabel = province === 'andalucia'
+    ? 'Andalucía'
+    : province === 'sevilla' && sevillaScope === 'capital'
+      ? 'Sevilla capital'
+      : province === 'sevilla' && sevillaScope === 'province'
+        ? 'Provincia de Sevilla'
+        : `Provincia de ${provinceName(province)}`
+  const hasFilters = province !== 'andalucia' || year !== 'all' || kind !== 'all'
 
   const trackFilter = (filterType, filterValue) => {
     trackEvent('agenda_filter', {
@@ -106,64 +332,84 @@ export default function ExtraordinaryDirectory({ outings }) {
     })
   }
 
+  const toggleCard = useCallback((outing) => {
+    setOpenId((current) => {
+      const next = current === outing.id ? '' : outing.id
+      if (next) trackExtraordinaryOpen(outing)
+      return next
+    })
+  }, [])
+
   return (
     <section className={styles.directory} id="calendario-extraordinarias" aria-labelledby="extraordinarias-list-title">
       <div className={styles.explorerHead}>
         <div>
           <span>Calendario</span>
-          <h2 id="extraordinarias-list-title">{status === 'upcoming' ? 'Próximas extraordinarias' : 'Extraordinarias celebradas'}</h2>
+          <h2 id="extraordinarias-list-title">{view === 'upcoming' ? 'Próximas extraordinarias' : 'Archivo de extraordinarias'}</h2>
         </div>
       </div>
 
       <div className={styles.filters} aria-label="Filtros del calendario de extraordinarias">
-        <div className={styles.filterGroup}>
-          <span className={styles.filterLabel}>Estado</span>
-          <div className={`${styles.segmented} ${styles.statusTabs}`} aria-label="Filtrar por estado">
+        <div className={`${styles.segmented} ${styles.statusTabs}`} role="group" aria-label="Próximas o archivo">
+          {[['upcoming', 'Próximas', upcoming.length], ['archive', 'Archivo', archive.length]].map(([value, label, count]) => (
             <button
               type="button"
-              className={status === 'upcoming' ? styles.active : ''}
+              key={value}
+              className={view === value ? styles.active : ''}
               onClick={() => {
-                setStatus('upcoming')
+                setView(value)
                 setYear('all')
-                trackFilter('estado', 'proximas')
+                setOpenId('')
+                trackFilter('estado', value === 'upcoming' ? 'proximas' : 'archivo')
               }}
-              aria-pressed={status === 'upcoming'}
+              aria-pressed={view === value}
             >
-              <span>Próximas</span><strong>{upcoming.length}</strong>
+              <span>{label}</span><strong>{count}</strong>
             </button>
-            <button
-              type="button"
-              className={status === 'celebrated' ? styles.active : ''}
-              onClick={() => { setStatus('celebrated'); trackFilter('estado', 'celebradas') }}
-              aria-pressed={status === 'celebrated'}
-            >
-              <span>Celebradas</span><strong>{celebrated.length}</strong>
-            </button>
-          </div>
+          ))}
         </div>
 
-        <div className={styles.filterGroup}>
-          <span className={styles.filterLabel}>Dónde</span>
-          <div className={`${styles.segmented} ${styles.territoryTabs}`} aria-label="Filtrar por territorio">
-            {[
-              ['all', 'Todas'],
-              ['capital', 'Sevilla capital'],
-              ['province', 'Provincia'],
-            ].map(([value, label]) => (
+        <div className={styles.provinceChips} role="group" aria-label="Filtrar por provincia">
+          {[{ key: 'andalucia', name: 'Andalucía' }, ...ANDALUSIAN_PROVINCES].map((item) => {
+            const count = provinceCounts[item.key] || 0
+            const active = province === item.key
+            return (
+              <button
+                type="button"
+                key={item.key}
+                className={active ? styles.active : ''}
+                data-province={item.key}
+                aria-pressed={active}
+                disabled={!count && !active}
+                onClick={() => {
+                  setProvince(item.key)
+                  setSevillaScope('all')
+                  trackFilter('provincia', item.key)
+                }}
+              >
+                <span>{item.name}</span><strong>{count}</strong>
+              </button>
+            )
+          })}
+        </div>
+
+        {province === 'sevilla' ? (
+          <div className={`${styles.segmented} ${styles.territoryTabs}`} role="group" aria-label="Sevilla capital o provincia">
+            {[['all', 'Toda Sevilla'], ['capital', 'Capital'], ['province', 'Provincia']].map(([value, label]) => (
               <button
                 type="button"
                 key={value}
-                className={territory === value ? styles.active : ''}
-                onClick={() => { setTerritory(value); trackFilter('territorio', value) }}
-                aria-pressed={territory === value}
+                className={sevillaScope === value ? styles.active : ''}
+                onClick={() => { setSevillaScope(value); trackFilter('territorio', value) }}
+                aria-pressed={sevillaScope === value}
               >
-                <span>{label}</span><strong>{territoryCounts[value]}</strong>
+                <span>{label}</span><strong>{value === 'all' ? sevillaCounts.all : sevillaCounts[value]}</strong>
               </button>
             ))}
           </div>
-        </div>
+        ) : null}
 
-        {status === 'celebrated' && years.length > 1 ? (
+        <div className={styles.selectRow}>
           <label className={styles.yearFilter}>
             <span className={styles.filterLabel}>Año</span>
             <select value={year} onChange={(event) => { setYear(event.target.value); trackFilter('anio', event.target.value) }}>
@@ -171,20 +417,31 @@ export default function ExtraordinaryDirectory({ outings }) {
               {years.map((item) => <option value={String(item)} key={item}>{item}</option>)}
             </select>
           </label>
-        ) : null}
+          <label className={styles.yearFilter}>
+            <span className={styles.filterLabel}>Tipo</span>
+            <select value={kind} onChange={(event) => { setKind(event.target.value); trackFilter('tipo', event.target.value) }}>
+              <option value="all">Todos</option>
+              {EXTRAORDINARY_KINDS.filter((item) => kindCounts[item.key] || kind === item.key).map((item) => (
+                <option value={item.key} key={item.key}>{item.label} ({kindCounts[item.key] || 0})</option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
 
       <div className={styles.resultHead} aria-live="polite">
         <div>
-          <strong>{plural(filtered.length, 'extraordinaria', 'extraordinarias')}</strong>
-          <span>{territorySummary}</span>
+          <strong>{plural(filtered.length, 'cita', 'citas')}</strong>
+          <span>{regionLabel}{view === 'archive' ? ' · archivo' : ''}</span>
         </div>
-        {territory !== 'all' || year !== 'all' ? (
+        {hasFilters ? (
           <button
             type="button"
             onClick={() => {
-              setTerritory('all')
+              setProvince('andalucia')
+              setSevillaScope('all')
               setYear('all')
+              setKind('all')
             }}
           >
             Ver todo
@@ -212,57 +469,24 @@ export default function ExtraordinaryDirectory({ outings }) {
               </div>
 
               <div className={styles.list}>
-                {group.items.map((outing) => {
-                  const music = outing.music || []
-                  return (
-                    <article className={styles.card} id={outing.anchor} key={outing.id} data-scope={outing.scope}>
-                      <time className={styles.dateBlock} dateTime={outing.date}>
-                        <strong>{outing.dateParts.day}</strong>
-                        <span>{outing.dateParts.month}</span>
-                      </time>
-
-                      <div className={styles.cardMain}>
-                        <div className={styles.cardTopline}>
-                          <span className={styles.territoryBadge} data-scope={outing.scope}>{territoryLabel(outing)}</span>
-                          <small data-status={outing.eventStatus} data-next={outing.id === nextId ? 'true' : undefined}>{outing.id === nextId ? (outing.urgencyLabel || 'PRÓXIMA') : statusLabel(outing)}</small>
-                        </div>
-
-                        <h4><Link href={outing.detailHref} onClick={() => trackExtraordinaryOpen(outing)}>{outing.title}</Link></h4>
-                        {outing.brotherhoodName ? (
-                          outing.brotherhoodHref ? (
-                            <Link className={styles.organizer} href={outing.brotherhoodHref} prefetch={false} onClick={() => trackExtraordinaryBrotherhood(outing)} data-analytics-skip-entity="true">{outing.brotherhoodName}</Link>
-                          ) : <strong className={styles.organizer}>{outing.brotherhoodName}</strong>
-                        ) : null}
-                        {outing.reason ? <p className={styles.reason}>{outing.reason}</p> : null}
-
-                        <div className={styles.cardFacts}>
-                          {outing.departureTime ? <span><b>Salida</b>{outing.departureTime}</span> : null}
-                          {outing.returnTime ? <span><b>Entrada</b>{outing.returnTime}</span> : null}
-                          {outing.origin ? <span><b>Lugar</b>{outing.origin}</span> : null}
-                        </div>
-
-                        {music.length ? (
-                          <div className={styles.musicLine}>
-                            <b>Música</b>
-                            <span>{music.map((band) => band.name).join(' · ')}</span>
-                          </div>
-                        ) : null}
-
-                        <Link className={styles.cardDetailLink} href={outing.detailHref} onClick={() => trackExtraordinaryOpen(outing)}>
-                          Ver detalles <span>→</span>
-                        </Link>
-                      </div>
-                    </article>
-                  )
-                })}
+                {group.items.map((outing) => (
+                  <ExtraordinaryCard
+                    key={outing.id}
+                    outing={outing}
+                    isNext={outing.id === nextId}
+                    isOpen={openId === outing.id}
+                    highlighted={highlightId === outing.id}
+                    onToggle={toggleCard}
+                  />
+                ))}
               </div>
             </section>
           ))}
         </div>
       ) : (
         <div className={styles.empty}>
-          <strong>No hay extraordinarias con estos criterios</strong>
-          <span>Prueba con otro ámbito o vuelve a mostrar todas las citas.</span>
+          <strong>{view === 'upcoming' ? 'No hay próximas extraordinarias con estos criterios' : 'No hay extraordinarias en el archivo con estos criterios'}</strong>
+          <span>Prueba con otra provincia, otro año o vuelve a mostrar todas las citas.</span>
         </div>
       )}
     </section>
