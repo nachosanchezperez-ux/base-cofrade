@@ -2,8 +2,26 @@ import Image from 'next/image';
 import { groupHeritageReleases, knownReleaseText, releaseAuthorship } from '@/lib/heritage-release-groups';
 import styles from './BrotherhoodHeritageUpdates.module.css';
 
-function ReleaseEntry({ item, entryKey, sourcesHref }) {
+function photoCaption(image = {}) {
+  return [image.enFoto ? `En la foto: ${image.enFoto}` : '', image.credito ? `Foto: ${image.credito}` : ''].filter(Boolean).join(' · ');
+}
+
+// Ficha visual: la foto, a la vista y a todo el ancho, antes del texto.
+function VisiblePhoto({ image, title }) {
+  const caption = photoCaption(image);
+  return (
+    <figure className={styles.visiblePhoto}>
+      <span className={styles.visibleFrame}>
+        <Image src={image.src} alt={image.alt || title} fill sizes="(max-width: 700px) calc(100vw - 72px), 560px" />
+      </span>
+      {caption ? <figcaption>{caption}</figcaption> : null}
+    </figure>
+  );
+}
+
+function ReleaseEntry({ item, entryKey, sourcesHref, visual = false }) {
   const imageSrc = String(item.imagen?.src || '').trim();
+  const showPhoto = Boolean(visual && imageSrc);
   const title = knownReleaseText(item.titulo) || knownReleaseText(item.elemento);
   const authorship = releaseAuthorship(item);
   const description = String(item.descripcion || '').trim();
@@ -11,10 +29,10 @@ function ReleaseEntry({ item, entryKey, sourcesHref }) {
   const date = knownReleaseText(item.fecha);
   const agents = (Array.isArray(item.agentes) ? item.agentes : [])
     .filter((agent) => knownReleaseText(agent?.nombre) && knownReleaseText(agent?.rol));
-  const hasDetails = Boolean(description || discipline || date || agents.length || imageSrc || sourcesHref);
+  const hasDetails = Boolean(description || discipline || date || agents.length || (imageSrc && !showPhoto) || sourcesHref);
   const summary = (
     <>
-      {imageSrc ? (
+      {imageSrc && !showPhoto ? (
         <span className={styles.thumbnail}>
           <Image src={imageSrc} alt="" fill sizes="52px" />
         </span>
@@ -28,10 +46,11 @@ function ReleaseEntry({ item, entryKey, sourcesHref }) {
     </>
   );
 
-  if (!hasDetails) return <div className={styles.staticEntry}>{summary}</div>;
+  const photo = showPhoto ? <VisiblePhoto image={item.imagen} title={title} /> : null;
+  if (!hasDetails) return <>{photo}<div className={styles.staticEntry}>{summary}</div></>;
 
   return (
-    <details className={styles.entry} id={`estreno-${entryKey}`}>
+    <>{photo}<details className={styles.entry} id={`estreno-${entryKey}`}>
       <summary className={styles.entrySummary}>{summary}</summary>
       <div className={styles.detail}>
         {description ? <p className={styles.description}>{description}</p> : null}
@@ -48,22 +67,22 @@ function ReleaseEntry({ item, entryKey, sourcesHref }) {
             ))}
           </dl>
         ) : null}
-        {imageSrc ? (
+        {imageSrc && !showPhoto ? (
           <figure className={styles.figure}>
             <div className={styles.imageFrame}>
               <Image src={imageSrc} alt={item.imagen.alt || title} fill sizes="(max-width: 700px) calc(100vw - 80px), 640px" />
             </div>
-            {item.imagen.credito ? <figcaption>{item.imagen.credito}</figcaption> : null}
+            {photoCaption(item.imagen) ? <figcaption>{photoCaption(item.imagen)}</figcaption> : null}
           </figure>
         ) : null}
         {sourcesHref ? <a className={styles.sourceLink} href={sourcesHref}>Fuentes documentales <span aria-hidden="true">→</span></a> : null}
       </div>
-    </details>
+    </details></>
   );
 }
 
 /** Native disclosures keep the full text in server HTML and work without JavaScript. */
-export default function BrotherhoodHeritageUpdates({ items = [], currentYear, sourcesHref }) {
+export default function BrotherhoodHeritageUpdates({ items = [], currentYear, sourcesHref, visual = false }) {
   const groups = groupHeritageReleases(items, currentYear);
   if (!groups.length) return null;
 
@@ -78,7 +97,7 @@ export default function BrotherhoodHeritageUpdates({ items = [], currentYear, so
             </summary>
             <div className={styles.entries}>
               {group.items.map((item, index) => (
-                <ReleaseEntry key={item.id || `${group.key}-${index}`} entryKey={item.id || `${group.key}-${index}`} item={item} sourcesHref={sourcesHref} />
+                <ReleaseEntry key={item.id || `${group.key}-${index}`} entryKey={item.id || `${group.key}-${index}`} item={item} sourcesHref={sourcesHref} visual={visual} />
               ))}
             </div>
           </details>

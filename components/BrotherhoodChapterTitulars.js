@@ -2,9 +2,18 @@ import Image from 'next/image'
 import Link from 'next/link'
 import styles from './BrotherhoodChapterTitulars.module.css'
 
-// Titulares en la ficha por capítulos: una fila por imagen (miniatura, nombre,
-// autoría) y el resto de datos plegado en el HTML. Sin foto no hay hueco: la
-// fila empieza por el texto («subimos contenido que esté terminado»).
+// Titulares en la ficha por capítulos. Con fotografía, la imagen manda: la foto
+// a todo el ancho y debajo nombre y autoría (ficha visual, 6/12/2026). Sin
+// foto no hay hueco: la fila empieza por el texto. El resto de datos, plegado.
+
+// Encuadre vertical (4:5): el foco móvil que fija el Panel, si lo hay.
+export function photoPosition(media = {}) {
+  const x = Number(media?.mobileFocusX ?? media?.focusX)
+  const y = Number(media?.mobileFocusY ?? media?.focusY)
+  // Sin encuadre fijado (50/50 por defecto), manda el CSS: el rostro, arriba.
+  if (!Number.isFinite(x) || !Number.isFinite(y) || (x === 50 && y === 50)) return undefined
+  return `${x}% ${y}%`
+}
 
 export function TitularDetails({ item }) {
   const technical = [item.tecnica, item.material, item.dimensiones].filter(Boolean)
@@ -31,9 +40,9 @@ export default function BrotherhoodChapterTitulars({ items: allItems = [], conce
       {items.length || conceptual.length ? <ul className={styles.list}>
         {items.map((item) => {
           const authorship = [item.autor, item.fecha].filter(Boolean).join(' · ')
-          return <li key={item.id} className={`${styles.row} ${item.media?.path ? '' : styles.textOnly}`}>
+          return <li key={item.id} className={`${styles.row} ${item.media?.path ? styles.photoRow : styles.textOnly}`}>
             {item.media?.path ? <figure className={styles.thumb}>
-              <Image src={item.media.path} alt={item.media.alt || `Fotografía de ${item.nombre}`} fill sizes="(max-width: 700px) 84px, 112px" />
+              <Image src={item.media.path} alt={item.media.alt || `Fotografía de ${item.nombre}`} fill sizes="(max-width: 899px) calc(100vw - 32px), 420px" style={{ objectPosition: photoPosition(item.media) }} />
             </figure> : null}
             <div className={styles.body}>
               {item.tipo ? <small className={styles.kind}>{item.tipo}</small> : null}

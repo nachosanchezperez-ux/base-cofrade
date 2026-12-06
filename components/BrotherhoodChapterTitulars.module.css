@@ -146,3 +146,33 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Ficha visual: el titular con foto, a todo el ancho y el texto debajo. */
+.photoRow {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 18px;
+}
+
+.photoRow .thumb {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 72vh;
+  border-radius: 12px;
+}
+
+.photoRow .body h3 {
+  font-size: 22px;
+}
+
+@media (min-width: 900px) {
+  .photoRow {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .photoRow .thumb {
+    width: 100%;
+    max-height: 560px;
+  }
+}
