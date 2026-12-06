@@ -205,3 +205,11 @@ button.twoWeeksDay:focus-visible{outline:3px solid #123a6733;outline-offset:2px}
   .cardVisual[data-kind="photo"],.cardVisual[data-kind="photo"] .visualMedia{width:100%}
   .cardVisual[data-kind="photo"] .visualMedia{aspect-ratio:3/2;border-radius:0}
 }
+
+/* Lápiz para editar la foto desde la tarjeta, solo con sesión del Panel
+   (#igualas-foto-front). Arriba a la derecha de la foto o del escudo. */
+.cardVisual{position:relative}
+.featured{position:relative}
+.featured>.photoEdit{top:14px;right:14px}
+.photoEdit{position:absolute;top:8px;right:8px;z-index:2;display:grid;width:36px;height:36px;padding:0;place-items:center;border:2px solid #fff;border-radius:50%;color:#fff;background:#112339;box-shadow:0 3px 10px rgba(17,35,57,.3);cursor:pointer}
+.photoEdit:focus-visible{outline:3px solid #b71f37;outline-offset:2px}

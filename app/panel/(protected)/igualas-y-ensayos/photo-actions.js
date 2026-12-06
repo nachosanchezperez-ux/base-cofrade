@@ -15,7 +15,7 @@ import {
   normalizeCrewPhotoMode,
   planCoverLink,
 } from '@/lib/crew-photo-edit'
-import { requirePanelEditor, requirePanelUser } from '@/lib/panel/auth'
+import { getPanelUser } from '@/lib/panel/auth'
 import { getCrewEventPhotoContext } from '@/lib/panel/crew-event-photos'
 import { revalidateAgendaPhotos } from '@/lib/panel/revalidate-agenda'
 import { assertStoredImageUpload, imageUploadMetadata } from '@/lib/panel/signed-image-upload'
@@ -25,6 +25,17 @@ import { createClient } from '@/lib/supabase/server'
 // Una subida, dos usos: la foto del Paso queda como portada del Paso y de la
 // convocatoria; un cartel, solo de la convocatoria. Un único media_asset y
 // varias filas en entity_media; las portadas anteriores pasan a la galería.
+
+// Estas acciones también se llaman desde la web pública (#igualas-foto-front):
+// sin sesión válida no se redirige a ninguna parte, se devuelve un aviso.
+const EDITOR_ROLES = new Set(['admin', 'editor'])
+
+async function panelEditor({ editing = true } = {}) {
+  const user = await getPanelUser()
+  if (!user) return { error: 'Tu sesión del Panel ha caducado. Vuelve a iniciarla y recarga la página.', needsLogin: true }
+  if (editing && !EDITOR_ROLES.has(user.role)) return { error: 'Tu perfil del Panel puede consultar, pero no cambiar fotos.' }
+  return { user }
+}
 
 function value(formData, name) {
   return String(formData.get(name) || '').trim()
@@ -54,10 +65,12 @@ function resolveTargets(formData, context) {
 }
 
 export async function loadCrewEventPhotoAction(eventId) {
-  await requirePanelUser()
+  const auth = await panelEditor({ editing: false })
+  if (auth.error) return auth
   try {
     const supabase = await createClient()
-    return { context: await loadContext(supabase, String(eventId || '')) }
+    const context = await loadContext(supabase, String(eventId || ''))
+    return { context: { ...context, canEdit: EDITOR_ROLES.has(auth.user.role) } }
   } catch (error) {
     console.error('[Hilo Cofrade] No se pudo abrir la foto de la convocatoria', error)
     return { error: message(error) }
@@ -65,7 +78,8 @@ export async function loadCrewEventPhotoAction(eventId) {
 }
 
 export async function prepareCrewEventPhotoUploadAction(formData) {
-  await requirePanelEditor()
+  const auth = await panelEditor()
+  if (auth.error) return auth
   try {
     const supabase = await createClient()
     const context = await loadContext(supabase, value(formData, 'event_id'))
@@ -175,7 +189,9 @@ function refresh(context, step) {
 }
 
 export async function saveCrewEventPhotoAction(formData) {
-  const user = await requirePanelEditor()
+  const auth = await panelEditor()
+  if (auth.error) return auth
+  const { user } = auth
   const supabase = await createClient()
   const undos = []
   let assetId = null

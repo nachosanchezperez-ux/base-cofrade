@@ -111,6 +111,9 @@
 .empty { padding: 18px; border-radius: 12px; background: #f6f8fb; text-align: center; }
 
 .sources { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sources[hidden],
+.save[hidden] { display: none; }
+.sheet > .error { margin: 14px 16px; }
 .sourceButton {
   position: relative;
   display: flex;

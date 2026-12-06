@@ -13,6 +13,7 @@ import { trackEvent } from '@/lib/analytics/client'
 import styles from './CrewEventDirectory.module.css'
 import { hasCrewEventPage } from '@/lib/crew-event-url-policy'
 import { crewPhotoCaption } from '@/lib/crew-event-photo'
+import CrewPhotoFrontEdit from '@/components/CrewPhotoFrontEdit'
 import { crewTwoWeekCalendar, previewMonthGroups, shortCrewStepName } from '@/lib/crew-directory-view'
 
 const AGENDA_TYPE = 'igualas_ensayos'
@@ -96,7 +97,7 @@ function PinIcon() {
 // Foto de la convocatoria, del titular que va en el Paso o del propio Paso; si
 // no hay, el escudo de la Hermandad. La fecha va debajo, sin tapar la imagen
 // (#igualas-visual).
-function CardVisual({ event }) {
+function CardVisual({ event, editSlot = null }) {
   const photo = event.photo
   const weekday = String(event.dateParts.weekdayLabel || '').slice(0, 3)
   const kind = photo ? 'photo' : (event.crestPath ? 'crest' : 'empty')
@@ -121,6 +122,7 @@ function CardVisual({ event }) {
           />
         </div>
         {date}
+        {editSlot}
       </div>
     )
   }
@@ -132,6 +134,7 @@ function CardVisual({ event }) {
         </div>
       ) : null}
       {date}
+      {editSlot}
     </div>
   )
 }
@@ -181,14 +184,18 @@ function TwoWeekCalendar({ days = [], selected = '', onSelect }) {
   )
 }
 
-function EventCard({ event, isMine = false }) {
+function EventCard({ event: source, isMine = false }) {
+  // Foto recién guardada desde la propia tarjeta (#igualas-foto-front): se ve
+  // al momento, sin esperar a que se regenere la página.
+  const [savedPhoto, setSavedPhoto] = useState(undefined)
+  const event = savedPhoto === undefined ? source : { ...source, photo: savedPhoto }
   const time = event.timeText || event.startTime || 'Hora por confirmar'
   const primaryAgent = event.agents.find((item) => item.isPrimary) || event.agents[0]
   const hasPage = hasCrewEventPage(event.detailHref)
   const caption = crewPhotoCaption(event.photo)
   return (
     <article className={styles.card} id={event.anchor} data-photo={event.photo ? 'true' : undefined}>
-      <CardVisual event={event} />
+      <CardVisual event={event} editSlot={<CrewPhotoFrontEdit eventId={event.id} eventName={event.title} hasPhoto={Boolean(event.photo)} onSaved={setSavedPhoto} />} />
 
       <div className={styles.cardHead}>
         <div className={styles.cardTopline}>
@@ -333,6 +340,7 @@ export default function CrewEventDirectory({ events, today = '' }) {
       />
       {featured ? (
         <article className={styles.featured} id={phase === 'upcoming' && !hasFilters ? featured.anchor : undefined}>
+          <CrewPhotoFrontEdit eventId={featured.id} eventName={featured.title} hasPhoto={Boolean(featured.photo)} />
           <div className={styles.featuredDate}>
             <time dateTime={featured.date}>
               <strong>{featured.dateParts.day}</strong>
