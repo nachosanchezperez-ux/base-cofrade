@@ -183,7 +183,7 @@ export default function HomeAgendaTypes({ types }) {
         ) : null}
 
         {concerts.length ? (
-          <div className={`${styles.block} ${styles.concertsBlock}`}>
+          <div className={styles.block}>
             <div className={`${styles.blockHead} ${styles.concertsHead}`}>
               <h3><span aria-hidden="true">♪</span> Conciertos</h3>
               <Link href="/agenda-cofrade?categoria=concerts#agenda">Todos →</Link>
