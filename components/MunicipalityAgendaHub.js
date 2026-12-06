@@ -13,6 +13,7 @@ import { absoluteUrl, breadcrumbJsonLd, collectionPageJsonLd, municipalityPlaceJ
 import styles from './MunicipalityAgendaHub.module.css'
 import { pluralWord } from '@/lib/plural'
 import { calendarSections } from '@/lib/brotherhood-locality-calendar'
+import { buildMunicipalityTemporal } from '@/lib/municipality-temporal'
 import { displayName } from '@/lib/brotherhood-directory'
 
 function EntityGroup({ label, singular, items, hrefFor, nameFor, directoryHref = '' }) {
@@ -122,6 +123,7 @@ export default function MunicipalityAgendaHub({ hub }) {
   // Las igualás tienen su propio bloque (5); aquí solo los calendarios con citas.
   const agendaItems = hub.items.filter((item) => item.calendarKey !== 'crew')
   const crewItems = hub.items.filter((item) => item.calendarKey === 'crew')
+  const spotlightHub = { ...hub, temporal: { ...buildMunicipalityTemporal(agendaItems, hub.temporal?.today || ''), closestItems: [] } }
   const concerts = agendaItems.filter((item) => item.category === 'concerts').length
   const concertsHref = hub.slug === 'sevilla-capital'
     ? '/agenda-cofrade?territorio=capital&categoria=concerts#agenda'
@@ -199,13 +201,15 @@ export default function MunicipalityAgendaHub({ hub }) {
 
       <AgendaCofradeNav activeSection="agenda" sticky={false} />
 
-      <MunicipalityTemporalSpotlight
-        hub={hub}
+      {/* Resumen de hoy, mañana y fin de semana: solo con citas de la Agenda y sin la
+          lista de «próximas», que ya es el bloque siguiente (evita repetirlas). */}
+      {agendaItems.length ? <MunicipalityTemporalSpotlight
+        hub={spotlightHub}
         todayHref={todayHref}
         tomorrowHref={tomorrowHref}
         weekendHref={weekendHref}
         filteredAgendaHref={filteredAgendaHref}
-      />
+      /> : null}
 
       {/* 1 · Próximas citas (sin las igualás, que tienen bloque propio más abajo). */}
       {agendaItems.length ? (
@@ -311,7 +315,7 @@ export default function MunicipalityAgendaHub({ hub }) {
               <h2 id="guia-bandas">Bandas de {hub.label}</h2>
               <p>Formaciones con sede en {hub.label}, con su ficha, repertorio y acompañamientos.</p>
             </header>
-            <div className={styles.entityGroups}>
+            <div className={`${styles.entityGroups} ${styles.singleGroup}`}>
               <EntityGroup
                 label="Bandas"
                 singular="Banda"

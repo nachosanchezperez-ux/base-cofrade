@@ -108,3 +108,5 @@
 .sectionLinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px}
 .sectionLinks a{display:inline-flex;align-items:center;min-height:44px;color:#a51d34;font-size:14px;font-weight:850}
 @media(max-width:560px){.periods{grid-template-columns:1fr}}
+.singleGroup{grid-template-columns:1fr}
+@media(min-width:981px){.singleGroup .entityGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}

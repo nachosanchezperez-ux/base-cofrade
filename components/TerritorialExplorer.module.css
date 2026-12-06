@@ -9,7 +9,7 @@
 .subhead { margin: 0 0 10px; color: var(--home-muted); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 
 /* Localidades con actividad: tarjetas en carril horizontal en móvil, rejilla en PC. */
-.cards { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 4px; scroll-snap-type: x proximity; }
+.cards { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px 4px; scroll-padding-inline: 14px; scroll-snap-type: x proximity; }
 .cards::-webkit-scrollbar { display: none; }
 .card { flex: 0 0 auto; min-width: 150px; max-width: 220px; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--home-border); border-radius: 16px; background: var(--home-surface); color: var(--home-ink); scroll-snap-align: start; }
 .card strong { font-size: 17px; font-weight: 800; line-height: 1.2; }
