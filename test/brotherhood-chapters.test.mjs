@@ -8,7 +8,7 @@ import {
   chapterHeroFacts,
   foundingYearLabel,
 } from '../lib/brotherhood-chapters.js';
-import { BROTHERHOOD_CHAPTERS_PILOT, usesBrotherhoodChapters } from '../lib/brotherhood-chapters-rollout.js';
+import { BROTHERHOOD_CHAPTERS_EXCLUDED, usesBrotherhoodChapters } from '../lib/brotherhood-chapters-rollout.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -74,18 +74,16 @@ test('Cabecera: jornada habitual antes que la edición de un año en una Gloria'
   assert.equal(JSON.stringify(chapterHeroFacts({ profile: 'gloria', foundingYear: '1735' })).includes('Nazarenos'), false);
 });
 
-test('Cohorte piloto por ID: San Benito, El Baratillo, El Amparo, Reina de Todos los Santos, el Postigo, la Pastora de San Antonio, San Esteban y el Prado', () => {
-  assert.equal(BROTHERHOOD_CHAPTERS_PILOT.length, 8);
-  assert.equal(Object.isFrozen(BROTHERHOOD_CHAPTERS_PILOT), true);
+test('Todas las Hermandades por capítulos, salvo las excluidas por ID', () => {
+  assert.equal(Object.isFrozen(BROTHERHOOD_CHAPTERS_EXCLUDED), true);
+  // Las del antiguo piloto y cualquier otra Hermandad.
   assert.equal(usesBrotherhoodChapters('206cf962-fd63-4fae-ad0d-9454554283d8'), true);
   assert.equal(usesBrotherhoodChapters('fc0942dd-d555-43b2-9495-399daba54903'), true);
-  assert.equal(usesBrotherhoodChapters('73ab8507-9ee3-4d03-914e-ca7e813061a0'), true);
-  assert.equal(usesBrotherhoodChapters('5d8d6faa-95b3-415e-9aab-42e38b813c6a'), true);
-  assert.equal(usesBrotherhoodChapters('d71b4c6c-af75-467d-be1e-de7bc8d4c29d'), true);
-  assert.equal(usesBrotherhoodChapters('36b4d5c1-f7bb-4025-a09a-948e0d5d188f'), true);
-  assert.equal(usesBrotherhoodChapters('d660956a-d74a-4b4d-9909-6920aba8d07d'), true);
+  assert.equal(usesBrotherhoodChapters('0978bcd8-f990-4e5a-b3db-32e60f50466d'), true);
+  // Solo IDs: nada depende de slugs ni de valores vacíos.
   assert.equal(usesBrotherhoodChapters('san-benito'), false);
-  assert.equal(usesBrotherhoodChapters('00000000-0000-0000-0000-000000000000'), false);
+  assert.equal(usesBrotherhoodChapters(''), false);
+  assert.equal(usesBrotherhoodChapters(null), false);
 });
 
 test('La página decide por ID y conserva el laboratorio; nada depende de slugs', () => {
