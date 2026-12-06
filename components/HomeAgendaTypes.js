@@ -183,18 +183,28 @@ export default function HomeAgendaTypes({ types }) {
         ) : null}
 
         {concerts.length ? (
-          <div className={styles.block}>
-            <div className={styles.blockHead}><h3>Conciertos</h3></div>
-            {concerts.map((card) => (
-              <Link key={card.key} href={card.href} className={styles.concert}>
-                <span className={styles.concertIcon} aria-hidden="true">♪</span>
-                <span>
-                  <small>{card.dateLabel}{card.start ? ` · ${card.start}` : ''}</small>
-                  <strong>{card.title}</strong>
-                  <span>{[card.place, card.municipality].filter(Boolean).join(' · ')}</span>
-                </span>
-              </Link>
-            ))}
+          <div className={`${styles.block} ${styles.concertsBlock}`}>
+            <div className={`${styles.blockHead} ${styles.concertsHead}`}>
+              <h3><span aria-hidden="true">♪</span> Conciertos</h3>
+              <Link href="/agenda-cofrade?categoria=concerts#agenda">Todos →</Link>
+            </div>
+            {concerts.map((card) => {
+              const band = card.bands?.[0]
+              return (
+                <Link key={card.key} href={card.href} className={styles.concert}>
+                  {band?.logoPath ? (
+                    <span className={styles.concertLogo} style={band.logoBackground ? { background: band.logoBackground } : undefined} aria-hidden="true">
+                      <Image src={band.logoPath} alt="" width={52} height={52} unoptimized={/\.svg(?:$|\?)/i.test(band.logoPath)} />
+                    </span>
+                  ) : <span className={styles.concertIcon} aria-hidden="true">♪</span>}
+                  <span>
+                    <small>{card.dateLabel}{card.start ? ` · ${card.start}` : ''}</small>
+                    <strong>{card.title}</strong>
+                    <span>{[card.place, card.municipality].filter(Boolean).join(' · ')}</span>
+                  </span>
+                </Link>
+              )
+            })}
           </div>
         ) : null}
         </div>
