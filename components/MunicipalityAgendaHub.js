@@ -228,7 +228,11 @@ export default function MunicipalityAgendaHub({ hub }) {
           <div className="shell">
             <span>Agenda abierta</span>
             <h2>Próximas citas en {hub.label}</h2>
-            <p><strong>Sin próximas citas publicadas por ahora.</strong> La guía de {hub.label} sigue disponible a través de sus entidades y patrimonio. Cuando se publique una nueva cita documentada aparecerá aquí automáticamente.</p>
+            {crewItems.length ? (
+              <p><strong>Sin cultos ni procesiones publicados por ahora.</strong> Hay {crewItems.length} {pluralWord(crewItems.length, 'convocatoria de cuadrilla', 'convocatorias de cuadrilla')} en <a href="#igualas">Igualás y convocatorias</a>. Cuando se publique una nueva cita documentada aparecerá aquí automáticamente.</p>
+            ) : (
+              <p><strong>Sin próximas citas publicadas por ahora.</strong> La guía de {hub.label} sigue disponible a través de sus entidades y patrimonio. Cuando se publique una nueva cita documentada aparecerá aquí automáticamente.</p>
+            )}
             <Link href={filteredAgendaHref}>Consultar Agenda Cofrade →</Link>
           </div>
         </section>
