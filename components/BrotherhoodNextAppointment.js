@@ -50,6 +50,8 @@ export default function BrotherhoodNextAppointment({ next, others = [], brotherh
   const time = timeLabel(next)
   const place = next.place || next.route || ''
   const rest = others.filter((item) => (item.key || item.href) !== (next.key || next.href))
+  // Solo las citas de la Agenda traen el enlace: su guía existe porque la cita está publicada.
+  const municipalityHref = next.municipalityHref || ''
 
   return (
     <section className={styles.section} id="agenda" aria-labelledby="proximamente-titulo">
@@ -75,7 +77,11 @@ export default function BrotherhoodNextAppointment({ next, others = [], brotherh
               {time ? <> · <strong>{time}</strong></> : null}
             </p>
             {place || next.municipality ? (
-              <p className={styles.where}>{[place, next.municipality].filter(Boolean).join(' · ')}</p>
+              <p className={styles.where}>
+                {place}{place && next.municipality ? ' · ' : null}
+                {/* La localidad enlaza su guía cofrade (navegación territorial, 06/12/2026). */}
+                {next.municipality && municipalityHref ? <Link href={municipalityHref} prefetch={false} title={`Guía cofrade de ${next.municipality}`}>{next.municipality}</Link> : next.municipality}
+              </p>
             ) : null}
             {next.href && !next.href.startsWith('#') ? (
               <Link href={next.href} className={styles.action}>{next.actionLabel || 'Ver detalle'} <span aria-hidden="true">→</span></Link>

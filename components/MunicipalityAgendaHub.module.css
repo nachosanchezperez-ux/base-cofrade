@@ -92,3 +92,19 @@
 .editorialSources a{color:#506679}
 @media(max-width:800px){.editorialColumns{grid-template-columns:1fr}.editorialLinks{max-width:640px}}
 @media(max-width:560px){.editorialText p{font-size:13px}.editorialSources{align-items:flex-start;flex-direction:column}}
+
+/* Guía como centro territorial (06/12/2026): Semana Santa por día y Hermandades
+   por calendario, con todas las fichas enlazadas en el HTML inicial. */
+.calendarSection{padding:clamp(36px,5vw,58px) 0;background:#fff;border-top:1px solid #e3e9ee}
+.calendarSection+.calendarSection{background:#f8fafb}
+.calendarBlock+.calendarBlock{margin-top:22px}
+.calendarBlock>h3{margin:0 0 10px;color:#173650;font-size:16px;font-weight:900}
+.periods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px 22px}
+.period h4{margin:0 0 6px;color:#a51d34;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.period ul{margin:0;padding:0;list-style:none}
+.period li{border-bottom:1px solid #e8eef3}
+.period li a{display:flex;align-items:center;min-height:44px;color:#173650;font-size:15px;font-weight:750;line-height:1.25}
+.period li a:hover,.period li a:focus-visible{color:#a51d34}
+.sectionLinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px}
+.sectionLinks a{display:inline-flex;align-items:center;min-height:44px;color:#a51d34;font-size:14px;font-weight:850}
+@media(max-width:560px){.periods{grid-template-columns:1fr}}

@@ -92,3 +92,7 @@
 .cardActions a,.cardActions a span{font-size:14px}
 .monthNavigation strong{font-size:12px}
 .monthIdentity>strong{font-size:13px}
+
+/* La localidad del acto enlaza su guía cofrade (navegación territorial, 06/12/2026). */
+.municipalityLink { color: var(--home-blue); font-weight: 750; text-decoration: none; }
+.municipalityLink:hover, .municipalityLink:focus-visible { color: var(--home-red); }

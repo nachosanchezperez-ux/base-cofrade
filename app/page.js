@@ -42,6 +42,7 @@ export default async function HomePage() {
     pulse,
     inmaculada,
     agendaTypes,
+    territorial,
   } = await getHomeSnapshot()
 
   return (
@@ -60,6 +61,7 @@ export default async function HomePage() {
       pulse={pulse}
       inmaculada={inmaculada}
       agendaTypes={agendaTypes}
+      territorial={territorial}
     />
   )
 }

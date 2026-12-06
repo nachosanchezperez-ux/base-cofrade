@@ -12,6 +12,8 @@ import { localityGuideSeo } from '@/lib/locality-seo'
 import { absoluteUrl, breadcrumbJsonLd, collectionPageJsonLd, municipalityPlaceJsonLd } from '@/lib/seo'
 import styles from './MunicipalityAgendaHub.module.css'
 import { pluralWord } from '@/lib/plural'
+import { calendarSections } from '@/lib/brotherhood-locality-calendar'
+import { displayName } from '@/lib/brotherhood-directory'
 
 function EntityGroup({ label, singular, items, hrefFor, nameFor, directoryHref = '' }) {
   if (!items.length) return null
@@ -32,6 +34,23 @@ function EntityGroup({ label, singular, items, hrefFor, nameFor, directoryHref =
         ))}
       </div>
     </section>
+  )
+}
+
+function PeriodList({ periods = [] }) {
+  return (
+    <div className={styles.periods}>
+      {periods.map((period) => (
+        <section className={styles.period} key={period.key}>
+          {period.label ? <h4>{period.label}</h4> : null}
+          <ul>
+            {period.items.map((item) => (
+              <li key={item.id || item.slug}><Link href={`/hermandades/${item.slug}`}>{displayName(item)}</Link></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   )
 }
 
@@ -100,12 +119,36 @@ export default function MunicipalityAgendaHub({ hub }) {
     ...hub.steps.slice(0, 8).map((item) => ({ name: item.name, path: item.href })),
   ]
 
+  // Las igualás tienen su propio bloque (5); aquí solo los calendarios con citas.
+  const agendaItems = hub.items.filter((item) => item.calendarKey !== 'crew')
+  const crewItems = hub.items.filter((item) => item.calendarKey === 'crew')
+  const concerts = agendaItems.filter((item) => item.category === 'concerts').length
+  const concertsHref = hub.slug === 'sevilla-capital'
+    ? '/agenda-cofrade?territorio=capital&categoria=concerts#agenda'
+    : `/agenda-cofrade?municipio=${hub.slug}&categoria=concerts#agenda`
   const calendarCards = [
     { key: 'agenda', label: 'Agenda Cofrade', count: hub.calendarCounts.agenda, href: filteredAgendaHref, copy: 'Cultos, rosarios, procesiones y conciertos.' },
+    { key: 'concerts', label: 'Conciertos', count: concerts, href: concertsHref, copy: 'Conciertos de marchas y música cofrade.' },
     { key: 'glories', label: 'Glorias', count: hub.calendarCounts.glories, href: '/procesiones-de-gloria', copy: 'Salidas de Gloria documentadas.' },
     { key: 'extraordinary', label: 'Extraordinarias', count: hub.calendarCounts.extraordinary, href: '/extraordinarias', copy: 'Traslados y salidas extraordinarias.' },
-    { key: 'crew', label: 'Igualás y ensayos', count: hub.calendarCounts.crew, href: '/igualas-y-ensayos', copy: 'Convocatorias de cuadrilla publicadas.' },
-  ]
+  ].filter((card) => card.count > 0)
+
+  // Hermandades por calendario: penitencia por día (Semana Santa) y el resto aparte.
+  const sections = calendarSections(hub.brotherhoods)
+  const holyWeek = sections.find((section) => section.key === 'semana-santa') || null
+  const holyWeekCount = holyWeek ? holyWeek.periods.reduce((total, period) => total + period.items.length, 0) : 0
+  // Sin repetir: una Hermandad de penitencia que también figura en Glorias se queda arriba.
+  const inHolyWeek = new Set((holyWeek?.periods || []).flatMap((period) => period.items.map((item) => item.id || item.slug)))
+  const otherSections = sections
+    .filter((section) => section.key !== 'semana-santa')
+    .map((section) => ({
+      ...section,
+      periods: section.periods
+        .map((period) => ({ ...period, items: period.items.filter((item) => !inHolyWeek.has(item.id || item.slug)) }))
+        .filter((period) => period.items.length),
+    }))
+    .filter((section) => section.periods.length)
+  const otherCount = otherSections.reduce((total, section) => total + section.periods.reduce((sum, period) => sum + period.items.length, 0), 0)
 
   return (
     <div className={styles.page}>
@@ -164,48 +207,17 @@ export default function MunicipalityAgendaHub({ hub }) {
         filteredAgendaHref={filteredAgendaHref}
       />
 
-      <section className={styles.calendars}>
-        <div className="shell">
-          <header className={styles.sectionHeading}>
-            <span>Todo conectado</span>
-            <h2>La agenda de {hub.label}, por ámbitos</h2>
-            <p>Agenda, glorias, extraordinarias e igualás de {hub.label}, cada una con su calendario.</p>
-          </header>
-          <div className={styles.calendarGrid}>
-            {calendarCards.map((item) => (
-              <Link href={item.href} key={item.key}>
-                <span>{item.label}</span>
-                <strong>{item.count}</strong>
-                <p>{item.copy}</p>
-                <small>Explorar →</small>
-              </Link>
-            ))}
-          </div>
-          {(hub.calendarCounts.agenda + hub.calendarCounts.glories + hub.calendarCounts.extraordinary) > 0 ? (
-            <CalendarSubscribeLinks
-              className={styles.subscribe}
-              path={localityCalendarPath(hub.slug)}
-              label={hub.label}
-              scope="locality"
-            />
-          ) : null}
-        </div>
-      </section>
-
-      {hub.items.length ? (
+      {/* 1 · Próximas citas (sin las igualás, que tienen bloque propio más abajo). */}
+      {agendaItems.length ? (
         <ContextAgendaSection
           id="proximas-citas"
           eyebrow={hub.label}
           title={`Próximas citas en ${hub.label}`}
           description={`Qué ver próximamente en ${hub.label}, reuniendo en una cronología común los calendarios públicos de Hilo Cofrade.`}
-          items={hub.items}
+          items={agendaItems}
           showMunicipality={false}
           maxItems={12}
-          links={[
-            { href: filteredAgendaHref, label: 'Abrir agenda completa filtrada' },
-            ...(brotherhoodDirectoryHref ? [{ href: brotherhoodDirectoryHref, label: `Hermandades de ${hub.label}` }] : []),
-            ...(bandDirectoryHref ? [{ href: bandDirectoryHref, label: `Bandas de ${hub.label}` }] : []),
-          ]}
+          links={[{ href: filteredAgendaHref, label: 'Abrir agenda completa filtrada' }]}
         />
       ) : (
         <section className={styles.noAgenda} id="proximas-citas">
@@ -218,26 +230,88 @@ export default function MunicipalityAgendaHub({ hub }) {
         </section>
       )}
 
-      <MunicipalityEditorialSpotlight slug={hub.slug} label={hub.label} />
-
-      {(hub.brotherhoods.length || hub.bands.length) ? (
-        <section className={styles.entities}>
+      {calendarCards.length ? (
+        <section className={styles.calendars} aria-labelledby="guia-ambitos">
           <div className="shell">
             <header className={styles.sectionHeading}>
-              <span>El mapa cofrade local</span>
-              <h2>Hermandades y Bandas de {hub.label}</h2>
-              <p>Desde cada fecha se puede continuar hacia las entidades que organizan, acompañan y sostienen la vida cofrade del municipio.</p>
+              <span>Todo conectado</span>
+              <h2 id="guia-ambitos">La agenda de {hub.label}, por ámbitos</h2>
+              <p>Cada calendario con sus citas en {hub.label}.</p>
             </header>
-
-            <div className={styles.entityGroups}>
-              <EntityGroup
-                label="Hermandades"
-                singular="Hermandad"
-                items={hub.brotherhoods}
-                hrefFor={(item) => `/hermandades/${item.slug}`}
-                nameFor={(item) => item.nombrePopular || item.nombreOficial}
-                directoryHref={brotherhoodDirectoryHref}
+            <div className={styles.calendarGrid}>
+              {calendarCards.map((item) => (
+                <Link href={item.href} key={item.key}>
+                  <span>{item.label}</span>
+                  <strong>{item.count}</strong>
+                  <p>{item.copy}</p>
+                  <small>Explorar →</small>
+                </Link>
+              ))}
+            </div>
+            {(hub.calendarCounts.agenda + hub.calendarCounts.glories + hub.calendarCounts.extraordinary) > 0 ? (
+              <CalendarSubscribeLinks
+                className={styles.subscribe}
+                path={localityCalendarPath(hub.slug)}
+                label={hub.label}
+                scope="locality"
               />
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {/* 2 · Semana Santa: Hermandades de penitencia por día de salida. */}
+      {holyWeek ? (
+        <section className={styles.calendarSection} id="semana-santa" aria-labelledby="guia-semana-santa">
+          <div className="shell">
+            <header className={styles.sectionHeading}>
+              <span>Semana Santa</span>
+              <h2 id="guia-semana-santa">Semana Santa en {hub.label}</h2>
+              <p>{holyWeekCount} {pluralWord(holyWeekCount, 'Hermandad de penitencia', 'Hermandades de penitencia')} por día de salida.</p>
+            </header>
+            <PeriodList periods={holyWeek.periods} />
+            {hub.slug === 'sevilla-capital' || stepDirectoryHref ? (
+              <nav className={styles.sectionLinks} aria-label={`Semana Santa en ${hub.label}`}>
+                {hub.slug === 'sevilla-capital' ? <Link href="/semana-santa-sevilla-2027">Programa de mano de la Semana Santa 2027 →</Link> : null}
+                {stepDirectoryHref ? <Link href={stepDirectoryHref}>Pasos de {hub.label} →</Link> : null}
+              </nav>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {/* 3 · Hermandades: Glorias y otras corporaciones (las de penitencia ya van arriba). */}
+      {otherSections.length ? (
+        <section className={styles.calendarSection} id="hermandades" aria-labelledby="guia-hermandades">
+          <div className="shell">
+            <header className={styles.sectionHeading}>
+              <span>Hermandades</span>
+              <h2 id="guia-hermandades">{holyWeek ? `Glorias y otras Hermandades de ${hub.label}` : `Hermandades de ${hub.label}`}</h2>
+              <p>{otherCount} {pluralWord(otherCount, 'corporación', 'corporaciones')}{holyWeek ? ' además de las de Semana Santa' : ''}.</p>
+            </header>
+            {otherSections.map((section) => (
+              <div className={styles.calendarBlock} key={section.key}>
+                {otherSections.length > 1 || holyWeek ? <h3>{section.label}</h3> : null}
+                <PeriodList periods={section.periods} />
+              </div>
+            ))}
+            {brotherhoodDirectoryHref ? <nav className={styles.sectionLinks} aria-label={`Hermandades de ${hub.label}`}><Link href={brotherhoodDirectoryHref}>Directorio de Hermandades de {hub.label} →</Link></nav> : null}
+          </div>
+        </section>
+      ) : brotherhoodDirectoryHref && holyWeek ? (
+        <nav className={`shell ${styles.sectionLinks}`} aria-label={`Hermandades de ${hub.label}`}><Link href={brotherhoodDirectoryHref}>Directorio de Hermandades de {hub.label} →</Link></nav>
+      ) : null}
+
+      {/* 4 · Bandas de música. */}
+      {hub.bands.length ? (
+        <section className={styles.entities} id="bandas" aria-labelledby="guia-bandas">
+          <div className="shell">
+            <header className={styles.sectionHeading}>
+              <span>Música</span>
+              <h2 id="guia-bandas">Bandas de {hub.label}</h2>
+              <p>Formaciones con sede en {hub.label}, con su ficha, repertorio y acompañamientos.</p>
+            </header>
+            <div className={styles.entityGroups}>
               <EntityGroup
                 label="Bandas"
                 singular="Banda"
@@ -250,6 +324,21 @@ export default function MunicipalityAgendaHub({ hub }) {
           </div>
         </section>
       ) : null}
+
+      {/* 5 · Igualás y convocatorias de cuadrilla. */}
+      <ContextAgendaSection
+        id="igualas"
+        eyebrow="Cuadrillas"
+        title={`Igualás y convocatorias en ${hub.label}`}
+        description={`Igualás, ensayos y convocatorias de cuadrilla publicadas en ${hub.label}.`}
+        items={crewItems}
+        showMunicipality={false}
+        maxItems={8}
+        links={[{ href: '/igualas-y-ensayos', label: 'Calendario de igualás y ensayos' }]}
+      />
+
+      {/* 6 · Información editorial del municipio (solo en las guías del piloto). */}
+      <MunicipalityEditorialSpotlight slug={hub.slug} label={hub.label} />
 
       {(hub.images.length || hub.steps.length) ? (
         <section className={styles.heritage}>

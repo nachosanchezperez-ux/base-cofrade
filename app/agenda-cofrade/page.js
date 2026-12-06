@@ -10,6 +10,9 @@ import { contributionReadiness } from '@/lib/contributions/security'
 import { absoluteUrl, breadcrumbJsonLd, collectionPageJsonLd, filteredViewRobots, pageTitle, seoDescription } from '@/lib/seo'
 import { agendaSeoCopy, madridYear } from '@/lib/seo-calendar'
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade'
+import { getIndexableBrotherhoodDirectory } from '@/lib/supabase/indexable-brotherhood-directory'
+import { buildTerritorialNavigation } from '@/lib/territorial-navigation'
+import TerritorialExplorer from '@/components/TerritorialExplorer'
 import { agendaInitialStateFromParams } from '@/lib/agenda-cofrade-url-state'
 import { isAgendaItemOver } from '@/lib/agenda-clock'
 import styles from './agenda-cofrade.module.css'
@@ -106,6 +109,9 @@ export default async function AgendaCofradePage({ searchParams } = {}) {
   await connection()
   const { title, description } = agendaSeoCopy(madridYear())
   const agendaData = await getAgendaCofrade()
+  // Navegación territorial: las Hermandades indexables (lectura cacheada) dicen qué
+  // guías son permanentes. Sin igualás: la Agenda no carga ese calendario entero.
+  const brotherhoods = await getIndexableBrotherhoodDirectory().catch(() => [])
   const { items, today } = agendaData
   const now = new Date()
   const nowIso = now.toISOString()
@@ -118,6 +124,7 @@ export default async function AgendaCofradePage({ searchParams } = {}) {
   // repetía el listado completo, que viajaba dos veces en el HTML (~310 KB, 15/10/2026).
   const params = (await searchParams) || {}
   const { stateKey, ...initialState } = agendaInitialStateFromParams((name) => params[name])
+  const places = buildTerritorialNavigation({ agendaItems: items, brotherhoods, today, now })
 
   return (
     <div className={styles.page}>
@@ -136,7 +143,7 @@ export default async function AgendaCofradePage({ searchParams } = {}) {
             tone="dark"
             showAccent={false}
           />
-          <div className={styles.heroCopy}><span className={styles.eyebrow}>Qué ver · Qué sale · Dónde ir</span><h1>Agenda Cofrade de Sevilla y provincia</h1><p>Elige tu día. Encuentra tu próxima cita en Sevilla y su provincia.</p></div>
+          <div className={styles.heroCopy}><span className={styles.eyebrow}>Qué ver · Qué sale · Dónde ir</span><h1>Agenda Cofrade de Sevilla y provincia</h1><p>Elige tu día. Encuentra tu próxima cita en Sevilla y su provincia.</p>{places.length ? <a className={styles.heroLocalities} href="#localidades">Explora por localidades <span aria-hidden="true">↓</span></a> : null}</div>
         </div>
       </header>
 
@@ -147,6 +154,7 @@ export default async function AgendaCofradePage({ searchParams } = {}) {
 
       <div className={`shell ${styles.content} ${v4Styles.contentV4}`}>
         <AgendaCofradeDirectoryV4 key={stateKey} items={interactiveItems} today={today} initialNowIso={nowIso} {...initialState} />
+        <TerritorialExplorer places={places} />
         <section className={styles.relatedCalendar} aria-labelledby="calendar-cuadrillas"><div><span>Calendario especializado</span><h2 id="calendar-cuadrillas">Igualás y ensayos</h2><p>Las convocatorias de cuadrillas quedan en un espacio propio, conectado con sus Hermandades y separado de la agenda de interés general.</p></div><Link href="/igualas-y-ensayos">Ver próximas convocatorias <span>→</span></Link></section>
         <nav className={styles.relatedLinks} aria-label="Explorar contenidos relacionados"><span>Seguir explorando</span><Link href="/hermandades">Hermandades</Link><Link href="/bandas">Bandas</Link><Link href="/procesiones-de-gloria">Calendario de Glorias</Link><Link href="/extraordinarias">Calendario de extraordinarias</Link>{contributionReadiness().enabled ? <Link href="/colabora/acto">¿Falta un acto? Envíalo</Link> : null}</nav>
         <section className={styles.seoCopy} aria-labelledby="agenda-sevilla"><span>Agenda actualizada</span><h2 id="agenda-sevilla">Qué ver hoy y este fin de semana en la Sevilla cofrade</h2><p>{seoDescription('Hilo Cofrade reúne únicamente los próximos actos públicos de Sevilla capital y sus municipios en una cronología común. Procesiones, romerías, traslados, rosarios, besamanos, besapiés y conciertos permanecen conectados con sus calendarios, Bandas y Hermandades.')}</p></section>
