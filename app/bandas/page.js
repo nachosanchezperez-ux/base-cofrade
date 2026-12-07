@@ -7,6 +7,7 @@ import RelationalEntityDirectory from '@/components/RelationalEntityDirectory'
 import { bandDirectoryItems } from '@/lib/band-directory'
 import { getPublicBandsDirectory } from '@/lib/supabase/public-directory-cache'
 import { breadcrumbJsonLd, collectionPageJsonLd, filteredViewRobots, socialMetadata } from '@/lib/seo'
+import { sectionSocialImageMeta } from '@/lib/section-social-copy'
 
 export const revalidate = 900
 
@@ -22,6 +23,7 @@ export async function generateMetadata({ searchParams } = {}) {
       title: 'Directorio de bandas',
       description: 'Consulta formaciones musicales y sus relaciones documentadas con hermandades, pasos, salidas, responsables y patrimonio musical.',
       path: '/bandas',
+      images: [sectionSocialImageMeta('bands')],
     }),
     ...(robots ? { robots } : {}),
   }
