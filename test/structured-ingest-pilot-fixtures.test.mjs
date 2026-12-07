@@ -1,4 +1,4 @@
-// HC-INGEST-01A · Los diez documentos reales del piloto se interpretan sin errores.
+// HC-INGEST-01A · Los once documentos reales del piloto se interpretan sin errores.
 // (El cruce con producción lo hace .github/workflows/structured-ingest-pilot.yml.)
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -17,9 +17,10 @@ const EXPECTED = {
   '08-igualas-la-linea-fuera-de-ambito.json': { format: 'json', kinds: { iguala: 2 } },
   '09-procesiones-inmaculada.txt': { format: 'texto', kinds: { procesion: 4 } },
   '10-cultos-esperanza-diciembre.json': { format: 'json', kinds: { culto: 4 } },
+  '11-conciertos-navidad-sevilla.json': { format: 'json', kinds: { concierto: 3 } },
 }
 
-test('hay diez documentos reales y cubren los cinco tipos del piloto', () => {
+test('hay once documentos reales (al menos diez) y cubren los cinco tipos del piloto', () => {
   const files = readdirSync(DIR).filter((file) => !file.endsWith('.mjs'))
   assert.deepEqual(files.sort(), Object.keys(EXPECTED).sort())
   const kinds = new Set(Object.values(EXPECTED).flatMap((item) => Object.keys(item.kinds)))

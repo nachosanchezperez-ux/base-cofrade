@@ -110,10 +110,10 @@ Fechas: `AAAA-MM-DD`, `DD/MM/AAAA` o «12 de diciembre de 2026». Horas: `HH:MM`
 
 ## Piloto
 
-`test/fixtures/hc-ingest-01a/`: diez documentos reales (Consejo de Bandas, Artesacro, El Pespunte, El Diario Cofrade, La Caja Cofrade, La Línea Cofrade, webs e Instagram de Hermandades) con igualás, cultos, procesiones, conciertos y cambios musicales, en JSON y en texto, con la autoría de ChatGPT, Claude, Work o manual.
+`test/fixtures/hc-ingest-01a/`: once documentos reales (Consejo de Bandas, Artesacro, El Pespunte, El Diario Cofrade, La Caja Cofrade, La Línea Cofrade, webs e Instagram de Hermandades) con igualás, cultos, procesiones, conciertos y cambios musicales, en JSON y en texto, con la autoría de ChatGPT, Claude, Work o manual.
 
-- `test/structured-ingest-pilot-fixtures.test.mjs`: los diez se interpretan sin errores.
-- `.github/workflows/structured-ingest-pilot.yml`: en cada PR que toque este módulo cruza los diez documentos con producción (solo lectura pública), valida cada fila del lote con las reglas del importador y publica el informe en el resumen de la ejecución.
+- `test/structured-ingest-pilot-fixtures.test.mjs`: los once se interpretan sin errores.
+- `.github/workflows/structured-ingest-pilot.yml`: en cada PR que toque este módulo cruza los documentos con producción (solo lectura pública), valida cada fila del lote con las reglas del importador y publica el informe en el resumen de la ejecución.
 - Local, con red: `node --import ./scripts/structured-ingest/register.mjs scripts/structured-ingest/pilot.mjs --out=pilot-report`.
 
 ## Limitaciones conocidas
