@@ -587,7 +587,16 @@ export default async function BandDetailPage({ params }) {
 
       <OfficialLinks links={band.interestLinks} />
       <SourcesBlock sources={band.sources} />
-      <ContributeToEntity path={`/bandas/${band.slug}`} name={band.popularName} entityLabel="esta banda" />
+      <ContributeToEntity
+        path={`/bandas/${band.slug}`}
+        name={band.popularName}
+        entityLabel="esta banda"
+        actions={[
+          { label: 'Contrato, estreno o repertorio', category: 'musica' },
+          { label: 'Corregir un dato', category: 'correccion' },
+          { label: 'Enviar fotos', category: 'documentos' },
+        ]}
+      />
       </EntityChapter> : null}
       </EntityChapters>
     </div>

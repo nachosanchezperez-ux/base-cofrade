@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { cache } from 'react';
 import { notFound } from 'next/navigation';
 import { EntityChapter, EntityChapters, chapterNavItems } from '@/components/EntityChapters';
+import ContributeToEntity from '@/components/ContributeToEntity';
 import EntityLastUpdated from '@/components/EntityLastUpdated';
 import EntityMediaGallery from '@/components/EntityMediaGallery';
 import JsonLd from '@/components/JsonLd';
@@ -355,6 +356,16 @@ export default async function PasoDetailPage({params}){
       />
       </EntityChapter> : null}
       </EntityChapters>
+      <ContributeToEntity
+        path={`/pasos/${slug}`}
+        name={paso.nombre}
+        entityLabel="este paso"
+        actions={[
+          { label: 'Enviar fotos del paso', category: 'documentos' },
+          { label: 'Igualá o ensayo', category: 'igualas' },
+          { label: 'Corregir un dato', category: 'correccion' },
+        ]}
+      />
     </div>
   );
 }

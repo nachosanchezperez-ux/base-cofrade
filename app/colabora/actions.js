@@ -17,6 +17,7 @@ import {
   hasHoneypotValue,
   parseContributionForm,
 } from '@/lib/contributions/validation'
+import { composeCategoryContribution, contributionCategory, contributionPayload } from '@/lib/contributions/categories'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 const GENERIC_ERROR = 'No hemos podido recibir la aportación de forma segura. Espera unos minutos y vuelve a intentarlo.'
@@ -39,6 +40,36 @@ async function removeUploadedAttachments(supabase, paths) {
   if (result.error) {
     console.error('[Hilo Cofrade] No se pudo limpiar una subida pública incompleta', result.error.message)
   }
+}
+
+const ENTITY_PATHS = { brotherhood: '/hermandades', band: '/bandas', step: '/pasos', image: '/imagenes' }
+
+function madridToday() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+}
+
+// La ficha elegida en el buscador se comprueba en la base: existe, está
+// publicada y es de un tipo que esa categoría admite. Nunca se confía en el
+// nombre que manda el navegador.
+async function verifiedEntity(supabase, chosen, kinds) {
+  if (!chosen?.id) return null
+  const result = await supabase
+    .from('entities')
+    .select('id, entity_type, name, slug')
+    .eq('id', chosen.id)
+    .eq('status', 'published')
+    .in('entity_type', kinds)
+    .maybeSingle()
+  if (result.error) throw new Error(`Entity check failed: ${result.error.message}`)
+  if (!result.data) throw new ContributionValidationError('La ficha elegida ya no está disponible. Búscala de nuevo o escribe su nombre.')
+  return { id: result.data.id, kind: result.data.entity_type, name: result.data.name, slug: result.data.slug }
+}
+
+// Mientras la migración de categorías no esté aplicada, la aportación se guarda
+// igual, sin `category` ni `payload` (todo va también en la explicación).
+function missingCategoryColumns(error) {
+  const text = `${error?.code || ''} ${error?.message || ''}`
+  return /42703|PGRST204/.test(text) && /category|payload/.test(text)
 }
 
 function publicError(error) {
@@ -64,7 +95,19 @@ export async function submitContributionAction(_previousState, formData) {
     if (!hasTrustedContributionOrigin(requestHeaders)) throw new Error('Untrusted contribution origin')
     if (!verifyContributionFormTicket(formData.get('form_ticket'))) throw new Error('Invalid contribution form ticket')
 
-    const payload = parseContributionForm(formData)
+    // Colabora general: la categoría compone el título y la explicación con
+    // sus campos propios. Los formularios antiguos sin categoría siguen igual.
+    let composed = null
+    if (String(formData.get('category') || '').trim()) {
+      composed = composeCategoryContribution((name) => formData.get(name), { today: madridToday() })
+      if (composed.error) throw new ContributionValidationError(composed.error)
+      formData.set('contribution_type', composed.contributionType)
+      formData.set('title', composed.title)
+      formData.set('description', composed.description)
+      formData.set('page_url', '')
+    }
+
+    const payload = parseContributionForm(formData, { entityProvided: Boolean(composed?.entity?.id) })
     const ip = requestIp(requestHeaders)
     const fingerprint = contributionFingerprint(ip, requestHeaders.get('user-agent') || '')
     if (!fingerprint) throw new Error('Contribution fingerprint unavailable')
@@ -83,6 +126,31 @@ export async function submitContributionAction(_previousState, formData) {
     })
     if (!turnstileValid) throw new Error('Turnstile rejected contribution')
 
+    let entity = null
+    if (composed) {
+      const category = contributionCategory(composed.category)
+      entity = await verifiedEntity(supabase, composed.entity, category.entity?.kinds || [])
+      if (entity) {
+        composed.entity = { id: entity.id, kind: entity.kind, name: entity.name }
+        if (ENTITY_PATHS[entity.kind] && entity.slug) payload.pageUrl = `https://${host.split(':')[0]}${ENTITY_PATHS[entity.kind]}/${entity.slug}`
+      }
+      const band = await verifiedEntity(supabase, composed.band, ['band'])
+      if (band) composed.band = { id: band.id, kind: band.kind, name: band.name }
+      // Título y explicación con los nombres reales de la base, no los del navegador.
+      const verifiedNames = { entity_name: entity?.name, band_name: band?.name }
+      const recomposed = composeCategoryContribution(
+        (name) => verifiedNames[name] || formData.get(name),
+        { today: madridToday() },
+      )
+      if (!recomposed.error) {
+        payload.title = recomposed.title
+        payload.description = recomposed.description
+      }
+      if (composed.contributionType === 'correction' && !payload.pageUrl) {
+        throw new ContributionValidationError('Elige en el buscador la ficha que hay que corregir.')
+      }
+    }
+
     const attachments = []
     for (const file of payload.attachments) attachments.push(await validateContributionAttachment(file))
 
@@ -96,30 +164,33 @@ export async function submitContributionAction(_previousState, formData) {
       .limit(1)
       .maybeSingle()
     if (duplicate.error) throw new Error(`Duplicate check failed: ${duplicate.error.message}`)
-    if (duplicate.data) throw new Error('Recent duplicate contribution')
+    if (duplicate.data) throw new ContributionValidationError('Ya hemos recibido esta misma aportación y la estamos revisando. Gracias.')
 
-    const created = await supabase
-      .from('contributions')
-      .insert({
-        contribution_type: payload.contributionType,
-        title: payload.title,
-        description: payload.description,
-        page_url: payload.pageUrl,
-        source_url: payload.sources[0] || null,
-        source_urls: payload.sources,
-        contact_name: payload.contactName,
-        contact_email: payload.contactEmail,
-        photo_credit: payload.photoCredit,
-        photo_alt_text: payload.photoAltText,
-        rights_confirmed: payload.rightsConfirmed,
-        privacy_version: CONTRIBUTION_PRIVACY_VERSION,
-        consented_at: new Date().toISOString(),
-        client_fingerprint_hash: fingerprint,
-        submission_hash: contentHash,
-        status: 'pending',
-      })
-      .select('id')
-      .single()
+    const row = {
+      contribution_type: payload.contributionType,
+      title: payload.title,
+      description: payload.description,
+      page_url: payload.pageUrl,
+      source_url: payload.sources[0] || null,
+      source_urls: payload.sources,
+      contact_name: payload.contactName,
+      contact_email: payload.contactEmail,
+      photo_credit: payload.photoCredit,
+      photo_alt_text: payload.photoAltText,
+      rights_confirmed: payload.rightsConfirmed,
+      privacy_version: CONTRIBUTION_PRIVACY_VERSION,
+      consented_at: new Date().toISOString(),
+      client_fingerprint_hash: fingerprint,
+      submission_hash: contentHash,
+      status: 'pending',
+      entity_id: entity?.id || null,
+    }
+    const categoryColumns = composed ? { category: composed.category, payload: contributionPayload(composed) } : {}
+    let created = await supabase.from('contributions').insert({ ...row, ...categoryColumns }).select('id').single()
+    if (created.error && composed && missingCategoryColumns(created.error)) {
+      console.warn('[Hilo Cofrade] Colabora sin columnas de categoría: se guarda solo con la explicación')
+      created = await supabase.from('contributions').insert(row).select('id').single()
+    }
     if (created.error || !created.data) {
       throw new Error(`Contribution insert failed: ${created.error?.message || 'missing row'}`)
     }
@@ -163,9 +234,11 @@ export async function submitContributionAction(_previousState, formData) {
       action_type: 'create',
       object_type: 'contribution',
       object_id: contributionId,
-      summary: `Aportación pública recibida: ${payload.contributionType}`,
+      summary: `Aportación pública recibida: ${composed?.category || payload.contributionType}`,
       changed_fields: {
         contribution_type: payload.contributionType,
+        category: composed?.category || null,
+        has_entity: Boolean(entity),
         source_count: payload.sources.length,
         attachment_count: attachments.length,
       },

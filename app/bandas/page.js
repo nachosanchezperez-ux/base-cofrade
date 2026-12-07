@@ -1,5 +1,6 @@
 import { connection } from 'next/server'
 import Link from 'next/link'
+import ContributeToEntity from '@/components/ContributeToEntity'
 import BandDirectoryFacets from '@/components/BandDirectoryFacets'
 import DirectoryIntroLink from '@/components/DirectoryIntroLink'
 import JsonLd from '@/components/JsonLd'
@@ -74,6 +75,11 @@ export default async function BandasPage({ searchParams } = {}) {
           kind="band"
           initialTypeSlug={initialTypeSlug}
           initialMunicipalitySlug={initialMunicipalitySlug}
+        />
+        <ContributeToEntity
+          className=""
+          lead={<><strong>¿Conoces un cambio de banda, una renovación o un estreno?</strong> Cuéntanoslo con la fuente y lo sumamos.</>}
+          actions={[{ label: 'Aportar un dato musical', category: 'musica' }]}
         />
       </div>
     </section>

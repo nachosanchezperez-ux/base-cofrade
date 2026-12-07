@@ -13,3 +13,45 @@
   font-size: 16px;
   line-height: 1.5;
 }
+
+/* Colabora general · categorías y buscador de fichas (móvil primero) */
+.hero{padding:30px 0 26px}
+.hero h1{font-size:clamp(30px,8vw,56px)}
+.hero p{font-size:14px;line-height:1.6}
+.content{padding-top:18px}
+.formLayout{margin-top:0}
+.formCard{padding:18px 16px}
+.process{margin-top:40px}
+.srOnly{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.categoryGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.categoryGrid label{position:relative;display:grid;align-content:start;gap:4px;min-height:44px;padding:12px;border:1px solid var(--collab-line);border-radius:12px;background:#fff;cursor:pointer}
+.categoryGrid label:has(input:focus-visible){outline:3px solid rgb(18 58 103 / 22%);outline-offset:2px}
+.categoryGrid input{position:absolute;opacity:0;pointer-events:none}
+.categoryGrid strong{color:var(--collab-navy);font-size:14px;line-height:1.25}
+.categoryGrid small{color:var(--collab-muted);font-size:12px;line-height:1.4}
+.categoryGrid .categoryActive{border-color:var(--collab-blue);background:var(--collab-blue)}
+.categoryGrid .categoryActive strong,.categoryGrid .categoryActive small{color:#fff}
+.chooseHint{margin:0;color:var(--collab-muted);font-size:13px}
+.inlineHint{color:var(--collab-muted);font-size:12px;font-weight:600}
+.fieldGrid select{width:100%;min-height:44px;padding:0 10px;border:1px solid #cfdbe5;border-radius:10px;color:var(--collab-ink);background:#fff;font:inherit;font-size:16px}
+.fieldGrid input,.fieldGrid textarea{font-size:16px}
+.fieldGrid small,.typeGrid small,.quarantineNote,.consentBox p,.submitRow small,.help,.formHeading p,.securityCard p,.fileMessage{font-size:12px}
+.fieldsetHelp{margin:-3px 0 14px;color:var(--collab-muted);font-size:13px;line-height:1.5}
+.entityField{position:relative;display:block;min-width:0}
+.entityField>label,.entityField>span{display:block;margin-bottom:9px;color:var(--collab-navy);font-size:12px;font-weight:800}
+.entityField input{width:100%;min-height:44px;padding:0 12px;border:1px solid #cfdbe5;border-radius:10px;font:inherit;font-size:16px}
+.entityResults{display:grid;gap:0;margin:6px 0 0;padding:4px;list-style:none;border:1px solid var(--collab-line);border-radius:12px;background:#fff;box-shadow:0 12px 30px rgb(15 39 66 / 10%)}
+.entityResults button{display:grid;width:100%;gap:2px;min-height:44px;padding:9px 10px;border:0;border-radius:9px;text-align:left;background:transparent;font:inherit;cursor:pointer}
+.entityResults button:hover,.entityResults button:focus-visible{background:var(--collab-soft)}
+.entityResults small,.entityChosen small{color:var(--collab-red);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.entityResults strong,.entityChosen strong{color:var(--collab-navy);font-size:15px;line-height:1.3}
+.entityResults em,.entityChosen em{color:var(--collab-muted);font-size:12px;font-style:normal}
+.entityStatus{padding:10px;color:var(--collab-muted);font-size:13px}
+.entityResults .entityNew{border-top:1px solid var(--collab-line);border-radius:0 0 9px 9px}
+.entityResults .entityNew strong{color:var(--collab-blue);font-size:14px}
+.entityChosen{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid var(--collab-blue);border-radius:12px;background:#f3f7fb}
+.entityChosen>div{display:grid;gap:2px;min-width:0}
+.entityChosen button,.linkButton{min-height:44px;padding:0 6px;border:0;color:var(--collab-blue);background:transparent;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.linkButton{min-height:0;padding:0}
+@media(min-width:680px){.categoryGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.formCard{padding:28px}}
+@media(min-width:980px){.hero{padding:48px 0 40px}.content{padding-top:32px}}
