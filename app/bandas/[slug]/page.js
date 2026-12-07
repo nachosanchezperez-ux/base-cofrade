@@ -191,7 +191,11 @@ export async function generateMetadata({ params }) {
       title,
       description,
       path,
-      images: band.heroImagePath ? [{ url: band.heroImagePath, alt: band.heroImageAlt }] : undefined,
+      // Con foto, la foto (más ligera para WhatsApp); sin foto, la tarjeta con sus
+      // colores y su escudo (opengraph-image.js de esta ruta).
+      images: band.heroImagePath
+        ? [{ url: band.heroImagePath, alt: band.heroImageAlt }]
+        : [{ url: `/bandas/${slug}/opengraph-image`, width: 1200, height: 630, alt: `${band.popularName} · Hilo Cofrade` }],
     }),
   }
 }

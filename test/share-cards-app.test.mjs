@@ -26,3 +26,11 @@ test('cada banda tiene su tarjeta: foto si la tiene, si no colores y escudo', ()
   assert.match(renderer, /band\?\.heroImagePath/)
   assert.match(renderer, /!photoSrc && logoSrc/)
 })
+
+test('la ficha de banda sin foto apunta a su tarjeta; con foto, a la foto', () => {
+  const page = read('app/bandas/[slug]/page.js')
+  assert.match(page, /url: `\/bandas\/\$\{slug\}\/opengraph-image`/)
+  assert.match(page, /band\.heroImagePath\s*\?\s*\[\{ url: band\.heroImagePath/)
+  // Sin colores publicados, el azul de Hilo (no el morado por defecto de la tabla).
+  assert.doesNotMatch(read('lib/band-social-image.js'), /primaryColor/)
+})
