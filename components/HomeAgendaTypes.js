@@ -190,6 +190,15 @@ export default function HomeAgendaTypes({ types }) {
             </div>
             {concerts.map((card) => {
               const band = card.bands?.[0]
+              if (card.jointProgramme?.length) return (
+                <article key={card.key} className={styles.concert}>
+                  <span className={styles.concertIcon} aria-hidden="true">♪</span>
+                  <span><small>{card.dateLabel} · {card.jointProgramme.length} bandas</small>
+                    <strong><Link href={card.href}>{card.title}</Link></strong>
+                    {card.jointProgramme.map(part => <span key={part.key} style={{display: 'block'}}>{part.time} · {part.href ? <Link href={part.href}>{part.name}</Link> : part.name}</span>)}
+                  </span>
+                </article>
+              )
               return (
                 <Link key={card.key} href={card.href} className={styles.concert}>
                   {band?.logoPath ? (
