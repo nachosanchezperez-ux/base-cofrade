@@ -37,7 +37,7 @@ Dos cachés de datos no tenían etiqueta y no se podían invalidar: las fuentes 
 | Procesiones | ✅ | ✅ | ✅ | ✅ | ◐ | ◐ | · | · | ✅ | ✅ | ✅ | ✅ |
 | Extraordinarias | ✅ | ✅ | ✅ | ✅ | ◐ | ◐ | · | · | · | ✅ | ✅ | ✅ |
 | Conciertos | ✅ | ✅ | ✅ | ✅ | · | · | · | · | · | ✅ | · | · |
-| Cambios y renovaciones musicales | ✅ | · | ◐ | ◐ | ✅ | · | · | ✅ | ✅ | · | ✅ | ✅ |
+| Cambios y renovaciones musicales | ✅ | · | ✅ | ✅ | ✅ | · | · | ✅ | ✅ | · | ✅ | ✅ |
 | Estrenos patrimoniales | ✅ | · | ✅ | · | ◐ | · | · | · | · | · | ✅ | · |
 | Restauraciones | ✅ | · | ✅ | ✅ | ✅ | ✅ | · | · | · | · | ✅ | · |
 | Estrenos de marchas | ✅ | · | ◐ | ✅ | · | ◐ | · | · | · | · | ✅ | · |
@@ -123,8 +123,8 @@ Registro canónico: `music_accompaniment_periods`. Visible si: Periodo publicado
 | Sección | Estado | Lectura | Nota |
 |---|---|---|---|
 | Portada | conectada | home-dynamic.latestMusicChanges · cifra de cambios 2027 |  |
-| Fichas de Hermandades | parcial | brotherhood-page (music_accompaniment_periods) | Un cambio para la próxima temporada no se muestra como vigente hasta que empieza (futureMusicAccompanimentPeriodIds): hasta entonces sigue la banda anterior. Se ve ya en Música 2027 y en el Paso (piloto HC-PUBLISH-AUTO-01). |
-| Fichas de Bandas | parcial | bands-core (music_accompaniment_periods) | Igual que la Hermandad: la ficha de la Banda no lista aún el acompañamiento de la próxima temporada (piloto HC-PUBLISH-AUTO-01). |
+| Fichas de Hermandades | conectada | brotherhood-page (music_accompaniment_periods + acompanamientoProximo) | Lo firmado para la próxima temporada se anuncia en su paso («Lo acompañará desde 2027») sin sustituir a lo vigente (8/12/2026). |
+| Fichas de Bandas | conectada | bands-core → «Próximos acompañamientos» | La ficha de la Banda ya lo listaba; en el piloto del 7/12 aún no se veía por la caché de fichas (hasta 6 h), que ahora se invalida al guardar. |
 | Fichas de Pasos | conectada | public-entity-pages (periodos del Paso) | Solo si el periodo indica Paso. |
 | Música 2027 | conectada | music-changes (year_from = 2027) · renovaciones | Antes el editor de la Banda no invalidaba esta página: hasta 5 min (HC-PUBLISH-AUTO-01). |
 | Programa de mano | conectada | holy-week-programme (bandas por paso) |  |
@@ -195,7 +195,7 @@ Registro canónico: `step_personnel_periods (is_current)`. Visible si: Periodo p
 | 10 | Igualás en la Agenda general. | Parcial por diseño (#1476): tienen sección propia. |
 | 11 | Las fichas de Paso e Imagen no listan sus salidas; los estrenos patrimoniales no aparecen en el Paso; los estrenos de marchas solo en la Hermandad si hay dedicatoria. | Parciales documentados en la matriz. No se cambian aquí (sería diseño público nuevo). |
 | 12 | Piloto: el besamanos de la Esperanza de Dos Hermanas (incorporado a las 17:11) no estaba en la ficha de la Hermandad a las 17:32; apareció en la visita siguiente. Es el retraso que corrige esta PR. | Corregida para lo que se guarde desde el Panel o el importador. |
-| 13 | Piloto: un cambio musical para 2027 se ve en Música 2027 y en la ficha del Paso, pero no en las fichas de la Hermandad ni de la Banda, que siguen mostrando la banda anterior hasta que empiece la temporada (regla `futureMusicAccompanimentPeriodIds`). Comprobado también en la vista previa, con la caché vacía: no es un problema de caché. | Documentada como parcial. **Decisión pendiente:** ¿la Hermandad y la Banda deben anunciar «desde 2027» como ya hace el Paso? |
+| 13 | Piloto: un cambio musical para 2027 se veía en Música 2027 y en el Paso, pero no en la ficha de la Hermandad, que lo ocultaba hasta que empezase la temporada (`futureMusicAccompanimentPeriodIds`). La ficha de la Banda sí lo lista («Próximos acompañamientos»); el 7/12 no se veía por la caché de fichas. | Corregida (8/12/2026, decisión del propietario): la Hermandad lo anuncia en su paso, «Lo acompañará desde 2027», sin sustituir a lo vigente. |
 
 ## Retraso al guardar: antes y después
 

@@ -15,12 +15,13 @@ function BandLink({ item }) {
     : <span>{item.banda}</span>
 }
 
-function Music({ items = [], fallback = '' }) {
+function Music({ items = [], fallback = '', upcoming = '' }) {
   if (!items.length && !fallback) return null
   return <p className={styles.music}>
     <span className={styles.musicIcon} aria-hidden="true">♪</span>
     <span>
-      <small>Lo acompaña{items.length === 1 && /^desde\s+\d{4}$/i.test(String(items[0].periodo || '').trim()) ? ` ${String(items[0].periodo).trim().toLowerCase()}` : ''}</small>
+      {/* «Lo acompañará desde 2027»: firmado para una temporada que aún no ha empezado. */}
+      <small>{upcoming ? `Lo acompañará ${upcoming.toLowerCase()}` : `Lo acompaña${items.length === 1 && /^desde\s+\d{4}$/i.test(String(items[0].periodo || '').trim()) ? ` ${String(items[0].periodo).trim().toLowerCase()}` : ''}`}</small>
       {items.length
         ? items.map((item, index) => <span key={item.id || item.banda}>{index ? ' · ' : ''}<BandLink item={item} /></span>)
         : <span>{fallback}</span>}
@@ -61,18 +62,19 @@ function StepImages({ images }) {
   </ul>
 }
 
-export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGuide = [], steps = [], showCrossGuide = true, habitsBefore = {} }) {
-  if (!steps.length && !crossGuide.length) return null
+export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGuide = [], crossGuideUpcoming = [], steps = [], showCrossGuide = true, habitsBefore = {} }) {
+  if (!steps.length && !crossGuide.length && !crossGuideUpcoming.length) return null
   return <section className={`section ${styles.section}`} id="pasos" aria-labelledby="pasos-titulo">
     <div className="shell">
       <h2 className={styles.title} id="pasos-titulo">{title}</h2>
       <ol className={styles.order}>
-        {showCrossGuide && crossGuide.length ? <li className={`${styles.stop} ${styles.cross}`}>
+        {showCrossGuide && (crossGuide.length || crossGuideUpcoming.length) ? <li className={`${styles.stop} ${styles.cross}`}>
           <span className={styles.marker} aria-hidden="true">✝</span>
           <div className={styles.body}>
             <small className={styles.kind}>Abre el cortejo</small>
             <h3>Cruz de Guía</h3>
             <Music items={crossGuide} />
+            {crossGuideUpcoming.map((group) => <Music key={group.label} items={group.items} upcoming={group.label} />)}
           </div>
         </li> : null}
 
@@ -106,6 +108,7 @@ export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGui
               {step.figures.length ? <p className={styles.figures}>Figuras: {step.figures.map((image, i) => <span key={image.id}>{i ? ', ' : ''}{image.fichaDisponible && image.slug ? <Link href={`/imagenes/${image.slug}`} prefetch={false}>{image.nombre}</Link> : image.nombre}</span>)}</p> : null}
               {step.capataz ? <p className={styles.people}>Capataz: <strong>{step.capataz}</strong></p> : null}
               <Music items={step.music} fallback={step.musicFallback} />
+              {(step.upcomingMusic || []).map((group) => <Music key={group.label} items={group.items} upcoming={group.label} />)}
               {step.media?.credit ? <small className={styles.credit}>Foto: {step.media.credit.replace(/^Fotograf[ií]a\s*·\s*/i, '')}</small> : null}
               {hasDetails ? <details className={styles.more}>
                 <summary>Diseño y datos técnicos <b aria-hidden="true">+</b></summary>
