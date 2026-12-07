@@ -13,7 +13,7 @@ import { trackEvent } from '@/lib/analytics/client'
 import styles from './CrewEventDirectory.module.css'
 import { hasCrewEventPage } from '@/lib/crew-event-url-policy'
 import { crewPhotoCaption } from '@/lib/crew-event-photo'
-import CrewPhotoFrontEdit from '@/components/CrewPhotoFrontEdit'
+import CrewFrontEdit from '@/components/CrewFrontEdit'
 import { crewTwoWeekCalendar, previewMonthGroups, shortCrewStepName } from '@/lib/crew-directory-view'
 
 const AGENDA_TYPE = 'igualas_ensayos'
@@ -195,7 +195,7 @@ function EventCard({ event: source, isMine = false }) {
   const caption = crewPhotoCaption(event.photo)
   return (
     <article className={styles.card} id={event.anchor} data-photo={event.photo ? 'true' : undefined}>
-      <CardVisual event={event} editSlot={<CrewPhotoFrontEdit eventId={event.id} eventName={event.title} hasPhoto={Boolean(event.photo)} onSaved={setSavedPhoto} />} />
+      <CardVisual event={event} editSlot={<CrewFrontEdit kind="photo" eventId={event.id} eventName={event.title} hasPhoto={Boolean(event.photo)} onSaved={setSavedPhoto} />} />
 
       <div className={styles.cardHead}>
         <div className={styles.cardTopline}>
@@ -223,6 +223,7 @@ function EventCard({ event: source, isMine = false }) {
         </div>
         <div className={styles.cardFooter}>
           {caption ? <small className={styles.photoCredit}>{caption}</small> : null}
+          <CrewFrontEdit kind="data" eventId={event.id} eventName={event.title} />
           {hasPage ? <Link className={styles.detailLink} href={event.detailHref} onClick={() => trackCrewOpen(event)}>Ver convocatoria <span>→</span></Link> : null}
           <ShareActions compact iconsOnly className={styles.cardShare} share={crewEventShare(event, { hasPage })} contentType="iguala" analytics={{ event_type: event.eventType || event.eventTypeLabel, municipality: event.municipality }} />
         </div>
@@ -340,7 +341,6 @@ export default function CrewEventDirectory({ events, today = '' }) {
       />
       {featured ? (
         <article className={styles.featured} id={phase === 'upcoming' && !hasFilters ? featured.anchor : undefined}>
-          <CrewPhotoFrontEdit eventId={featured.id} eventName={featured.title} hasPhoto={Boolean(featured.photo)} />
           <div className={styles.featuredDate}>
             <time dateTime={featured.date}>
               <strong>{featured.dateParts.day}</strong>
@@ -361,6 +361,10 @@ export default function CrewEventDirectory({ events, today = '' }) {
             </div>
             {hasCrewEventPage(featured.detailHref) ? <Link className={styles.primaryAction} href={featured.detailHref} onClick={() => trackCrewOpen(featured)}>Ver convocatoria <span>→</span></Link> : <a className={styles.primaryAction} href={`#${featured.anchor}`}>Ver en el calendario <span>→</span></a>}
             <ShareActions share={crewEventShare(featured, { hasPage: hasCrewEventPage(featured.detailHref) })} contentType="iguala" analytics={{ event_type: featured.eventType || featured.eventTypeLabel, municipality: featured.municipality, placement: 'featured' }} />
+            <div className={styles.featuredEdit}>
+              <CrewFrontEdit kind="data" eventId={featured.id} eventName={featured.title} />
+              <CrewFrontEdit kind="photo" eventId={featured.id} eventName={featured.title} hasPhoto={Boolean(featured.photo)} className={styles.inlineEdit} />
+            </div>
           </div>
           {featured.crestPath ? (
             <Image className={styles.featuredCrest} src={featured.crestPath} alt={`Escudo de ${featured.brotherhoodName}`} width={150} height={150} />

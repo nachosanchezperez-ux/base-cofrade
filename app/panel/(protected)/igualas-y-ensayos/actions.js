@@ -1,15 +1,16 @@
 'use server'
 
 import { randomUUID } from 'node:crypto'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { CREW_EVENT_TYPE_LABELS } from '@/lib/crew-events'
+import { crewScheduleChange } from '@/lib/crew-quick-edit'
 import { requirePanelEditor } from '@/lib/panel/auth'
 import { createClient } from '@/lib/supabase/server'
 
 const UUID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 const STATUSES = new Set(['draft', 'review', 'published', 'archived'])
-const EVENT_STATUSES = new Set(['announced', 'postponed', 'cancelled', 'held'])
+const EVENT_STATUSES = new Set(['announced', 'rescheduled', 'postponed', 'suspended', 'cancelled', 'held'])
 const EVENT_TYPES = new Set(Object.keys(CREW_EVENT_TYPE_LABELS))
 
 function value(formData, name) { return String(formData.get(name) || '').trim() }
@@ -77,6 +78,8 @@ function eventPayload(formData) {
 }
 
 async function refreshCrewEvent(supabase, id, relatedIds = []) {
+  // Sin esto, el calendario público tardaba hasta 5 minutos en enterarse.
+  revalidateTag('public-crew-events', { expire: 0 })
   revalidatePath('/igualas-y-ensayos')
   revalidatePath('/agenda-cofrade')
   revalidatePath('/panel')
@@ -132,6 +135,13 @@ export async function updateCrewEventAction(formData) {
   if (current.entity.status === 'published' && nextStatus === 'published' && current.entity.slug !== slug) throw new Error('El slug de una convocatoria publicada no puede cambiarse. Pásala primero a borrador o revisión.')
   await ensureUniqueSlug(supabase, slug, id)
   const event = eventPayload(formData)
+  // Control de aplazamientos (track_event_schedule_change): cambiar la fecha o
+  // aplazar, suspender o cancelar exige motivo y fuente.
+  const scheduleChanges = {
+    ...(String(current.event.event_date || '') !== event.event_date ? { event_date: event.event_date } : {}),
+    ...((current.event.event_status || 'announced') !== event.event_status ? { event_status: event.event_status } : {}),
+  }
+  Object.assign(event, crewScheduleChange(current.event, scheduleChanges, { reason: value(formData, 'schedule_reason'), sourceUrl: value(formData, 'schedule_source') }).payload)
   const brotherhood = await requireEntity(supabase, event.brotherhood_entity_id, 'brotherhood', 'La Hermandad')
   if (nextStatus === 'published' && brotherhood.status !== 'published') throw new Error('La Hermandad debe estar publicada antes de publicar la convocatoria.')
   const entity = { name, slug, summary: nullable(formData, 'summary'), status: nextStatus }
