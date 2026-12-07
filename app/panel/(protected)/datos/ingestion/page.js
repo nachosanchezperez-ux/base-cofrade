@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { requirePanelUser } from '@/lib/panel/auth'
 import { createClient } from '@/lib/supabase/server'
 import IngestionStart from './IngestionStart'
@@ -31,7 +32,8 @@ export default async function AssistedIngestionPage() {
 
   const targets = targetsResult.data || []
   const targetNames = new Map(targets.map((target) => [target.id, target.name]))
-  const recentImports = (importsResult.data || []).map((item) => ({
+  // Las incorporaciones estructuradas (HC-INGEST-01A) tienen su propia revisión.
+  const recentImports = (importsResult.data || []).filter((item) => !String(item.model_name || '').startsWith('estructurado:')).map((item) => ({
     ...item,
     target_name: targetNames.get(item.target_entity_id) || 'Hermandad',
   }))
@@ -47,6 +49,10 @@ export default async function AssistedIngestionPage() {
 
     {!canEdit ? <div className={panelStyles.readOnlyNotice}>Tu perfil puede revisar propuestas, pero solo administradores y editores pueden analizar Fuentes o generar lotes.</div> : null}
     <div style={{ display: 'grid', gap: 22 }}>
+      <section className={panelStyles.readOnlyNotice}>
+        <strong>¿Tienes ya los datos de ChatGPT, Claude o Work?</strong>{' '}
+        Pégalos en la <Link href="/panel/datos/ingestion/estructurada">ingestión estructurada</Link>: igualás, cultos, procesiones, conciertos y cambios musicales sin coste y sin llamar a ninguna IA.
+      </section>
       <AssistedBatchStart
         targets={targets}
         canEdit={canEdit}

@@ -1,0 +1,17 @@
+{
+  "contrato": "hilo-cofrade/ingesta",
+  "version": 1,
+  "origen": "work",
+  "fuente": {
+    "url": "https://lanzada.org/agenda/mes/2026-12/",
+    "titulo": "Agenda de diciembre de 2026 · Hermandad de la Sagrada Lanzada",
+    "tipo": "Web oficial de la Hermandad",
+    "editor": "Hermandad de la Sagrada Lanzada"
+  },
+  "registros": [
+    { "tipo": "culto", "culto": "Triduo", "hermandad": "Hermandad de la Sagrada Lanzada", "localidad": "Sevilla", "titular": "Nuestra Señora de la Esperanza Divina Enfermera", "fecha_inicio": "2026-12-15", "fecha_fin": "2026-12-17", "hora": "20:00", "evidencia": "Solemne Triduo a Nuestra Señora de la Esperanza Divina Enfermera, 15 al 17 de diciembre, 20:00" },
+    { "tipo": "culto", "culto": "Besamanos", "hermandad": "Hermandad de la Sagrada Lanzada", "localidad": "Sevilla", "titular": "Nuestra Señora de la Esperanza Divina Enfermera", "fecha": "2026-12-18", "horario": "11:00–14:00 y 17:00–19:00", "fuente_url": "https://lanzada.org/evento/festividad-de-la-esperanza-5/", "evidencia": "Besamanos el 18 de diciembre de 11:00 a 14:00 y de 17:00 a 19:00" },
+    { "tipo": "culto", "culto": "Función Solemne", "hermandad": "Hermandad de la Sagrada Lanzada", "localidad": "Sevilla", "titular": "Nuestra Señora de la Esperanza Divina Enfermera", "fecha": "2026-12-18", "hora": "19:30", "fuente_url": "https://lanzada.org/evento/festividad-de-la-esperanza-5/", "evidencia": "Solemne Función a las 19:30 del 18 de diciembre" },
+    { "tipo": "culto", "culto": "Besamanos", "hermandad": "La Macarena", "localidad": "Sevilla", "titular": "María Santísima de la Esperanza Macarena", "fecha_inicio": "2026-12-17", "fecha_fin": "2026-12-20", "horario": "09:00–21:00", "fuente_url": "https://www.artesacro.org/Noticia/Ver/170055/cultos-honor-maria-santisima-esperanza-macarena-hoy-misa-solemne", "evidencia": "besamanos de la Esperanza Macarena del 17 al 20 de diciembre, de 9:00 a 21:00" }
+  ]
+}

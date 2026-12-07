@@ -1,0 +1,34 @@
+ORIGEN: manual
+FUENTE: https://www.instagram.com/humildad_y_pilar/
+TITULO: Convocatorias de igualá de Humildad y Pilar
+FUENTE_TIPO: Red social oficial
+EDITOR: Hermandad de Humildad y Pilar
+
+TIPO: iguala
+HERMANDAD: Humildad y Pilar
+LOCALIDAD: Dos Hermanas
+PASO: Paso de misterio de la Humildad en Getsemaní
+FECHA: 12/12/2026
+HORA: 10:00
+LUGAR: Casa Hermandad (antiguas oficinas municipales de Montequinto), avenida San José de Calasanz
+EVIDENCIA: igualá del paso de misterio el sábado 12 de diciembre a las 10:00
+---
+TIPO: iguala
+HERMANDAD: Humildad y Pilar
+LOCALIDAD: Dos Hermanas
+PASO: Paso de palio
+FECHA: 13/12/2026
+HORA: 10:00
+LUGAR: Casa Hermandad (antiguas oficinas municipales de Montequinto), avenida San José de Calasanz
+EVIDENCIA: igualá del paso de palio el domingo 13 de diciembre a las 10:00
+---
+TIPO: iguala
+HERMANDAD: Hermandad de San José
+LOCALIDAD: Coria del Río
+PASO: Paso de la Piedad
+CAPATAZ: Álvaro Pastor Alés
+FECHA: 11/12/2026
+HORA: 21:00 h
+LUGAR: Casa Hermandad
+FUENTE_URL: https://eldiariocofrade.org/uncategorized/alvaro-pastor-ales-nuevo-capataz-de-la-piedad-de-la-hermandad-sacramental-de-san-jose/
+EVIDENCIA: Álvaro Pastor Alés, nuevo capataz de la Piedad

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { requirePanelUser } from '@/lib/panel/auth'
 import { createClient } from '@/lib/supabase/server'
 import IngestionReview from './IngestionReview'
@@ -20,6 +20,8 @@ export default async function AssistedIngestionReviewPage({ params, searchParams
   if (!importResult.data) notFound()
 
   const documentImport = importResult.data
+  // HC-INGEST-01A: las incorporaciones estructuradas no tienen Hermandad objetivo.
+  if (documentImport.analysis?.mode === 'structured') redirect(`/panel/datos/ingestion/estructurada/${documentImport.id}`)
   const targetResult = await supabase
     .from('entities')
     .select('id, name, slug, status')

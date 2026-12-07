@@ -1,0 +1,29 @@
+{
+  "contrato": "hilo-cofrade/ingesta",
+  "version": 1,
+  "origen": "chatgpt",
+  "registros": [
+    {
+      "tipo": "cambio_musical",
+      "hermandad": "Hermandad de Nuestro Padre Jesús Nazareno de Lora del Río",
+      "localidad": "Lora del Río",
+      "banda": "Agrupación Musical Santa Cecilia de Sevilla",
+      "posicion": "Tras Nuestro Padre Jesús Nazareno",
+      "jornada": "Miércoles Santo",
+      "desde": 2027,
+      "fuente_url": "https://elpespunte.es/articulo/cofrade/hermandad-nazareno-lora-rio-confirma-acompanamientos-musicales-2027/20260504100200132741.html",
+      "evidencia": "la firma con la Agrupación Musical Santa Cecilia de Sevilla"
+    },
+    {
+      "tipo": "cambio_musical",
+      "hermandad": "Esperanza de Triana",
+      "localidad": "Sevilla",
+      "banda": "Banda de Música Santa Ana de Dos Hermanas",
+      "posicion": "Tras el paso de palio de Nuestra Señora de la Esperanza de Triana",
+      "jornada": "Madrugá",
+      "desde": 2027,
+      "fuente_url": "https://lacajacofrade.es/esperanza-triana-banda-santa-ana-2027/",
+      "evidencia": "regreso de la Banda de Música Santa Ana de Dos Hermanas"
+    }
+  ]
+}
