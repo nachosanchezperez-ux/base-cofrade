@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { requirePanelEditor } from '@/lib/panel/auth'
 import { relationSourceConfig, relationSourceScope } from '@/lib/panel/relation-sources'
+import { BACKFILL_RELATIONS } from '@/lib/sources/relation-target'
 import { createClient } from '@/lib/supabase/server'
 
 const UUID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
@@ -115,7 +116,12 @@ async function existingSourceLink(supabase, kind, relationId, contextEntityId, s
   }
   const result = await query.limit(1).maybeSingle()
   if (result.error) throw new Error(`No se pudo comprobar el vínculo de Fuente: ${result.error.message}`)
-  return result.data || null
+  if (result.data) return result.data
+  const backfill = Object.hasOwn(BACKFILL_RELATIONS, kind) && BACKFILL_RELATIONS[kind]
+  if (!backfill) return null
+  const explicit = await supabase.from('source_links').select('id').eq('source_id', sourceId).eq(backfill.column, relationId).limit(1).maybeSingle()
+  if (explicit.error) throw new Error(`No se pudo comprobar el vínculo explícito: ${explicit.error.message}`)
+  return explicit.data || null
 }
 
 function sourceLinkPayload(kind, relationId, contextEntityId, sourceId) {
@@ -142,7 +148,11 @@ async function validateLinkTarget(supabase, kind, relationId, contextEntityId, l
   } else {
     query = query.eq(config.column, relationId)
   }
-  return assertRow(await query.maybeSingle(), 'El vínculo de Fuente no existe o no corresponde a esta relación.')
+  const result = await query.maybeSingle()
+  if (result.error || result.data) return assertRow(result, 'El vínculo de Fuente no existe o no corresponde a esta relación.')
+  const backfill = Object.hasOwn(BACKFILL_RELATIONS, kind) && BACKFILL_RELATIONS[kind]
+  if (!backfill) return assertRow(result, 'El vínculo de Fuente no existe o no corresponde a esta relación.')
+  return assertRow(await supabase.from('source_links').select('*').eq('id', linkId).eq(backfill.column, relationId).maybeSingle(), 'El vínculo de Fuente no existe o no corresponde a esta relación.')
 }
 
 export async function linkRelationSourceAction(formData) {
