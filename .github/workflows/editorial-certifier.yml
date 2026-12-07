@@ -1,0 +1,101 @@
+name: Certificador editorial
+
+# Certificador editorial incremental (HC-AUTO-CORE-01A). Solo lectura.
+#
+# Cada mañana revisa lo creado o modificado en las últimas 24 h, más las citas de
+# los próximos 14 días, y publica una lista priorizada (P0/P1/P2) en el resumen de
+# la ejecución y como artefacto (Markdown + JSON) durante 30 días.
+#
+# Configuración (una vez, en Settings → Secrets and variables → Actions):
+#   NEXT_PUBLIC_SUPABASE_URL               obligatoria
+#   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY   lectura pública (lo publicado)
+#   SUPABASE_SECRET_KEY                    opcional: lectura completa (borradores);
+#                                          activa las comprobaciones que lo requieren
+# Mientras falten, el flujo termina sin error y lo indica en el resumen.
+# Coste: GitHub Actions gratuito (repositorio público), ≈1 min y ≈60 lecturas a Supabase.
+
+on:
+  schedule:
+    # Todos los días a las 05:23 UTC (06:23 en Madrid en invierno, 07:23 en verano).
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'Cambios desde (24h, 7d, AAAA-MM-DD). Se ignora si se indica entidad.'
+        required: false
+        default: '24h'
+      entity:
+        description: 'Certificar una entidad concreta (id o slug). Opcional.'
+        required: false
+        default: ''
+      fail_on:
+        description: 'Marcar la ejecución como fallida si hay…'
+        required: false
+        type: choice
+        default: never
+        options: [never, P0, P1]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: editorial-certifier
+  cancel-in-progress: false
+
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Europe/Madrid
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - name: Comprobar configuración
+        id: config
+        run: |
+          if [ -z "$NEXT_PUBLIC_SUPABASE_URL" ] || { [ -z "$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" ] && [ -z "$SUPABASE_SECRET_KEY" ]; }; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "### Certificador editorial · sin configurar" >> "$GITHUB_STEP_SUMMARY"
+            echo "Faltan NEXT_PUBLIC_SUPABASE_URL y una clave (NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY o SUPABASE_SECRET_KEY) en los secretos o variables del repositorio. No se ha ejecutado ninguna lectura y **no se ha certificado nada**." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.configured == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.config.outputs.configured == 'true'
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependencias
+        if: steps.config.outputs.configured == 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Certificar (solo lectura)
+        if: steps.config.outputs.configured == 'true'
+        env:
+          SINCE: ${{ inputs.since || '24h' }}
+          ENTITY: ${{ inputs.entity || '' }}
+          FAIL_ON: ${{ inputs.fail_on || 'never' }}
+        run: |
+          if [ -n "$ENTITY" ]; then SCOPE="--entity=$ENTITY"; else SCOPE="--since=$SINCE"; fi
+          node scripts/editorial-certifier.mjs "$SCOPE" --out=editorial-certifier --fail-on="$FAIL_ON"
+
+      - name: Publicar resumen
+        if: always() && steps.config.outputs.configured == 'true'
+        run: |
+          if [ -f editorial-certifier/editorial-certifier.md ]; then
+            cat editorial-certifier/editorial-certifier.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.config.outputs.configured == 'true'
+        with:
+          name: editorial-certifier
+          path: editorial-certifier
+          retention-days: 30
