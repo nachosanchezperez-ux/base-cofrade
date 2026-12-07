@@ -152,7 +152,7 @@ test('duplicados: dos igualás el mismo día con pasos distintos son legítimas;
   assert.equal(same[0].severity, 'error')
 })
 
-test('fotografía: derechos pendientes no son reutilizables; se indica si la Hermandad tiene foto', () => {
+test('fotografía: derechos pendientes no son reutilizables; la foto de la Hermandad no cuenta como heredada', () => {
   const result = run({
     entities: [entity('p', 'step', 'Paso', { created_at: NEW }), entity('h', 'brotherhood', 'Hermandad')],
     brotherhood_steps: [rel('r', { brotherhood_entity_id: 'h', step_entity_id: 'p' })],
@@ -161,7 +161,9 @@ test('fotografía: derechos pendientes no son reutilizables; se indica si la Her
   })
   const [issue] = issuesOf(result, 'editorial.step-without-reusable-photo')
   assert.equal(issue.entityId, 'p')
-  assert.match(issue.evidence, /recurrir a la de «Hermandad»/)
+  // Las igualás heredan del Paso y de su imagen titular, nunca de la portada de
+  // la Hermandad (lib/crew-event-photo.js): si no hay ninguna, se usa el escudo.
+  assert.match(issue.evidence, /Sin fotografía propia con derechos ni foto heredada/)
 })
 
 test('escudo: Hermandad con una salida nueva y sin escudo; con escudo no', () => {

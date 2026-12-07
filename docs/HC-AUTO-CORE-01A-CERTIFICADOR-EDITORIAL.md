@@ -49,7 +49,7 @@ Cada registro entra con un motivo, y cada comprobación elige cuáles le interes
 | Entidades sin fuentes | `editorial.missing-source` (fichas, salidas, acompañamientos) | nueva (criterio de Salud) |
 | Relaciones incompletas | `editorial.relations-incomplete` + 6 de integridad | nueva + reutilizada |
 | Posibles duplicados | `editorial.name-collision`, `editorial.crew-call-duplicate` + 6 de integridad | nueva + reutilizada |
-| Pasos sin fotografía reutilizable | `editorial.step-without-reusable-photo` (derechos owned/authorized/licensed/public_domain) | nueva |
+| Pasos sin fotografía reutilizable | `editorial.step-without-reusable-photo` (portada propia o heredada de su imagen titular, con derechos suficientes; desde HC-MEDIA-AUTO-01) + `media.photo-reuse`, `media.quality`, `media.duplicate-upload` | nueva |
 | Hermandades sin escudo | `editorial.brotherhood-without-crest` | nueva (criterio de Salud) |
 | Igualás sin paso o capataz | `editorial.crew-call-incomplete` | nueva |
 | Acompañamientos caducados | `editorial.music-contract-expiring` + 5 de integridad (vigente con fin pasado, futuro ya vigente, contradicción 2027…) | nueva + reutilizada |
@@ -65,6 +65,10 @@ Tres ejes: **gravedad** (error confirmado = 1 · requiere revisión = 2 · dato 
 
 Así, un error confirmado y visible es P1, y solo sube a P0 si la cita es inminente o rompe una URL pública. Una igualá sin capataz es P1 en la semana de la igualá y P2 antes.
 
+## Fotos, escudos y cuadrillas (HC-MEDIA-AUTO-01)
+
+El informe incluye además las propuestas de capataz, Pasos sin foto, fotos reutilizables, escudos y calidad para toda la temporada, que se aplican a un toque en Panel → Datos → Fotos y cuadrillas. Detalle en [`HC-MEDIA-AUTO-01-FOTOS-Y-CUADRILLAS.md`](HC-MEDIA-AUTO-01-FOTOS-Y-CUADRILLAS.md).
+
 ## Ejecución diaria
 
 `.github/workflows/editorial-certifier.yml`: cada día a las 05:23 UTC, ventana de 24 h + 14 días de horizonte. Deja el informe en el resumen de la ejecución y como artefacto durante 30 días. También se puede lanzar a mano con otra ventana o con una entidad.
@@ -74,7 +78,7 @@ Así, un error confirmado y visible es P1, y solo sube a P0 si la cita es inmine
 ## Limitaciones
 
 - **Lectura pública:** sin la clave secreta no se ven borradores ni relaciones en borrador. `editorial.crew-link-not-public` y `core.cover-hidden` figuran como **no verificadas** y no cuentan como aprobadas. Las altas en borrador no entran en el alcance.
-- **Señal de cambio:** depende de `created_at`/`updated_at`. `march_authors`, `outing_entities`, `entity_media` y `source_links` no se usan para detectar cambios (o no tienen esas columnas): un vínculo añadido a una ficha antigua solo se detecta si la ficha también se actualiza.
+- **Señal de cambio:** depende de `created_at`/`updated_at`. `march_authors`, `outing_entities`, `entity_media` y `source_links` no se usan para detectar cambios (o no tienen esas columnas): un vínculo añadido a una ficha antigua solo se detecta si la ficha también se actualiza. Desde HC-MEDIA-AUTO-01, una foto nueva o modificada (`media_assets`) sí pone en revisión las fichas que la usan.
 - **Fotografía:** se comprueba que el recurso exista con derechos y ruta, no que la imagen corresponda al paso.
 - **Duplicados de Personas:** solo por nombre normalizado idéntico; no detecta variantes («J. M.» frente a «José María»).
 - El informe incremental no sustituye al semanal de integridad, que sigue revisando toda la base.
