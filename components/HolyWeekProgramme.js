@@ -95,7 +95,10 @@ function TimeChip({ item, day }) {
     return <span className={styles.timeChip} data-tone="pending">{pending}</span>
   }
   return <span className={styles.timeChip} data-tone={status.tone}>
-    <span>Salida <strong>{item.departure}</strong>{item.arrival ? <> · Entrada <strong>{item.arrival}</strong></> : null}</span>
+    <span>
+      <span className={styles.srOnly}>Salida </span><strong>{item.departure}</strong>
+      {item.arrival ? <><span aria-hidden="true"> → </span><span className={styles.srOnly}>, entrada </span><strong>{item.arrival}</strong></> : null}
+    </span>
     <em>{status.label}</em>
   </span>
 }
@@ -600,27 +603,32 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
               {options.bands.map((value) => <option key={value} value={value}>{value}</option>)}
             </select>
           </label> : null}
+        </div>
+
+        <div className={styles.metaRow}>
+          <p className={styles.legend}>
+            <span className={styles.timeChip} data-tone="oficial"><em>Oficial 2027</em></span>
+            <span className={styles.timeChip} data-tone="referencia"><em>Ref. 2026</em></span>
+            <span>horario publicado o el del año pasado</span>
+          </p>
           <div className={styles.dayShare}>
-            <span>Compartir {municipality === CAPITAL_MUNICIPALITY.slug ? 'jornada' : selectedName}</span>
+            <span>Compartir</span>
             <ShareButtons
               title={`${day.name} · Semana Santa 2027`}
               text={dayShareText(day, municipality === ALL_PROVINCE ? 'la provincia' : selectedName)}
               url={dayShareUrl(day.id, municipality)}
-              label={`el ${day.name}`}
+              label={municipality === CAPITAL_MUNICIPALITY.slug ? `el ${day.name}` : `el ${day.name} en ${selectedName}`}
               onDone={(method) => trackEvent('programme_share', { share_target: 'jornada', share_method: method, day: day.id })}
             />
           </div>
         </div>
 
-        <p className={styles.legend}>
-          <span className={styles.timeChip} data-tone="oficial"><em>Oficial 2027</em></span> horario publicado
-          <span className={styles.timeChip} data-tone="referencia"><em>Ref. 2026</em></span> el del año pasado, hasta que se publique
-        </p>
-
         <p className={styles.count} aria-live="polite">
-          {filtering || municipality !== CAPITAL_MUNICIPALITY.slug
-            ? <>{visible.length} de {baseItems.length} {baseItems.length === 1 ? 'hermandad' : 'hermandades'}{selectedName && municipality !== CAPITAL_MUNICIPALITY.slug ? ` en ${selectedName}` : ''}</>
-            : null}
+          {filtering
+            ? <>{visible.length} de {baseItems.length} {baseItems.length === 1 ? 'hermandad' : 'hermandades'}{municipality !== CAPITAL_MUNICIPALITY.slug ? ` en ${selectedName}` : ''}</>
+            : municipality !== CAPITAL_MUNICIPALITY.slug && baseItems.length
+              ? <>{baseItems.length} {baseItems.length === 1 ? 'hermandad' : 'hermandades'} en {selectedName}, por hora de salida</>
+              : null}
           {filtering ? <button type="button" onClick={() => { setNeighborhood(''); setBand('') }}>Quitar filtros</button> : null}
         </p>
 
