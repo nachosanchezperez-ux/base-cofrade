@@ -111,7 +111,11 @@ test('capataz: se propone el capataz vigente único del Paso', () => {
   const result = plan(brotherhoodWithCall())
   assert.equal(result.calls[0].staff.status, 'proposed')
   assert.deepEqual(result.staffProposals.map((item) => [item.eventId, item.agentId, item.role, item.since]), [['i1', 'c', 'Capataz', '2019']])
-  assert.match(result.staffProposals[0].evidence, /Capataz vigente de «Paso de palio/)
+  assert.match(result.staffProposals[0].evidence, /Capataz vigente de «Paso de palio.*» desde 2019 según su periodo publicado\./)
+  // El texto libre del periodo se cita, pero no se confunde con el año de inicio.
+  const noted = plan(brotherhoodWithCall({ override: { step_personnel_periods: [period('pp1', 'p', 'c', { year_from: null, date_from_text: 'Documentado en 2026; inicio exacto no establecido' })] } }))
+  assert.equal(noted.staffProposals[0].since, '')
+  assert.match(noted.staffProposals[0].evidence, /según su periodo publicado \(«Documentado en 2026; inicio exacto no establecido»\)\.$/)
 })
 
 test('capataz: nunca se asigna por inferencia ambigua', () => {
@@ -284,7 +288,10 @@ test('certificador: un Paso sin foto entra por su igualá próxima aunque no hay
   const withPhoto = brotherhoodWithCall({ override: { media_assets: [asset('a1', { width_px: 640, height_px: 480, created_at: NEW, updated_at: NEW })], entity_media: [cover('m1', 'p', 'a1')] } })
   const later = runCertifier(withPhoto, { today: TODAY, generatedAt: 'fijo', scope: { kind: 'window', since: '2026-12-05T23:00:00.000Z', horizonDays: 0 } })
   assert.equal(later.issues.filter((item) => item.check === 'editorial.step-without-reusable-photo').length, 0)
-  assert.match(later.issues.find((item) => item.check === 'media.quality').evidence, /resolución baja \(640×480/)
+  const quality = later.issues.find((item) => item.check === 'media.quality')
+  assert.match(quality.evidence, /resolución baja \(640×480/)
+  // 640 px es borrosa ya en el móvil: requiere revisión (960 px solo sería mejorable).
+  assert.equal(quality.severity, 'warning')
   assert.equal(later.scope.directByType.media, 1)
 })
 
