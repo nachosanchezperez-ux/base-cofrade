@@ -41,3 +41,12 @@ test('registro, aviso sin red, página sin conexión y botón del programa', () 
   assert.doesNotMatch(read('components/OfflineSavedPages.js'), /next\/link/)
   assert.match(read('app/semana-santa-sevilla-2027/ProgrammeShell.js'), /<ProgrammeOfflineSave \/>/)
 })
+
+test('una página lenta no es «Sin conexión»: sin copia guardada se sigue esperando a la red', () => {
+  const code = buildServiceWorker({ version: 'abc123', programmeUrls: [] })
+  const page = code.slice(code.indexOf('async function handlePage'), code.indexOf('async function handleStatic'))
+  // Tras el tiempo de espera: primero la copia guardada; si no hay, la red.
+  assert.ok(page.indexOf('if (saved) return saved') < page.indexOf('return await network'))
+  // La página de sin conexión solo cuando la red falla de verdad.
+  assert.ok(page.indexOf('return await network') < page.indexOf('caches.match(CONFIG.offline)'))
+})
