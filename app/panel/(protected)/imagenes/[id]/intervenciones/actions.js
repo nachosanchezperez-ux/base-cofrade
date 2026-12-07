@@ -11,6 +11,7 @@ import {
   writeAudit,
 } from '@/lib/panel/relation-actions'
 import { createClient } from '@/lib/supabase/server'
+import { revalidatePublication } from '@/lib/panel/revalidate-publication'
 
 const UUID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 const EDITABLE_STATUSES = new Set(['draft', 'review', 'published'])
@@ -31,6 +32,9 @@ function editableStatus(formData) {
 function refresh(imageId) {
   revalidatePath(`/panel/imagenes/${imageId}`)
   revalidatePath(`/panel/imagenes/${imageId}/intervenciones`)
+  // HC-PUBLISH-AUTO-01: antes solo se refrescaba el Panel; la ficha pública de la
+  // Imagen, la Hermandad y Novedades esperaban hasta 15 minutos.
+  revalidatePublication(['restauracion'])
 }
 
 async function loadImage(supabase, imageId) {

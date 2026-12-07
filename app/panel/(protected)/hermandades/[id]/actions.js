@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { requirePanelEditor } from '@/lib/panel/auth'
 import { createClient } from '@/lib/supabase/server'
+import { revalidatePublication } from '@/lib/panel/revalidate-publication'
 
 // PostgreSQL acepta UUID con cualquier valor hexadecimal en los campos de
 // versión y variante. Los identificadores documentales sembrados usan ceros
@@ -102,7 +103,7 @@ async function audit(supabase, user, entry) {
   if (error) console.error('[Hilo Cofrade] No se pudo registrar la auditoría', error)
 }
 
-async function refreshBrotherhood(supabase, brotherhoodId) {
+async function refreshBrotherhood(supabase, brotherhoodId, _relatedIds = [], kinds = []) {
   const { data } = await supabase.from('entities').select('slug').eq('id', brotherhoodId).maybeSingle()
   revalidatePath('/panel')
   revalidatePath('/panel/hermandades')
@@ -115,6 +116,8 @@ async function refreshBrotherhood(supabase, brotherhoodId) {
   revalidatePath('/hermandades')
   revalidatePath('/hermandades/agrupaciones-parroquiales')
   if (data?.slug) revalidatePath(`/hermandades/${data.slug}`)
+  // HC-PUBLISH-AUTO-01: el cambio llega a todas las secciones que lo muestran.
+  if (kinds.length) revalidatePublication(kinds)
 }
 
 function redirectSaved(brotherhoodId, section) {
@@ -285,7 +288,7 @@ export async function saveOutingSeriesAction(formData) {
     summary: `${seriesId ? 'Salida actualizada' : 'Salida creada'}: ${payload.title}`,
     changed_fields: payload,
   })
-  await refreshBrotherhood(supabase, brotherhoodId)
+  await refreshBrotherhood(supabase, brotherhoodId, [], ['procesion'])
   redirectSaved(brotherhoodId, 'salidas')
 }
 
@@ -299,7 +302,7 @@ export async function archiveOutingSeriesAction(formData) {
     'No se pudo archivar la salida'
   )
   await audit(supabase, user, { action_type: 'archive', object_type: 'outing_series', object_id: saved.id, entity_id: brotherhoodId, summary: `Salida archivada: ${saved.title}` })
-  await refreshBrotherhood(supabase, brotherhoodId)
+  await refreshBrotherhood(supabase, brotherhoodId, [], ['procesion'])
   redirectSaved(brotherhoodId, 'salidas')
 }
 
@@ -355,7 +358,7 @@ export async function saveCultAction(formData) {
     : await supabase.from('cults').insert(payload).select('id').single()
   const saved = assertMutation(result, 'No se pudo guardar el culto')
   await audit(supabase, user, { action_type: cultId ? 'update' : 'create', object_type: 'cult', object_id: saved.id, entity_id: brotherhoodId, summary: `${cultId ? 'Culto actualizado' : 'Culto creado'}: ${payload.title}`, changed_fields: payload })
-  await refreshBrotherhood(supabase, brotherhoodId)
+  await refreshBrotherhood(supabase, brotherhoodId, [], ['culto'])
   redirectSaved(brotherhoodId, 'cultos')
 }
 
@@ -366,7 +369,7 @@ export async function archiveCultAction(formData) {
   const cultId = uuid(formData, 'cult_id')
   const saved = assertMutation(await supabase.from('cults').update({ status: 'archived' }).eq('id', cultId).eq('brotherhood_entity_id', brotherhoodId).select('id, title').single(), 'No se pudo archivar el culto')
   await audit(supabase, user, { action_type: 'archive', object_type: 'cult', object_id: saved.id, entity_id: brotherhoodId, summary: `Culto archivado: ${saved.title}` })
-  await refreshBrotherhood(supabase, brotherhoodId)
+  await refreshBrotherhood(supabase, brotherhoodId, [], ['culto'])
   redirectSaved(brotherhoodId, 'cultos')
 }
 
@@ -393,7 +396,7 @@ export async function saveHeritageAction(formData) {
     : await supabase.from('heritage_updates').insert(payload).select('id').single()
   const saved = assertMutation(result, 'No se pudo guardar la novedad patrimonial')
   await audit(supabase, user, { action_type: updateId ? 'update' : 'create', object_type: 'heritage_update', object_id: saved.id, entity_id: brotherhoodId, summary: `${updateId ? 'Novedad actualizada' : 'Novedad creada'}: ${payload.title}`, changed_fields: payload })
-  await refreshBrotherhood(supabase, brotherhoodId)
+  await refreshBrotherhood(supabase, brotherhoodId, [], ['estreno_patrimonial'])
   redirectSaved(brotherhoodId, 'patrimonio')
 }
 
@@ -404,7 +407,7 @@ export async function archiveHeritageAction(formData) {
   const updateId = uuid(formData, 'update_id')
   const saved = assertMutation(await supabase.from('heritage_updates').update({ status: 'archived' }).eq('id', updateId).eq('brotherhood_entity_id', brotherhoodId).select('id, title').single(), 'No se pudo archivar la novedad')
   await audit(supabase, user, { action_type: 'archive', object_type: 'heritage_update', object_id: saved.id, entity_id: brotherhoodId, summary: `Novedad archivada: ${saved.title}` })
-  await refreshBrotherhood(supabase, brotherhoodId)
+  await refreshBrotherhood(supabase, brotherhoodId, [], ['estreno_patrimonial'])
   redirectSaved(brotherhoodId, 'patrimonio')
 }
 
@@ -478,7 +481,7 @@ export async function saveHeritageAssetAction(formData) {
     summary: `${currentAssetId ? 'Pieza actualizada' : 'Pieza creada'}: ${entityPayload.name}`,
     changed_fields: { ...entityPayload, ...assetPayload },
   })
-  await refreshBrotherhood(supabase, brotherhoodId)
+  await refreshBrotherhood(supabase, brotherhoodId, [], ['estreno_patrimonial'])
   redirectSaved(brotherhoodId, 'patrimonio')
 }
 
@@ -493,7 +496,7 @@ export async function archiveHeritageAssetAction(formData) {
     'No se pudo archivar la pieza patrimonial'
   )
   await audit(supabase, user, { action_type: 'archive', object_type: 'heritage_asset', object_id: saved.id, entity_id: brotherhoodId, summary: `Pieza archivada: ${saved.name}` })
-  await refreshBrotherhood(supabase, brotherhoodId)
+  await refreshBrotherhood(supabase, brotherhoodId, [], ['estreno_patrimonial'])
   redirectSaved(brotherhoodId, 'patrimonio')
 }
 
@@ -536,7 +539,7 @@ export async function saveAssetContributionAction(formData) {
     summary: `${contributionId ? 'Relación actualizada' : 'Relación creada'}: ${agentResult.data.name} · ${payload.discipline}`,
     changed_fields: payload,
   })
-  await refreshBrotherhood(supabase, brotherhoodId)
+  await refreshBrotherhood(supabase, brotherhoodId, [], ['restauracion'])
   redirectSaved(brotherhoodId, 'patrimonio')
 }
 
@@ -552,7 +555,7 @@ export async function archiveAssetContributionAction(formData) {
     'No se pudo archivar la autoría o intervención'
   )
   await audit(supabase, user, { action_type: 'archive', object_type: 'heritage_intervention', object_id: saved.id, entity_id: brotherhoodId, summary: `Relación patrimonial archivada: ${saved.discipline}` })
-  await refreshBrotherhood(supabase, brotherhoodId)
+  await refreshBrotherhood(supabase, brotherhoodId, [], ['restauracion'])
   redirectSaved(brotherhoodId, 'patrimonio')
 }
 

@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation'
 import { CONCERT_EVENT_TYPE_LABELS } from '@/lib/concert-events'
 import { requirePanelEditor } from '@/lib/panel/auth'
 import { createClient } from '@/lib/supabase/server'
+import { revalidatePublication } from '@/lib/panel/revalidate-publication'
 
 const UUID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 const STATUSES = new Set(['draft', 'review', 'published', 'archived'])
@@ -98,6 +99,8 @@ function eventPayload(formData) {
 }
 
 async function refreshConcert(supabase, id, relatedIds = []) {
+  // HC-PUBLISH-AUTO-01: Agenda, portada, Bandas, Hermandades y guías municipales.
+  revalidatePublication(['concierto'])
   revalidatePath('/agenda-cofrade')
   revalidatePath('/panel')
   revalidatePath('/panel/conciertos')

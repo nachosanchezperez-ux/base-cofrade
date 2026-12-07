@@ -21,6 +21,7 @@ import {
   publicText,
 } from '@/lib/supabase/public-entity-page';
 import {
+import ImageNextCult from '@/components/ImageNextCult';
   absoluteUrl,
   breadcrumbJsonLd,
   contextualEntitySeoTitle,
@@ -289,6 +290,8 @@ export default async function ImagenPage({ params }) {
               <small>Localidad</small>
               <Link href={municipalityHubHref}>Guía cofrade de {hermandad.localidad}</Link>
             </article> : null}
+
+            <ImageNextCult imageId={imagen.id} />
 
             {summaryShowsAuthor ? <article>
               <small>{imageAuthors.length === 1 ? 'Autor' : 'Autores'}</small>

@@ -8,6 +8,7 @@ import { revalidateMarchPages } from '@/lib/panel/revalidate-music'
 import { revalidateOutingPages } from '@/lib/panel/revalidate-outings'
 import { createClient } from '@/lib/supabase/server'
 import { isValidLogoBackgroundColor, normalizeLogoBackgroundColor } from '@/lib/bands/logo-background'
+import { revalidatePublication } from '@/lib/panel/revalidate-publication'
 
 const UUID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 const STATUSES = new Set(['draft', 'review', 'published', 'archived'])
@@ -85,7 +86,9 @@ async function audit(supabase, user, entry) {
   if (error) console.error('[Hilo Cofrade] No se pudo registrar la auditoría', error)
 }
 
-async function refreshBand(supabase, bandId) {
+async function refreshBand(supabase, bandId, kinds = []) {
+  // HC-PUBLISH-AUTO-01: el cambio llega a todas las secciones que lo muestran.
+  if (kinds.length) revalidatePublication(kinds)
   const { data } = await supabase.from('entities').select('slug').eq('id', bandId).maybeSingle()
   revalidatePath('/panel')
   revalidatePath('/panel/bandas')
@@ -273,7 +276,7 @@ export async function saveBandAccompanimentAction(formData) {
     : await supabase.from('music_accompaniment_periods').insert(payload).select('id').single()
   const saved = assertMutation(result, 'No se pudo guardar el acompañamiento')
   await audit(supabase, user, { action_type: periodId ? 'update' : 'create', object_type: 'music_accompaniment_period', object_id: saved.id, entity_id: bandId, summary: 'Acompañamiento musical guardado', changed_fields: payload })
-  await refreshBand(supabase, bandId)
+  await refreshBand(supabase, bandId, ['cambio_musical'])
   const returnSection = value(formData, 'return_section') === 'acompanamientos-historicos' ? 'acompanamientos-historicos' : 'acompanamientos'
   redirectSaved(bandId, returnSection)
 }
@@ -285,7 +288,7 @@ export async function archiveBandAccompanimentAction(formData) {
   const periodId = uuid(formData, 'period_id')
   assertMutation(await supabase.from('music_accompaniment_periods').update({ status: 'archived', is_current: false }).eq('id', periodId).eq('band_entity_id', bandId), 'No se pudo archivar el acompañamiento')
   await audit(supabase, user, { action_type: 'archive', object_type: 'music_accompaniment_period', object_id: periodId, entity_id: bandId, summary: 'Acompañamiento archivado' })
-  await refreshBand(supabase, bandId)
+  await refreshBand(supabase, bandId, ['cambio_musical'])
   const returnSection = value(formData, 'return_section') === 'acompanamientos-historicos' ? 'acompanamientos-historicos' : 'acompanamientos'
   redirectSaved(bandId, returnSection)
 }
@@ -474,7 +477,7 @@ export async function saveBandPremiereAction(formData) {
   if (existingLink.data) assertMutation(await supabase.from('source_links').update(linkPayload).eq('id', existingLink.data.id), 'No se pudo actualizar el enlace de fuente')
   else assertMutation(await supabase.from('source_links').insert(linkPayload), 'No se pudo vincular la fuente')
   await audit(supabase, user, { action_type: premiereId ? 'update' : 'create', object_type: 'band_premiere', object_id: saved.id, entity_id: bandId, summary: `${premiereId ? 'Estreno actualizado' : 'Estreno creado'}: ${payload.title}`, changed_fields: payload })
-  await refreshBand(supabase, bandId)
+  await refreshBand(supabase, bandId, ['estreno_marcha'])
   await revalidateMarchPages(supabase, [previousPremiere?.march_entity_id, marchEntityId])
   redirectSaved(bandId, 'estrenos')
 }
@@ -491,7 +494,7 @@ export async function archiveBandPremiereAction(formData) {
     assertMutation(await supabase.from('march_authors').update({ status: 'archived' }).eq('march_entity_id', premiere.march_entity_id), 'No se pudieron archivar las autorías')
   }
   await audit(supabase, user, { action_type: 'archive', object_type: 'band_premiere', object_id: premiereId, entity_id: bandId, summary: 'Estreno archivado' })
-  await refreshBand(supabase, bandId)
+  await refreshBand(supabase, bandId, ['estreno_marcha'])
   await revalidateMarchPages(supabase, [premiere?.march_entity_id])
   redirectSaved(bandId, 'estrenos')
 }
@@ -549,7 +552,7 @@ export async function saveBandHeritageAssetAction(formData) {
   }
   assertMutation(await supabase.from('bands').update({ banderin_entity_id: assetId }).eq('entity_id', bandId), 'No se pudo vincular el banderín con la banda')
   await audit(supabase, user, { action_type: currentAssetId ? 'update' : 'create', object_type: 'heritage_asset', object_id: assetId, entity_id: bandId, summary: `${currentAssetId ? 'Banderín actualizado' : 'Banderín creado'}: ${assetName}`, changed_fields: { ...entityPayload, ...assetPayload } })
-  await refreshBand(supabase, bandId)
+  await refreshBand(supabase, bandId, ['estreno_patrimonial'])
   redirectSaved(bandId, 'banderin')
 }
 
@@ -562,7 +565,7 @@ export async function archiveBandHeritageAssetAction(formData) {
   assertMutation(await supabase.from('entities').update({ status: 'archived' }).eq('id', assetId).eq('entity_type', 'heritage_asset'), 'No se pudo archivar el banderín')
   assertMutation(await supabase.from('bands').update({ banderin_entity_id: null }).eq('entity_id', bandId).eq('banderin_entity_id', assetId), 'No se pudo retirar el banderín de la banda')
   await audit(supabase, user, { action_type: 'archive', object_type: 'heritage_asset', object_id: assetId, entity_id: bandId, summary: 'Banderín archivado' })
-  await refreshBand(supabase, bandId)
+  await refreshBand(supabase, bandId, ['estreno_patrimonial'])
   redirectSaved(bandId, 'banderin')
 }
 
@@ -593,7 +596,7 @@ export async function saveBandAssetContributionAction(formData) {
     : await supabase.from('heritage_interventions').insert(payload).select('id').single()
   const saved = assertMutation(result, 'No se pudo guardar la intervención')
   await audit(supabase, user, { action_type: contributionId ? 'update' : 'create', object_type: 'heritage_intervention', object_id: saved.id, entity_id: bandId, summary: `${payload.intervention_type}: ${agent.name}`, changed_fields: payload })
-  await refreshBand(supabase, bandId)
+  await refreshBand(supabase, bandId, ['restauracion'])
   redirectSaved(bandId, 'banderin')
 }
 
@@ -606,6 +609,6 @@ export async function archiveBandAssetContributionAction(formData) {
   await requireBandAsset(supabase, bandId, assetId)
   assertMutation(await supabase.from('heritage_interventions').update({ status: 'archived' }).eq('id', contributionId).eq('target_entity_id', assetId), 'No se pudo archivar la intervención')
   await audit(supabase, user, { action_type: 'archive', object_type: 'heritage_intervention', object_id: contributionId, entity_id: bandId, summary: 'Intervención patrimonial archivada' })
-  await refreshBand(supabase, bandId)
+  await refreshBand(supabase, bandId, ['restauracion'])
   redirectSaved(bandId, 'banderin')
 }

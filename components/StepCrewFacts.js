@@ -1,7 +1,11 @@
 import 'server-only'
 
+import Link from 'next/link'
 import { unstable_cache } from 'next/cache'
+import { madridNow } from '@/lib/agenda-clock'
 import { PUBLIC_DETAIL_DATA_REVALIDATE } from '@/lib/public-detail-cache'
+import { nextCrewEventForStep } from '@/lib/publication/connections'
+import { getCrewEventDirectory } from '@/lib/supabase/public-directory-cache'
 import { createPublicClient } from '@/lib/supabase/public'
 
 function isCapatazRole(value = '') {
@@ -60,15 +64,37 @@ const getCachedStepCrewFacts = unstable_cache(
   { revalidate: PUBLIC_DETAIL_DATA_REVALIDATE, tags: ['public-step-detail'] }
 )
 
+// HC-PUBLISH-AUTO-01: la próxima igualá o ensayo del Paso, de la misma caché
+// que el calendario de igualás y la portada (sin consultas nuevas). Si falla,
+// la ficha sigue sin ese dato.
+async function nextCrewCall(stepId) {
+  try {
+    return nextCrewEventForStep(await getCrewEventDirectory(), stepId, madridNow().today)
+  } catch (error) {
+    console.error('[Hilo Cofrade] No se pudo cargar la próxima igualá del Paso', {
+      stepId,
+      error: error instanceof Error ? error.message : String(error),
+    })
+    return null
+  }
+}
+
 export default async function StepCrewFacts({ stepId }) {
   if (!stepId) return null
 
   try {
-    const { workbenches, capataces } = await getCachedStepCrewFacts(stepId)
-    if (!workbenches && !capataces.length) return null
+    const [{ workbenches, capataces }, crewCall] = await Promise.all([getCachedStepCrewFacts(stepId), nextCrewCall(stepId)])
+    if (!workbenches && !capataces.length && !crewCall) return null
 
     return (
       <>
+        {crewCall ? (
+          <div>
+            <small>Próxima cita de la cuadrilla</small>
+            <strong>{crewCall.label} · {crewCall.dateLabel}{crewCall.time ? ` · ${crewCall.time}` : ''}</strong>
+            <Link className="publication-next-link" href={crewCall.href}>Ver convocatoria{crewCall.more > 0 ? ` (+${crewCall.more})` : ''} →</Link>
+          </div>
+        ) : null}
         {workbenches ? (
           <div>
             <small>Trabajaderas</small>

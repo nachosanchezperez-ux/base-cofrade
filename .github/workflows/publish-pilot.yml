@@ -1,0 +1,44 @@
+name: Piloto publicación conectada
+
+# HC-PUBLISH-AUTO-01 · Comprueba en la web pública que 10 incorporaciones reales
+# aparecen en las secciones que les corresponden según la matriz de propagación
+# (lib/publication/propagation-matrix.js) y mide el tiempo de cada página.
+# Solo lectura (GET públicos), sin dependencias ni secretos. Coste: 0 €.
+
+on:
+  pull_request:
+    paths:
+      - 'lib/publication/**'
+      - 'lib/panel/revalidate-publication.js'
+      - 'scripts/publish-pilot/**'
+      - '.github/workflows/publish-pilot.yml'
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'Web a revisar'
+        default: 'https://hilocofrade.es'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-pilot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Europe/Madrid
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Piloto (solo lectura)
+        run: node scripts/publish-pilot/run.mjs --base="${{ inputs.base || 'https://hilocofrade.es' }}" --out=publish-pilot
+      - name: Resumen
+        if: always()
+        run: |
+          if [ -f publish-pilot/publish-pilot.md ]; then cat publish-pilot/publish-pilot.md >> "$GITHUB_STEP_SUMMARY"; fi

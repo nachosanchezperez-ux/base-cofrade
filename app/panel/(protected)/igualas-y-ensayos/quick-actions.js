@@ -10,6 +10,7 @@ import {
 } from '@/lib/crew-quick-edit'
 import { panelEditor } from '@/lib/panel/front-auth'
 import { revalidateAgendaPhotos } from '@/lib/panel/revalidate-agenda'
+import { revalidatePublication } from '@/lib/panel/revalidate-publication'
 import { createClient } from '@/lib/supabase/server'
 
 // Edición rápida de una igualá desde la web (#igualas-edicion-rapida): estado,
@@ -125,6 +126,8 @@ export async function searchCrewAgentsAction(query) {
 function refresh({ entity, brotherhoodSlug }) {
   revalidateTag('public-crew-events', { expire: 0 })
   revalidateTag('public-brotherhood-detail', { expire: 0 })
+  // HC-PUBLISH-AUTO-01: portada, ficha del Paso y guías municipales.
+  revalidatePublication(['iguala'])
   revalidateAgendaPhotos()
   revalidatePath('/igualas-y-ensayos')
   if (entity.slug) revalidatePath(`/igualas-y-ensayos/${entity.slug}`)

@@ -1,7 +1,8 @@
 'use server'
 
 import { randomUUID } from 'node:crypto'
-import { revalidatePath, revalidateTag } from 'next/cache'
+import { revalidatePath } from 'next/cache'
+import { revalidatePublication } from '@/lib/panel/revalidate-publication'
 import { redirect } from 'next/navigation'
 import { CREW_EVENT_TYPE_LABELS } from '@/lib/crew-events'
 import { crewScheduleChange } from '@/lib/crew-quick-edit'
@@ -79,7 +80,8 @@ function eventPayload(formData) {
 
 async function refreshCrewEvent(supabase, id, relatedIds = []) {
   // Sin esto, el calendario público tardaba hasta 5 minutos en enterarse.
-  revalidateTag('public-crew-events', { expire: 0 })
+  // HC-PUBLISH-AUTO-01: también portada, ficha de la Hermandad y del Paso.
+  revalidatePublication(['iguala'])
   revalidatePath('/igualas-y-ensayos')
   revalidatePath('/agenda-cofrade')
   revalidatePath('/panel')
