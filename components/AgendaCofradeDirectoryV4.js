@@ -800,7 +800,7 @@ export default function AgendaCofradeDirectoryV4({
           <h4>{joint.title}</h4><p>Ayuntamiento de Sevilla · {summary.municipality}</p>
           <ul>{pasacallesProgramme(joint.items).map(part => <li key={part.key}><strong>{part.time} h</strong> · {part.href ? <Link href={part.href}>{part.name}</Link> : part.name}</li>)}</ul>
           {joint.items[0]?.summary ? <p>{joint.items[0].summary}</p> : null}
-          <details className={`${mobileStyles.eventDetails} ${mobileStyles.jointDetails}`}><summary>Ver fichas y detalles</summary><div className={`${styles.cards} ${mobileStyles.jointList}`}>{joint.items.map(item => renderCard(item, { title: agendaJointPart(item.title) }))}</div></details>
+          <details className={`${mobileStyles.eventDetails} ${mobileStyles.jointDetails}`}><summary>Ver fichas y detalles</summary><div className={`${styles.cards} ${mobileStyles.jointList}`}>{joint.items.map(item => renderCard({ ...item, summary: item.summary === joint.items[0]?.summary ? '' : item.summary }, { title: agendaJointPart(item.title) }))}</div></details>
         </div>
       </article>
     )
