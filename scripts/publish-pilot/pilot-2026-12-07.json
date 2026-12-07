@@ -233,7 +233,8 @@
             "Sangre de San Benito",
             "Lo acompañará desde 2027"
           ],
-          "probe": "Sangre"
+          "probe": "Sangre",
+          "new": true
         },
         {
           "section": "paso",
@@ -259,7 +260,8 @@
             "Sagrada Resurrecci",
             "Lo acompañará desde 2027"
           ],
-          "probe": "Sanlúcar"
+          "probe": "Sanlúcar",
+          "new": true
         },
         {
           "section": "banda",
