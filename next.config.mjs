@@ -1,4 +1,5 @@
 import { unifiedAuthorRedirects } from './lib/unified-author-redirects.mjs'
+import { preservedAgendaRedirectRules } from './lib/agenda-preserved-redirects.js'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -69,6 +70,8 @@ const nextConfig = {
         permanent: true,
       },
       ...unifiedAuthorRedirects(),
+      // URL conservadas de la Agenda que su ruta ya no sirve (lib/agenda-preserved-redirects.js).
+      ...preservedAgendaRedirectRules(),
     ]
   },
   images: {

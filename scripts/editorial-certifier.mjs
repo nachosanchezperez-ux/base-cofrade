@@ -26,6 +26,7 @@ import { runCertifier, certifierExitCode } from '../lib/integrity/certifier/inde
 import { renderCertifierMarkdown } from '../lib/integrity/certifier/report.js'
 import { resolveSince, DEFAULT_HORIZON_DAYS } from '../lib/integrity/certifier/scope.js'
 import { preservedAgendaEventPaths } from '../lib/agenda-preserved-event-paths.js'
+import { preservedAgendaEventRedirects } from '../lib/agenda-preserved-redirects.js'
 
 const KEYS = ['since', 'entity', 'horizon', 'out', 'fail-on', 'today', 'mode', 'snapshot', 'now']
 const ALLOWED = { mode: ['public', 'full'], 'fail-on': ['never', 'P0', 'P1'] }
@@ -57,7 +58,7 @@ export function parseArgs(argv) {
 async function loadSnapshot(args) {
   if (args.snapshot) {
     const parsed = JSON.parse(await readFile(args.snapshot, 'utf8'))
-    return { snapshot: { preservedPaths: [...preservedAgendaEventPaths], ...parsed }, mode: args.mode || parsed.mode || 'full' }
+    return { snapshot: { preservedPaths: [...preservedAgendaEventPaths], preservedRedirects: preservedAgendaEventRedirects, ...parsed }, mode: args.mode || parsed.mode || 'full' }
   }
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const secretKey = process.env.SUPABASE_SECRET_KEY
@@ -71,7 +72,7 @@ async function loadSnapshot(args) {
   const { createClient } = await import('@supabase/supabase-js')
   const { loadCertifierSnapshot } = await import('../lib/integrity/certifier/tables.js')
   const client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
-  return { snapshot: await loadCertifierSnapshot(client, { mode, preservedPaths: preservedAgendaEventPaths }), mode }
+  return { snapshot: await loadCertifierSnapshot(client, { mode, preservedPaths: preservedAgendaEventPaths, preservedRedirects: preservedAgendaEventRedirects }), mode }
 }
 
 async function main() {
