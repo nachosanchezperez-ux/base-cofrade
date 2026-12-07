@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { trackEvent } from '@/lib/analytics/client'
 import {
   followedServerSnapshot,
   followedSnapshot,
@@ -12,9 +13,28 @@ import {
   writeFollowed,
 } from '@/lib/followed-brotherhoods'
 import { dayPath, daySeo, normalizeSearch } from '@/lib/holy-week-programme'
+import {
+  ALL_PROVINCE,
+  CAPITAL_MUNICIPALITY,
+  blockStatusLabel,
+  dayShareText,
+  dayShareUrl,
+  filterItems,
+  filterOptions,
+  itemSearchMatch,
+  itemShareText,
+  itemShareUrl,
+  itemsForMunicipality,
+  municipalityFacets,
+  municipalityOf,
+  municipalityQuery,
+  timesStatus,
+  whatsAppUrl,
+} from '@/lib/holy-week-programme-app'
 import styles from './HolyWeekProgramme.module.css'
 
 const MINE = 'mi-programa'
+const MUNICIPALITY_KEY = 'hc:programa-2027:municipio'
 
 function SearchIcon() {
   return <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M20 20l-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
@@ -26,6 +46,10 @@ function StarIcon({ filled = false, size = 20 }) {
 
 function ShareIcon() {
   return <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" /></svg>
+}
+
+function WhatsAppIcon({ size = 19 }) {
+  return <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill="currentColor"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.7-1.1.2-.6.2-1 .1-1.1l-.5-.3z" /></svg>
 }
 
 function ChevronIcon() {
@@ -54,42 +78,86 @@ function BandBadge({ band, size = 32 }) {
   </span>
 }
 
-function itemSearchMatch(item, query) {
-  if (normalizeSearch(item.name).includes(query) || normalizeSearch(item.parentName).includes(query)) return 'Hermandad'
-  for (const step of item.cortejo) {
-    const band = step.bands.find((candidate) => normalizeSearch(candidate.name).includes(query))
-    if (band) return `${band.name} · ${step.title}`
-  }
-  for (const leg of item.legs) {
-    const street = leg.points.find((point) => normalizeSearch(point).includes(query))
-    if (street) return `Pasa por ${street}${item.departure ? ` · sale a las ${item.departure}` : ''}`
-  }
-  return ''
+// Foto del paso a tamaño fijo (srcset 1x/2x) y con carga diferida: la misma
+// portada que su ficha. Sin foto no se pinta hueco.
+function StepPhoto({ photo, size = 64, className }) {
+  if (!photo?.src) return null
+  return <span className={className} style={{ '--photo-size': `${size}px` }}>
+    <Image src={photo.src} alt="" width={size} height={size} sizes={`${size}px`} loading="lazy" style={{ objectPosition: photo.focus || '50% 50%' }} />
+  </span>
 }
 
-function shareItem(item, day) {
-  const url = `${window.location.origin}${dayPath(day.id)}#${day.id}--${item.key}`
-  const text = `${item.name} · ${day.name}${item.departure ? `, salida a las ${item.departure}` : ''}`
-  if (navigator.share) {
-    navigator.share({ title: item.name, text, url }).catch(() => {})
-    return
+// Horario de la tarjeta: confirmado de 2027 (macizo) o referencia de 2026 (con borde).
+function TimeChip({ item, day }) {
+  const status = timesStatus(item)
+  if (!item.departure) {
+    const pending = item.uncertainDay ? 'Madrugada o Viernes · hora por confirmar' : (day.order === 'salida' ? 'Hora de salida por confirmar' : 'Hora por confirmar')
+    return <span className={styles.timeChip} data-tone="pending">{pending}</span>
   }
-  navigator.clipboard?.writeText(url).catch(() => {})
+  return <span className={styles.timeChip} data-tone={status.tone}>
+    <span>Salida <strong>{item.departure}</strong>{item.arrival ? <> · Entrada <strong>{item.arrival}</strong></> : null}</span>
+    <em>{status.label}</em>
+  </span>
 }
 
-// Etiqueta del bloque: oficial del año del programa o referencia del anterior.
-function referenceLabel(item, block) {
-  if (item.timesSource === 'oficial') return `Oficial ${item.year}`
-  if (block === 'times' && item.timesSource === 'consejo') return 'Consejo · 2026'
-  return 'Referencia 2026'
+function canShareNatively() {
+  return typeof navigator !== 'undefined' && typeof navigator.share === 'function'
+}
+
+async function shareLink({ title, text, url }) {
+  if (canShareNatively()) {
+    try {
+      await navigator.share({ title, text, url })
+      return 'shared'
+    } catch {
+      return 'cancelled'
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url)
+    return 'copied'
+  } catch {
+    return 'failed'
+  }
+}
+
+function ShareButtons({ title, text, url, label, onDone }) {
+  const [state, setState] = useState('')
+  async function share() {
+    const result = await shareLink({ title, text, url })
+    setState(result === 'copied' ? 'Enlace copiado' : '')
+    if (result === 'shared' || result === 'copied') onDone?.(result)
+  }
+  return <>
+    <a
+      className={styles.iconButton}
+      href={whatsAppUrl(text, url)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Compartir ${label} por WhatsApp`}
+      data-tone="whatsapp"
+      onClick={() => onDone?.('whatsapp')}
+    >
+      <WhatsAppIcon />
+    </a>
+    <button type="button" className={styles.iconButton} aria-label={`Compartir ${label}`} onClick={share}>
+      <ShareIcon />
+    </button>
+    <span className={styles.shareState} role="status">{state}</span>
+  </>
 }
 
 function RouteLegs({ item, onPull }) {
   if (!item.legs.length) return null
+  const routeLabel = blockStatusLabel(item, 'route')
+  const timesLabel = item.departure ? blockStatusLabel(item, 'times') : ''
   return <div className={styles.block}>
     <div className={styles.blockHead}>
       <h4>Recorrido</h4>
-      <span className={styles.reference}>{referenceLabel(item, 'route')}</span>
+      <span className={styles.references}>
+        {timesLabel && timesLabel !== routeLabel ? <span className={styles.reference} data-tone={item.timesSource === 'oficial' ? 'oficial' : undefined}>Horario · {timesLabel}</span> : null}
+        <span className={styles.reference} data-tone={item.routeSource === 'oficial' ? 'oficial' : undefined}>{timesLabel && timesLabel !== routeLabel ? `Recorrido · ${routeLabel}` : routeLabel}</span>
+      </span>
     </div>
     <ol className={styles.legs} style={{ '--entity-color': item.color || 'var(--hc-navy, #112339)' }}>
       <li className={styles.legStop}>
@@ -104,13 +172,14 @@ function RouteLegs({ item, onPull }) {
           <span className={styles.legMarkSquare} aria-hidden="true" />
           <div>
             <p className={styles.carreraTitle}>Carrera Oficial{item.campana ? <> · Campana <strong>{item.campana}</strong></> : null}</p>
-            <p className={styles.legPlace}>Campana · Sierpes · Plaza de San Francisco · Avenida · Catedral</p>
+            {/* La descripción es la de Sevilla: los pueblos tienen su propia Carrera Oficial. */}
+            {item.scope === 'provincia' ? null : <p className={styles.legPlace}>Campana · Sierpes · Plaza de San Francisco · Avenida · Catedral</p>}
           </div>
         </li>
         : <li key={leg.id} className={styles.legStreets}>
           <span aria-hidden="true" />
           <div>
-            <p className={styles.legLabel}>{leg.label}</p>
+            <p className={styles.legLabel}>{leg.id === 'barrio' && item.scope === 'provincia' ? 'Itinerario' : leg.label}</p>
             <p className={styles.streets}>
               {leg.points.map((point, index) => <span key={`${point}-${index}`}>
                 <button type="button" onClick={() => onPull(point)}>{point}</button>
@@ -127,11 +196,21 @@ function RouteLegs({ item, onPull }) {
   </div>
 }
 
+// Segunda línea de la tarjeta: la cofradía madre (la Borriquita) y el barrio;
+// sin barrio, la sede en la capital.
+function itemMeta(item) {
+  return [
+    item.parentName,
+    item.neighborhood || (item.scope === 'provincia' ? '' : item.origin),
+  ].filter(Boolean).join(' · ')
+}
+
 function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull }) {
   const panelId = `panel-${day.id}--${item.key}`
   const accent = item.color || 'var(--hc-navy, #112339)'
   const hasTimes = item.departure && !item.legs.length
   const empty = !item.cortejo.length && !item.legs.length && !item.departure
+  const meta = itemMeta(item)
 
   return <li id={`${day.id}--${item.key}`} className={styles.item} style={{ '--entity-color': accent }}>
     <h3 className={styles.itemTitle}><button type="button" className={styles.itemHead} aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
@@ -141,10 +220,14 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull }
       </span>
       <span className={styles.itemName}>
         <strong>{item.name}</strong>
-        <span>{[item.parentName, item.departure ? `Salida ${item.departure}` : (day.order === 'salida' ? 'Hora de salida por confirmar' : item.origin)].filter(Boolean).join(' · ')}</span>
+        {meta ? <span>{meta}</span> : null}
+        <TimeChip item={item} day={day} />
       </span>
-      {followed ? <span className={styles.followedMark} aria-label="En mi programa"><StarIcon filled size={15} /></span> : null}
-      {item.move ? <span className={item.move > 0 ? styles.moveUp : styles.moveDown} title="Cambio de puesto respecto a 2026">{item.move > 0 ? `↑ ${item.move}` : `↓ ${-item.move}`}</span> : null}
+      <span className={styles.itemSide}>
+        {followed ? <span className={styles.followedMark} aria-label="En mi programa"><StarIcon filled size={15} /></span> : null}
+        {item.move ? <span className={item.move > 0 ? styles.moveUp : styles.moveDown} title="Cambio de puesto respecto a 2026">{item.move > 0 ? `↑ ${item.move}` : `↓ ${-item.move}`}</span> : null}
+      </span>
+      <StepPhoto photo={item.photo} size={56} className={styles.thumb} />
       <span className={styles.chevron} data-open={open ? 'true' : undefined}><ChevronIcon /></span>
     </button></h3>
 
@@ -153,7 +236,7 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull }
       {hasTimes ? <div className={styles.block}>
         <div className={styles.blockHead}>
           <h4>Horario</h4>
-          <span className={styles.reference}>{referenceLabel(item, 'times')}</span>
+          <span className={styles.reference} data-tone={item.timesSource === 'oficial' ? 'oficial' : undefined}>{blockStatusLabel(item, 'times')}</span>
         </div>
         <div className={styles.times}>
           <div><span>Salida</span><strong>{item.departure}</strong></div>
@@ -167,18 +250,21 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull }
         <ol className={styles.cortejo}>
           {item.cortejo.map((step) => <li key={step.key}>
             <span className={styles.cortejoDot} aria-hidden="true" />
-            <div>
-              {step.href ? <Link href={step.href} className={styles.stepTitle}>{step.title}</Link> : <span className={styles.stepTitle}>{step.title}</span>}
-              {step.silent && !step.bands.length ? <span className={styles.silent}>Sin acompañamiento musical</span> : null}
-              {step.bands.length ? <div className={styles.bands}>
-                {step.bands.map((band) => <button key={band.slug} type="button" className={styles.band} onClick={() => onPull(band.name)}>
-                  <BandBadge band={band} />
-                  <span className={styles.bandText}>
-                    {band.segment ? <small>{band.segment}</small> : null}
-                    <span>{band.name}</span>
-                  </span>
-                </button>)}
-              </div> : null}
+            <div className={styles.stepBody}>
+              <div>
+                {step.href ? <Link href={step.href} className={styles.stepTitle}>{step.title}</Link> : <span className={styles.stepTitle}>{step.title}</span>}
+                {step.silent && !step.bands.length ? <span className={styles.silent}>Sin acompañamiento musical</span> : null}
+                {step.bands.length ? <div className={styles.bands}>
+                  {step.bands.map((band) => <button key={band.slug} type="button" className={styles.band} onClick={() => onPull(band.name)}>
+                    <BandBadge band={band} />
+                    <span className={styles.bandText}>
+                      {band.segment ? <small>{band.segment}</small> : null}
+                      <span>{band.name}</span>
+                    </span>
+                  </button>)}
+                </div> : null}
+              </div>
+              <StepPhoto photo={step.photo} size={72} className={styles.stepPhoto} />
             </div>
           </li>)}
         </ol>
@@ -196,9 +282,13 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull }
         <button type="button" className={styles.iconButton} data-active={followed ? 'true' : undefined} aria-pressed={followed} aria-label={followed ? 'Quitar de mi programa' : 'Añadir a mi programa'} onClick={onFollow}>
           <StarIcon filled={followed} />
         </button>
-        <button type="button" className={styles.iconButton} aria-label={`Compartir ${item.name}`} onClick={() => shareItem(item, day)}>
-          <ShareIcon />
-        </button>
+        <ShareButtons
+          title={item.name}
+          text={itemShareText(day, item)}
+          url={itemShareUrl(day.id, item)}
+          label={item.name}
+          onDone={(method) => trackEvent('programme_share', { share_target: 'hermandad', share_method: method, day: day.id })}
+        />
       </div>
     </div>
   </li>
@@ -217,19 +307,80 @@ function dayBadge(day) {
   return null
 }
 
+function allItems(day) {
+  return [...(day.items || []), ...(day.provinceItems || [])]
+}
+
+function findItem(day, itemKey) {
+  return allItems(day).find((item) => item.key === itemKey) || null
+}
+
+function readMunicipalityPreference() {
+  try {
+    const fromUrl = new URLSearchParams(window.location.search).get('municipio')
+    if (fromUrl) return fromUrl
+    return window.sessionStorage.getItem(MUNICIPALITY_KEY) || ''
+  } catch {
+    return ''
+  }
+}
+
+function rememberMunicipality(value) {
+  try {
+    window.sessionStorage.setItem(MUNICIPALITY_KEY, value)
+  } catch {
+    // Sin almacenamiento: vale para esta visita.
+  }
+  try {
+    const url = new URL(window.location.href)
+    if (value && value !== CAPITAL_MUNICIPALITY.slug) url.searchParams.set('municipio', value)
+    else url.searchParams.delete('municipio')
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
+  } catch {
+    // Navegadores muy antiguos: el filtro sigue funcionando sin tocar la URL.
+  }
+}
 
 // Cada jornada tiene su URL (/semana-santa-sevilla-2027/miercoles-santo): las
 // pestañas y el paginador son enlaces reales, rastreables, y la navegación
-// sigue siendo instantánea. Solo se pinta la jornada de la página; el buscador
-// y «Mi programa» siguen recorriendo la semana entera.
+// sigue siendo instantánea. Solo la jornada de la página viaja completa; del
+// resto de la semana llega lo justo para el buscador y «Mi programa».
+// Sevilla capital es la vista inicial (orden de paso del Consejo); la provincia
+// se elige por municipio, sin URL propia (?municipio= solo para compartir).
 export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLabels = {}, mode = 'hub' }) {
   const router = useRouter()
   const activeDay = activeDayId || days[0]?.id || ''
   const [showMine, setShowMine] = useState(false)
   const [openKey, setOpenKey] = useState('')
   const [query, setQuery] = useState('')
+  const [municipality, setMunicipality] = useState(CAPITAL_MUNICIPALITY.slug)
+  const [neighborhood, setNeighborhood] = useState('')
+  const [band, setBand] = useState('')
   const followed = useSyncExternalStore(subscribeFollowed, followedSnapshot, followedServerSnapshot)
   const followedSlugs = useMemo(() => new Set(followed.map((item) => item.slug)), [followed])
+
+  const dayIndex = days.findIndex((day) => day.id === activeDay)
+  const day = days[dayIndex]
+  const facets = useMemo(() => (day ? municipalityFacets(day) : { capital: { ...CAPITAL_MUNICIPALITY, count: 0 }, province: [], provinceCount: 0 }), [day])
+
+  function chooseMunicipality(value, { remember = true } = {}) {
+    setMunicipality(value)
+    setNeighborhood('')
+    setBand('')
+    if (remember) rememberMunicipality(value)
+  }
+
+  // Municipio elegido: el del enlace (?municipio=) o el de esta visita.
+  useEffect(() => {
+    const preferred = readMunicipalityPreference()
+    if (!preferred || preferred === CAPITAL_MUNICIPALITY.slug) return
+    if (preferred === ALL_PROVINCE || facets.province.some((entry) => entry.slug === preferred)) {
+      setMunicipality(preferred)
+      return
+    }
+    // Ese municipio no tiene hermandades hoy: se abre Sevilla y se recuerda.
+    setMunicipality(CAPITAL_MUNICIPALITY.slug)
+  }, [facets])
 
   // Enlace compartido: #miercoles-santo--el-baratillo abre esa cofradía. Los
   // enlaces antiguos a la portada con el ancla de otra jornada llevan a su página.
@@ -238,14 +389,20 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
       const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''))
       if (!hash) return
       const [dayId, itemKey] = hash.split('--')
-      if (!days.some((day) => day.id === dayId)) return
+      if (!days.some((candidate) => candidate.id === dayId)) return
       setQuery('')
       setShowMine(false)
       if (dayId !== activeDay) {
-        router.replace(`${dayPath(dayId)}#${hash}`)
+        router.replace(`${dayPath(dayId)}${window.location.search}#${hash}`)
         return
       }
       if (itemKey) {
+        const target = findItem(days[days.findIndex((candidate) => candidate.id === dayId)], itemKey)
+        if (target) {
+          setMunicipality(target.scope === 'provincia' ? municipalityOf(target).slug : CAPITAL_MUNICIPALITY.slug)
+          setNeighborhood('')
+          setBand('')
+        }
         setOpenKey(hash)
         window.requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: 'start' }))
       }
@@ -268,38 +425,61 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
   const searching = normalizedQuery.length >= 2
   const results = useMemo(() => {
     if (!searching) return []
-    return days.flatMap((day) => day.items.map((item) => {
+    return days.flatMap((resultDay) => allItems(resultDay).map((item) => {
       const why = itemSearchMatch(item, normalizedQuery)
-      return why ? { day, item, why } : null
+      return why ? { day: resultDay, item, why } : null
     }).filter(Boolean))
   }, [days, normalizedQuery, searching])
 
-  const mine = useMemo(() => days.flatMap((day) => day.items
+  const mine = useMemo(() => days.flatMap((mineDay) => allItems(mineDay)
     .filter((item) => followedSlugs.has(item.slug))
-    .map((item) => ({ day, item }))), [days, followedSlugs])
+    .map((item) => ({ day: mineDay, item }))), [days, followedSlugs])
 
-  function goTo(dayId, itemKey = '') {
+  const baseItems = useMemo(() => (day ? itemsForMunicipality(day, municipality) : []), [day, municipality])
+  const options = useMemo(() => filterOptions(baseItems), [baseItems])
+  const visible = useMemo(() => filterItems(baseItems, { neighborhood, band }), [baseItems, neighborhood, band])
+  const filtering = Boolean(neighborhood || band)
+  const groups = useMemo(() => {
+    if (municipality !== ALL_PROVINCE) return [{ slug: municipality, name: '', items: visible }]
+    const map = new Map()
+    for (const item of visible) {
+      const { slug, name } = municipalityOf(item)
+      const group = map.get(slug) || { slug, name, items: [] }
+      group.items.push(item)
+      map.set(slug, group)
+    }
+    return [...map.values()]
+  }, [municipality, visible])
+
+  function goTo(dayId, item = null) {
     setQuery('')
     setShowMine(false)
+    const itemKey = item?.key || ''
+    const target = item?.scope === 'provincia' ? municipalityOf(item).slug : CAPITAL_MUNICIPALITY.slug
     if (dayId !== activeDay) {
-      router.push(itemKey ? `${dayPath(dayId)}#${dayId}--${itemKey}` : dayPath(dayId))
+      if (item) rememberMunicipality(target)
+      router.push(itemKey ? `${dayPath(dayId)}${municipalityQuery(target)}#${dayId}--${itemKey}` : dayPath(dayId))
       return
     }
+    if (item) chooseMunicipality(target)
     setOpenKey(itemKey ? `${dayId}--${itemKey}` : '')
     window.requestAnimationFrame(() => {
-      const target = itemKey ? document.getElementById(`${dayId}--${itemKey}`) : document.getElementById('programa-jornada')
-      target?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+      const element = itemKey ? document.getElementById(`${dayId}--${itemKey}`) : document.getElementById('programa-jornada')
+      element?.scrollIntoView({ block: 'start', behavior: 'smooth' })
     })
   }
 
   function follow(item) {
-    writeFollowed(toggleFollowed(followed, { slug: item.slug, name: item.parentName || item.name, municipality: 'Sevilla' }))
+    writeFollowed(toggleFollowed(followed, { slug: item.slug, name: item.parentName || item.name, municipality: municipalityOf(item).name }))
   }
 
-  const dayIndex = days.findIndex((day) => day.id === activeDay)
-  const day = days[dayIndex]
   const badge = day ? dayBadge(day) : null
   const seo = day ? daySeo(day, day.items.length) : null
+  const selectedName = municipality === ALL_PROVINCE
+    ? 'la provincia'
+    : municipality === CAPITAL_MUNICIPALITY.slug
+      ? CAPITAL_MUNICIPALITY.name
+      : facets.province.find((entry) => entry.slug === municipality)?.name || ''
 
   return <div className={styles.programme}>
     <div className={styles.searchBar}>
@@ -309,22 +489,23 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Hermandad, banda o calle"
-          aria-label="Buscar en el programa una hermandad, una banda o una calle"
+          placeholder="Hermandad, banda, barrio, pueblo o calle"
+          aria-label="Buscar en el programa una hermandad, una banda, un barrio, un municipio o una calle"
+          enterKeyHint="search"
         />
         {query ? <button type="button" onClick={() => setQuery('')} aria-label="Borrar búsqueda"><CloseIcon /></button> : null}
       </label>
-      <p>Toca una banda o una calle para tirar del hilo.</p>
+      <p>Busca en toda la semana. Toca una banda o una calle para tirar del hilo.</p>
     </div>
 
     {searching ? <section className={styles.results} aria-live="polite">
       <p className={styles.resultsCount}><strong>{results.length}</strong> {results.length === 1 ? 'resultado' : 'resultados'} para «{query}»</p>
       {results.length ? <ul>
         {results.map(({ day: resultDay, item, why }) => <li key={`${resultDay.id}-${item.key}`}>
-          <button type="button" onClick={() => goTo(resultDay.id, item.key)}>
+          <button type="button" onClick={() => goTo(resultDay.id, item)}>
             <Crest item={item} size={36} />
             <span>
-              <small>{resultDay.name}</small>
+              <small>{resultDay.name}{item.departure ? ` · ${item.departure}` : ''}</small>
               <strong>{item.name}</strong>
               <span>{why}</span>
             </span>
@@ -360,15 +541,15 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
 
       <section id="programa-jornada" className={styles.mine} hidden={!showMine} aria-labelledby="mi-programa-titulo">
         <h2 id="mi-programa-titulo">Mi programa</h2>
-        <p>Las cofradías que marcas con la estrella, en el orden en que salen. Son las mismas de «Mis hermandades».</p>
+        <p>Las cofradías que marcas con la estrella, jornada a jornada y en el orden en que salen. Son las mismas de «Mis hermandades» y se guardan solo en este dispositivo, sin registro.</p>
         {mine.length ? <ul>
           {mine.map(({ day: mineDay, item }) => <li key={`${mineDay.id}-${item.key}`}>
-            <button type="button" onClick={() => goTo(mineDay.id, item.key)}>
+            <button type="button" onClick={() => goTo(mineDay.id, item)}>
               <Crest item={item} size={36} />
               <span>
-                <small>{mineDay.name} · {dateLabels[mineDay.id]?.short}</small>
+                <small>{mineDay.name} · {dateLabels[mineDay.id]?.short}{item.scope === 'provincia' ? ` · ${municipalityOf(item).name}` : ''}</small>
                 <strong>{item.name}</strong>
-                <span>{item.departure ? `Salida ${item.departure}${item.arrival ? ` · entrada ${item.arrival}` : ''} (${item.year || 2026})` : 'Horario 2027 por publicar'}</span>
+                <TimeChip item={item} day={mineDay} />
               </span>
             </button>
           </li>)}
@@ -392,21 +573,78 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
           </p> : null}
         </header>
 
-        <ol className={styles.list}>
-          {day.items.map((item) => {
-            const key = `${day.id}--${item.key}`
-            return <ProgrammeItem
-              key={key}
-              item={item}
-              day={day}
-              open={openKey === key}
-              onToggle={() => setOpenKey(openKey === key ? '' : key)}
-              followed={followedSlugs.has(item.slug)}
-              onFollow={() => follow(item)}
-              onPull={(text) => { setQuery(text); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+        {facets.province.length ? <div className={styles.places} role="group" aria-label="Municipio">
+          <button type="button" aria-pressed={municipality === CAPITAL_MUNICIPALITY.slug} onClick={() => chooseMunicipality(CAPITAL_MUNICIPALITY.slug)}>
+            Sevilla <span>{facets.capital.count}</span>
+          </button>
+          <button type="button" aria-pressed={municipality === ALL_PROVINCE} onClick={() => chooseMunicipality(ALL_PROVINCE)}>
+            Provincia <span>{facets.provinceCount}</span>
+          </button>
+          {facets.province.map((entry) => <button key={entry.slug} type="button" aria-pressed={municipality === entry.slug} onClick={() => chooseMunicipality(entry.slug)}>
+            {entry.name} <span>{entry.count}</span>
+          </button>)}
+        </div> : null}
+
+        <div className={styles.toolbar}>
+          {options.neighborhoods.length > 1 ? <label className={styles.filter}>
+            <span>Barrio</span>
+            <select value={neighborhood} onChange={(event) => setNeighborhood(event.target.value)}>
+              <option value="">Todos</option>
+              {options.neighborhoods.map((value) => <option key={value} value={value}>{value}</option>)}
+            </select>
+          </label> : null}
+          {options.bands.length > 1 ? <label className={styles.filter}>
+            <span>Banda</span>
+            <select value={band} onChange={(event) => setBand(event.target.value)}>
+              <option value="">Todas</option>
+              {options.bands.map((value) => <option key={value} value={value}>{value}</option>)}
+            </select>
+          </label> : null}
+          <div className={styles.dayShare}>
+            <span>Compartir {municipality === CAPITAL_MUNICIPALITY.slug ? 'jornada' : selectedName}</span>
+            <ShareButtons
+              title={`${day.name} · Semana Santa 2027`}
+              text={dayShareText(day, municipality === ALL_PROVINCE ? 'la provincia' : selectedName)}
+              url={dayShareUrl(day.id, municipality)}
+              label={`el ${day.name}`}
+              onDone={(method) => trackEvent('programme_share', { share_target: 'jornada', share_method: method, day: day.id })}
             />
-          })}
-        </ol>
+          </div>
+        </div>
+
+        <p className={styles.legend}>
+          <span className={styles.timeChip} data-tone="oficial"><em>Oficial 2027</em></span> horario publicado
+          <span className={styles.timeChip} data-tone="referencia"><em>Ref. 2026</em></span> el del año pasado, hasta que se publique
+        </p>
+
+        <p className={styles.count} aria-live="polite">
+          {filtering || municipality !== CAPITAL_MUNICIPALITY.slug
+            ? <>{visible.length} de {baseItems.length} {baseItems.length === 1 ? 'hermandad' : 'hermandades'}{selectedName && municipality !== CAPITAL_MUNICIPALITY.slug ? ` en ${selectedName}` : ''}</>
+            : null}
+          {filtering ? <button type="button" onClick={() => { setNeighborhood(''); setBand('') }}>Quitar filtros</button> : null}
+        </p>
+
+        {visible.length ? groups.map((group) => <div key={group.slug || 'lista'} className={styles.group}>
+          {group.name ? <p className={styles.groupLabel}>{group.name} <span>{group.items.length}</span></p> : null}
+          <ol className={styles.list}>
+            {group.items.map((item) => {
+              const key = `${day.id}--${item.key}`
+              return <ProgrammeItem
+                key={key}
+                item={item}
+                day={day}
+                open={openKey === key}
+                onToggle={() => setOpenKey(openKey === key ? '' : key)}
+                followed={followedSlugs.has(item.slug)}
+                onFollow={() => follow(item)}
+                onPull={(text) => { setQuery(text); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+              />
+            })}
+          </ol>
+        </div>) : <p className={styles.noResults}>
+          {filtering ? 'Ninguna hermandad de la jornada cumple esos filtros.' : `No hay hermandades de ${selectedName} en el programa del ${day.name}.`}
+          {municipality !== CAPITAL_MUNICIPALITY.slug ? <> <button type="button" className={styles.inlineButton} onClick={() => chooseMunicipality(CAPITAL_MUNICIPALITY.slug)}>Ver Sevilla</button></> : null}
+        </p>}
 
         <nav className={styles.pager} aria-label="Jornadas contiguas">
           {dayIndex > 0 ? <Link href={dayPath(days[dayIndex - 1].id)}><span>‹ Anterior</span><strong>{days[dayIndex - 1].name}</strong></Link> : <span />}

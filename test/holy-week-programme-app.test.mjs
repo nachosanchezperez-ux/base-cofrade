@@ -1,0 +1,243 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import test from 'node:test'
+import {
+  ALL_PROVINCE,
+  blockStatusLabel,
+  clientProgrammeDays,
+  dayShareUrl,
+  filterItems,
+  filterOptions,
+  isProgrammeOutingType,
+  itemSearchMatch,
+  itemShareText,
+  itemShareUrl,
+  itemsForMunicipality,
+  municipalityFacets,
+  pairProvinceOutings,
+  programmeDayIdForOuting,
+  programmeSchedule,
+  shiftIsoDate,
+  timesStatus,
+  whatsAppUrl,
+} from '../lib/holy-week-programme-app.js'
+import { PROGRAMME_DAYS, pickYearOuting } from '../lib/holy-week-programme.js'
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+const ROUTE_2026 = 'Capilla de la Piedad → Adriano → Reyes Católicos → Carrera Oficial → Catedral → Arfe → Adriano'
+
+// ─── Horario campo a campo ─────────────────────────────────────────────────
+
+test('una salida de 2027 solo con la fecha no borra el horario ni el recorrido de 2026', () => {
+  // Caso real de producción (07/12/2026): 2027 «confirmada» sin hora ni recorrido.
+  const current = { outing_date: '2027-03-24', departure_time: null, return_time: null, route_summary: null, confirmation_status: 'confirmed' }
+  const reference = { outing_date: '2026-04-01', departure_time: '17:10:00', return_time: '01:30:00', route_summary: ROUTE_2026 }
+  const schedule = programmeSchedule({ current, reference })
+  assert.equal(schedule.departure, '17:10')
+  assert.equal(schedule.arrival, '01:30')
+  assert.equal(schedule.timesSource, 'hilo')
+  assert.equal(schedule.year, 2026)
+  assert.equal(schedule.routeSource, 'hilo')
+  assert.ok(schedule.routePoints.length >= 4)
+  assert.equal(schedule.dateConfirmed, true)
+  assert.equal(timesStatus({ ...schedule }).label, 'Ref. 2026')
+})
+
+test('el horario de 2027 manda cuando está publicado, y el recorrido por su lado', () => {
+  const current = { outing_date: '2027-03-28', departure_time: '08:30:00', return_time: '16:30:00', route_summary: null }
+  const reference = { outing_date: '2026-04-05', departure_time: '08:15:00', return_time: '16:30:00', route_summary: ROUTE_2026 }
+  const schedule = programmeSchedule({ current, reference })
+  assert.equal(schedule.departure, '08:30')
+  assert.equal(schedule.timesSource, 'oficial')
+  assert.equal(schedule.year, 2027)
+  // Sin recorrido de 2027: el de 2026, rotulado como referencia.
+  assert.equal(schedule.routeSource, 'hilo')
+  assert.equal(blockStatusLabel(schedule, 'times'), 'Oficial 2027')
+  assert.equal(blockStatusLabel(schedule, 'route'), 'Referencia 2026')
+  assert.equal(timesStatus(schedule).tone, 'oficial')
+})
+
+test('la nómina del Consejo de 2026 sigue siendo referencia, nunca oficial de 2027', () => {
+  const current = { outing_date: '2027-03-19', departure_time: null, confirmation_status: 'confirmed' }
+  const schedule = programmeSchedule({ current, reference: null, consejoTimes: ['17:00', '02:00'] })
+  assert.equal(schedule.timesSource, 'consejo')
+  assert.equal(schedule.year, 2026)
+  assert.equal(blockStatusLabel(schedule, 'times'), 'Consejo · 2026')
+  assert.equal(timesStatus(schedule).tone, 'referencia')
+})
+
+test('sin hora conocida no se inventa', () => {
+  const schedule = programmeSchedule({ current: { outing_date: '2027-03-25' } })
+  assert.equal(schedule.departure, '')
+  assert.equal(timesStatus(schedule).label, 'Hora por confirmar')
+})
+
+test('pickYearOuting separa la salida de 2027 de la de 2026', () => {
+  const outings = [
+    { brotherhood_entity_id: 'a', outing_date: '2026-04-01', departure_time: '17:10:00' },
+    { brotherhood_entity_id: 'a', outing_date: '2027-03-24', departure_time: null },
+  ]
+  assert.equal(pickYearOuting(outings, 'a', 2027).outing_date, '2027-03-24')
+  assert.equal(pickYearOuting(outings, 'a', 2026).outing_date, '2026-04-01')
+  assert.equal(pickYearOuting(outings, 'b', 2026), null)
+})
+
+// ─── Provincia: jornada de cada salida ─────────────────────────────────────
+
+test('2026 se traslada a la misma jornada de 2027 (357 días, mismo día de la semana)', () => {
+  assert.equal(shiftIsoDate('2026-03-27', 357), '2027-03-19')
+  assert.equal(shiftIsoDate('2026-04-05', 357), '2027-03-28')
+  assert.equal(programmeDayIdForOuting({ outing_date: '2026-03-29', outing_type: 'Estación de Penitencia' }), 'domingo-de-ramos')
+  assert.equal(programmeDayIdForOuting({ outing_date: '2026-04-02', outing_type: 'Estación de Penitencia' }), 'jueves-santo')
+  assert.equal(programmeDayIdForOuting({ outing_date: '2027-03-25', outing_type: 'Jueves Santo' }), 'jueves-santo')
+  assert.equal(programmeDayIdForOuting({ outing_date: '2025-04-17' }), '')
+})
+
+test('el viernes se reparte entre Madrugada y Viernes Santo por tipo u hora', () => {
+  assert.equal(programmeDayIdForOuting({ outing_date: '2026-04-03', outing_type: 'Estación de Penitencia', departure_time: '01:30:00' }), 'madrugada')
+  assert.equal(programmeDayIdForOuting({ outing_date: '2026-04-03', outing_type: 'Estación de Penitencia', departure_time: '19:00:00' }), 'viernes-santo')
+  assert.equal(programmeDayIdForOuting({ outing_date: '2027-03-26', outing_type: 'Madrugá' }), 'madrugada')
+  assert.equal(programmeDayIdForOuting({ outing_date: '2027-03-26', outing_type: 'Viernes Santo' }), 'viernes-santo')
+  // Sin hora ni tipo: no se decide aquí.
+  assert.equal(programmeDayIdForOuting({ outing_date: '2027-03-26', outing_type: 'Estación de Penitencia' }), '')
+})
+
+test('solo salidas de Semana Santa: sin vía crucis; gloria y sacramental, el Domingo de Resurrección', () => {
+  assert.equal(isProgrammeOutingType('Estación de Penitencia', 'jueves-santo'), true)
+  assert.equal(isProgrammeOutingType('Salida procesional', 'viernes-santo'), true)
+  assert.equal(isProgrammeOutingType('Vía Crucis', 'lunes-santo'), false)
+  assert.equal(isProgrammeOutingType('Procesión de Gloria', 'jueves-santo'), false)
+  assert.equal(isProgrammeOutingType('Procesión de Gloria', 'domingo-de-resurreccion'), true)
+  assert.equal(isProgrammeOutingType('Procesión sacramental', 'domingo-de-resurreccion'), true)
+  assert.equal(isProgrammeOutingType('', 'jueves-santo'), false)
+})
+
+test('cada referencia de 2026 se empareja con la salida de 2027 de su jornada', () => {
+  const pairs = pairProvinceOutings([
+    { id: 'r1', outing_date: '2026-03-29', outing_type: 'Estación de Penitencia', departure_time: '17:30:00' },
+    { id: 'r2', outing_date: '2026-04-03', outing_type: 'Estación de Penitencia', departure_time: '13:00:00' },
+    { id: 'c1', outing_date: '2027-03-21', outing_type: 'Estación de Penitencia', departure_time: null },
+    // Viernes sin hora: toma la jornada de su referencia del viernes.
+    { id: 'c2', outing_date: '2027-03-26', outing_type: 'Estación de Penitencia', departure_time: null },
+    { id: 'v', outing_date: '2026-03-30', outing_type: 'Vía Crucis' },
+  ])
+  assert.deepEqual(pairs.map((pair) => [pair.dayId, pair.reference?.id || null, pair.current?.id || null]), [
+    ['viernes-santo', 'r2', 'c2'],
+    ['domingo-de-ramos', 'r1', 'c1'],
+  ])
+})
+
+test('un viernes sin hora ni tipo va al Viernes Santo marcado como jornada por confirmar', () => {
+  const [pair] = pairProvinceOutings([{ id: 'c', outing_date: '2027-03-26', outing_type: 'Estación de Penitencia' }])
+  assert.equal(pair.dayId, 'viernes-santo')
+  assert.equal(pair.uncertainDay, true)
+})
+
+// ─── Municipios y filtros ──────────────────────────────────────────────────
+
+const day = {
+  id: 'jueves-santo',
+  name: 'Jueves Santo',
+  items: [
+    { key: 'negritos', slug: 'negritos', name: 'Los Negritos', neighborhood: 'San Roque', scope: 'capital', bandNames: ['Banda A'], streets: ['Recaredo'], departure: '19:00', timesSource: 'hilo' },
+    { key: 'valle', slug: 'valle', name: 'El Valle', neighborhood: 'Encarnación-Regina', scope: 'capital', bandNames: [], streets: [] },
+  ],
+  provinceItems: [
+    { key: 'a', slug: 'a', name: 'Amargura', scope: 'provincia', municipality: 'Alcalá de Guadaíra', municipalitySlug: 'alcala-de-guadaira', bandNames: ['Banda B'], streets: [] },
+    { key: 'e1', slug: 'e1', name: 'Sin Soga', scope: 'provincia', municipality: 'Écija', municipalitySlug: 'ecija', bandNames: [], streets: ['Plaza de España'] },
+    { key: 'e2', slug: 'e2', name: 'La Piedad', scope: 'provincia', municipality: 'Écija', municipalitySlug: 'ecija', bandNames: [], streets: [] },
+  ],
+}
+
+test('municipios de la jornada: Sevilla, la provincia y cada pueblo con su número', () => {
+  const facets = municipalityFacets(day)
+  assert.deepEqual(facets.capital, { slug: 'sevilla', name: 'Sevilla', count: 2 })
+  assert.deepEqual(facets.province.map((entry) => [entry.slug, entry.count]), [['alcala-de-guadaira', 1], ['ecija', 2]])
+  assert.equal(facets.provinceCount, 3)
+  assert.equal(itemsForMunicipality(day, 'sevilla').length, 2)
+  assert.equal(itemsForMunicipality(day, ALL_PROVINCE).length, 3)
+  assert.deepEqual(itemsForMunicipality(day, 'ecija').map((item) => item.key), ['e1', 'e2'])
+})
+
+test('filtros por barrio y por banda', () => {
+  const options = filterOptions(day.items)
+  assert.deepEqual(options.neighborhoods, ['Encarnación-Regina', 'San Roque'])
+  assert.deepEqual(options.bands, ['Banda A'])
+  assert.deepEqual(filterItems(day.items, { neighborhood: 'San Roque' }).map((item) => item.key), ['negritos'])
+  assert.deepEqual(filterItems(day.items, { band: 'Banda A' }).map((item) => item.key), ['negritos'])
+  assert.equal(filterItems(day.items, {}).length, 2)
+})
+
+test('el buscador encuentra hermandad, pueblo, barrio, banda y calle', () => {
+  assert.equal(itemSearchMatch(day.items[0], 'negritos'), 'Hermandad')
+  assert.equal(itemSearchMatch(day.items[0], 'san roque'), 'Barrio · San Roque')
+  assert.equal(itemSearchMatch(day.items[0], 'banda a'), 'Banda A')
+  assert.match(itemSearchMatch(day.items[0], 'recaredo'), /^Pasa por Recaredo · sale a las 19:00/)
+  assert.equal(itemSearchMatch(day.provinceItems[1], 'ecija'), 'Écija')
+  assert.equal(itemSearchMatch(day.provinceItems[0], 'amargura'), 'Hermandad · Alcalá de Guadaíra')
+  assert.equal(itemSearchMatch(day.items[1], 'zzz'), '')
+})
+
+// ─── Peso: solo la jornada de la página viaja completa ─────────────────────
+
+test('el resto de la semana viaja sin cortejo, fotos ni recorrido', () => {
+  const full = { key: 'x', slug: 'x', name: 'X', cortejo: [{ bands: [{ name: 'B' }], photo: { src: 'p' } }], legs: [{ points: ['Calle'] }], photo: { src: 'p' }, origin: 'Iglesia' }
+  const days = [
+    { id: 'jueves-santo', items: [full], provinceItems: [] },
+    { id: 'madrugada', items: [full], provinceItems: [{ ...full, scope: 'provincia', municipality: 'Écija', municipalitySlug: 'ecija' }] },
+  ]
+  const [active, other] = clientProgrammeDays(days, 'jueves-santo')
+  assert.equal(active.slim, false)
+  assert.ok(active.items[0].cortejo)
+  assert.deepEqual(active.items[0].bandNames, ['B'])
+  assert.equal(other.slim, true)
+  assert.equal(other.items[0].cortejo, undefined)
+  assert.equal(other.items[0].photo, undefined)
+  assert.deepEqual(other.items[0].bandNames, ['B'])
+  assert.deepEqual(other.items[0].streets, ['Calle'])
+  assert.equal(other.provinceItems[0].municipalitySlug, 'ecija')
+})
+
+// ─── Compartir ─────────────────────────────────────────────────────────────
+
+test('enlaces directos para compartir jornada y hermandad, también por WhatsApp', () => {
+  assert.equal(dayShareUrl('jueves-santo'), 'https://hilocofrade.es/semana-santa-sevilla-2027/jueves-santo')
+  assert.equal(dayShareUrl('jueves-santo', 'ecija'), 'https://hilocofrade.es/semana-santa-sevilla-2027/jueves-santo?municipio=ecija')
+  assert.equal(itemShareUrl('jueves-santo', day.items[0]), 'https://hilocofrade.es/semana-santa-sevilla-2027/jueves-santo#jueves-santo--negritos')
+  assert.equal(itemShareUrl('jueves-santo', day.provinceItems[1]), 'https://hilocofrade.es/semana-santa-sevilla-2027/jueves-santo?municipio=ecija#jueves-santo--e1')
+  assert.equal(itemShareText(day, day.items[0]), 'Los Negritos · Jueves Santo 2027, salida a las 19:00 (referencia 2026)')
+  assert.equal(itemShareText(day, { ...day.items[0], timesSource: 'oficial' }), 'Los Negritos · Jueves Santo 2027, salida a las 19:00')
+  assert.equal(itemShareText(day, day.provinceItems[1]), 'Sin Soga (Écija) · Jueves Santo 2027')
+  const wa = whatsAppUrl('Texto', 'https://hilocofrade.es/x')
+  assert.ok(wa.startsWith('https://wa.me/?text='))
+  assert.equal(decodeURIComponent(wa.split('text=')[1]), 'Texto\nhttps://hilocofrade.es/x')
+})
+
+// ─── Contrato de la interfaz ───────────────────────────────────────────────
+
+test('la interfaz: municipios, filtros, foto del paso, WhatsApp y Mi programa sin registro', () => {
+  const component = read('components/HolyWeekProgramme.js')
+  assert.match(component, /role="group" aria-label="Municipio"/)
+  assert.match(component, /aria-pressed=\{municipality === CAPITAL_MUNICIPALITY\.slug\}/)
+  assert.match(component, /<span>Barrio<\/span>/)
+  assert.match(component, /<span>Banda<\/span>/)
+  assert.match(component, /href=\{whatsAppUrl\(text, url\)\}/)
+  assert.match(component, /<StepPhoto photo=\{item\.photo\}/)
+  assert.match(component, /<StepPhoto photo=\{step\.photo\}/)
+  assert.match(component, /sin registro/)
+  assert.match(component, /followed-brotherhoods/)
+  // Sevilla capital es la vista que se pinta en el servidor (SEO intacto).
+  assert.match(component, /useState\(CAPITAL_MUNICIPALITY\.slug\)/)
+  const shell = read('app/semana-santa-sevilla-2027/ProgrammeShell.js')
+  assert.match(shell, /clientProgrammeDays\(days, activeDayId\)/)
+})
+
+test('los datos estructurados siguen siendo solo los de la capital', () => {
+  const page = read('app/semana-santa-sevilla-2027/[jornada]/page.js')
+  assert.match(page, /programmeDayJsonLd\(day, day\.items\)/)
+  assert.doesNotMatch(page, /programmeDayJsonLd\([^)]*provinceItems/)
+})
+
+test('PROGRAMME_DAYS: Madrugada y Viernes Santo comparten fecha', () => {
+  assert.equal(PROGRAMME_DAYS.filter((entry) => entry.date === '2027-03-26').length, 2)
+})

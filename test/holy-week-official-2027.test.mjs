@@ -36,9 +36,12 @@ test('Event con hora de Madrid solo cuando el horario es oficial', () => {
 
 test('el programa etiqueta lo oficial y la Campana', () => {
   const component = read('components/HolyWeekProgramme.js')
-  assert.match(component, /Oficial \$\{item\.year\}/)
+  assert.match(read('lib/holy-week-programme-app.js'), /Oficial \$\{PROGRAMME_YEAR\}/)
+  assert.match(component, /blockStatusLabel\(item, 'times'\)/)
   assert.match(component, /Campana <strong>\{item\.campana\}<\/strong>/)
   const loader = read('lib/supabase/holy-week-programme.js')
-  assert.match(loader, /pickProgrammeOuting\(outings, entity\.id\)/)
-  assert.match(loader, /programme-v3-musica-2027/)
+  // 2027 y 2026 por separado: el horario se decide campo a campo (08/12/2026).
+  assert.match(loader, /pickYearOuting\(currentOutings, entity\.id, PROGRAMME_YEAR\)/)
+  assert.match(loader, /pickYearOuting\(referenceOutings, entity\.id, REFERENCE_YEAR\)/)
+  assert.match(loader, /programme-v4-app-provincia/)
 })

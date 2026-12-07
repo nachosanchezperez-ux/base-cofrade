@@ -51,6 +51,7 @@ export default async function HolyWeekDayPage({ params }) {
   if (!day) notFound()
   const path = dayPath(day.id)
   const when = capitalized(config.dateLabel || dateLabel(config.date))
+  const provinceCount = (day.provinceItems || []).length
 
   return <>
     <JsonLd data={breadcrumbJsonLd([
@@ -70,7 +71,7 @@ export default async function HolyWeekDayPage({ params }) {
       ]}
       eyebrow={`Semana Santa de Sevilla ${PROGRAMME_YEAR} · Programa de mano`}
       heading={day.name}
-      lead={`${when} · ${day.items.length} ${day.items.length === 1 ? 'hermandad' : 'hermandades'}`}
+      lead={`${when} · ${day.items.length} ${day.items.length === 1 ? 'hermandad' : 'hermandades'}${provinceCount ? ` en Sevilla y ${provinceCount} en la provincia` : ''}`}
     />
   </>
 }
