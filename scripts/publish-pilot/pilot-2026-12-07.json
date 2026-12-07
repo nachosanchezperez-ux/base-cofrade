@@ -210,25 +210,37 @@
         {
           "section": "musica2027",
           "path": "/semana-santa/2027/cambios-musicales",
-          "needle": "Ferroviaria de La Roda",
-          "probe": "La Roda"
+          "needle": [
+            "Los Ferroviarios",
+            "/hermandades/hermandad-ferroviaria-la-roda-de-andalucia"
+          ],
+          "probe": "Ferroviari"
         },
         {
           "section": "banda",
           "path": "/bandas/sangre-de-san-benito",
-          "needle": "La Roda",
-          "probe": "2027"
+          "needle": [
+            "/hermandades/hermandad-ferroviaria-la-roda-de-andalucia",
+            "Los Ferroviarios"
+          ],
+          "probe": "Ferroviari"
         },
         {
           "section": "hermandad",
           "path": "/hermandades/hermandad-ferroviaria-la-roda-de-andalucia",
-          "needle": "Sangre de San Benito",
+          "needle": [
+            "/bandas/sangre-de-san-benito",
+            "Sangre de San Benito"
+          ],
           "probe": "Sangre"
         },
         {
           "section": "paso",
           "path": "/pasos/paso-cristo-perdon-ferroviaria-la-roda",
-          "needle": "Sangre de San Benito",
+          "needle": [
+            "/bandas/sangre-de-san-benito",
+            "Sangre de San Benito"
+          ],
           "probe": "Sangre de San "
         }
       ]
@@ -241,19 +253,28 @@
         {
           "section": "hermandad",
           "path": "/hermandades/cristo-del-mar-la-linea",
-          "needle": "Sagrada Resurrecci",
-          "probe": "Resurrecci"
+          "needle": [
+            "/bandas/am-sagrada-resurreccion-sanlucar-barrameda",
+            "Sagrada Resurrecci"
+          ],
+          "probe": "Sanlúcar"
         },
         {
           "section": "banda",
           "path": "/bandas/am-sagrada-resurreccion-sanlucar-barrameda",
-          "needle": "Cristo del Mar",
+          "needle": [
+            "/hermandades/cristo-del-mar-la-linea",
+            "Cristo del Mar"
+          ],
           "probe": "Cristo del Mar"
         },
         {
           "section": "musica2027",
           "path": "/semana-santa/2027/cambios-musicales",
-          "needle": "Cristo del Mar de La L",
+          "needle": [
+            "/hermandades/cristo-del-mar-la-linea",
+            "Cristo del Mar de La L"
+          ],
           "expect": "absent",
           "conditional": "Fuera de la provincia de Sevilla: Música 2027 no lo lista (regla de ámbito).",
           "probe": "Cristo del Mar"
