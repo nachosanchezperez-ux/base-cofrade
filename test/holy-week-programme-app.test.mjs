@@ -196,6 +196,10 @@ test('el resto de la semana viaja sin cortejo, fotos ni recorrido', () => {
   assert.deepEqual(other.items[0].bandNames, ['B'])
   assert.deepEqual(other.items[0].streets, ['Calle'])
   assert.equal(other.provinceItems[0].municipalitySlug, 'ecija')
+  // Sin campos vacíos y sin calles de la provincia fuera de su jornada.
+  assert.equal(other.provinceItems[0].streets, undefined)
+  assert.equal('parentName' in other.items[0], false)
+  assert.equal(other.items[0].scope, undefined)
 })
 
 // ─── Compartir ─────────────────────────────────────────────────────────────
