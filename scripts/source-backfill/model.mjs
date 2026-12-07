@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { backfillLink } from '../../lib/sources/relation-target.js'
 import { normalizeSourceUrl } from '../../lib/sources/source-url.js'
 
 export const quotas = {
@@ -269,12 +270,7 @@ export function classify(r, observations, review, parallel = false) {
       evidence,
       ...(review.status === 'CONFIRMED'
         ? {
-            proposal: {
-              source_id: o.sourceId,
-              [r.kind + '_id']: r.id,
-              scope: 'relation',
-              notes: review.reason + ' — ' + quote,
-            },
+            proposal: backfillLink(r.kind, r.id, o.sourceId, review.reason + ' — ' + quote),
           }
         : {}),
     })

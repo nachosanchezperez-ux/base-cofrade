@@ -14,6 +14,7 @@ import {
   fetchSourceDocument,
   parseSourceDocument,
 } from '../../lib/sources/fetch-document.js'
+import { certifyBackfill } from '../../lib/integrity/certifier/backfill.js'
 import {
   sha,
   urlKey,
@@ -209,7 +210,7 @@ for (const id of ids) {
           }
         : {}),
     })),
-    ...classify(r, obs, reviews[id], parallel.get(edgeKey(r)) > 1),
+    ...classify(r, obs, reviews[id], (r.parallel_count ?? parallel.get(edgeKey(r))) > 1),
   })
 }
 const statuses = Object.fromEntries(
@@ -248,7 +249,9 @@ const report = {
     elapsedMs: Date.now() - start,
   },
   results,
+  certification: certifyBackfill({ results, rows, sources: [...sources.values()], documents, fingerprint: relationFingerprint }),
+  inventoryOrigin: a.inventory ? 'external_snapshot' : 'read_only_repeatable_read',
 }
 save(join(dir, 'report.json'), report)
 save(join(dir, 'audit.json'), inventoryAudit(rows, [...sources.values()]))
-console.log(JSON.stringify(report.stats, null, 2))
+console.log(JSON.stringify({ ...report.stats, certification: { ready: report.certification.ready, held: report.certification.held } }, null, 2))
