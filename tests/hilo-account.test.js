@@ -19,7 +19,13 @@ function completed(day = today) {
 test('preview flag is fail-closed, including production', () => {
   assert.equal(hiloAccountsEnabled({ VERCEL_ENV:'production', PUBLIC_HILO_ACCOUNTS_ENABLED:'true' }), false)
   assert.equal(hiloAccountsEnabled({ VERCEL_ENV:'preview' }), false)
-  assert.equal(hiloAccountsEnabled({ VERCEL_ENV:'preview', PUBLIC_HILO_ACCOUNTS_ENABLED:'true' }), true)
+  assert.equal(hiloAccountsEnabled({ VERCEL_ENV:'preview', PUBLIC_HILO_ACCOUNTS_ENABLED:'true' }), false)
+  const testRef = 'ijdswwqsrfgiinklulgf'
+  const preview = { VERCEL_ENV:'preview', PUBLIC_HILO_ACCOUNTS_ENABLED:'true', HILO_ACCOUNT_TEST_PROJECT_REF:testRef, NEXT_PUBLIC_SUPABASE_URL:'https://' + testRef + '.supabase.co' }
+  assert.equal(hiloAccountsEnabled(preview), true)
+  assert.equal(hiloAccountsEnabled({...preview, NEXT_PUBLIC_SUPABASE_URL:'https://kcevwkucqzcyrqaimyhl.supabase.co'}), false)
+  assert.equal(hiloAccountsEnabled({...preview, HILO_ACCOUNT_TEST_PROJECT_REF:'kcevwkucqzcyrqaimyhl', NEXT_PUBLIC_SUPABASE_URL:'https://kcevwkucqzcyrqaimyhl.supabase.co'}), false)
+  assert.equal(hiloAccountsEnabled({...preview, VERCEL_ENV:'production'}), false)
 })
 test('backup accepts completed known challenges but never future or malformed rows', () => {
   assert.equal(validAccountProgress(completed(), today), true)
