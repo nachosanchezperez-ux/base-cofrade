@@ -1,3 +1,4 @@
+import ImageNextCult from '@/components/ImageNextCult';
 import Link from 'next/link';
 import { cache } from 'react';
 import { notFound } from 'next/navigation';
@@ -21,7 +22,6 @@ import {
   publicText,
 } from '@/lib/supabase/public-entity-page';
 import {
-import ImageNextCult from '@/components/ImageNextCult';
   absoluteUrl,
   breadcrumbJsonLd,
   contextualEntitySeoTitle,

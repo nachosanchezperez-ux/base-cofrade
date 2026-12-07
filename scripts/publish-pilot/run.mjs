@@ -47,16 +47,43 @@ export function stalenessReport(kind, beforeSections = []) {
   }
 }
 
+// Texto visible aproximado (sin etiquetas ni entidades), para buscar nombres.
+export function visibleText(html = '') {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&#160;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+}
+
+function contains(page, needle) {
+  if (!page.text) page.text = visibleText(page.html)
+  return page.html.includes(needle) || page.text.includes(needle)
+}
+
+// Para diagnosticar una ausencia: dónde aparece la palabra clave en la página.
+function probe(page, word) {
+  if (!word) return ''
+  if (!page.text) page.text = visibleText(page.html)
+  const at = page.text.indexOf(word)
+  return at < 0 ? `«${word}» no figura en la página` : `…${page.text.slice(Math.max(0, at - 90), at + 110).trim()}…`
+}
+
 /** Evalúa una comprobación contra el HTML de la página. */
 export function evaluateCheck(check, page) {
   if (!page || page.status !== 200) return { ...check, outcome: 'error', detail: page ? `HTTP ${page.status}` : 'sin respuesta' }
-  const found = page.html.includes(check.needle)
+  const needles = [check.needle].flat().filter(Boolean)
+  const found = needles.some((needle) => contains(page, needle))
   const expect = check.expect || 'present'
-  if (expect === 'absent') return { ...check, found, outcome: found ? 'inesperado' : 'ok' }
+  if (expect === 'absent') return { ...check, found, outcome: found ? 'inesperado' : 'excluida' }
   if (found) return { ...check, found, outcome: 'ok' }
   if (check.new) return { ...check, found, outcome: 'pendiente-despliegue' }
-  if (check.conditional) return { ...check, found, outcome: 'fuera-de-ventana' }
-  return { ...check, found, outcome: 'falta' }
+  if (check.conditional) return { ...check, found, outcome: 'fuera-de-ventana', detail: check.conditional }
+  return { ...check, found, outcome: 'falta', detail: probe(page, check.probe) }
 }
 
 async function fetchPage(base, route) {
@@ -72,6 +99,7 @@ async function fetchPage(base, route) {
 
 const OUTCOME_LABEL = {
   ok: '✅ aparece',
+  excluida: '✅ no aparece (regla de ámbito)',
   'pendiente-despliegue': '🕓 conexión nueva (aún no desplegada en esta URL)',
   'fuera-de-ventana': '◐ fuera de la ventana de la sección',
   falta: '❌ no aparece',
@@ -83,11 +111,11 @@ export function renderPilotMarkdown({ base, results, pages, staleness }) {
   const lines = ['# Piloto HC-PUBLISH-AUTO-01 · publicación conectada', '', `Web revisada: ${base}`, '']
   const all = results.flatMap((record) => record.checks)
   const count = (outcome) => all.filter((check) => check.outcome === outcome).length
-  lines.push(`**${results.length} incorporaciones · ${all.length} apariciones comprobadas:** ${count('ok')} correctas, ${count('pendiente-despliegue')} conexiones nuevas pendientes de despliegue, ${count('fuera-de-ventana')} fuera de ventana, ${count('falta') + count('inesperado')} incidencias, ${count('error')} errores.`, '')
+  lines.push(`**${results.length} incorporaciones · ${all.length} apariciones comprobadas:** ${count('ok') + count('excluida')} correctas, ${count('pendiente-despliegue')} conexiones nuevas pendientes de despliegue, ${count('fuera-de-ventana')} fuera de ventana, ${count('falta') + count('inesperado')} incidencias, ${count('error')} errores.`, '')
   for (const record of results) {
     lines.push(`## ${record.name}`, '', `Tipo: ${KINDS[record.kind].label} · \`${record.id}\``, '')
     lines.push('| Sección | Página | Resultado | Nota |', '|---|---|---|---|')
-    for (const check of record.checks) lines.push(`| ${SECTIONS[check.section].label} | \`${check.path}\` | ${OUTCOME_LABEL[check.outcome]} | ${check.conditional || check.detail || ''} |`)
+    for (const check of record.checks) lines.push(`| ${SECTIONS[check.section].label} | \`${check.path}\` | ${OUTCOME_LABEL[check.outcome]} | ${String(check.detail || check.conditional || '').replace(/\|/g, '/')} |`)
     lines.push('')
   }
   lines.push('## Retraso al guardar (según la matriz)', '')

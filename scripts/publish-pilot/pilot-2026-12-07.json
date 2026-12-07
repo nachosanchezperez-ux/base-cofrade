@@ -2,100 +2,333 @@
   "description": "HC-PUBLISH-AUTO-01 · 10 incorporaciones reales publicadas entre el 6 y el 7 de diciembre de 2026 (seleccionadas en Supabase por created_at, solo lectura). Para cada una, las secciones que según la matriz deben mostrarla y el texto que la identifica en la página.",
   "records": [
     {
-      "kind": "iguala", "id": "bde80a86-18ad-4305-a21f-759886af7a47", "name": "Igualá del Sagrado Decreto de la Trinidad (13/12)",
+      "kind": "iguala",
+      "id": "bde80a86-18ad-4305-a21f-759886af7a47",
+      "name": "Igualá del Sagrado Decreto de la Trinidad (13/12)",
       "checks": [
-        { "section": "igualas", "path": "/igualas-y-ensayos", "needle": "iguala-sagrado-decreto-trinidad-2026-12-13" },
-        { "section": "hermandad", "path": "/hermandades/hermandad-de-la-trinidad-sevilla", "needle": "iguala-sagrado-decreto-trinidad-2026-12-13" },
-        { "section": "paso", "path": "/pasos/paso-misterio-sagrado-decreto-trinidad", "needle": "iguala-sagrado-decreto-trinidad-2026-12-13", "new": true },
-        { "section": "guias", "path": "/agenda-cofrade/localidad/sevilla", "needle": "iguala-sagrado-decreto-trinidad-2026-12-13", "conditional": "La guía solo muestra las próximas semanas." },
-        { "section": "portada", "path": "/", "needle": "iguala-sagrado-decreto-trinidad-2026-12-13", "conditional": "La portada solo muestra las convocatorias más próximas." }
+        {
+          "section": "igualas",
+          "path": "/igualas-y-ensayos",
+          "needle": "iguala-sagrado-decreto-trinidad-2026-12-13",
+          "probe": "iguala-sagrado"
+        },
+        {
+          "section": "hermandad",
+          "path": "/hermandades/hermandad-de-la-trinidad-sevilla",
+          "needle": "iguala-sagrado-decreto-trinidad-2026-12-13",
+          "probe": "iguala-sagrado"
+        },
+        {
+          "section": "paso",
+          "path": "/pasos/paso-misterio-sagrado-decreto-trinidad",
+          "needle": "iguala-sagrado-decreto-trinidad-2026-12-13",
+          "new": true
+        },
+        {
+          "section": "guias",
+          "path": "/agenda-cofrade/localidad/sevilla",
+          "needle": "iguala-sagrado-decreto-trinidad-2026-12-13",
+          "conditional": "La guía solo muestra las próximas semanas.",
+          "probe": "iguala-sagrado"
+        },
+        {
+          "section": "portada",
+          "path": "/",
+          "needle": "iguala-sagrado-decreto-trinidad-2026-12-13",
+          "conditional": "La portada solo muestra las convocatorias más próximas.",
+          "probe": "iguala-sagrado"
+        }
       ]
     },
     {
-      "kind": "iguala", "id": "7e5d6566-6b9c-4d3b-8cc8-43db6e2cada8", "name": "Igualá general del Nazareno de Cantillana (17/01/2027)",
+      "kind": "iguala",
+      "id": "7e5d6566-6b9c-4d3b-8cc8-43db6e2cada8",
+      "name": "Igualá general del Nazareno de Cantillana (17/01/2027)",
       "checks": [
-        { "section": "igualas", "path": "/igualas-y-ensayos", "needle": "iguala-general-nazareno-cantillana-2027-01-17" },
-        { "section": "hermandad", "path": "/hermandades/nazareno-cantillana", "needle": "iguala-general-nazareno-cantillana-2027-01-17" },
-        { "section": "paso", "path": "/pasos/paso-nazareno-cantillana", "needle": "iguala-general-nazareno-cantillana-2027-01-17", "new": true },
-        { "section": "guias", "path": "/agenda-cofrade/localidad/cantillana", "needle": "iguala-general-nazareno-cantillana-2027-01-17", "conditional": "La guía solo muestra las próximas semanas." }
+        {
+          "section": "igualas",
+          "path": "/igualas-y-ensayos",
+          "needle": "iguala-general-nazareno-cantillana-2027-01-17",
+          "probe": "iguala-general"
+        },
+        {
+          "section": "hermandad",
+          "path": "/hermandades/nazareno-cantillana",
+          "needle": "iguala-general-nazareno-cantillana-2027-01-17",
+          "probe": "iguala-general"
+        },
+        {
+          "section": "paso",
+          "path": "/pasos/paso-nazareno-cantillana",
+          "needle": "iguala-general-nazareno-cantillana-2027-01-17",
+          "new": true
+        },
+        {
+          "section": "guias",
+          "path": "/agenda-cofrade/localidad/cantillana",
+          "needle": "iguala-general-nazareno-cantillana-2027-01-17",
+          "conditional": "La guía solo muestra las próximas semanas.",
+          "probe": "iguala-general"
+        }
       ]
     },
     {
-      "kind": "concierto", "id": "f07330b0-606d-4bf2-9d35-97ea5ec9f55d", "name": "Laudes a la Pura y Limpia del Postigo (08/12)",
+      "kind": "concierto",
+      "id": "f07330b0-606d-4bf2-9d35-97ea5ec9f55d",
+      "name": "Laudes a la Pura y Limpia del Postigo (08/12)",
       "checks": [
-        { "section": "agenda", "path": "/agenda-cofrade", "needle": "laudes-pura-limpia-postigo-2026" },
-        { "section": "banda", "path": "/bandas/banda-del-sol", "needle": "laudes-pura-limpia-postigo-2026" },
-        { "section": "hermandad", "path": "/hermandades/pura-limpia-postigo-sevilla", "needle": "laudes-pura-limpia-postigo-2026" },
-        { "section": "portada", "path": "/", "needle": "laudes-pura-limpia-postigo-2026", "conditional": "La portada solo muestra los actos más próximos." }
+        {
+          "section": "agenda",
+          "path": "/agenda-cofrade",
+          "needle": "Laudes a la Pura y Limpia del Postigo",
+          "probe": "Laudes"
+        },
+        {
+          "section": "banda",
+          "path": "/bandas/banda-del-sol",
+          "needle": "Laudes a la Pura y Limpia del Postigo",
+          "probe": "Laudes"
+        },
+        {
+          "section": "hermandad",
+          "path": "/hermandades/pura-limpia-postigo-sevilla",
+          "needle": "Laudes a la Pura y Limpia del Postigo",
+          "probe": "Laudes"
+        },
+        {
+          "section": "portada",
+          "path": "/",
+          "needle": "Laudes a la Pura y Limpia del Postigo",
+          "conditional": "La portada solo muestra los actos más próximos.",
+          "probe": "Laudes"
+        }
       ]
     },
     {
-      "kind": "concierto", "id": "f33e446f-0e20-4789-bedf-c1ef3f528688", "name": "Gozos de la Inmaculada · El Silencio (08/12)",
+      "kind": "concierto",
+      "id": "f33e446f-0e20-4789-bedf-c1ef3f528688",
+      "name": "Gozos de la Inmaculada · El Silencio (08/12)",
       "checks": [
-        { "section": "agenda", "path": "/agenda-cofrade", "needle": "gozos-inmaculada-silencio-2026" },
-        { "section": "banda", "path": "/bandas/banda-del-sol", "needle": "gozos-inmaculada-silencio-2026" },
-        { "section": "hermandad", "path": "/hermandades/el-silencio-sevilla", "needle": "gozos-inmaculada-silencio-2026" }
+        {
+          "section": "agenda",
+          "path": "/agenda-cofrade",
+          "needle": "Gozos de la Inmaculada",
+          "probe": "Gozos"
+        },
+        {
+          "section": "banda",
+          "path": "/bandas/banda-del-sol",
+          "needle": "Gozos de la Inmaculada",
+          "probe": "Gozos"
+        },
+        {
+          "section": "hermandad",
+          "path": "/hermandades/el-silencio-sevilla",
+          "needle": "Gozos de la Inmaculada",
+          "probe": "Gozos"
+        }
       ]
     },
     {
-      "kind": "culto", "id": "f5630092-cdb5-4d04-a027-aec216fe876b", "name": "Triduo a la Esperanza de Dos Hermanas (15–17/12)",
+      "kind": "culto",
+      "id": "f5630092-cdb5-4d04-a027-aec216fe876b",
+      "name": "Triduo a la Esperanza de Dos Hermanas (15–17/12)",
       "checks": [
-        { "section": "hermandad", "path": "/hermandades/hermandad-cautivo-dos-hermanas", "needle": "Triduo a María Santísima de la Esperanza" },
-        { "section": "agenda", "path": "/agenda-cofrade/localidad/dos-hermanas", "needle": "Triduo a María Santísima de la Esperanza", "conditional": "La guía solo muestra las próximas semanas." },
-        { "section": "imagen", "path": "/imagenes/esperanza-dos-hermanas", "needle": "Próximo culto", "new": true }
+        {
+          "section": "hermandad",
+          "path": "/hermandades/hermandad-cautivo-dos-hermanas",
+          "needle": "Triduo a María Santísima de la Esperanza",
+          "probe": "Triduo"
+        },
+        {
+          "section": "agenda",
+          "path": "/agenda-cofrade/localidad/dos-hermanas",
+          "needle": "Triduo a María Santísima de la Esperanza",
+          "conditional": "La guía solo muestra las próximas semanas.",
+          "probe": "Triduo a María"
+        },
+        {
+          "section": "imagen",
+          "path": "/imagenes/esperanza-dos-hermanas",
+          "needle": "Próximo culto",
+          "new": true
+        }
       ]
     },
     {
-      "kind": "culto", "id": "81abe772-0a7c-44af-afd6-8a5350d34d80", "name": "Besamanos a la Esperanza de Dos Hermanas (18/12)",
+      "kind": "culto",
+      "id": "81abe772-0a7c-44af-afd6-8a5350d34d80",
+      "name": "Besamanos a la Esperanza de Dos Hermanas (18/12)",
       "checks": [
-        { "section": "hermandad", "path": "/hermandades/hermandad-cautivo-dos-hermanas", "needle": "Besamanos a María Santísima de la Esperanza" },
-        { "section": "imagen", "path": "/imagenes/esperanza-dos-hermanas", "needle": "Ver cultos (+1)", "new": true, "conditional": "La Imagen muestra el más próximo (el triduo) y cuenta el besamanos como «+1»." }
+        {
+          "section": "hermandad",
+          "path": "/hermandades/hermandad-cautivo-dos-hermanas",
+          "needle": "Besamanos a María Santísima de la Esperanza",
+          "probe": "Besamanos"
+        },
+        {
+          "section": "imagen",
+          "path": "/imagenes/esperanza-dos-hermanas",
+          "needle": "Ver cultos (+1)",
+          "new": true,
+          "conditional": "La Imagen muestra el más próximo (el triduo) y cuenta el besamanos como «+1»."
+        }
       ]
     },
     {
-      "kind": "extraordinaria", "id": "e5051233-90fe-4c16-96a4-34775057de95", "name": "Extraordinaria del Cristo del Mar de La Línea (11/09/2027, Cádiz)",
+      "kind": "extraordinaria",
+      "id": "e5051233-90fe-4c16-96a4-34775057de95",
+      "name": "Extraordinaria del Cristo del Mar de La Línea (11/09/2027, Cádiz)",
       "checks": [
-        { "section": "especiales", "path": "/extraordinarias", "needle": "cristo-del-mar-la-linea-extraordinaria-75-aniversario-2027" },
-        { "section": "hermandad", "path": "/hermandades/cristo-del-mar-la-linea", "needle": "cristo-del-mar-la-linea-extraordinaria-75-aniversario-2027" },
-        { "section": "agenda", "path": "/agenda-cofrade", "needle": "cristo-del-mar-la-linea-extraordinaria-75-aniversario-2027", "expect": "absent", "conditional": "Fuera de la provincia de Sevilla: la Agenda no la lista (regla de ámbito)." }
+        {
+          "section": "especiales",
+          "path": "/extraordinarias",
+          "needle": "cristo-del-mar-la-linea-extraordinaria-75-aniversario-2027",
+          "probe": "cristo-del-mar"
+        },
+        {
+          "section": "hermandad",
+          "path": "/hermandades/cristo-del-mar-la-linea",
+          "needle": "cristo-del-mar-la-linea-extraordinaria-75-aniversario-2027",
+          "probe": "cristo-del-mar"
+        },
+        {
+          "section": "agenda",
+          "path": "/agenda-cofrade",
+          "needle": "cristo-del-mar-la-linea-extraordinaria-75-aniversario-2027",
+          "expect": "absent",
+          "conditional": "Fuera de la provincia de Sevilla: la Agenda no la lista (regla de ámbito).",
+          "probe": "cristo-del-mar"
+        }
       ]
     },
     {
-      "kind": "cambio_musical", "id": "5ea9fab8-8e91-4990-8bfc-271114a635b8", "name": "Sangre de San Benito → Cristo del Perdón, Ferroviaria de La Roda (2027)",
+      "kind": "cambio_musical",
+      "id": "5ea9fab8-8e91-4990-8bfc-271114a635b8",
+      "name": "Sangre de San Benito → Cristo del Perdón, Ferroviaria de La Roda (2027)",
       "checks": [
-        { "section": "musica2027", "path": "/semana-santa/2027/cambios-musicales", "needle": "Ferroviaria de La Roda" },
-        { "section": "banda", "path": "/bandas/sangre-de-san-benito", "needle": "La Roda" },
-        { "section": "hermandad", "path": "/hermandades/hermandad-ferroviaria-la-roda-de-andalucia", "needle": "Sangre de San Benito" },
-        { "section": "paso", "path": "/pasos/paso-cristo-perdon-ferroviaria-la-roda", "needle": "Sangre de San Benito" }
+        {
+          "section": "musica2027",
+          "path": "/semana-santa/2027/cambios-musicales",
+          "needle": "Ferroviaria de La Roda",
+          "probe": "La Roda"
+        },
+        {
+          "section": "banda",
+          "path": "/bandas/sangre-de-san-benito",
+          "needle": "La Roda",
+          "probe": "2027"
+        },
+        {
+          "section": "hermandad",
+          "path": "/hermandades/hermandad-ferroviaria-la-roda-de-andalucia",
+          "needle": "Sangre de San Benito",
+          "probe": "Sangre"
+        },
+        {
+          "section": "paso",
+          "path": "/pasos/paso-cristo-perdon-ferroviaria-la-roda",
+          "needle": "Sangre de San Benito",
+          "probe": "Sangre de San "
+        }
       ]
     },
     {
-      "kind": "cambio_musical", "id": "88c6c67a-c172-432e-a117-00a0e921fe1c", "name": "AM Sagrada Resurrección (Sanlúcar) → Cristo del Mar de La Línea (2027, Cádiz)",
+      "kind": "cambio_musical",
+      "id": "88c6c67a-c172-432e-a117-00a0e921fe1c",
+      "name": "AM Sagrada Resurrección (Sanlúcar) → Cristo del Mar de La Línea (2027, Cádiz)",
       "checks": [
-        { "section": "hermandad", "path": "/hermandades/cristo-del-mar-la-linea", "needle": "Sagrada Resurrecci" },
-        { "section": "banda", "path": "/bandas/am-sagrada-resurreccion-sanlucar-barrameda", "needle": "Cristo del Mar" },
-        { "section": "musica2027", "path": "/semana-santa/2027/cambios-musicales", "needle": "Cristo del Mar de La L", "expect": "absent", "conditional": "Fuera de la provincia de Sevilla: Música 2027 no lo lista (regla de ámbito)." }
+        {
+          "section": "hermandad",
+          "path": "/hermandades/cristo-del-mar-la-linea",
+          "needle": "Sagrada Resurrecci",
+          "probe": "Resurrecci"
+        },
+        {
+          "section": "banda",
+          "path": "/bandas/am-sagrada-resurreccion-sanlucar-barrameda",
+          "needle": "Cristo del Mar",
+          "probe": "Cristo del Mar"
+        },
+        {
+          "section": "musica2027",
+          "path": "/semana-santa/2027/cambios-musicales",
+          "needle": "Cristo del Mar de La L",
+          "expect": "absent",
+          "conditional": "Fuera de la provincia de Sevilla: Música 2027 no lo lista (regla de ámbito).",
+          "probe": "Cristo del Mar"
+        }
       ]
     },
     {
-      "kind": "cambio_capataz", "id": "f6fd3b4c-be4d-4995-a27c-67e1e0312553", "name": "Álvaro Pastor Alés, capataz de la Piedad de San José de Coria",
+      "kind": "cambio_capataz",
+      "id": "f6fd3b4c-be4d-4995-a27c-67e1e0312553",
+      "name": "Álvaro Pastor Alés, capataz de la Piedad de San José de Coria",
       "checks": [
-        { "section": "paso", "path": "/pasos/paso-piedad-san-jose-coria-del-rio", "needle": "Álvaro Pastor" },
-        { "section": "hermandad", "path": "/hermandades/san-jose-coria-del-rio", "needle": "Álvaro Pastor" }
+        {
+          "section": "paso",
+          "path": "/pasos/paso-piedad-san-jose-coria-del-rio",
+          "needle": "Álvaro Pastor",
+          "probe": "Álvaro Pastor"
+        },
+        {
+          "section": "hermandad",
+          "path": "/hermandades/san-jose-coria-del-rio",
+          "needle": "Álvaro Pastor",
+          "probe": "Álvaro Pastor"
+        }
       ]
     }
   ],
   "before": {
     "_": "Secciones que el editor principal de cada tipo dejaba al día al guardar en main (079db82): etiquetas revalidateTag y rutas revalidatePath (incluidas las de tipo layout, como /hermandades y /agenda-cofrade en el editor de salidas). El resto esperaba a que caducase su caché. Culto: editor de la ficha del culto (el de fechas ya refrescaba Agenda, portada y Hermandades).",
-    "iguala": ["igualas", "agenda", "hermandad", "paso", "guias"],
-    "concierto": ["agenda", "banda", "hermandad"],
-    "culto": ["hermandad"],
-    "procesion": ["portada", "agenda", "especiales", "hermandad", "guias"],
-    "extraordinaria": ["portada", "agenda", "especiales", "hermandad", "guias"],
-    "cambio_musical": ["portada", "banda"],
-    "estreno_patrimonial": ["hermandad"],
+    "iguala": [
+      "igualas",
+      "agenda",
+      "hermandad",
+      "paso",
+      "guias"
+    ],
+    "concierto": [
+      "agenda",
+      "banda",
+      "hermandad"
+    ],
+    "culto": [
+      "hermandad"
+    ],
+    "procesion": [
+      "portada",
+      "agenda",
+      "especiales",
+      "hermandad",
+      "guias"
+    ],
+    "extraordinaria": [
+      "portada",
+      "agenda",
+      "especiales",
+      "hermandad",
+      "guias"
+    ],
+    "cambio_musical": [
+      "portada",
+      "banda"
+    ],
+    "estreno_patrimonial": [
+      "hermandad"
+    ],
     "restauracion": [],
-    "estreno_marcha": ["portada", "banda", "hermandad", "imagen"],
-    "cambio_capataz": ["portada", "paso", "hermandad"]
+    "estreno_marcha": [
+      "portada",
+      "banda",
+      "hermandad",
+      "imagen"
+    ],
+    "cambio_capataz": [
+      "portada",
+      "paso",
+      "hermandad"
+    ]
   }
 }
