@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs'
 // #rendimiento-portada (07/12/2026): la Agenda creaba hasta ocho
 // Intl.DateTimeFormat por acto en cada petición (~220 ms medidos en Vercel).
 // Los formateadores se reutilizan; la hora sigue saliendo de cada `now`.
+// Medición: registros de tiempo en una rama temporal de diagnóstico
+// (diag/home-timing*), nunca en producción.
 
 const NativeDateTimeFormat = Intl.DateTimeFormat
 let constructed = 0
