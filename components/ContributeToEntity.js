@@ -21,7 +21,9 @@ export default function ContributeToEntity({
   actions = DEFAULT_ACTIONS,
   className = 'shell',
 }) {
-  if (!contributionReadiness().enabled) return null
+  // En previews se enseña siempre (como el formulario) para poder revisarlo;
+  // en producción, solo con el canal abierto.
+  if (!contributionReadiness().enabled && process.env.VERCEL_ENV !== 'preview') return null
   return (
     <aside className={`${className} ${styles.contribute}`} aria-label="Aportar o corregir información" data-hilo-section="contribute">
       <p>
