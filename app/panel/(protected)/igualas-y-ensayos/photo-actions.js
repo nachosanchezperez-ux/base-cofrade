@@ -15,7 +15,7 @@ import {
   normalizeCrewPhotoMode,
   planCoverLink,
 } from '@/lib/crew-photo-edit'
-import { getPanelUser } from '@/lib/panel/auth'
+import { EDITOR_ROLES, panelEditor } from '@/lib/panel/front-auth'
 import { getCrewEventPhotoContext } from '@/lib/panel/crew-event-photos'
 import { revalidateAgendaPhotos } from '@/lib/panel/revalidate-agenda'
 import { assertStoredImageUpload, imageUploadMetadata } from '@/lib/panel/signed-image-upload'
@@ -25,17 +25,6 @@ import { createClient } from '@/lib/supabase/server'
 // Una subida, dos usos: la foto del Paso queda como portada del Paso y de la
 // convocatoria; un cartel, solo de la convocatoria. Un único media_asset y
 // varias filas en entity_media; las portadas anteriores pasan a la galería.
-
-// Estas acciones también se llaman desde la web pública (#igualas-foto-front):
-// sin sesión válida no se redirige a ninguna parte, se devuelve un aviso.
-const EDITOR_ROLES = new Set(['admin', 'editor'])
-
-async function panelEditor({ editing = true } = {}) {
-  const user = await getPanelUser()
-  if (!user) return { error: 'Tu sesión del Panel ha caducado. Vuelve a iniciarla y recarga la página.', needsLogin: true }
-  if (editing && !EDITOR_ROLES.has(user.role)) return { error: 'Tu perfil del Panel puede consultar, pero no cambiar fotos.' }
-  return { user }
-}
 
 function value(formData, name) {
   return String(formData.get(name) || '').trim()
