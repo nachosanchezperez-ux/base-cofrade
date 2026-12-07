@@ -39,3 +39,13 @@ test('la portada da prioridad a lo diario: Hoy, Próximos actos, Igualás, Cambi
   // La tarjeta de la temporada ya no va dentro de la cabecera.
   assert.match(page, /showSeason=\{false\}/)
 })
+
+test('próximos actos pesa menos en el móvil: besamanos y programa conjunto con sus primeras filas y enlace al resto', () => {
+  const component = readFileSync(new URL('../components/HomeAgendaTypes.js', import.meta.url), 'utf8')
+  const css = readFileSync(new URL('../components/HomeAgendaTypes.module.css', import.meta.url), 'utf8')
+  assert.match(component, /const MOBILE_KISSING_ROWS = 4/)
+  assert.match(component, /besamanos más →/)
+  assert.match(component, /bandas más →/)
+  assert.match(component, /const MOBILE_OUTING_ROWS = 4/)
+  assert.match(css, /@media \(max-width: 767px\) \{\s*\.kissing li\[data-extra\],\s*\.concert \[data-extra\],\s*\.gridBody li\[data-extra\] \{ display: none !important; \}/)
+})
