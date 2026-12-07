@@ -27,3 +27,4 @@
 .subscribe>span{font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:10px}
 .subscribe a{color:var(--brotherhood-primary,#153b69);font-weight:850;text-decoration:none}
 @media(min-width:780px){.section{padding:28px 0 32px}.card{grid-template-columns:92px minmax(0,1fr);gap:20px}.tile{min-height:96px}.tile strong{font-size:40px}.copy h3{font-size:26px}}
+.where a{color:inherit;font-weight:750;text-decoration:none}.where a:hover,.where a:focus-visible{color:var(--bc-red,#a51d34)}

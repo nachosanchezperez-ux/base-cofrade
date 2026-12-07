@@ -754,7 +754,7 @@ export default function AgendaCofradeDirectoryV4({
                         {item.organizer ? <p className={`${styles.organizer} ${mobileStyles.organizer}`}>{item.organizer}</p> : null}
                         {item.endDate && item.endDate !== item.date ? <p className={mobileStyles.dateRange}>Del {shortDate(item.date)} al {shortDate(item.endDate)}{item.endDate.slice(0, 4) !== currentYear ? ` de ${item.endDate.slice(0, 4)}` : ''}</p> : null}
                         <div className={`${styles.cardFacts} ${mobileStyles.cardFacts}`}>
-                          <span><b>Localidad</b>{item.municipality || 'Por confirmar'}</span>
+                          <span><b>Localidad</b>{item.municipality && item.municipalityHref ? <Link href={item.municipalityHref} prefetch={false} className={styles.municipalityLink} title={`Guía cofrade de ${item.municipality}`}>{item.municipality}</Link> : item.municipality || 'Por confirmar'}</span>
                           {item.place ? <span><b>Lugar</b>{item.place}</span> : null}
                         </div>
                         <ShareActions compact calendarFirst share={agendaItemShare(item)} contentType="agenda" analytics={{ event_type: item.category, municipality: item.municipality }} calendarHref={item.date ? `/calendario/acto/${agendaEventAnchor(item)}.ics` : ''} />

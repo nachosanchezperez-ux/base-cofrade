@@ -44,7 +44,9 @@ test('el bloque aparece tras la agenda y preserva la plantilla municipal compart
   const editorial = read('components/MunicipalityEditorialSpotlight.js')
   assert.match(hub, /<MunicipalityEditorialSpotlight slug=\{hub\.slug\} label=\{hub\.label\} \/>/)
   assert.ok(hub.indexOf('<MunicipalityEditorialSpotlight') > hub.indexOf('id="proximas-citas"'))
-  assert.ok(hub.indexOf('<MunicipalityEditorialSpotlight') < hub.indexOf('className={styles.entities}'))
+  // Navegación territorial (06/12/2026): la información editorial pasa a ser el
+  // sexto bloque, tras citas, Semana Santa, Hermandades, Bandas e igualás.
+  assert.ok(hub.indexOf('<MunicipalityEditorialSpotlight') > hub.indexOf('id="igualas"'))
   assert.match(editorial, /if \(!editorial\) return null/)
   assert.match(editorial, /aria-labelledby="municipality-editorial-title"/)
   assert.match(editorial, /rel="noopener noreferrer"/)

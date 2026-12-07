@@ -32,3 +32,7 @@
 .relatedCalendar>a{font-size:13px}
 .relatedLinks{font-size:13px}
 .relatedLinks>span{font-size:11px}
+
+/* Acceso a «Explora por localidades» desde la cabecera (06/12/2026). */
+.heroLocalities{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;padding:0 16px;border:1px solid rgba(255,255,255,.38);border-radius:999px;color:#fff;font-size:14px;font-weight:800}
+.heroLocalities:hover,.heroLocalities:focus-visible{background:rgba(255,255,255,.12)}

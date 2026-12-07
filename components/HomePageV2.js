@@ -6,6 +6,7 @@ import HomeCrewCalls from '@/components/HomeCrewCalls'
 import HomeAgendaTypes from '@/components/HomeAgendaTypes'
 import { withoutHighlightedOutings } from '@/lib/home-agenda-types'
 import HomeDiscover from '@/components/HomeDiscover'
+import TerritorialExplorer from '@/components/TerritorialExplorer'
 import HomeUpdatesLink from '@/components/HomeUpdatesLink'
 import HomeTodayV2 from '@/components/HomeTodayV2'
 import HomeMarchOfDay from '@/components/HomeMarchOfDay'
@@ -37,6 +38,7 @@ export default function HomePageV2({
   pulse = [],
   inmaculada = null,
   agendaTypes = null,
+  territorial = [],
 }) {
   // La procesión en curso con su horario y bandas, salvo que ya figure entre los
   // destacados del Panel (selectHomeFeaturedOuting evita la repetición).
@@ -68,6 +70,9 @@ export default function HomePageV2({
 
       {/* Portada v2 (29/11/2026): salidas, besamanos, rosarios y conciertos, cada uno con su forma. */}
       <HomeAgendaTypes types={withoutHighlightedOutings(agendaTypes, new Set(highlights.map((item) => item.outing?.id).filter(Boolean)))} />
+
+      {/* Navegación territorial (06/12/2026): localidades con citas próximas y acceso a todas. */}
+      <TerritorialExplorer places={territorial} variant="home" headingId="home-localidades" />
 
       {highlights.length ? (
         <section
