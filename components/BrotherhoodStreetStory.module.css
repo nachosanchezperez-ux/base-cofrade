@@ -200,3 +200,9 @@
 .more[open] summary {
   margin-bottom: 10px;
 }
+
+.updatePhotoNote {
+  margin-top: -2px;
+  color: var(--street-meta, #5f6872);
+  font-size: 12px;
+}

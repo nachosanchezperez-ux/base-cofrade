@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { TitularDetails } from './BrotherhoodChapterTitulars'
+import { TitularDetails, photoPosition } from './BrotherhoodChapterTitulars'
 import styles from './BrotherhoodChapterProcession.module.css'
 
 // Cortejo (o procesión) como en un programa de mano: de la Cruz de Guía al
@@ -81,9 +81,12 @@ export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGui
           const hasDetails = step.descripcion || technical.length || step.estadoActual
           return <Fragment key={step.id}>
           {(habitsBefore[step.id] || []).map((habit) => <Nazarenes key={habit.id} habit={habit} />)}
-          <li className={styles.stop}>
+          {/* Ficha visual (6/12/2026): con foto, el paso abre a todo el ancho con su
+              número encima; sin foto, el número sobre el hilo del cortejo. */}
+          <li className={`${styles.stop} ${step.media?.path ? styles.withPhoto : ''}`}>
             {step.media?.path ? <figure className={styles.photo}>
-              <Image src={step.media.path} alt={step.media.alt || `Fotografía de ${step.nombre}`} fill sizes="(max-width: 899px) 96px, 160px" style={{ objectPosition: step.framing || 'center' }} />
+              <Image src={step.media.path} alt={step.media.alt || `Fotografía de ${step.nombre}`} fill sizes="(max-width: 899px) calc(100vw - 32px), 460px" style={{ objectPosition: step.framing || photoPosition(step.media) || 'center' }} />
+              {steps.length > 1 ? <span className={styles.photoNumber} aria-hidden="true">{index + 1}</span> : null}
             </figure> : <span className={styles.marker} aria-hidden="true">{index + 1}</span>}
             <div className={styles.body}>
               {/* Si el nombre del paso solo repite el de sus imágenes, manda la imagen:

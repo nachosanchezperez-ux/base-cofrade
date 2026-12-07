@@ -312,3 +312,39 @@
     display: inline-flex;
   }
 }
+
+/* Ficha visual: el paso con foto abre a todo el ancho; el texto sigue sobre el hilo. */
+.withPhoto .photo {
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 72vh;
+  border-radius: 12px;
+}
+
+.withPhoto .body {
+  grid-column: 2;
+}
+
+.photoNumber {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--brotherhood-primary, #153b69);
+  color: var(--brotherhood-light, #fff);
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+@media (min-width: 900px) {
+  .withPhoto .photo {
+    width: min(100%, 460px);
+    max-height: 560px;
+  }
+}

@@ -50,13 +50,13 @@ function Piece({ piece }) {
   </li>
 }
 
-export default function BrotherhoodChapterHeritage({ pieces = [], updates = [], currentYear, sourcesHref }) {
+export default function BrotherhoodChapterHeritage({ pieces = [], updates = [], currentYear, sourcesHref, visual = false }) {
   if (!pieces.length && !updates.length) return null
   return <section className={`section ${styles.section}`} id="patrimonio" aria-labelledby="patrimonio-titulo">
     <div className="shell">
       <h2 className={styles.title} id="patrimonio-titulo">Patrimonio</h2>
       {pieces.length ? <ul className={styles.list}>{pieces.map((piece) => <Piece key={piece.id} piece={piece} />)}</ul> : null}
-      <BrotherhoodHeritageUpdates items={updates} currentYear={currentYear} sourcesHref={sourcesHref} />
+      <BrotherhoodHeritageUpdates items={updates} currentYear={currentYear} sourcesHref={sourcesHref} visual={visual} />
     </div>
   </section>
 }

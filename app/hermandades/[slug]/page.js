@@ -7,6 +7,7 @@ import { usesBrotherhoodChapters } from '@/lib/brotherhood-chapters-rollout';
 import { brotherhoodChapterProfile, brotherhoodChapters, chapterHeroFacts, foundingYearLabel } from '@/lib/brotherhood-chapters';
 import BrotherhoodChaptersLayout from '@/components/BrotherhoodChaptersLayout';
 import { splitStreetUpdates } from '@/lib/brotherhood-street';
+import { updatesWithTargetPhotos } from '@/lib/brotherhood-visuals';
 import { brotherhoodMilestone, nextBrotherhoodAppointment, upcomingBrotherhoodActs } from '@/lib/brotherhood-reading';
 import BrotherhoodChapterMilestone, { milestoneDateLabel } from '@/components/BrotherhoodChapterMilestone';
 import Image from 'next/image';
@@ -772,14 +773,17 @@ export default async function HermandadDetailPage({ params, reading: readingOver
 <FestivalPostersSection posters={h.cartelesFiestas} />
   </>);
   // «En la calle» (24/11/2026): novedades recientes arriba; el resto, en Patrimonio.
+  // Novedades sin foto propia: la de su imagen o su paso, rotulada (ficha visual).
+  const visualUpdates = updatesWithTargetPhotos(h.estrenos || [], entityCoverMedia, [...(h.imagenes || []), ...(h.pasos || [])])
   const { street: streetUpdates, archive: archiveUpdates } = splitStreetUpdates(
-    h.estrenos || [],
+    chapters ? visualUpdates : h.estrenos || [],
     Number(agendaData.today?.slice(0, 4)) || new Date().getUTCFullYear(),
   )
   const heritageSection = chapters ? (
     <BrotherhoodChapterHeritage
       pieces={h.patrimonio || []}
       updates={archiveUpdates}
+      visual
       currentYear={Number(agendaData.today?.slice(0, 4)) || new Date().getUTCFullYear()}
       sourcesHref={h.fuentesFicha?.length ? '#fuentes' : undefined}
     />

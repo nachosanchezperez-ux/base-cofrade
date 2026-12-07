@@ -151,3 +151,41 @@
   .entries { padding: 0 14px; }
   .entrySummary, .staticEntry { gap: 10px; }
 }
+
+/* Ficha visual: la foto de la novedad, a la vista antes de su texto. */
+.visiblePhoto {
+  margin: 0;
+  padding-top: 16px;
+}
+
+.entry + .visiblePhoto,
+.staticEntry + .visiblePhoto {
+  margin-top: 4px;
+  border-top: 1px solid color-mix(in srgb, var(--brotherhood-primary) 14%, transparent);
+}
+
+.visibleFrame {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  max-height: 62vh;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #eef0f2;
+}
+
+.visibleFrame img {
+  object-fit: contain;
+}
+
+.visiblePhoto figcaption {
+  margin-top: 6px;
+  color: #5f6872;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.visiblePhoto + .entry,
+.visiblePhoto + .staticEntry {
+  border-top: 0;
+}

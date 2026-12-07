@@ -66,7 +66,7 @@ test('server component uses native disclosures and no photo placeholders', () =>
   const component = readFileSync(new URL('../components/BrotherhoodHeritageUpdates.js', import.meta.url), 'utf8');
   assert.match(component, /<details/);
   assert.match(component, /open=\{group.open\}/);
-  assert.match(component, /imageSrc \? \(/);
+  assert.match(component, /imageSrc && !showPhoto \? \(/);
   assert.match(component, /data-heritage-updates="compact"/);
   assert.doesNotMatch(component, /release-card-placeholder|use client|useEffect|dangerouslySetInnerHTML/);
   assert.match(component, /\{description\}/);
@@ -75,7 +75,8 @@ test('server component uses native disclosures and no photo placeholders', () =>
 test('optional photographs retain credits, contained framing and responsive sizes', () => {
   const component = readFileSync(new URL('../components/BrotherhoodHeritageUpdates.js', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../components/BrotherhoodHeritageUpdates.module.css', import.meta.url), 'utf8');
-  assert.match(component, /item\.imagen\.credito/);
+  assert.match(component, /image\.credito \? `Foto: \$\{image\.credito\}`/);
+  assert.match(component, /photoCaption\(item\.imagen\)/);
   assert.match(component, /sizes="52px"/);
   assert.match(css, /object-fit: contain/);
   assert.match(css, /var\(--brotherhood-primary\)/);

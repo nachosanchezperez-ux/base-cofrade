@@ -14,8 +14,11 @@ test('las novedades conservan la fotografía documentada, opcional y sin recorte
   assert.match(loader, /heritageUpdateTargetById\.get\(update\.target_entity_id\)/)
   assert.match(page, /<BrotherhoodHeritageUpdates[\s\S]*?items=\{h\.estrenos\}/)
   assert.match(component, /const imageSrc = String\(item\.imagen\?\.src \|\| ''\)\.trim\(\)/)
-  assert.match(component, /imageSrc \? \([\s\S]*?className=\{styles\.thumbnail\}/)
-  assert.match(component, /item\.imagen\.credito \? <figcaption>\{item\.imagen\.credito\}/)
+  assert.match(component, /imageSrc && !showPhoto \? \([\s\S]*?className=\{styles\.thumbnail\}/)
+  assert.match(component, /photoCaption\(item\.imagen\) \? <figcaption>\{photoCaption\(item\.imagen\)\}/)
+  // Ficha visual: la foto a la vista, también entera (sin recorte).
+  assert.match(component, /className=\{styles\.visibleFrame\}/)
+  assert.match(css, /\.visibleFrame img\s*\{\s*object-fit: contain/)
   assert.match(component, /sizes="52px"/)
   assert.match(component, /className=\{styles\.imageFrame\}[\s\S]*?<Image[^>]*sizes="\(max-width: 700px\) calc\(100vw - 80px\), 640px"/)
   assert.match(css, /\.thumbnail img\s*\{\s*object-fit: contain/)

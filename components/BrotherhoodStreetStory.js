@@ -19,6 +19,8 @@ function UpdateCard({ item }) {
           <Image src={image} alt={item.imagen.alt || item.titulo} fill sizes="(max-width: 700px) 100vw, 320px" />
         </span>
       ) : null}
+      {/* Si la foto es la de la imagen o el paso (no la pieza nueva), se dice. */}
+      {image && item.imagen.enFoto ? <span className={styles.updatePhotoNote}>En la foto: {item.imagen.enFoto}</span> : null}
       <span className={styles.badge}>{streetBadge(item)}</span>
       <strong className={styles.updateTitle}>{item.titulo}</strong>
       {authorship ? <span className={styles.updateBy}>{authorship}</span> : null}
