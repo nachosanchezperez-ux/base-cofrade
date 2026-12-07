@@ -11,6 +11,7 @@ test('cambios musicales: los más recientes primero y en filas legibles', () => 
   ], 4)
   assert.deepEqual(rows.map((row) => row.id), ['b', 'a'])
   assert.equal(rows[0].where, 'Cruz de guía')
+  assert.equal(latestMusicChanges([{ id: 'd', brotherhoodName: 'X', newBandName: 'Y', day: 'Lunes Santo', stepName: 'Paso largo' }])[0].where, 'Lunes Santo')
   assert.equal(rows[1].previous, 'Banda X')
 })
 
