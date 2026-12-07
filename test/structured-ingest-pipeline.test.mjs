@@ -25,7 +25,7 @@ async function review(decisions = {}) {
 
 test('resuelve por nombre popular, por contexto de la Hermandad y por localidad', async () => {
   const { result } = await review()
-  const [misterio, palio, silencio, music, cult] = result.preview.items
+  const [misterio, palio, silencio, music, cult, montemayor] = result.preview.items
   assert.equal(misterio.ids.brotherhood, B.humildad, 'nombre popular «Humildad y Pilar»')
   assert.deepEqual(misterio.ids.steps, [S.misterio])
   assert.deepEqual(palio.ids.steps, [S.palio], '«Paso de palio» dentro de su Hermandad')
@@ -34,6 +34,8 @@ test('resuelve por nombre popular, por contexto de la Hermandad y por localidad'
   assert.equal(music.ids.brotherhood, B.trinidadUtrera, '«Trinidad» de Utrera, decidida por su localidad')
   assert.equal(music.ids.band, BAND.gerena)
   assert.equal(cult.ids.brotherhood, B.trinidad)
+  assert.equal(montemayor.ids.brotherhood, B.montemayor, '«Montemayor» entre las Hermandades de Sevilla')
+  assert.equal(montemayor.status, 'ready')
 })
 
 test('detecta lo que ya existe y no lo incluye por defecto', async () => {

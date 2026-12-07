@@ -68,14 +68,18 @@ test('culto: reutiliza el culto del mismo tipo de la Hermandad y añade solo la 
   assert.equal(again.preview.items[0].status, 'duplicate', 'edición ya registrada en esas fechas')
 })
 
-test('concierto: la misma banda el mismo día ya existe; otra banda en la localidad solo avisa', () => {
-  const existing = { concerts: [{ entity_id: ID(70), event_date: '2026-12-08', name: 'Pasacalles', municipality_id: MUN, bands: [BAND], status: 'published' }] }
+test('concierto: misma banda, día y hora ya existe; misma banda a otra hora o mismo horario en la localidad solo avisa', () => {
+  const existing = { concerts: [{ entity_id: ID(70), event_date: '2026-12-08', start_time: '13:30:00', name: 'Pasacalles', municipality_id: MUN, bands: [BAND], status: 'published' }] }
   const { preview } = setup({ fuente: SOURCE, registros: [
-    { tipo: 'concierto', bandas: ['Banda A'], fecha: '2026-12-08', localidad: 'Sevilla' },
-    { tipo: 'concierto', bandas: ['Banda B'], fecha: '2026-12-08', localidad: 'Sevilla' },
+    { tipo: 'concierto', bandas: ['Banda A'], fecha: '2026-12-08', hora: '13:30', localidad: 'Sevilla' },
+    { tipo: 'concierto', titulo: 'Laudes', bandas: ['Banda A'], fecha: '2026-12-08', hora: '18:00', localidad: 'Sevilla' },
+    { tipo: 'concierto', bandas: ['Banda B'], fecha: '2026-12-08', hora: '13:30', localidad: 'Sevilla' },
+    { tipo: 'concierto', bandas: ['Banda B'], fecha: '2026-12-08', hora: '20:00', localidad: 'Sevilla' },
   ] }, existing, {}, { 'Banda B': BAND2 })
   assert.equal(preview.items[0].status, 'duplicate')
   assert.equal(preview.items[1].status, 'possible')
+  assert.equal(preview.items[2].status, 'possible')
+  assert.equal(preview.items[3].status, 'ready', 'otra banda a otra hora en la misma ciudad no es ruido')
 })
 
 test('cambio musical: periodo solapado de la misma banda ya existe; banda anterior abierta → aviso sin tocarla', () => {
