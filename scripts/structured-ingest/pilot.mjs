@@ -121,4 +121,6 @@ await mkdir(outDir, { recursive: true })
 await writeFile(path.join(outDir, 'pilot.md'), `${lines.join('\n')}\n`)
 await writeFile(path.join(outDir, 'pilot.json'), JSON.stringify({ contacted: Object.fromEntries(contacted), results }, null, 2))
 console.log(`Informe: ${path.join(outDir, 'pilot.md')}`)
+// También en el registro de la ejecución (los artefactos no siempre son accesibles).
+console.log(`\n${lines.join('\n')}`)
 if (foreignHosts.length || results.some((entry) => entry.error || entry.validationErrors.length)) process.exit(1)
