@@ -13,8 +13,9 @@
 @media(max-width:390px){.header .inner{width:calc(100% - 24px)}.brandLogo{width:clamp(144px,calc(100vw - 176px),200px)}}
 /* Allow the mark to fit when a narrow viewport also reserves scrollbar space. */
 @media(max-width:390px){.brand{flex-shrink:1}.brandLogo{max-width:100%}}
-@media(min-width:860px){:global(#hc-app){--hc-app-header-height:78px}.desktopNav{display:flex;gap:12px}.menuButton{display:none}.inner{min-height:76px;gap:20px}.brandLogo{width:170px}}
-@media(min-width:1050px){.desktopNav{gap:20px}.inner{gap:26px}.actions>button:first-child{width:auto}}
+@media(min-width:860px){:global(#hc-app){--hc-app-header-height:78px}.desktopNav{display:flex;gap:12px}.menuButton{display:none}.inner{min-height:76px;gap:20px}.brandLogo{width:140px}}
+/* Seis grupos (07/12/2026): entre 860 y 1049 px el logotipo cede 30 px para que quepan sin desbordar. */
+@media(min-width:1050px){.desktopNav{gap:20px}.inner{gap:26px}.brandLogo{width:170px}.actions>button:first-child{width:auto}}
 /* Menú en cinco grupos (17/10/2026): cada grupo es un desplegable <details>;
    uno abierto a la vez (HiloHeader.js). Sin flechas en los enlaces. */
 .groupMenu{position:relative}
