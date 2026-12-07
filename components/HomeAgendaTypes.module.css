@@ -112,7 +112,8 @@
 .mobileMore { display: none; }
 @media (max-width: 767px) {
   .kissing li[data-extra],
-  .concert [data-extra] { display: none !important; }
+  .concert [data-extra],
+  .gridBody li[data-extra] { display: none !important; }
   .mobileMore { display: inline-flex; }
   .concert .mobileMore { margin-top: 6px; color: #fff; font-weight: 750; }
 }

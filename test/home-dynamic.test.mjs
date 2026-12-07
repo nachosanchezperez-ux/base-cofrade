@@ -46,5 +46,6 @@ test('próximos actos pesa menos en el móvil: besamanos y programa conjunto con
   assert.match(component, /const MOBILE_KISSING_ROWS = 4/)
   assert.match(component, /besamanos más →/)
   assert.match(component, /bandas más →/)
-  assert.match(css, /@media \(max-width: 767px\) \{\s*\.kissing li\[data-extra\],\s*\.concert \[data-extra\] \{ display: none !important; \}/)
+  assert.match(component, /const MOBILE_OUTING_ROWS = 4/)
+  assert.match(css, /@media \(max-width: 767px\) \{\s*\.kissing li\[data-extra\],\s*\.concert \[data-extra\],\s*\.gridBody li\[data-extra\] \{ display: none !important; \}/)
 })

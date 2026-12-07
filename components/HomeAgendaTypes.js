@@ -7,8 +7,9 @@ import styles from './HomeAgendaTypes.module.css'
 // Modelo: lib/home-agenda-types.js.
 
 // Portada dinámica (07/12/2026): en el móvil, «Próximos actos» pesa menos que
-// «Hoy». Los besamanos y el programa de un concierto conjunto muestran sus
+// «Hoy». Las salidas del día, los besamanos y el programa de un concierto conjunto muestran sus
 // primeras filas y un enlace al resto; en ordenador se ve todo.
+const MOBILE_OUTING_ROWS = 4
 const MOBILE_KISSING_ROWS = 4
 const MOBILE_PROGRAMME_PARTS = 3
 
@@ -80,8 +81,8 @@ function OutingGrid({ day }) {
         <div className={styles.hours} aria-hidden="true">{day.hours.map((hour) => <span key={hour}>{hour}</span>)}</div>
         {day.nowLine !== null ? <i className={styles.nowLine} aria-hidden="true" /> : null}
         <ul>
-          {day.cards.map((card) => (
-            <li key={card.key}>
+          {day.cards.map((card, index) => (
+            <li key={card.key} data-extra={index >= MOBILE_OUTING_ROWS ? 'true' : undefined}>
               <Link href={card.href} className={styles.row}>
                 <span className={styles.rowName}>
                   <strong>{card.municipality || card.organizer}</strong>
@@ -104,6 +105,9 @@ function OutingGrid({ day }) {
         </ul>
       </div>
       {day.more ? <Link className={styles.more} href={day.href}>Ver el día completo · {day.more} más</Link> : null}
+      {!day.more && day.cards.length > MOBILE_OUTING_ROWS ? (
+        <Link className={`${styles.more} ${styles.mobileMore}`} href={day.href}>Ver el día completo · {day.cards.length - MOBILE_OUTING_ROWS} más</Link>
+      ) : null}
     </div>
   )
 }
