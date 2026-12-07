@@ -4,8 +4,8 @@ import test from 'node:test'
 
 import { activeMenuGroup, activeMenuHref, MENU_GROUPS, menuLinks } from '../lib/site-navigation.js'
 
-test('el menú tiene cinco grupos en el orden acordado', () => {
-  assert.deepEqual(MENU_GROUPS.map((group) => group.label), ['Agenda', 'Hermandades', 'Música', 'Patrimonio', 'Actualidad'])
+test('el menú sigue a la barra de la aplicación: Agenda, Semana Santa, Música y Extraordinarias; después el archivo', () => {
+  assert.deepEqual(MENU_GROUPS.map((group) => group.label), ['Agenda', 'Semana Santa', 'Música', 'Extraordinarias', 'Hermandades', 'Actualidad'])
 })
 
 test('cada ruta aparece una sola vez y todas existen en app/', () => {
@@ -27,20 +27,13 @@ test('conserva los accesos que antes estaban en el menú y añade Extraordinaria
   assert.equal(menuLinks().find(([href]) => href === '/acompanamientos-musicales')[1], 'Estadísticas musicales')
 })
 
-test('el Vía Crucis del Consejo va aparte, como Historia dentro de Patrimonio', () => {
-  const patrimonio = MENU_GROUPS.find((group) => group.id === 'patrimonio')
-  const history = patrimonio.sections.find((section) => section.title === 'Historia')
-  assert.deepEqual(history.links, [
-    ['/virgenes-coronadas', 'Vírgenes Coronadas'],
-    ['/via-crucis-sevilla', 'Vía Crucis del Consejo'],
-  ])
-})
-
-test('el programa de mano 2027 va en Hermandades, tras Semana Santa', () => {
-  const links = MENU_GROUPS.find((group) => group.id === 'hermandades').sections[0].links.map(([href]) => href)
-  assert.equal(links.indexOf('/semana-santa-sevilla-2027'), links.indexOf('/hermandades/semana-santa') + 1)
-  assert.equal(activeMenuGroup('/semana-santa-sevilla-2027'), 'hermandades')
-  assert.equal(activeMenuGroup('/virgenes-coronadas'), 'patrimonio')
+test('Semana Santa empieza por el programa de mano 2027; Extraordinarias reúne el calendario y las coronaciones', () => {
+  const links = (id) => MENU_GROUPS.find((group) => group.id === id).sections[0].links.map(([href]) => href)
+  assert.equal(links('semana-santa')[0], '/semana-santa-sevilla-2027')
+  assert.ok(links('semana-santa').includes('/hermandades/semana-santa'))
+  assert.deepEqual(links('extraordinarias'), ['/extraordinarias', '/virgenes-coronadas'])
+  assert.equal(activeMenuGroup('/semana-santa-sevilla-2027'), 'semana-santa')
+  assert.equal(activeMenuGroup('/virgenes-coronadas'), 'extraordinarias')
 })
 
 test('el Pregón de las Glorias va en Hermandades, tras Hermandades de Gloria', () => {
@@ -52,9 +45,9 @@ test('el Pregón de las Glorias va en Hermandades, tras Hermandades de Gloria', 
 test('marca el grupo y el enlace de la página actual por la ruta más larga', () => {
   assert.equal(activeMenuGroup('/'), '')
   assert.equal(activeMenuGroup('/hermandades/el-baratillo'), 'hermandades')
-  assert.equal(activeMenuGroup('/extraordinarias/sevilla-regla-coronada-2026'), 'agenda')
+  assert.equal(activeMenuGroup('/extraordinarias/sevilla-regla-coronada-2026'), 'extraordinarias')
   assert.equal(activeMenuGroup('/semana-santa/2027/cambios-musicales'), 'musica')
-  assert.equal(activeMenuGroup('/imagenes/nuestra-senora-del-subterraneo'), 'patrimonio')
+  assert.equal(activeMenuGroup('/imagenes/nuestra-senora-del-subterraneo'), 'hermandades')
   assert.equal(activeMenuGroup('/pregunta'), '')
   assert.equal(activeMenuHref('/agenda-cofrade/hoy'), '/agenda-cofrade/hoy')
   assert.equal(activeMenuHref('/agenda-cofrade/localidad/sevilla'), '/agenda-cofrade')

@@ -7,7 +7,7 @@ import styles from './HiloTabBar.module.css'
 
 // Barra inferior fija en móvil, como la de una aplicación. En las páginas que ya
 // tienen su propia barra inferior (capítulos de la ficha de Hermandad) se aparta.
-// «Buscar» abre el buscador global (components/GlobalHiloSearch.js).
+// El buscador global sigue en la lupa de la cabecera (components/GlobalHiloSearch.js).
 
 const ICONS = {
   inicio: <path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1z" />,
@@ -17,19 +17,18 @@ const ICONS = {
       <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
     </>
   ),
-  programa: (
+  // Cruz de guía: la Semana Santa y sus Hermandades.
+  'semana-santa': <path d="M12 3v18M7.5 8.5h9M9 21h6" />,
+  // Corchea: bandas, marchas y crucetas.
+  musica: (
     <>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7.5V12l3 2" />
+      <path d="M9.5 17.5V5.5l9-2v12" />
+      <circle cx="7" cy="17.5" r="2.5" />
+      <circle cx="16" cy="15.5" r="2.5" />
     </>
   ),
-  hermandades: <path d="M12 3.5 19 6v5.5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z" />,
-  buscar: (
-    <>
-      <circle cx="10.5" cy="10.5" r="6" />
-      <path d="m15 15 5 5" />
-    </>
-  ),
+  // Estrella: lo que no pasa todos los años.
+  extraordinarias: <path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z" />,
 }
 
 function TabIcon({ name }) {
@@ -50,26 +49,14 @@ export default function HiloTabBar() {
       <ul className={styles.list}>
         {TAB_ITEMS.map((item) => (
           <li key={item.key}>
-            {item.action === 'search' ? (
-              <button
-                type="button"
-                className={styles.tab}
-                onClick={() => window.dispatchEvent(new CustomEvent('hilo:request-search'))}
-              >
-                <TabIcon name={item.key} />
-                <span>{item.label}</span>
-              </button>
-            ) : (
-              <Link
-                className={`${styles.tab} ${current === item.key ? styles.active : ''}`}
-                href={item.href}
-                aria-current={current === item.key ? 'page' : undefined}
-                aria-label={item.key === 'programa' ? 'Programa de mano 2027' : undefined}
-              >
-                <TabIcon name={item.key} />
-                <span>{item.label}</span>
-              </Link>
-            )}
+            <Link
+              className={`${styles.tab} ${current === item.key ? styles.active : ''}`}
+              href={item.href}
+              aria-current={current === item.key ? 'page' : undefined}
+            >
+              <TabIcon name={item.key} />
+              <span>{item.label}</span>
+            </Link>
           </li>
         ))}
       </ul>
