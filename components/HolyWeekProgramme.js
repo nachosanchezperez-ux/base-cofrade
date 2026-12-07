@@ -359,6 +359,9 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
   const [municipality, setMunicipality] = useState(CAPITAL_MUNICIPALITY.slug)
   const [neighborhood, setNeighborhood] = useState('')
   const [band, setBand] = useState('')
+  // Tarjeta a la que bajar cuando ya esté pintada (al cambiar de municipio la
+  // lista se vuelve a pintar antes de que exista).
+  const [scrollTarget, setScrollTarget] = useState(null)
   const followed = useSyncExternalStore(subscribeFollowed, followedSnapshot, followedServerSnapshot)
   const followedSlugs = useMemo(() => new Set(followed.map((item) => item.slug)), [followed])
 
@@ -407,13 +410,29 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
           setBand('')
         }
         setOpenKey(hash)
-        window.requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: 'start' }))
+        setScrollTarget({ id: hash, behavior: 'auto' })
       }
     }
     openFromHash()
     window.addEventListener('hashchange', openFromHash)
     return () => window.removeEventListener('hashchange', openFromHash)
   }, [days, activeDay, router])
+
+  useEffect(() => {
+    if (!scrollTarget) return
+    const element = document.getElementById(scrollTarget.id)
+    if (!element) return
+    element.scrollIntoView({ block: 'start', behavior: scrollTarget.behavior })
+    setScrollTarget(null)
+  }, [scrollTarget, municipality, openKey])
+
+  // El municipio elegido, siempre a la vista en su tira.
+  useEffect(() => {
+    const chip = document.querySelector('[data-municipality-chip][aria-pressed="true"]')
+    const strip = chip?.parentElement
+    if (!chip || !strip || strip.scrollWidth <= strip.clientWidth) return
+    strip.scrollTo({ left: chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2 })
+  }, [municipality])
 
   // La pestaña de la jornada activa siempre a la vista en la tira.
   useEffect(() => {
@@ -466,10 +485,7 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
     }
     if (item) chooseMunicipality(target)
     setOpenKey(itemKey ? `${dayId}--${itemKey}` : '')
-    window.requestAnimationFrame(() => {
-      const element = itemKey ? document.getElementById(`${dayId}--${itemKey}`) : document.getElementById('programa-jornada')
-      element?.scrollIntoView({ block: 'start', behavior: 'smooth' })
-    })
+    setScrollTarget({ id: itemKey ? `${dayId}--${itemKey}` : 'programa-jornada', behavior: 'smooth' })
   }
 
   function follow(item) {
@@ -577,13 +593,13 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
         </header>
 
         {facets.province.length ? <div className={styles.places} role="group" aria-label="Municipio">
-          <button type="button" aria-pressed={municipality === CAPITAL_MUNICIPALITY.slug} onClick={() => chooseMunicipality(CAPITAL_MUNICIPALITY.slug)}>
+          <button type="button" data-municipality-chip aria-pressed={municipality === CAPITAL_MUNICIPALITY.slug} onClick={() => chooseMunicipality(CAPITAL_MUNICIPALITY.slug)}>
             Sevilla <span>{facets.capital.count}</span>
           </button>
-          <button type="button" aria-pressed={municipality === ALL_PROVINCE} onClick={() => chooseMunicipality(ALL_PROVINCE)}>
+          <button type="button" data-municipality-chip aria-pressed={municipality === ALL_PROVINCE} onClick={() => chooseMunicipality(ALL_PROVINCE)}>
             Provincia <span>{facets.provinceCount}</span>
           </button>
-          {facets.province.map((entry) => <button key={entry.slug} type="button" aria-pressed={municipality === entry.slug} onClick={() => chooseMunicipality(entry.slug)}>
+          {facets.province.map((entry) => <button key={entry.slug} type="button" data-municipality-chip aria-pressed={municipality === entry.slug} onClick={() => chooseMunicipality(entry.slug)}>
             {entry.name} <span>{entry.count}</span>
           </button>)}
         </div> : null}
@@ -633,7 +649,7 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
         </p>
 
         {visible.length ? groups.map((group) => <div key={group.slug || 'lista'} className={styles.group}>
-          {group.name ? <p className={styles.groupLabel}>{group.name} <span>{group.items.length}</span></p> : null}
+          {group.name ? <p className={styles.groupTitle}>{group.name} <span>{group.items.length}</span></p> : null}
           <ol className={styles.list}>
             {group.items.map((item) => {
               const key = `${day.id}--${item.key}`
