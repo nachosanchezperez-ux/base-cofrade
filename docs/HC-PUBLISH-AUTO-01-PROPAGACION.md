@@ -37,7 +37,7 @@ Dos cachés de datos no tenían etiqueta y no se podían invalidar: las fuentes 
 | Procesiones | ✅ | ✅ | ✅ | ✅ | ◐ | ◐ | · | · | ✅ | ✅ | ✅ | ✅ |
 | Extraordinarias | ✅ | ✅ | ✅ | ✅ | ◐ | ◐ | · | · | · | ✅ | ✅ | ✅ |
 | Conciertos | ✅ | ✅ | ✅ | ✅ | · | · | · | · | · | ✅ | · | · |
-| Cambios y renovaciones musicales | ✅ | · | ✅ | ✅ | ✅ | · | · | ✅ | ✅ | · | ✅ | ✅ |
+| Cambios y renovaciones musicales | ✅ | · | ◐ | ◐ | ✅ | · | · | ✅ | ✅ | · | ✅ | ✅ |
 | Estrenos patrimoniales | ✅ | · | ✅ | · | ◐ | · | · | · | · | · | ✅ | · |
 | Restauraciones | ✅ | · | ✅ | ✅ | ✅ | ✅ | · | · | · | · | ✅ | · |
 | Estrenos de marchas | ✅ | · | ◐ | ✅ | · | ◐ | · | · | · | · | ✅ | · |
@@ -123,8 +123,8 @@ Registro canónico: `music_accompaniment_periods`. Visible si: Periodo publicado
 | Sección | Estado | Lectura | Nota |
 |---|---|---|---|
 | Portada | conectada | home-dynamic.latestMusicChanges · cifra de cambios 2027 |  |
-| Fichas de Hermandades | conectada | brotherhood-page (music_accompaniment_periods) |  |
-| Fichas de Bandas | conectada | bands-core (music_accompaniment_periods) |  |
+| Fichas de Hermandades | parcial | brotherhood-page (music_accompaniment_periods) | Un cambio para la próxima temporada no se muestra como vigente hasta que empieza (futureMusicAccompanimentPeriodIds): hasta entonces sigue la banda anterior. Se ve ya en Música 2027 y en el Paso (piloto HC-PUBLISH-AUTO-01). |
+| Fichas de Bandas | parcial | bands-core (music_accompaniment_periods) | Igual que la Hermandad: la ficha de la Banda no lista aún el acompañamiento de la próxima temporada (piloto HC-PUBLISH-AUTO-01). |
 | Fichas de Pasos | conectada | public-entity-pages (periodos del Paso) | Solo si el periodo indica Paso. |
 | Música 2027 | conectada | music-changes (year_from = 2027) · renovaciones | Antes el editor de la Banda no invalidaba esta página: hasta 5 min (HC-PUBLISH-AUTO-01). |
 | Programa de mano | conectada | holy-week-programme (bandas por paso) |  |
@@ -152,7 +152,7 @@ Registro canónico: `heritage_interventions`. Visible si: Intervención publicad
 | Fichas de Hermandades | conectada | brotherhoods.js (heritage_interventions) |  |
 | Fichas de Bandas | conectada | bands-core (heritage_interventions del patrimonio de la Banda) |  |
 | Fichas de Pasos | conectada | public-entity-pages (heritage_interventions) |  |
-| Fichas de Imágenes | conectada | image-restoration-display | Antes el editor de intervenciones solo invalidaba el Panel: hasta 15 min (HC-PUBLISH-AUTO-01). |
+| Fichas de Imágenes | conectada | image-restoration-display | Antes el editor de intervenciones solo invalidaba el Panel: la ficha tardaba hasta 6 h (caché de fichas) (HC-PUBLISH-AUTO-01). |
 | Novedades | conectada | home_knowledge_threads (heritage_interventions) |  |
 
 ### Estrenos de marchas
@@ -178,6 +178,7 @@ Registro canónico: `step_personnel_periods (is_current)`. Visible si: Periodo p
 | Fichas de Pasos | conectada | StepCrewFacts (step_personnel_periods vigentes) | Ya se refrescaba por ruta (/pasos/slug); ahora también por etiqueta. Coherencia con las igualás: publish.capataz-propagation. |
 | Igualás | parcial | crew_event_agents (capataz de cada convocatoria) | La convocatoria guarda su propio capataz: el certificador avisa si difiere del vigente (publish.capataz-propagation). |
 | Novedades | conectada | home_knowledge_threads (step_personnel) |  |
+
 ## Incidencias encontradas
 
 | # | Incidencia | Estado |
@@ -186,17 +187,19 @@ Registro canónico: `step_personnel_periods (is_current)`. Visible si: Periodo p
 | 2 | La ficha de la Imagen no mostraba su próximo culto (besamanos, triduo…). | Corregida: «Próximo culto» / «Culto en curso». |
 | 3 | El directorio de conciertos no tenía etiqueta de caché: la portada y las guías tardaban hasta 5 min. | Corregida. |
 | 4 | Las fuentes de la Agenda no tenían etiqueta: solo se refrescaban por ruta o por caducidad (5 min). | Corregida. |
-| 5 | El importador solo invalidaba la portada: fichas hasta 15 min sin el dato importado. | Corregida. |
+| 5 | El importador solo invalidaba la portada: las fichas guardan sus datos hasta 6 h (`lib/public-detail-cache.js`) y no veían lo importado hasta entonces. | Corregida. |
 | 6 | El editor de igualás no invalidaba la portada (hasta 5 min). | Corregida. |
-| 7 | El editor de la Banda no invalidaba Música 2027 (5 min), el Programa ni las fichas de Hermandad y Paso (15 min). | Corregida. |
-| 8 | El editor de intervenciones de Imagen solo invalidaba el Panel (fichas hasta 15 min). | Corregida. |
+| 7 | El editor de la Banda no invalidaba Música 2027 (5 min), el Programa (15 min) ni las fichas de Hermandad y Paso (hasta 6 h). | Corregida. |
+| 8 | El editor de intervenciones de Imagen solo invalidaba el Panel (fichas hasta 6 h). | Corregida. |
 | 9 | Capataz: la convocatoria de una igualá puede seguir con el capataz anterior tras un cambio en el Paso. | Detectada por `publish.capataz-propagation` (aviso, no se corrige sola: puede ser correcto que convoque otro). |
 | 10 | Igualás en la Agenda general. | Parcial por diseño (#1476): tienen sección propia. |
 | 11 | Las fichas de Paso e Imagen no listan sus salidas; los estrenos patrimoniales no aparecen en el Paso; los estrenos de marchas solo en la Hermandad si hay dedicatoria. | Parciales documentados en la matriz. No se cambian aquí (sería diseño público nuevo). |
+| 12 | Piloto: el besamanos de la Esperanza de Dos Hermanas (incorporado a las 17:11) no estaba en la ficha de la Hermandad a las 17:32; apareció en la visita siguiente. Es el retraso que corrige esta PR. | Corregida para lo que se guarde desde el Panel o el importador. |
+| 13 | Piloto: un cambio musical para 2027 se ve en Música 2027 y en la ficha del Paso, pero no en las fichas de la Hermandad ni de la Banda, que siguen mostrando la banda anterior hasta que empiece la temporada (regla `futureMusicAccompanimentPeriodIds`). Comprobado también en la vista previa, con la caché vacía: no es un problema de caché. | Documentada como parcial. **Decisión pendiente:** ¿la Hermandad y la Banda deben anunciar «desde 2027» como ya hace el Paso? |
 
 ## Retraso al guardar: antes y después
 
-Según la matriz y el código de `main` (079db82): de 64 apariciones esperadas (suma de secciones de los 10 tipos), 35 no se refrescaban al guardar con el editor principal y esperaban a que caducase su caché (hasta 1, 5 o 15 min). Con HC-PUBLISH-AUTO-01, todas se invalidan al guardar: los listados muestran el cambio en la siguiente visita y las fichas relacionadas, como mucho, en la segunda (la primera dispara la regeneración en segundo plano). La tabla por tipo la calcula el piloto (`stalenessReport`).
+Según la matriz y el código de `main` (079db82): de 64 apariciones esperadas (suma de secciones de los 10 tipos), 35 no se refrescaban al guardar con el editor principal y esperaban a que caducase su caché: 1 min (Novedades), 5 min (listados), 15 min (Programa) o hasta 6 h (fichas de Hermandad, Banda, Paso e Imagen, cuando el cambio no pasaba por su ruta). Con HC-PUBLISH-AUTO-01, todas se invalidan al guardar: los listados muestran el cambio en la siguiente visita y las fichas relacionadas, como mucho, en la segunda (la primera dispara la regeneración en segundo plano). La tabla por tipo la calcula el piloto (`stalenessReport`).
 
 Trabajo manual eliminado: no hace falta volver a guardar ni esperar para comprobar que un cambio se ve en todas sus secciones, ni enlazar a mano la igualá en el Paso o el culto en la Imagen.
 

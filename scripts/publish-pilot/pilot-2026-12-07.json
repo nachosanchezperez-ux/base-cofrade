@@ -223,7 +223,8 @@
             "/hermandades/hermandad-ferroviaria-la-roda-de-andalucia",
             "Los Ferroviarios"
           ],
-          "probe": "Ferroviari"
+          "probe": "Ferroviari",
+          "conditional": "Cambio de la próxima temporada: la ficha sigue mostrando el acompañamiento vigente hasta que empiece (regla de la ficha)."
         },
         {
           "section": "hermandad",
@@ -232,7 +233,8 @@
             "/bandas/sangre-de-san-benito",
             "Sangre de San Benito"
           ],
-          "probe": "Sangre"
+          "probe": "Sangre",
+          "conditional": "Cambio de la próxima temporada: la ficha sigue mostrando el acompañamiento vigente hasta que empiece (regla de la ficha)."
         },
         {
           "section": "paso",
@@ -257,7 +259,8 @@
             "/bandas/am-sagrada-resurreccion-sanlucar-barrameda",
             "Sagrada Resurrecci"
           ],
-          "probe": "Sanlúcar"
+          "probe": "Sanlúcar",
+          "conditional": "Cambio de la próxima temporada: la ficha sigue mostrando el acompañamiento vigente hasta que empiece (regla de la ficha)."
         },
         {
           "section": "banda",
@@ -266,7 +269,8 @@
             "/hermandades/cristo-del-mar-la-linea",
             "Cristo del Mar"
           ],
-          "probe": "Cristo del Mar"
+          "probe": "Cristo del Mar",
+          "conditional": "Cambio de la próxima temporada: la ficha sigue mostrando el acompañamiento vigente hasta que empiece (regla de la ficha)."
         },
         {
           "section": "musica2027",

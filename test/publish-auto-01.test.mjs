@@ -113,9 +113,9 @@ test('kindsForRecords: distingue igualás de conciertos y procesiones de extraor
   assert.deepEqual(kindsForRecords([{ table: 'tabla_desconocida', data: {} }]), [])
 })
 
-test('maxStaleness: antes una igualá tardaba hasta 15 min en el Paso; ahora 0', () => {
+test('maxStaleness: sin invalidar por etiqueta, una ficha de Paso podía tardar hasta 6 h; ahora 0', () => {
   const before = maxStaleness('iguala', ['public-crew-events'])
-  assert.equal(before.paso, 900)
+  assert.equal(before.paso, 21600)
   assert.equal(before.portada, 300)
   const after = maxStaleness('iguala', revalidationPlan(['iguala']).tags)
   assert.ok(Object.values(after).every((seconds) => seconds === 0))
@@ -333,7 +333,7 @@ test('piloto: evaluación de cada aparición y retraso antes/después', async ()
   assert.equal(evaluateCheck({ needle: 'iguala-x', expect: 'absent' }, page).outcome, 'inesperado')
   assert.equal(evaluateCheck({ needle: 'x' }, { status: 500, html: '' }).outcome, 'error')
   const restoration = stalenessReport('restauracion', [])
-  assert.ok(restoration.maxBefore >= 900)
+  assert.equal(restoration.maxBefore, 21600)
   assert.equal(restoration.maxAfter, 0)
   const crew = stalenessReport('iguala', ['igualas', 'agenda', 'hermandad', 'paso', 'guias'])
   assert.deepEqual(crew.staleSections.map((item) => item.section), ['portada'])

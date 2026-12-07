@@ -110,6 +110,8 @@ const OUTCOME_LABEL = {
   error: '⚠️ error al cargar',
 }
 
+const duration = (seconds) => (!seconds ? '0' : seconds >= 3600 ? `${Math.round(seconds / 3600)} h` : `${Math.round(seconds / 60)} min`)
+
 export function renderPilotMarkdown({ base, results, pages, staleness }) {
   const lines = ['# Piloto HC-PUBLISH-AUTO-01 · publicación conectada', '', `Web revisada: ${base}`, '']
   const all = results.flatMap((record) => record.checks)
@@ -123,7 +125,7 @@ export function renderPilotMarkdown({ base, results, pages, staleness }) {
   }
   lines.push('## Retraso al guardar (según la matriz)', '')
   lines.push('| Tipo | Secciones | Antes: secciones sin refrescar | Antes: retraso máximo | Después |', '|---|---|---|---|---|')
-  for (const row of staleness) lines.push(`| ${KINDS[row.kind].label} | ${row.sections} | ${row.staleBefore}${row.staleSections.length ? ` (${row.staleSections.map((item) => SECTIONS[item.section].label).join(', ')})` : ''} | ${row.maxBefore ? `${Math.round(row.maxBefore / 60)} min` : '0'} | ${row.maxAfter ? `${Math.round(row.maxAfter / 60)} min` : '0'} |`)
+  for (const row of staleness) lines.push(`| ${KINDS[row.kind].label} | ${row.sections} | ${row.staleBefore}${row.staleSections.length ? ` (${row.staleSections.map((item) => SECTIONS[item.section].label).join(', ')})` : ''} | ${duration(row.maxBefore)} | ${duration(row.maxAfter)} |`)
   lines.push('')
   lines.push('## Páginas', '', '| Página | HTTP | Tiempo | Peso | Caché Vercel |', '|---|---|---|---|---|')
   for (const [route, page] of pages) lines.push(`| \`${route}\` | ${page.status} | ${page.ms} ms | ${Math.round(page.bytes / 1024)} KB | ${page.cache} |`)
