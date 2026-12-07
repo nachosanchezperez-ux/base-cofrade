@@ -1,0 +1,14 @@
+.section{padding:22px 0;background:#f8fafb;border-bottom:1px solid #e3e7ea;color:#102b47}
+.section header span{color:#a61931;font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.section h2{margin:4px 0;font-family:Georgia,serif;font-weight:500;font-size:27px}
+.section header p,.card p{margin:4px 0 12px;color:#526475;font-size:13px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px}
+.card{padding:15px;background:#fff;border:1px solid #dce4eb;border-radius:14px}
+.card h3{margin:0;font-size:18px}
+.card ol{padding:0;margin:0;list-style:none}
+.card li{padding:10px 0;display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;border-top:1px solid #e3e7ea}
+.hour{color:#a61931;font-size:15px;font-weight:850}
+.card li a,.card li strong{color:#102b47;font-weight:800;font-size:14px;line-height:1.35}
+.card li small{display:block;color:#526475;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.maps{display:flex;align-items:center;justify-content:center;margin-top:8px;background:#102b47;color:#fff;border-radius:9px;min-height:44px;font-weight:800;text-decoration:none;font-size:13px}
+@media(max-width:680px){.section{padding:16px 0}.grid{grid-template-columns:1fr}.card{padding:12px}}
