@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import AgendaEditorialRoutes from '@/components/AgendaEditorialRoutes'
 import AgendaTemporalNav from '@/components/AgendaTemporalNav'
 import AgendaTemporalEventList from '@/components/AgendaTemporalEventList'
 import SiteBreadcrumb from '@/components/SiteBreadcrumb'
@@ -178,6 +179,7 @@ export default function AgendaTemporalLanding({ landing, crewCalls = [] }) {
         </nav>
       ) : null}
 
+      <AgendaEditorialRoutes landing={landing} />
       <CrewCalls calls={crewCalls} period={landing.period} />
 
       {count ? (
