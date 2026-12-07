@@ -3,16 +3,17 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 const engine = readFileSync(new URL('../lib/panel/assisted-ingestion.js', import.meta.url), 'utf8')
+const fetcher = readFileSync(new URL('../lib/sources/fetch-document.js', import.meta.url), 'utf8')
 const actions = readFileSync(new URL('../app/panel/(protected)/datos/ingestion/actions.js', import.meta.url), 'utf8')
 const review = readFileSync(new URL('../app/panel/(protected)/datos/ingestion/[id]/IngestionReview.js', import.meta.url), 'utf8')
 
 test('la captura de Fuentes mantiene límites, URL canónica y defensa SSRF', () => {
-  assert.match(engine, /normalizeSourceUrl/)
-  assert.match(engine, /MAX_SOURCE_BYTES = 2_000_000/)
-  assert.match(engine, /redirect: 'manual'/)
-  assert.match(engine, /lookup\(hostname/)
-  assert.match(engine, /red privada o reservada/)
-  assert.match(engine, /contentSha256: createHash\('sha256'\)/)
+  assert.match(fetcher, /normalizeSourceUrl/)
+  assert.match(fetcher, /MAX_SOURCE_BYTES = 2_000_000/)
+  assert.match(fetcher, /redirect: 'manual'/)
+  assert.match(fetcher, /lookup\(hostname/)
+  assert.match(fetcher, /red privada o reservada/)
+  assert.match(fetcher, /contentSha256: createHash\('sha256'\)/)
 })
 
 test('la extracción es estructurada, stateless y no publica automáticamente', () => {
