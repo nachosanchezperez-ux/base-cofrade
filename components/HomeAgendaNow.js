@@ -40,6 +40,7 @@ function AgendaRow({ card, variant }) {
           </span>
         </span>
       </Link>
+      {card.jointProgramme?.length ? <ul className={styles.focus}>{card.jointProgramme.map(part => <li key={part.key}>{part.time} · {part.href ? <Link href={part.href}>{part.name}</Link> : part.name}</li>)}</ul> : null}
       {card.focus ? <LiveFocus focus={card.focus} /> : null}
     </li>
   )
