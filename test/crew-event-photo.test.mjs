@@ -49,7 +49,7 @@ test('la página carga las fotos por lotes y la tarjeta las pinta con la fecha e
   const loader = readFileSync('lib/supabase/crew-event-photos.js', 'utf8')
   assert.match(loader, /getPublishedEntityCoverMediaMap\(/)
   const directory = readFileSync('components/CrewEventDirectory.js', 'utf8')
-  assert.match(directory, /function CardVisual\(\{ event \}\)/)
+  assert.match(directory, /function CardVisual\(\{ event, editSlot = null \}\)/)
   assert.match(directory, /className=\{styles\.dateBadge\}/)
   assert.match(directory, /className=\{styles\.foreman\}/)
   assert.match(directory, /function CardStatus\(\{ event \}\)/)
