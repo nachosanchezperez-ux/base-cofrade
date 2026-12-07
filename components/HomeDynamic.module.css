@@ -1,0 +1,137 @@
+/*
+ * Portada dinámica (Tarea 2 · fase 2): bloques compactos de «Cambios musicales»
+ * y «Estrenos». Menos aire que la Agenda: pesan menos que «Hoy».
+ */
+.compact {
+  padding: 20px 0 24px;
+  border-top: 1px solid var(--home-line, #e3e9ef);
+}
+
+.changes {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.change {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid var(--home-line, #e3e9ef);
+}
+
+.change:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.changeWho {
+  color: var(--home-ink, #0f2742);
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.changeWho a,
+.changeBand a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.changeWhere {
+  color: var(--home-muted, #5f7080);
+  font-weight: 600;
+}
+
+.changeBand {
+  color: var(--home-blue, #123a67);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.changeBefore {
+  color: var(--home-muted, #5f7080);
+  font-size: 14px;
+}
+
+/* Estrenos: carril desplazable en móvil, rejilla en escritorio. */
+.releases {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.releases li {
+  flex: 0 0 min(72%, 250px);
+  scroll-snap-align: start;
+}
+
+.release {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--c, #112339);
+  color: #fff;
+  text-decoration: none;
+}
+
+.releasePhoto {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: rgb(0 0 0 / 18%);
+}
+
+.releasePhoto img {
+  object-fit: cover;
+}
+
+.releaseBody {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+}
+
+.releaseYear {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  opacity: .85;
+}
+
+.releaseTitle {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.releaseWho {
+  font-size: 14px;
+  opacity: .9;
+}
+
+@media (min-width: 900px) {
+  .releases {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .changes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .change:nth-child(2) {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
