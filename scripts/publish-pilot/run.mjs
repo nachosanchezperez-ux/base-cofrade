@@ -83,7 +83,10 @@ export function evaluateCheck(check, page) {
   if (found) return { ...check, found, outcome: 'ok' }
   if (check.new) return { ...check, found, outcome: 'pendiente-despliegue' }
   if (check.conditional) return { ...check, found, outcome: 'fuera-de-ventana', detail: check.conditional }
-  return { ...check, found, outcome: 'falta', detail: probe(page, check.probe) }
+  // Si se buscaba un enlace, qué enlaces de ese tipo tiene la página.
+  const prefix = needles.find((needle) => needle.startsWith('/'))?.split('/').slice(0, 2).join('/')
+  const links = prefix ? [...new Set(page.html.match(new RegExp(`${prefix}/[a-z0-9-]+`, 'g')) || [])].slice(0, 8) : []
+  return { ...check, found, outcome: 'falta', detail: [probe(page, check.probe), links.length ? `enlaces ${prefix}: ${links.join(' ')}` : ''].filter(Boolean).join(' · ') }
 }
 
 async function fetchPage(base, route) {
