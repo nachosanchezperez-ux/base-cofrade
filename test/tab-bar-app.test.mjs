@@ -1,22 +1,36 @@
 // Barra inferior de la aplicación en móvil (23/11/2026).
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { activeTab, showTabBar, TAB_ITEMS } from '../lib/tab-bar.js'
 
-test('cinco accesos: Inicio, Agenda, 2027, Hermandades y Buscar', () => {
-  assert.deepEqual(TAB_ITEMS.map((item) => item.label), ['Inicio', 'Agenda', '2027', 'Hermandades', 'Buscar'])
+test('cinco accesos de consulta diaria: Inicio, Agenda, Semana Santa, Música y Extraordinarias', () => {
+  assert.deepEqual(TAB_ITEMS.map((item) => item.label), ['Inicio', 'Agenda', 'Semana Santa', 'Música', 'Extraordinarias'])
+  // Todas son rutas que ya existen: no se crean secciones nuevas.
+  for (const item of TAB_ITEMS.filter((tab) => tab.href !== '/')) {
+    assert.ok(existsSync(new URL(`../app${item.href}/page.js`, import.meta.url)), item.href)
+  }
 })
 
-test('marca la pestaña de la sección actual', () => {
+test('marca la pestaña de la sección actual (gana la ruta más larga)', () => {
   assert.equal(activeTab('/'), 'inicio')
   assert.equal(activeTab('/agenda-cofrade/hoy'), 'agenda')
   assert.equal(activeTab('/igualas-y-ensayos'), 'agenda')
-  assert.equal(activeTab('/semana-santa-sevilla-2027/lunes-santo'), 'programa')
-  assert.equal(activeTab('/semana-santa/2027/cambios-musicales'), 'programa')
-  assert.equal(activeTab('/hermandades/baratillo-sevilla'), 'hermandades')
-  assert.equal(activeTab('/bandas/banda-del-sol'), '')
+  assert.equal(activeTab('/semana-santa-sevilla-2027/lunes-santo'), 'semana-santa')
+  assert.equal(activeTab('/hermandades/baratillo-sevilla'), 'semana-santa')
+  assert.equal(activeTab('/semana-santa/2027/cambios-musicales'), 'musica')
+  assert.equal(activeTab('/bandas/banda-del-sol'), 'musica')
+  assert.equal(activeTab('/marchas/amarguras'), 'musica')
+  assert.equal(activeTab('/extraordinarias'), 'extraordinarias')
+  assert.equal(activeTab('/virgenes-coronadas'), 'extraordinarias')
   assert.equal(activeTab('/agenda-cofradeX'), '')
+  assert.equal(activeTab('/el-hilo-se-mueve'), '')
+})
+
+test('los rótulos caben enteros con la letra de lectura: columnas a su medida y sin puntos suspensivos', () => {
+  const css = readFileSync(new URL('../components/HiloTabBar.module.css', import.meta.url), 'utf8')
+  assert.match(css, /grid-template-columns: repeat\(5, auto\);\s*justify-content: space-between/)
+  assert.doesNotMatch(css, /text-overflow: ellipsis/)
 })
 
 test('sin barra en el Panel; se aparta donde la ficha trae su propia barra', () => {
@@ -31,9 +45,9 @@ test('sin barra en el Panel; se aparta donde la ficha trae su propia barra', () 
   assert.match(chapterNav, /aria-label="Capítulos de la ficha"/)
 })
 
-test('«Buscar» abre el buscador global y la barra está en el layout', () => {
-  const search = readFileSync(new URL('../components/GlobalHiloSearch.js', import.meta.url), 'utf8')
-  assert.match(search, /addEventListener\('hilo:request-search', openDialog\)/)
+test('el buscador sigue en la lupa de la cabecera y la barra está en el layout', () => {
+  const header = readFileSync(new URL('../components/HiloHeader.js', import.meta.url), 'utf8')
+  assert.match(header, /<GlobalHiloSearch \/>/)
   const layout = readFileSync(new URL('../app/layout.js', import.meta.url), 'utf8')
   assert.match(layout, /<HiloTabBar \/>/)
 })

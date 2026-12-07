@@ -52,6 +52,7 @@ select 'relation' section,r.id, jsonb_build_object(
   'right',jsonb_build_object('id',r.rhs,'name',b.name,'slug',b.slug,'status',b.status),
   'owners',coalesce(owners.items,'[]'::jsonb),'upcoming',u.next_date,
   'linked',coalesce(sp.ids,'{}'::uuid[]),'shared',coalesce(sh.ids,'{}'::uuid[]),
+  'parallel_count',(select count(*) from relations x where x.kind=r.kind and x.lhs=r.lhs and x.rhs=r.rhs and x.role is not distinct from r.role),
   'other_edges',array(select distinct er.id from public.entity_relations er join public.source_links sl on sl.entity_relation_id=er.id
     where er.status='published' and ((er.source_entity_id=r.lhs and er.target_entity_id=r.rhs)
     or (er.source_entity_id=r.rhs and er.target_entity_id=r.lhs)) order by er.id)

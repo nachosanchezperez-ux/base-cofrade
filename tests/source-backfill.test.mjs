@@ -177,12 +177,16 @@ test('ejecución completa, reanudación con captura en caché y enlace sobreveni
       inv,
       ...extra,
     ])
-    return JSON.parse(readFileSync(join(out, 'report.json'))).results[0]
+    return JSON.parse(readFileSync(join(out, 'report.json')))
   }
-  assert.equal(
-    run(r, ['--ids', ids, '--captures', captures]).status,
-    'CONFIRMED',
-  )
-  assert.equal(run(r).status, 'CONFIRMED')
-  assert.equal(run({ ...r, linked: ['s'] }).status, 'ALREADY_LINKED')
+  const first = run({ ...r, parallel_count: 1 }, ['--ids', ids, '--captures', captures])
+  assert.equal(first.results[0].status, 'CONFIRMED')
+  assert.equal(first.certification.ready, 1)
+  assert.equal(run(r).certification.held, 1) // inventario antiguo
+  const resumed = run({ ...r, parallel_count: 1 })
+  assert.equal(resumed.results[0].status, 'CONFIRMED')
+  assert.equal(resumed.certification.ready, 1)
+  const linked = run({ ...r, linked: ['s'], parallel_count: 1 })
+  assert.equal(linked.results[0].status, 'ALREADY_LINKED')
+  assert.equal(linked.certification.held, 1)
 })

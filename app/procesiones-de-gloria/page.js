@@ -1,4 +1,5 @@
 import { connection } from 'next/server'
+import { sectionSocialImageMeta } from '@/lib/section-social-copy'
 import GloryDirectory from '@/components/GloryDirectory'
 import AgendaCofradeNav from '@/components/AgendaCofradeNav'
 import JsonLd from '@/components/JsonLd'
@@ -34,10 +35,13 @@ export async function generateMetadata() {
       title: pageTitle(title),
       description,
       url: '/procesiones-de-gloria',
+      images: [sectionSocialImageMeta('glory')],
     },
     twitter: {
+      card: 'summary_large_image',
       title: pageTitle(title),
       description,
+      images: [sectionSocialImageMeta('glory').url],
     },
   }
 }

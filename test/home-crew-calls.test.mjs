@@ -64,15 +64,15 @@ test('la portada enlaza al calendario y no crea URLs nuevas', () => {
   assert.equal(compactCrewEvent({ id: 'x' }).href, '/igualas-y-ensayos')
 })
 
-test('portada de 5 bloques: igualás dentro de la Agenda y Descubre reúne hoy e hilos', () => {
+test('portada dinámica: igualás con bloque propio tras los próximos actos; Descubre reúne hoy e hilos', () => {
   const home = readFileSync(new URL('../components/HomePageV2.js', import.meta.url), 'utf8')
-  assert.match(home, /<HomeAgendaNow agenda=\{agendaNow\}>\s*<HomeCrewCalls calls=\{crewCalls\} embedded \/>/)
+  assert.match(home, /<HomeAgendaNow agenda=\{agendaNow\} \/>/)
+  assert.match(home, /<HomeCrewCalls calls=\{crewCalls\} \/>/)
+  assert.ok(home.indexOf('<HomeAgendaTypes') < home.indexOf('<HomeCrewCalls'))
   // Portada v2 (paso 4): los últimos hilos pasan a «Novedades», junto a El Hilo se mueve.
   assert.match(home, /<HomeDiscover stats=\{exploreStats\}>\s*<HomeTodayV2 [^>]*embedded \/>\s*<\/HomeDiscover>/)
   assert.match(home, /<HomeUpdatesLink news=\{news\}>\s*<HomeRecentUploads threads=\{discoveryThreads\} \/>\s*<\/HomeUpdatesLink>/)
   assert.ok(home.indexOf('<HomeUpdatesLink') < home.indexOf('<HomeDiscover'))
-  const sections = (home.match(/<(HomeHero|HomeAgendaNow|section|HomeUpdatesLink|HomeDiscover)\b/g) || []).length
-  assert.equal(sections, 5)
 })
 
 test('portada aligerada: una tarjeta del día, los últimos hilos en lista y accesos secundarios como enlaces de texto', () => {

@@ -294,3 +294,20 @@ test('URL conservada rota: P0, enlaza al editor de la salida y a la URL pública
   assert.equal(issue.editorUrl, 'https://hilocofrade.es/panel/hermandades/h/salidas')
   assert.equal(issue.publicUrl, 'https://hilocofrade.es/agenda-cofrade/rosarios/utrera-fatima-traslado-san-jose-2026')
 })
+
+test('fuentes de relación: un enlace recién creado activa el alcance y detecta duplicidad FK/scope', () => {
+  const result = run({
+    entities: [entity('h','brotherhood','Hermandad'), entity('i','image','Titular')],
+    brotherhood_images: [rel('r',{ brotherhood_entity_id:'h', image_entity_id:'i' })],
+    sources: [{id:'s1',url:'https://example.org/x'}, {id:'s2',url:'https://example.org/x/'}],
+    source_links: [
+      {id:'l1',source_id:'s1',entity_id:'h',scope:'relation:brotherhood_image:r',created_at:OLD},
+      {id:'l2',source_id:'s2',brotherhood_image_id:'r',scope:'relation',created_at:NEW},
+    ],
+  })
+  const issues = issuesOf(result,'editorial.relation-source-integrity')
+  assert.equal(issues.length,1)
+  assert.equal(issues[0].entityId,'r')
+  assert.match(issues[0].evidence,/duplicada/)
+  assert.equal(result.coverage.find(c=>c.id==='editorial.relation-source-integrity').status,'ok')
+})

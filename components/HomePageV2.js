@@ -10,18 +10,25 @@ import HomeUpdatesLink from '@/components/HomeUpdatesLink'
 import HomeTodayV2 from '@/components/HomeTodayV2'
 import HomeMarchOfDay from '@/components/HomeMarchOfDay'
 import HomeRecentUploads from '@/components/HomeRecentUploads'
+import HomeSeason2027 from '@/components/HomeSeason2027'
+import HomeMusicChanges from '@/components/HomeMusicChanges'
+import HomeReleases from '@/components/HomeReleases'
 import { buildHomeArchiveFigures } from '@/lib/home-archive'
 import { buildHomeAgendaNow, homeLiveFocus, selectHomeFeaturedOuting } from '@/lib/home-agenda-now'
 import styles from '@/app/home.module.css'
 import liveStyles from './HomeExtraordinaryLive.module.css'
 import polishStyles from './HomeResponsivePolish.module.css'
 
-// Portada de 5 bloques (P2-F, auditoría del 17/10):
+// Portada dinámica (Tarea 2 · fase 2, 07/12/2026). Lo de consulta diaria,
+// primero y con más peso; lo de fondo, después y más compacto:
 //   1. Cabecera y buscador
-//   2. Agenda cofrade (Ahora · Hoy · Mañana · Fin de semana) con las igualás dentro
-//   3. Destacados (Panel y procesión en curso), solo si los hay
-//   4. Actualidad: El Hilo se mueve
-//   5. Descubre Hilo Cofrade: accesos, «Hoy en Hilo Cofrade» y últimos hilos
+//   2. Hoy (Agenda: Ahora · Hoy · Mañana · Fin de semana)
+//   3. Destacados del Panel / procesión en curso, solo si los hay
+//   4. Próximos actos (salidas, besamanos, rosarios, conciertos)
+//   5. Igualás y ensayos
+//   6. Especial de temporada (Inmaculada), si toca
+//   7. Cambios musicales 2027 · 8. Estrenos
+//   9. Semana Santa 2027 (reloj y cifras) · Novedades · Marcha del día · Descubre
 export default function HomePageV2({
   today,
   todayContent,
@@ -37,6 +44,9 @@ export default function HomePageV2({
   pulse = [],
   inmaculada = null,
   agendaTypes = null,
+  musicChanges = [],
+  musicChangesTotal = 0,
+  releases = [],
 }) {
   // La procesión en curso con su horario y bandas, salvo que ya figure entre los
   // destacados del Panel (selectHomeFeaturedOuting evita la repetición).
@@ -55,19 +65,9 @@ export default function HomePageV2({
 
   return (
     <div className={styles.home}>
-      <HomeHero pulse={pulse} archive={buildHomeArchiveFigures(exploreStats)} />
+      <HomeHero pulse={pulse} archive={buildHomeArchiveFigures(exploreStats)} showSeason={false} />
 
-      {/* Destacado de la Inmaculada (02/12/2026): del 25 de noviembre al 13 de diciembre. */}
-      <HomeInmaculada data={inmaculada} />
-
-      {agendaNow ? (
-        <HomeAgendaNow agenda={agendaNow}>
-          <HomeCrewCalls calls={crewCalls} embedded />
-        </HomeAgendaNow>
-      ) : <HomeCrewCalls calls={crewCalls} />}
-
-      {/* Portada v2 (29/11/2026): salidas, besamanos, rosarios y conciertos, cada uno con su forma. */}
-      <HomeAgendaTypes types={withoutHighlightedOutings(agendaTypes, new Set(highlights.map((item) => item.outing?.id).filter(Boolean)))} />
+      {agendaNow ? <HomeAgendaNow agenda={agendaNow} /> : null}
 
       {highlights.length ? (
         <section
@@ -87,6 +87,20 @@ export default function HomePageV2({
           </div>
         </section>
       ) : null}
+
+      {/* Portada v2 (29/11/2026): salidas, besamanos, rosarios y conciertos, cada uno con su forma. */}
+      <HomeAgendaTypes types={withoutHighlightedOutings(agendaTypes, new Set(highlights.map((item) => item.outing?.id).filter(Boolean)))} />
+
+      <HomeCrewCalls calls={crewCalls} />
+
+      {/* Destacado de la Inmaculada (02/12/2026): del 25 de noviembre al 13 de diciembre. */}
+      <HomeInmaculada data={inmaculada} />
+
+      <HomeMusicChanges changes={musicChanges} total={musicChangesTotal} />
+
+      <HomeReleases releases={releases} />
+
+      <HomeSeason2027 pulse={pulse} />
 
       <HomeUpdatesLink news={news}>
         <HomeRecentUploads threads={discoveryThreads} />

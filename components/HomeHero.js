@@ -13,7 +13,7 @@ const QUICK_LINKS = [
   { href: '/semana-santa-sevilla-2027', label: 'Programa 2027' },
 ]
 
-export default function HomeHero({ pulse = [], archive = [] }) {
+export default function HomeHero({ pulse = [], archive = [], showSeason = true }) {
   return (
     <>
       <section className={styles.hero} id="inicio" aria-labelledby="home-title">
@@ -58,7 +58,8 @@ export default function HomeHero({ pulse = [], archive = [] }) {
         </div>
       </section>
 
-      <HomeSeason2027 pulse={pulse} />
+      {/* La portada dinámica (07/12/2026) coloca la tarjeta más abajo, tras «Hoy». */}
+      {showSeason ? <HomeSeason2027 pulse={pulse} /> : null}
     </>
   )
 }

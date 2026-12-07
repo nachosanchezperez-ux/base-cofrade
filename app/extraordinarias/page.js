@@ -1,4 +1,5 @@
 import { connection } from 'next/server'
+import { sectionSocialImageMeta } from '@/lib/section-social-copy'
 import Link from 'next/link'
 import ExtraordinaryDirectory from '@/components/ExtraordinaryDirectory'
 import AgendaCofradeNav from '@/components/AgendaCofradeNav'
@@ -79,8 +80,8 @@ export function generateMetadata() {
     title,
     description,
     alternates: { canonical: '/extraordinarias' },
-    openGraph: { title: pageTitle(title), description, url: '/extraordinarias' },
-    twitter: { title: pageTitle(title), description },
+    openGraph: { title: pageTitle(title), description, url: '/extraordinarias', images: [sectionSocialImageMeta('extraordinarias')] },
+    twitter: { card: 'summary_large_image', title: pageTitle(title), description, images: [sectionSocialImageMeta('extraordinarias').url] },
   }
 }
 
