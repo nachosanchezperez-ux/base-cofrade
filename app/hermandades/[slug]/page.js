@@ -1,3 +1,4 @@
+import { groupUpcomingAccompaniments } from '@/lib/music-accompaniment-effective';
 import Link from 'next/link';
 import BrotherhoodReadingLayout from '@/components/BrotherhoodReadingLayout';
 import BrotherhoodQuickFacts from '@/components/BrotherhoodQuickFacts';
@@ -306,6 +307,9 @@ export default async function HermandadDetailPage({ params, reading: readingOver
   // procesionales»; «Acompañamiento musical» solo recoge el resto.
   const currentMusicItems = h.acompanamientoActual || [];
   const crossGuideMusic = crossGuideAccompaniments(currentMusicItems);
+  // Firmado para la próxima temporada (8/12/2026): «Desde 2027», junto a lo vigente.
+  const upcomingMusicItems = h.acompanamientoProximo || [];
+  const crossGuideUpcoming = groupUpcomingAccompaniments(crossGuideAccompaniments(upcomingMusicItems));
   const accompanimentIdsInSteps = accompanimentIdsShownInSteps(currentMusicItems, steps);
   const explicitGlorySteps = steps.filter(isGloryStep);
   const holyWeekSteps = isPenitencia
@@ -599,6 +603,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
     <BrotherhoodChapterProcession
       title={isPenitencia ? 'Orden del cortejo' : 'La procesión'}
       crossGuide={crossGuideMusic}
+      crossGuideUpcoming={crossGuideUpcoming}
       habitsBefore={habitsBeforeSteps(chapterHabits, steps)}
       steps={steps.map((paso) => {
         const stepImages = paso.imagenesDetalle?.length
@@ -619,6 +624,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
           capataz: publicText(paso.capatazActual),
           music,
           musicFallback: music.length ? '' : publicText(paso.acompanamientoActual),
+          upcomingMusic: groupUpcomingAccompaniments(stepAccompaniments(upcomingMusicItems, paso.id)),
           descripcion: publicText(paso.descripcion),
         };
       })}
@@ -628,13 +634,15 @@ export default async function HermandadDetailPage({ params, reading: readingOver
 {h.pasos?.length > 0 && (
       <section className="section" id="pasos"><div className="shell">
         <SectionTitle eyebrow={stepCountText(h.pasos.length)} title="Pasos procesionales" />
-        {crossGuideMusic.length > 0 ? (
+        {crossGuideMusic.length > 0 || crossGuideUpcoming.length > 0 ? (
           <div className="related-row cross-guide-music">
             <small>Cruz de Guía</small>
             <div>{crossGuideMusic.map((item) => {
               const detail = crossGuideDetail(item);
               return <span key={item.id || item.banda}>{bandLink(item)}{detail ? <em> · {detail}</em> : null}</span>;
-            })}</div>
+            })}{crossGuideUpcoming.map((group) => (
+              <span key={group.label}><em>{group.label}: </em>{group.items.map(bandLink)}</span>
+            ))}</div>
           </div>
         ) : null}
         <div className="processional-grid">{h.pasos.map((paso) => {
@@ -642,6 +650,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
           const music = stepAccompaniments(currentMusicItems, paso.id);
           // Sin periodos publicados con banda se conserva el texto libre del paso.
           const musicFallback = music.length ? '' : publicText(paso.acompanamientoActual);
+          const upcomingMusic = groupUpcomingAccompaniments(stepAccompaniments(upcomingMusicItems, paso.id));
           const stepImages = paso.imagenesDetalle?.length
             ? paso.imagenesDetalle
             : (paso.imagenes || []).map((id) => imagenMap.get(id)).filter(Boolean);
@@ -653,7 +662,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
               ? <Link key={imagen.id} href={`/imagenes/${imagen.slug}`}>{imagen.nombre}</Link>
               : <span className="related-name" key={imagen.id}>{imagen.nombre}</span>
           );
-          const hasCurrentData = publicText(paso.capatazActual) || music.length || musicFallback;
+          const hasCurrentData = publicText(paso.capatazActual) || music.length || musicFallback || upcomingMusic.length;
 
           return (
           <article className={`processional-card${media?.path ? '' : ' is-text-only'}`} key={paso.id}>
@@ -680,6 +689,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
                   {publicText(paso.capatazActual) ? <div><small>Capataz actual</small><strong>{publicText(paso.capatazActual)}</strong></div> : null}
                   {music.length ? <div><small>Música</small><strong className="step-music-links">{music.map(bandLink)}</strong></div> : null}
                   {musicFallback ? <div><small>Música</small><strong>{musicFallback}</strong></div> : null}
+                  {upcomingMusic.map((group) => <div key={group.label}><small>Música · {group.label.toLowerCase()}</small><strong className="step-music-links">{group.items.map(bandLink)}</strong></div>)}
                 </div>
               ) : null}
               {reading

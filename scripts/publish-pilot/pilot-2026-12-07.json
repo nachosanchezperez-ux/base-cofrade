@@ -169,9 +169,9 @@
         {
           "section": "imagen",
           "path": "/imagenes/esperanza-dos-hermanas",
-          "needle": "Ver cultos (+1)",
+          "needle": "Ver cultos (+",
           "new": true,
-          "conditional": "La Imagen muestra el más próximo (el triduo) y cuenta el besamanos como «+1»."
+          "conditional": "La Imagen muestra el más próximo (el triduo) y cuenta el resto de cultos de la Hermandad como «+N»."
         }
       ]
     },
@@ -223,18 +223,18 @@
             "/hermandades/hermandad-ferroviaria-la-roda-de-andalucia",
             "Los Ferroviarios"
           ],
-          "probe": "Ferroviari",
-          "conditional": "Cambio de la próxima temporada: la ficha sigue mostrando el acompañamiento vigente hasta que empiece (regla de la ficha)."
+          "probe": "Ferroviari"
         },
         {
           "section": "hermandad",
           "path": "/hermandades/hermandad-ferroviaria-la-roda-de-andalucia",
           "needle": [
             "/bandas/sangre-de-san-benito",
-            "Sangre de San Benito"
+            "Sangre de San Benito",
+            "Lo acompañará desde 2027"
           ],
           "probe": "Sangre",
-          "conditional": "Cambio de la próxima temporada: la ficha sigue mostrando el acompañamiento vigente hasta que empiece (regla de la ficha)."
+          "new": true
         },
         {
           "section": "paso",
@@ -257,10 +257,11 @@
           "path": "/hermandades/cristo-del-mar-la-linea",
           "needle": [
             "/bandas/am-sagrada-resurreccion-sanlucar-barrameda",
-            "Sagrada Resurrecci"
+            "Sagrada Resurrecci",
+            "Lo acompañará desde 2027"
           ],
           "probe": "Sanlúcar",
-          "conditional": "Cambio de la próxima temporada: la ficha sigue mostrando el acompañamiento vigente hasta que empiece (regla de la ficha)."
+          "new": true
         },
         {
           "section": "banda",
@@ -269,8 +270,7 @@
             "/hermandades/cristo-del-mar-la-linea",
             "Cristo del Mar"
           ],
-          "probe": "Cristo del Mar",
-          "conditional": "Cambio de la próxima temporada: la ficha sigue mostrando el acompañamiento vigente hasta que empiece (regla de la ficha)."
+          "probe": "Cristo del Mar"
         },
         {
           "section": "musica2027",
