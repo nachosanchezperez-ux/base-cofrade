@@ -161,6 +161,7 @@ test('el formulario reutiliza el envío seguro y conserva los campos ante un err
   assert.match(formSource, /name="form_ticket"/)
   const attachments = read('app/colabora/prepareAttachments.js')
   assert.match(attachments, /MAX_TOTAL_BYTES = 4 \* 1024 \* 1024/)
+  assert.match(attachments, /const STEPS = \[\[MAX_SIDE, 0\.85\]/)
   const action = read('app/colabora/actions.js')
   assert.ok(action.indexOf('composeCategoryContribution') < action.indexOf('parseContributionForm(formData'), 'la categoría se compone antes de validar')
   assert.ok(action.indexOf('verifyTurnstile({') < action.indexOf('verifiedEntity(supabase, composed.entity'), 'la ficha se consulta después del CAPTCHA')
