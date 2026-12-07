@@ -55,3 +55,4 @@
 .linkButton{min-height:0;padding:0}
 @media(min-width:680px){.categoryGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.formCard{padding:28px}}
 @media(min-width:980px){.hero{padding:48px 0 40px}.content{padding-top:32px}}
+@media(max-width:679px){.categoryGrid small{display:none}.categoryGrid label{align-content:center;min-height:52px}}
