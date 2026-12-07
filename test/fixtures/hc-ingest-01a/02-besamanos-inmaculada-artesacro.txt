@@ -1,0 +1,80 @@
+CONTRATO: hilo-cofrade/ingesta v1
+ORIGEN: chatgpt
+FUENTE: https://www.artesacro.org/Noticia/Ver/170190/hasta-26-besamanos-se-celebran-dia-inmaculada-sevilla
+TITULO: Hasta 26 besamanos se celebran el día de la Inmaculada en Sevilla
+FUENTE_TIPO: Prensa cofrade
+EDITOR: Artesacro
+FECHA_PUBLICACION: 06/12/2026
+
+TIPO: culto
+CULTO: Besamanos
+HERMANDAD: Servitas
+TITULAR: Nuestra Señora de la Soledad
+FECHA: 08/12/2026
+HORARIO: 10:00–14:00 y 17:00–20:30
+LOCALIDAD: Sevilla
+EVIDENCIA: Servitas, Soledad, día 8, 10:00–14:00 y 17:00–20:30
+---
+TIPO: culto
+CULTO: Besamanos
+HERMANDAD: Santa Marta
+TITULAR: Nuestra Señora de las Penas
+FECHA: 08/12/2026
+HORARIO: 10:30–20:30 ininterrumpido
+LOCALIDAD: Sevilla
+EVIDENCIA: Santa Marta, Ntra. Sra. de las Penas, 10:30–20:30
+---
+TIPO: culto
+CULTO: Besamanos
+HERMANDAD: Cristo de Burgos
+TITULAR: Madre de Dios de la Palma
+FECHA: 08/12/2026
+HORARIO: 14:00–19:30
+LOCALIDAD: Sevilla
+EVIDENCIA: Cristo de Burgos, Madre de Dios de la Palma, 14:00–19:30
+---
+TIPO: culto
+CULTO: Besamanos
+HERMANDAD: Siete Palabras
+TITULAR: Nuestra Señora de la Cabeza
+FECHA: 08/12/2026
+HORARIO: 10:30–14:00 y 17:30–21:00
+LOCALIDAD: Sevilla
+EVIDENCIA: Siete Palabras, Nuestra Señora de la Cabeza
+---
+TIPO: culto
+CULTO: Besamanos
+HERMANDAD: Vera Cruz
+TITULAR: María Santísima de las Tristezas
+FECHA: 08/12/2026
+HORARIO: Desde la función de las 12:15 hasta las 20:00
+LOCALIDAD: Sevilla
+EVIDENCIA: Vera Cruz, María Stma. de las Tristezas
+---
+TIPO: culto
+CULTO: Besamanos
+HERMANDAD: Hermandad de la Trinidad
+TITULAR: María Santísima de la Concepción
+FECHA_INICIO: 07/12/2026
+FECHA_FIN: 08/12/2026
+HORARIO: Día 7, de 10:00 a 14:00 y de 17:00 a 19:30
+LOCALIDAD: Sevilla
+EVIDENCIA: Trinidad, María Stma. de la Concepción, desde el día 7
+---
+TIPO: culto
+CULTO: Besamanos
+HERMANDAD: El Silencio
+TITULAR: María Santísima de la Concepción
+FECHA_INICIO: 08/12/2026
+FECHA_FIN: 09/12/2026
+HORARIO: Tras la función de las 12:00 y todo el día 9
+LOCALIDAD: Sevilla
+EVIDENCIA: Silencio, María Stma. de la Concepción, días 8 y 9
+---
+TIPO: culto
+CULTO: Besamanos
+HERMANDAD: Montemayor
+FECHA: 08/12/2026
+HORARIO: 10:00–13:30 y 17:00–21:00
+LOCALIDAD: Sevilla
+EVIDENCIA: Montemayor, Virgen, día 8

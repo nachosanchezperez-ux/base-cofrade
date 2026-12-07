@@ -1,0 +1,39 @@
+```json
+{
+  "contrato": "hilo-cofrade/ingesta",
+  "version": 1,
+  "origen": "claude",
+  "fuente": {
+    "url": "https://www.elpespunte.es/cofrade/hermandad-padre-pio-cambia-sones-paso-palio-renueva-cuatro-anos-lagrimas-dolores/20261031140449159604.html",
+    "titulo": "La Hermandad de Padre Pío cambia los sones del paso de palio y renueva cuatro años a Lágrimas de San Fernando",
+    "tipo": "Prensa cofrade",
+    "editor": "El Pespunte",
+    "fecha_publicacion": "2026-10-31"
+  },
+  "registros": [
+    {
+      "tipo": "cambio_musical",
+      "hermandad": "Padre Pío",
+      "localidad": "Sevilla",
+      "banda": "Banda Municipal de Música de Gerena",
+      "banda_anterior": "Banda de Música Virgen de las Angustias de Sanlúcar la Mayor",
+      "paso": "Paso de palio",
+      "posicion": "Tras el paso de palio",
+      "jornada": "Sábado de Pasión",
+      "desde": 2027,
+      "evidencia": "La Banda de Música de Gerena será la encargada de acompañar a la Dolorosa en 2027"
+    },
+    {
+      "tipo": "cambio_musical",
+      "hermandad": "Padre Pío",
+      "localidad": "Sevilla",
+      "banda": "Agrupación Musical Lágrimas de Dolores",
+      "posicion": "Tras el paso del Señor",
+      "jornada": "Sábado de Pasión",
+      "desde": 2027,
+      "hasta": 2030,
+      "evidencia": "renueva cuatro años a Lágrimas de San Fernando"
+    }
+  ]
+}
+```
