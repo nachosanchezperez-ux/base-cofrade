@@ -59,7 +59,9 @@ function More({ list }) {
 }
 
 export default async function MediaCrewPage({ searchParams }) {
-  const [query, user, plan] = await Promise.all([searchParams, requirePanelUser(), getMediaCrewPlan()])
+  // Primero la sesión: sin perfil del Panel no se lee nada.
+  const [query, user] = await Promise.all([searchParams, requirePanelUser()])
+  const plan = await getMediaCrewPlan()
   const canEdit = ['admin', 'editor'].includes(user.role)
   const { summary, today } = plan
   const applied = String(query?.aplicado || '')
