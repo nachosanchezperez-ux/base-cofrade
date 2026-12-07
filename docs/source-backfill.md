@@ -57,4 +57,39 @@ El informe incluye `certification` con una decisión por relación: `READY_FOR_R
 
 El contrato canónico del backfill mantiene una sola FK de relación y `scope: 'relation'`; nunca añade `entity_id` al mismo vínculo (restricción de destino único). El Panel lee además el formato histórico `entity_id + scope relation:tipo:UUID`. Conserva los enlaces existentes; no hay migración. La comprobación incremental `editorial.relation-source-integrity` lee las cuatro FK y las fuentes, reconoce los dos formatos, detecta enlaces equivalentes y examina cambios de enlaces o relaciones. En lectura pública no confunde ausencia de visibilidad con destino huérfano.
 
-No se incorpora Apply. Antes de habilitarlo es obligatorio un nuevo diseño transaccional y autorización editorial explícita, con relectura de las versiones, comprobación de unicidad en la transacción, auditoría y certificación posterior pública y completa.
+La fase 03 no incorpora Apply. La fase 04 describe a continuación el mecanismo de ejecución supervisada; no se autoriza por el mero estado READY_FOR_REVIEW.
+
+
+## HC-SOURCE-BACKFILL-04 · Aplicación transaccional supervisada
+
+No hay ejecución automática, cron, nuevo servicio, migración ni cambio de RLS. El mecanismo utiliza únicamente una cuenta PostgreSQL operativa preexistente con permiso de lectura completa y escritura autorizada, y registra la operación en las tablas HC-016 (`bulk_imports`, `bulk_import_items`) y `audit_log`. El importador ordinario del Panel no se usa para aplicar este lote por fragmentos: aquí la unidad es una sola transacción. No se crean ni se editan relaciones o Fuentes, únicamente sus vínculos específicos.
+
+### 1. Expediente (local, sin conexión)
+
+`node scripts/source-backfill/apply.mjs --report /tmp/hc/lote-01/report.json --report /tmp/hc/lote-02/report.json --out /tmp/hc/expediente.json`
+
+El archivo incluye las propuestas certificadas y una plantilla de aprobación **vacía**, con UUID nuevo de lote. El estado READY_FOR_REVIEW no equivale a aprobación editorial. Las relaciones HOLD nunca se pueden seleccionar; las tres autorías ambiguas siguen fuera. Revisar las evidencias en sus originales y elegir cada UUID de relación explícitamente.
+
+### 2. Documento de aprobación y preflight
+
+Copiar la plantilla a un archivo separado y completar `reviewerId` (UUID de un editor/admin activo existente en panel_users), `approvedAt` (fecha ISO de la aprobación) y `target` (host, puerto, base de datos y usuario PG). En `approved` incluir exclusivamente los objetos de las filas aprobadas con cinco campos exactos: `id`, `sourceId`, `relationHash`, `documentHash`, `reportSha256`. Los hashes ligan la selección al informe y original revisados; no son credenciales ni firmas digitales. La aprobación debe proceder del editor, no del generador.
+
+Con `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER` y una credencial legítima configurados fuera de archivos y parámetros, y psql instalado, ejecutar el mismo comando anterior con `--approval aprobacion.json` y una ruta de salida nueva. Usa TLS (preferir PGSSLMODE=verify-full), verifica el destino exacto y rechaza cuentas con RLS filtrando la instantánea. No modifica permisos ni asume identidad del editor. Comprueba el revisor activo, que el lote no exista, lee inventario completo en transacción de solo lectura y recupera los originales por URL una vez, sin caché ni capturas importadas. Si una huella cambia, falta una fuente o el pasaje, aparece una arista paralela/enlace FK o scope, o existe URL equivalente, se bloquea el lote entero. Las recuperaciones tienen que ser frescas; las páginas con contenidos dinámicos pueden cambiar de hash y requerir otra revisión. El acta dry-run no autoriza Apply.
+
+### 3. Apply (requiere autorización separada)
+
+Solo una vez aprobadas las filas y verificado el dry-run actual, el operador autorizado podrá añadir `--execute --authorize SHA256_DEL_ARCHIVO_DE_APROBACION` al comando anterior y usar una ruta de acta nueva. Repite todo el preflight y la obtención documental: no acepta un plan de escritura fabricado ni archivos externos de inventario/captura. La comprobación de editor y la lectura de las relaciones y del catálogo de Fuentes completos se repiten dentro de la transacción, bajo bloqueos de escritura breves y con timeouts. La comparación completa del catálogo es deliberadamente conservadora: hasta una modificación ajena del mismo obliga a repetir el dry-run. La instantánea tiene límite temporal de diez minutos; al declarar cualquier divergencia o fallo de auditoría se revierte todo.
+
+Se insertan vínculos FK de destino único, el historial HC-016 y una auditoría por vínculo —ID del lote, huellas, selección y revisor, enlace creado, evidencia— en una sola transacción, no por fragmentos. El acta distingue el revisor aprobado del operador PostgreSQL: no suplanta al usuario del Panel en actor_user_id. Un UUID de lote registrado no se puede repetir. Si la conexión se corta y el resultado es incierto, consultar bulk_imports por UUID y sus items; nunca reintentar a ciegas. El acta de salida incluye los IDs de los vínculos registrados.
+
+### 4. Certificación posterior (solo lectura)
+
+Con el acta de ejecución completada, ejecutar el verificador con `--receipt acta.json --mode public --expected-url URL_SUPABASE --out verificacion-publica.json` y nuevamente con `--mode full --out verificacion-completa.json`:
+
+`node scripts/source-backfill/verify.mjs --receipt acta.json --mode public --expected-url URL_SUPABASE --out verificacion-publica.json`
+
+Reutiliza las proyecciones y paginación del certificador, con NEXT_PUBLIC_SUPABASE_URL y la clave de lectura apropiada ya configuradas (publishable para public, secret para full). No se modifica nada: exige que cada vínculo FK del acta sea visible, concordante con Fuente y relación, único frente a los scopes históricos y con extremos publicados. Si falta alguna comprobación o credencial, no dar por certificada la publicación. La lectura posterior no reemplaza al registro transaccional ni valida de nuevo el texto externo.
+
+### Pruebas
+
+`node --test tests/source-backfill-transaction.test.mjs` ejecuta los casos puros y la barrera CLI. El caso SQL opcional emplea PGlite (PostgreSQL en memoria) y la fixture mínima de pruebas, **no una conexión al proyecto**. Instalar el paquete de pruebas fuera del repositorio y establecer HC_TEST_PGLITE con la ruta absoluta de su módulo dist/index.js. Verifica rollback por cambio de catálogo, vínculo scope sobrevenido, fallo de auditoría a mitad del lote, y éxito/repetición del UUID. El caso es voluntario para no incorporar una dependencia de producción.
