@@ -26,6 +26,7 @@ function getTodayLabel() {
 }
 
 export default async function HomePage() {
+  const __p = performance.now()
   await connection()
   const today = getTodayLabel()
   const {
@@ -43,6 +44,7 @@ export default async function HomePage() {
     inmaculada,
     agendaTypes,
   } = await getHomeSnapshot()
+  console.info('[diag-home] page data ms=' + Math.round(performance.now() - __p))
 
   return (
     <HomePageV2
