@@ -184,18 +184,14 @@ function TwoWeekCalendar({ days = [], selected = '', onSelect }) {
   )
 }
 
-function EventCard({ event: source, isMine = false }) {
-  // Foto recién guardada desde la propia tarjeta (#igualas-foto-front): se ve
-  // al momento, sin esperar a que se regenere la página.
-  const [savedPhoto, setSavedPhoto] = useState(undefined)
-  const event = savedPhoto === undefined ? source : { ...source, photo: savedPhoto }
+function EventCard({ event, isMine = false, onPhotoSaved }) {
   const time = event.timeText || event.startTime || 'Hora por confirmar'
   const primaryAgent = event.agents.find((item) => item.isPrimary) || event.agents[0]
   const hasPage = hasCrewEventPage(event.detailHref)
   const caption = crewPhotoCaption(event.photo)
   return (
     <article className={styles.card} id={event.anchor} data-photo={event.photo ? 'true' : undefined}>
-      <CardVisual event={event} editSlot={<CrewFrontEdit kind="photo" eventId={event.id} eventName={event.title} hasPhoto={Boolean(event.photo)} onSaved={setSavedPhoto} />} />
+      <CardVisual event={event} editSlot={<CrewFrontEdit kind="photo" eventId={event.id} eventName={event.title} hasPhoto={Boolean(event.photo)} onSaved={(photo) => onPhotoSaved?.(event.id, photo)} />} />
 
       <div className={styles.cardHead}>
         <div className={styles.cardTopline}>
@@ -232,7 +228,15 @@ function EventCard({ event: source, isMine = false }) {
   )
 }
 
-export default function CrewEventDirectory({ events, today = '' }) {
+export default function CrewEventDirectory({ events: sourceEvents, today = '' }) {
+  // Foto recién guardada desde la web (#igualas-foto-front): se ve al momento
+  // en su tarjeta y en la destacada, sin esperar a que se regenere la página.
+  const [savedPhotos, setSavedPhotos] = useState({})
+  const events = useMemo(
+    () => sourceEvents.map((item) => (Object.hasOwn(savedPhotos, item.id) ? { ...item, photo: savedPhotos[item.id] } : item)),
+    [sourceEvents, savedPhotos],
+  )
+  const savePhoto = (id, photo) => setSavedPhotos((current) => ({ ...current, [id]: photo }))
   const [phase, setPhase] = useState('upcoming')
   const [day, setDay] = useState('')
   const [expanded, setExpanded] = useState(() => new Set())
@@ -340,7 +344,7 @@ export default function CrewEventDirectory({ events, today = '' }) {
         }}
       />
       {featured ? (
-        <article className={styles.featured} id={phase === 'upcoming' && !hasFilters ? featured.anchor : undefined}>
+        <article className={styles.featured} id={phase === 'upcoming' && !hasFilters ? featured.anchor : undefined} data-photo={featured.photo ? 'true' : undefined}>
           <div className={styles.featuredDate}>
             <time dateTime={featured.date}>
               <strong>{featured.dateParts.day}</strong>
@@ -363,10 +367,25 @@ export default function CrewEventDirectory({ events, today = '' }) {
             <ShareActions share={crewEventShare(featured, { hasPage: hasCrewEventPage(featured.detailHref) })} contentType="iguala" analytics={{ event_type: featured.eventType || featured.eventTypeLabel, municipality: featured.municipality, placement: 'featured' }} />
             <div className={styles.featuredEdit}>
               <CrewFrontEdit kind="data" eventId={featured.id} eventName={featured.title} />
-              <CrewFrontEdit kind="photo" eventId={featured.id} eventName={featured.title} hasPhoto={Boolean(featured.photo)} className={styles.inlineEdit} />
+              {featured.photo ? null : <CrewFrontEdit kind="photo" eventId={featured.id} eventName={featured.title} onSaved={(photo) => savePhoto(featured.id, photo)} className={styles.inlineEdit} />}
             </div>
           </div>
-          {featured.crestPath ? (
+          {/* La destacada también enseña la foto (o el cartel) de la convocatoria;
+              sin foto, el escudo como hasta ahora (#igualas-destacada-foto). */}
+          {featured.photo ? (
+            <div className={styles.featuredPhoto} style={{ '--photo-position': featured.photo.position || '50% 40%', '--photo-position-mobile': featured.photo.mobilePosition || featured.photo.position || '50% 40%' }}>
+              <Image
+                src={featured.photo.path}
+                alt={featured.photo.alt || (featured.photo.name ? `Fotografía de ${featured.photo.name}` : '')}
+                fill
+                sizes="(max-width: 640px) 100vw, 360px"
+                unoptimized={/\.svg(\?|$)/i.test(featured.photo.path)}
+                style={{ objectFit: featured.photo.fit === 'contain' ? 'contain' : 'cover' }}
+              />
+              {crewPhotoCaption(featured.photo) ? <small className={styles.featuredCredit}>{crewPhotoCaption(featured.photo)}</small> : null}
+              <CrewFrontEdit kind="photo" eventId={featured.id} eventName={featured.title} hasPhoto onSaved={(photo) => savePhoto(featured.id, photo)} />
+            </div>
+          ) : featured.crestPath ? (
             <Image className={styles.featuredCrest} src={featured.crestPath} alt={`Escudo de ${featured.brotherhoodName}`} width={150} height={150} />
           ) : null}
         </article>
@@ -415,7 +434,7 @@ export default function CrewEventDirectory({ events, today = '' }) {
               <section className={styles.monthGroup} key={group.key} aria-labelledby={`crew-events-${group.key}`}>
                 <div className={styles.monthHeading}><h3 id={`crew-events-${group.key}`}>{group.label}</h3><span>{group.items.length}</span></div>
                 <div className={styles.list}>
-                  {group.shown.map((event) => <EventCard event={event} key={event.id} isMine={isMine(event)} />)}
+                  {group.shown.map((event) => <EventCard event={event} key={event.id} isMine={isMine(event)} onPhotoSaved={savePhoto} />)}
                   {group.hidden ? (
                     <button type="button" className={styles.moreButton} onClick={() => setExpanded((current) => new Set([...current, group.key]))}>
                       Ver las {group.hidden} restantes de {group.label.split(' ')[0].toLocaleLowerCase('es')}

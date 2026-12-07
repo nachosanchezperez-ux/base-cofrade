@@ -135,7 +135,11 @@ test('desde la web: lápiz solo con sesión del Panel y hoja cargada al tocarlo'
   assert.match(directory, /<CrewFrontEdit kind="data" eventId=\{event\.id\}/)
   assert.match(directory, /<CrewFrontEdit kind="data" eventId=\{featured\.id\}/)
   assert.match(read('app/igualas-y-ensayos/[slug]/page.js'), /<CrewFrontEdit kind="data" eventId=\{event\.id\}/)
-  assert.match(directory, /const event = savedPhoto === undefined \? source : \{ \.\.\.source, photo: savedPhoto \}/)
+  assert.match(directory, /Object\.hasOwn\(savedPhotos, item\.id\) \? \{ \.\.\.item, photo: savedPhotos\[item\.id\] \}/)
+  // La destacada también enseña la foto y se actualiza al guardar (#igualas-destacada-foto).
+  assert.match(directory, /data-photo=\{featured\.photo \? 'true' : undefined\}/)
+  assert.match(directory, /className=\{styles\.featuredPhoto\}/)
+  assert.match(directory, /onSaved=\{\(photo\) => savePhoto\(featured\.id, photo\)\}/)
   // La hoja no se importa de forma estática en la web pública.
   assert.doesNotMatch(directory, /CrewEventPhotoSheet|CrewEventQuickSheet/)
   const sheet = read('components/panel/CrewEventPhotoSheet.js')
