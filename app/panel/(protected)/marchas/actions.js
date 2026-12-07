@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation'
 import { requirePanelEditor } from '@/lib/panel/auth'
 import { revalidateMarchPages } from '@/lib/panel/revalidate-music'
 import { createClient } from '@/lib/supabase/server'
+import { revalidatePublication } from '@/lib/panel/revalidate-publication'
 
 const UUID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 const STATUSES = new Set(['draft', 'review', 'published', 'archived'])
@@ -70,6 +71,8 @@ async function requireEntity(supabase, entityId, types, label) {
 
 async function refreshMarch(supabase, marchId, relatedEntityIds = []) {
   await revalidateMarchPages(supabase, [marchId])
+  // HC-PUBLISH-AUTO-01: portada, Bandas, Novedades y fichas que muestran la marcha.
+  revalidatePublication(['estreno_marcha'])
   revalidatePath('/panel')
   revalidatePath('/panel/marchas')
   revalidatePath(`/panel/marchas/${marchId}`)

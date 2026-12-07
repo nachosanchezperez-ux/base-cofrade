@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation'
 import { requirePanelEditor } from '@/lib/panel/auth'
 import { createClient } from '@/lib/supabase/server'
 import { selectAllRows } from '@/lib/panel/query-all'
+import { revalidatePublication } from '@/lib/panel/revalidate-publication'
 
 const UUID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 const STATUSES = new Set(['draft', 'review', 'published', 'archived'])
@@ -102,7 +103,9 @@ async function requireEntity(supabase, id, type, label) {
   )
 }
 
-async function refreshStep(supabase, stepId, relatedEntityIds = []) {
+async function refreshStep(supabase, stepId, relatedEntityIds = [], kinds = []) {
+  // HC-PUBLISH-AUTO-01: el cambio llega a todas las secciones que lo muestran.
+  if (kinds.length) revalidatePublication(kinds)
   revalidatePath('/panel')
   revalidatePath('/panel/pasos')
   revalidatePath(`/panel/pasos/${stepId}`)
@@ -248,7 +251,7 @@ export async function saveStepPhaseAction(formData) {
   const saved = assertRow(result, 'No se pudo guardar la fase del Paso')
 
   await audit(supabase, user, { action_type: phaseId ? 'update' : 'create', object_type: 'step_phase', object_id: saved.id, entity_id: stepId, summary: `${phaseId ? 'Fase actualizada' : 'Fase creada'}: ${payload.phase_name}`, changed_fields: payload })
-  await refreshStep(supabase, stepId)
+  await refreshStep(supabase, stepId, [], ['estreno_patrimonial'])
   redirectSaved(stepId, 'patrimonio')
 }
 
@@ -262,7 +265,7 @@ export async function archiveStepPhaseAction(formData) {
     'No se pudo archivar la fase'
   )
   await audit(supabase, user, { action_type: 'archive', object_type: 'step_phase', object_id: saved.id, entity_id: stepId, summary: `Fase archivada: ${saved.phase_name}` })
-  await refreshStep(supabase, stepId)
+  await refreshStep(supabase, stepId, [], ['estreno_patrimonial'])
   redirectSaved(stepId, 'patrimonio')
 }
 
@@ -289,7 +292,7 @@ export async function saveStepPhaseAgentAction(formData) {
     : await supabase.from('step_phase_agents').insert(payload).select('id').single()
   const saved = assertRow(result, 'No se pudo guardar el responsable de la fase')
   await audit(supabase, user, { action_type: phaseAgentId ? 'update' : 'link', object_type: 'step_phase_agent', object_id: saved.id, entity_id: stepId, summary: 'Responsable vinculado a una fase del Paso', changed_fields: payload })
-  await refreshStep(supabase, stepId, [agentId])
+  await refreshStep(supabase, stepId, [agentId], ['estreno_patrimonial'])
   redirectSaved(stepId, 'patrimonio')
 }
 
@@ -304,7 +307,7 @@ export async function removeStepPhaseAgentAction(formData) {
     'No se pudo retirar el responsable de la fase'
   )
   await audit(supabase, user, { action_type: 'unlink', object_type: 'step_phase_agent', object_id: saved.id, entity_id: stepId, summary: 'Responsable retirado de una fase del Paso' })
-  await refreshStep(supabase, stepId, [saved.agent_entity_id])
+  await refreshStep(supabase, stepId, [saved.agent_entity_id], ['estreno_patrimonial'])
   redirectSaved(stepId, 'patrimonio')
 }
 
@@ -337,7 +340,7 @@ export async function saveStepPersonnelAction(formData) {
     : await supabase.from('step_personnel_periods').insert(payload).select('id').single()
   const saved = assertRow(result, 'No se pudo guardar el personal del Paso')
   await audit(supabase, user, { action_type: periodId ? 'update' : 'link', object_type: 'step_personnel_period', object_id: saved.id, entity_id: stepId, summary: 'Responsabilidad del Paso guardada', changed_fields: payload })
-  await refreshStep(supabase, stepId, [agentId])
+  await refreshStep(supabase, stepId, [agentId], ['cambio_capataz'])
   redirectSaved(stepId, 'personas')
 }
 
@@ -351,7 +354,7 @@ export async function archiveStepPersonnelAction(formData) {
     'No se pudo archivar la responsabilidad'
   )
   await audit(supabase, user, { action_type: 'archive', object_type: 'step_personnel_period', object_id: saved.id, entity_id: stepId, summary: 'Responsabilidad del Paso archivada' })
-  await refreshStep(supabase, stepId, [saved.agent_entity_id])
+  await refreshStep(supabase, stepId, [saved.agent_entity_id], ['cambio_capataz'])
   redirectSaved(stepId, 'personas')
 }
 
@@ -391,7 +394,7 @@ export async function saveStepMusicAction(formData) {
     : await supabase.from('music_accompaniment_periods').insert(payload).select('id').single()
   const saved = assertRow(result, 'No se pudo guardar el acompañamiento musical')
   await audit(supabase, user, { action_type: periodId ? 'update' : 'link', object_type: 'music_accompaniment_period', object_id: saved.id, entity_id: stepId, summary: `Acompañamiento musical guardado: ${band.name}`, changed_fields: payload })
-  await refreshStep(supabase, stepId, [bandId, brotherhoodId])
+  await refreshStep(supabase, stepId, [bandId, brotherhoodId], ['cambio_musical'])
   redirectSaved(stepId, 'musica')
 }
 
@@ -405,6 +408,6 @@ export async function archiveStepMusicAction(formData) {
     'No se pudo archivar el acompañamiento musical'
   )
   await audit(supabase, user, { action_type: 'archive', object_type: 'music_accompaniment_period', object_id: saved.id, entity_id: stepId, summary: 'Acompañamiento musical archivado' })
-  await refreshStep(supabase, stepId, [saved.band_entity_id, saved.brotherhood_entity_id])
+  await refreshStep(supabase, stepId, [saved.band_entity_id, saved.brotherhood_entity_id], ['cambio_musical'])
   redirectSaved(stepId, 'musica')
 }

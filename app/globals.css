@@ -3721,3 +3721,16 @@ button, input { font: inherit; }
 .official-links-compact a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border-radius:999px;background:color-mix(in srgb,var(--brotherhood-primary,#153b69) 8%,#fff);color:var(--brotherhood-primary,#153b69);font-size:14px;font-weight:700;text-decoration:none}
 .official-links-compact a span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--brotherhood-primary,#153b69);color:var(--brotherhood-light,#fff);font-size:11px;font-weight:800}
 .official-links-compact a:focus-visible{outline:3px solid #175f99;outline-offset:2px}
+
+/* HC-PUBLISH-AUTO-01: enlace discreto bajo «Próxima cita de la cuadrilla» (Paso)
+   y «Próximo culto» (Imagen). Sin subrayado, como el resto de fichas. */
+.step-facts .publication-next-link,
+.image-facts-v2>article>a.publication-next-link{
+  display:block;
+  margin-top:8px;
+  color:var(--bc-blue);
+  font-size:13px;
+  font-weight:700;
+  line-height:1.3;
+  text-decoration:none;
+}

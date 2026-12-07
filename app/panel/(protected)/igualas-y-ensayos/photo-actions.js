@@ -18,6 +18,7 @@ import {
 import { EDITOR_ROLES, panelEditor } from '@/lib/panel/front-auth'
 import { getCrewEventPhotoContext } from '@/lib/panel/crew-event-photos'
 import { revalidateAgendaPhotos } from '@/lib/panel/revalidate-agenda'
+import { revalidatePublication } from '@/lib/panel/revalidate-publication'
 import { assertStoredImageUpload, imageUploadMetadata } from '@/lib/panel/signed-image-upload'
 import { createClient } from '@/lib/supabase/server'
 
@@ -162,6 +163,8 @@ async function rollback(supabase, undos = [], { assetId = null, storagePath = ''
 function refresh(context, step) {
   // Calendario de igualás, Agenda (Hoy, Mañana, Fin de semana) y portada.
   revalidateTag('public-crew-events', { expire: 0 })
+  // HC-PUBLISH-AUTO-01: la foto también sale en la portada.
+  revalidatePublication(['iguala'])
   revalidateAgendaPhotos()
   // La portada del Paso se ve en su ficha y en la de la Hermandad.
   if (step) {

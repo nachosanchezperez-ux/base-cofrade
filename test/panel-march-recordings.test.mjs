@@ -42,6 +42,7 @@ function saveAction(db) {
     createClient: async () => db,
     requirePanelEditor: async () => ({ id: marchId, name: 'Test' }),
     revalidateMarchPages: async () => {},
+    revalidatePublication: () => ({ kinds: [], tags: [], paths: [] }),
     revalidatePath: () => {},
     redirect: () => {},
   }, 'saveMarchRecordingAction')

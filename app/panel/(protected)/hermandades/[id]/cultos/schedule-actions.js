@@ -2,6 +2,7 @@
 import { requirePanelEditor } from '@/lib/panel/auth'
 import { createClient } from '@/lib/supabase/server'
 import { scheduleChangePayload } from '@/lib/panel/schedule-change-core'
+import { revalidatePublication } from '@/lib/panel/revalidate-publication'
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
 
@@ -28,5 +29,7 @@ export async function saveCultScheduleAction(form) {
   revalidatePath('/')
   revalidateTag('public-brotherhood-detail', { expire: 0 })
   revalidateTag('home-public', { expire: 0 })
+  // HC-PUBLISH-AUTO-01: Agenda, guías municipales, especiales y ficha de la Imagen.
+  revalidatePublication(['culto'])
   redirect(`/panel/hermandades/${brotherhoodId}/cultos?saved=schedule`)
 }

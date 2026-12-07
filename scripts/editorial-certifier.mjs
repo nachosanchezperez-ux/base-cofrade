@@ -22,7 +22,10 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { runCertifier, certifierExitCode } from '../lib/integrity/certifier/index.js'
+import { auditPropagationWiring } from '../lib/integrity/certifier/propagation.js'
 import { renderCertifierMarkdown } from '../lib/integrity/certifier/report.js'
 import { resolveSince, DEFAULT_HORIZON_DAYS } from '../lib/integrity/certifier/scope.js'
 import { preservedAgendaEventPaths } from '../lib/agenda-preserved-event-paths.js'
@@ -88,7 +91,12 @@ async function main() {
 
   const started = Date.now()
   const { snapshot, mode } = await loadSnapshot(args)
-  const result = runCertifier(snapshot, { mode, today: args.today, scope, generatedAt: now.toISOString() })
+  // HC-PUBLISH-AUTO-01: ¿cada editor invalida todas las secciones de su tipo?
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+  const propagationWiring = auditPropagationWiring((file) => {
+    try { return readFileSync(path.join(root, file), 'utf8') } catch { return null }
+  })
+  const result = runCertifier(snapshot, { mode, today: args.today, scope, generatedAt: now.toISOString(), propagationWiring })
   result.durationMs = Date.now() - started
 
   await mkdir(args.out, { recursive: true })

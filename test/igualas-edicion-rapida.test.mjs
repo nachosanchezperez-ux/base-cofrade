@@ -85,7 +85,8 @@ test('acción de edición rápida: sin redirecciones, solo editores, versión, f
   assert.match(actions, /status: 'archived'/)
   assert.doesNotMatch(actions, /\.delete\(\)/)
   assert.match(actions, /source: 'front_quick_edit'/)
-  assert.match(actions, /revalidateTag\('public-crew-events'/)
+  // HC-PUBLISH-AUTO-01: la invalidación de igualás pasa por la matriz de propagación.
+  assert.match(actions, /revalidatePublication\(\['iguala'\]\)/)
   assert.match(actions, /revalidateTag\('public-brotherhood-detail'/)
   assert.match(actions, /revalidateAgendaPhotos\(\)/)
 })
@@ -94,7 +95,8 @@ test('el Panel completo admite «Suspendida», pide motivo y fuente y refresca e
   const actions = read('app/panel/(protected)/igualas-y-ensayos/actions.js')
   assert.match(actions, /EVENT_STATUSES = new Set\(\['announced', 'rescheduled', 'postponed', 'suspended', 'cancelled', 'held'\]\)/)
   assert.match(actions, /crewScheduleChange\(current\.event, scheduleChanges/)
-  assert.match(actions, /revalidateTag\('public-crew-events'/)
+  // HC-PUBLISH-AUTO-01: la invalidación de igualás pasa por la matriz de propagación.
+  assert.match(actions, /revalidatePublication\(\['iguala'\]\)/)
   const page = read('app/panel/(protected)/igualas-y-ensayos/[id]/page.js')
   assert.match(page, /<option value="suspended">Suspendida<\/option>/)
   assert.match(page, /name="schedule_reason"/)

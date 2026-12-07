@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server'
 import { bulkImportPriority, findBulkImportTargetCollisions, validateBulkImportRecord } from '@/lib/panel/bulk-import-config'
 import { applyBulkImportRecord, refreshBulkImportCounts } from '@/lib/panel/bulk-import'
 import { assertBulkImportBatchCanApply, preflightBulkImportBatch } from '@/lib/panel/bulk-import-preflight'
+import { revalidatePublicationForRecords } from '@/lib/panel/revalidate-publication'
 
 const UUID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 const SOURCE_FORMATS = new Set(['json', 'jsonl', 'csv'])
@@ -364,7 +365,10 @@ export async function applyBulkImportChunkAction(importIdInput) {
   revalidatePath('/panel')
   revalidatePath('/')
   revalidateTag('home-public', { expire: 0 })
-  return { id: importId, status, done, counts, processed: queue.length }
+  // HC-PUBLISH-AUTO-01: lo aplicado llega a todas las secciones que lo muestran
+  // (Agenda, fichas, igualás, Música 2027…), no solo a la portada.
+  const published = revalidatePublicationForRecords(queue.map((item) => item.record))
+  return { id: importId, status, done, counts, processed: queue.length, revalidated: published.kinds }
 }
 
 export async function retryBulkImportFailuresAction(importIdInput) {
