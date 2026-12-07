@@ -36,9 +36,11 @@
 
 .list {
   display: grid;
-  /* Columnas a la medida de cada rótulo: «Extraordinarias» y «Semana Santa»
-     caben enteros a 320 px sin puntos suspensivos. */
-  grid-template-columns: minmax(0, .8fr) minmax(0, .95fr) minmax(0, 1.25fr) minmax(0, .95fr) minmax(0, 1.3fr);
+  /* Columnas a la medida de cada rótulo (la letra mínima de lectura es de 14 px,
+     readability.css): caben enteros en una línea desde 360 px; por debajo,
+     «Semana Santa» pasa a dos líneas y nada se corta con puntos suspensivos. */
+  grid-template-columns: repeat(5, auto);
+  justify-content: space-between;
   max-width: 560px;
   margin: 0 auto;
   padding: 6px 4px 4px;
@@ -68,10 +70,8 @@
 }
 
 .tab span {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .icon {
@@ -110,10 +110,3 @@
   }
 }
 
-/* Pantallas estrechas: un punto menos de letra para que ningún rótulo se corte. */
-@media (max-width: 380px) {
-  .tab {
-    font-size: 10.5px;
-    letter-spacing: -.01em;
-  }
-}

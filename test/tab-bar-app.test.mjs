@@ -27,10 +27,10 @@ test('marca la pestaña de la sección actual (gana la ruta más larga)', () => 
   assert.equal(activeTab('/el-hilo-se-mueve'), '')
 })
 
-test('los rótulos largos caben: columnas a medida y letra menor en pantallas estrechas', () => {
+test('los rótulos caben enteros con la letra de lectura: columnas a su medida y sin puntos suspensivos', () => {
   const css = readFileSync(new URL('../components/HiloTabBar.module.css', import.meta.url), 'utf8')
-  assert.match(css, /minmax\(0, 1\.3fr\)/)
-  assert.match(css, /max-width: 380px/)
+  assert.match(css, /grid-template-columns: repeat\(5, auto\);\s*justify-content: space-between/)
+  assert.doesNotMatch(css, /text-overflow: ellipsis/)
 })
 
 test('sin barra en el Panel; se aparta donde la ficha trae su propia barra', () => {
