@@ -6,6 +6,12 @@ import styles from './HomeAgendaTypes.module.css'
 // servidor, sin JavaScript en el navegador: todo es HTML enlazado que Google lee.
 // Modelo: lib/home-agenda-types.js.
 
+// Portada dinámica (07/12/2026): en el móvil, «Próximos actos» pesa menos que
+// «Hoy». Los besamanos y el programa de un concierto conjunto muestran sus
+// primeras filas y un enlace al resto; en ordenador se ve todo.
+const MOBILE_KISSING_ROWS = 4
+const MOBILE_PROGRAMME_PARTS = 3
+
 function tone(card) {
   return { '--c': card.color.bg, '--f': card.color.fg }
 }
@@ -110,8 +116,8 @@ function Kissing({ kissing }) {
         {kissing.days.map((day) => <span key={day.date} data-feast={day.isFeast ? 'true' : undefined}>{day.label}</span>)}
       </div>
       <ul>
-        {kissing.rows.map((row) => (
-          <li key={row.key}>
+        {kissing.rows.map((row, index) => (
+          <li key={row.key} data-extra={index >= MOBILE_KISSING_ROWS ? 'true' : undefined}>
             <Link href={row.href} className={styles.kissRow}>
               <span className={styles.kissName}><strong>{row.label}</strong>{row.organizer ? <small>{row.organizer}</small> : null}</span>
               <span className={styles.kissTrack} style={columns}>
@@ -125,6 +131,9 @@ function Kissing({ kissing }) {
       </ul>
       <div className={styles.kissFoot}>
         {kissing.routeHref ? <Link href={kissing.routeHref}>Ruta de besamanos de la Inmaculada →</Link> : null}
+        {kissing.rows.length > MOBILE_KISSING_ROWS ? (
+          <Link className={styles.mobileMore} href="/agenda-cofrade/besamanos">{kissing.rows.length - MOBILE_KISSING_ROWS} besamanos más →</Link>
+        ) : null}
         <Link href="/agenda-cofrade/besamanos">Todos los besamanos →</Link>
       </div>
     </div>
@@ -195,7 +204,8 @@ export default function HomeAgendaTypes({ types }) {
                   <span className={styles.concertIcon} aria-hidden="true">♪</span>
                   <span><small>{card.dateLabel} · {card.jointProgramme.length} bandas</small>
                     <strong><Link href={card.href}>{card.title}</Link></strong>
-                    {card.jointProgramme.map(part => <span key={part.key} style={{display: 'block'}}>{part.time} · {part.href ? <Link href={part.href}>{part.name}</Link> : part.name}</span>)}
+                    {card.jointProgramme.map((part, index) => <span key={part.key} style={{display: 'block'}} data-extra={index >= MOBILE_PROGRAMME_PARTS ? 'true' : undefined}>{part.time} · {part.href ? <Link href={part.href}>{part.name}</Link> : part.name}</span>)}
+                    {card.jointProgramme.length > MOBILE_PROGRAMME_PARTS ? <Link className={styles.mobileMore} href={card.href}>y {card.jointProgramme.length - MOBILE_PROGRAMME_PARTS} bandas más →</Link> : null}
                   </span>
                 </article>
               )

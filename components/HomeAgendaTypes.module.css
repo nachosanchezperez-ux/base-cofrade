@@ -107,3 +107,12 @@
 .concertsHead h3 span { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--home-red); color: #fff; font-size: 17px; }
 .concertLogo { flex: 0 0 auto; display: grid; place-items: center; width: 60px; height: 60px; padding: 6px; border-radius: 16px; background: #fff; }
 .concertLogo img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Móvil: las primeras filas y un enlace al resto (portada dinámica, 07/12/2026). */
+.mobileMore { display: none; }
+@media (max-width: 767px) {
+  .kissing li[data-extra],
+  .concert [data-extra] { display: none !important; }
+  .mobileMore { display: inline-flex; }
+  .concert .mobileMore { margin-top: 6px; color: #fff; font-weight: 750; }
+}
