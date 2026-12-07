@@ -93,6 +93,12 @@ jobs:
             cat editorial-certifier/editorial-certifier.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      - name: Volcar informe al registro (rama temporal)
+        if: always() && steps.config.outputs.configured == 'true'
+        run: |
+          echo "=====MD====="; cat editorial-certifier/editorial-certifier.md; echo "=====END-MD====="
+          node -e 'const r=require("./editorial-certifier/editorial-certifier.json");const p=r.proposals;const by={};for(const i of r.issues){by[i.check+"|"+i.priority]=(by[i.check+"|"+i.priority]||0)+1};console.log("=====JSON=====");console.log(JSON.stringify({byPriority:r.summary.byPriority,byCheck:by,coverage:r.coverage.map(c=>[c.id,c.status,c.inspected,c.found]),summary:p.summary,staffProposals:p.staffProposals,staffPending:p.staffPending.map(c=>({id:c.id,name:c.name,date:c.date,status:c.staff.status,notes:c.staff.notes,stepSuggestion:c.stepSuggestion,brotherhood:c.brotherhoodName})),stepsPending:p.stepsPending.filter(s=>s.nextCallId),crestsMissing:p.crestsMissing,crestIssues:p.crestIssues,duplicateUploads:p.duplicateUploads,quality:p.quality,photoReuse:p.photoReuse,relationHints:p.relationHints,callsPhoto:p.calls.map(c=>[c.date,c.name,c.photo.source,c.staff.status,c.steps.map(s=>s.photo).join("+")])}));console.log("=====END-JSON=====")'
+
       - uses: actions/upload-artifact@v4
         if: always() && steps.config.outputs.configured == 'true'
         with:
