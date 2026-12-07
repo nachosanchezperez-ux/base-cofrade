@@ -104,9 +104,10 @@ function OutingGrid({ day }) {
           ))}
         </ul>
       </div>
-      {day.more ? <Link className={styles.more} href={day.href}>Ver el día completo · {day.more} más</Link> : null}
-      {!day.more && day.cards.length > MOBILE_OUTING_ROWS ? (
-        <Link className={`${styles.more} ${styles.mobileMore}`} href={day.href}>Ver el día completo · {day.cards.length - MOBILE_OUTING_ROWS} más</Link>
+      {/* En el móvil se ven MOBILE_OUTING_ROWS filas: su enlace cuenta las que faltan. */}
+      {day.more ? <Link className={`${styles.more} ${day.cards.length > MOBILE_OUTING_ROWS ? styles.desktopOnly : ''}`} href={day.href}>Ver el día completo · {day.more} más</Link> : null}
+      {day.cards.length > MOBILE_OUTING_ROWS ? (
+        <Link className={`${styles.more} ${styles.mobileMore}`} href={day.href}>Ver el día completo · {(day.total || day.cards.length) - MOBILE_OUTING_ROWS} más</Link>
       ) : null}
     </div>
   )
