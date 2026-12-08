@@ -57,7 +57,7 @@ export async function loadOutingPhotoAction(outingId) {
     return {
       context: {
         canEdit: auth.canEdit,
-        outing: { id: outing.id, title: outing.title || outing.outing_type || 'Salida', brotherhoodName: brotherhood?.name || '' },
+        target: { id: outing.id, title: outing.title || outing.outing_type || 'Salida', subtitle: brotherhood?.name || '' },
         hero: outing.hero_image_path
           ? { path: outing.hero_image_path, alt: outing.hero_image_alt || '', credit: outing.hero_image_credit || '', fit: outing.hero_image_fit === 'contain' ? 'contain' : 'cover' }
           : null,

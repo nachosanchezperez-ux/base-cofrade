@@ -3,7 +3,7 @@
 import Image from 'next/image'
 
 // Piezas comunes de las hojas de foto de la web y el Panel: igualás
-// (CrewEventPhotoSheet) y salidas (OutingPhotoSheet). Sin acciones de
+// (CrewEventPhotoSheet) y salidas y túnicas (FrontPhotoSheet). Sin acciones de
 // servidor, para que cada hoja cargue solo lo suyo.
 
 export const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif']
