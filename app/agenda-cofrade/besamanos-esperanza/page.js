@@ -8,6 +8,7 @@ import { agendaEventListJsonLd } from '@/lib/agenda-event-jsonld'
 import JsonLd from '@/components/JsonLd'
 import { buildEsperanzaRoute, esperanzaHeroSummary, esperanzaRouteEventItems, esperanzaSeoCopy, esperanzaWindow, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
 import { madridDateKey } from '@/lib/relative-day'
+import { pluralWord } from '@/lib/plural'
 import { agendaItemSharePath } from '@/lib/share'
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade'
 import styles from '../besamanos-inmaculada/besamanos-inmaculada.module.css'
@@ -33,10 +34,6 @@ export async function generateMetadata() {
   }
 }
 
-function plural(count, one, many) {
-  return count === 1 ? one : many
-}
-
 function creditName(credit = '') {
   return String(credit).replace(/^fotograf[ií]a\s*·\s*/i, '').trim()
 }
@@ -51,8 +48,8 @@ export default async function EsperanzaRoutePage() {
   // Ancho de cada tesela en móvil (una fila con todas las fotos).
   const mobileTile = `${Math.ceil(100 / Math.max(photos.length, 1))}vw`
   const placeStat = summary?.municipalities > 1
-    ? { value: summary.municipalities, label: plural(summary.municipalities, 'localidad', 'localidades') }
-    : { value: summary?.temples || 0, label: plural(summary?.temples || 0, 'templo', 'templos') }
+    ? { value: summary.municipalities, label: pluralWord(summary.municipalities, 'localidad', 'localidades') }
+    : { value: summary?.temples || 0, label: pluralWord(summary?.temples || 0, 'templo', 'templos') }
   const relatedMusic = agendaData.items.filter(item => item.category === 'concerts' && !item.isCancelled && item.date >= route?.window.start && item.date <= route?.window.end && /candel[aá].*\bla o\b/i.test(item.title || ''))
   const eventList = agendaEventListJsonLd([...esperanzaRouteEventItems(agendaData.items, agendaData.today), ...relatedMusic], { name: H1, url: absoluteUrl(ESPERANZA_ROUTE_PATH), limit: 60 })
   const crumbs = [
