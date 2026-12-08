@@ -1,0 +1,25 @@
+{
+  "verificacion": "2026-12-08",
+  "motor": "preflightBulkImportBatch",
+  "origen": "Instantánea paginada de Supabase de solo lectura",
+  "sha": "89c5a2b58ca1bc53ce72d860923e70c965bc8f82",
+  "registros": 166,
+  "validos": 166,
+  "invalidos": 0,
+  "colisiones": 0,
+  "plan": {
+    "sources": {
+      "insert": 27,
+      "reuse": 3
+    },
+    "places": {
+      "update": 50
+    },
+    "source_links": {
+      "insert": 86
+    }
+  },
+  "sedes_compartidas": 17,
+  "fichas_distintas": 73,
+  "aplicados": 0
+}

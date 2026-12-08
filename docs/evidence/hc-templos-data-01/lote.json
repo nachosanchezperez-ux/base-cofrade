@@ -1,0 +1,2554 @@
+{
+  "records": [
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Hermandad de la Carretería · contacto",
+        "url": "https://hermandaddelacarreteria.org/contacto",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Hermandad de la Carretería",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Hermandad de Monte-Sión · contacta",
+        "url": "https://hermandaddemontesion.com/contacta",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Hermandad de Monte-Sión",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Hermandad de los Panaderos · contacto",
+        "url": "https://www.hdadpanaderos.es/contacto",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Hermandad de los Panaderos",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Hermandad de los Panaderos · nuevo horario capilla san andres",
+        "url": "https://www.hdadpanaderos.es/nuevo-horario-capilla-san-andres",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Hermandad de los Panaderos",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Hermandad del Sol · contacto",
+        "url": "https://hermandaddelsol.org/contacto",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Hermandad del Sol",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Cabildo Catedral de Sevilla · horarios de culto iglesia salvador",
+        "url": "https://www.catedraldesevilla.es/iglesia-de-el-salvador/horarios-de-culto-iglesia-salvador",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Cabildo Catedral de Sevilla",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Cabildo Catedral de Sevilla · horarios y tarifas iglesia de el salvador",
+        "url": "https://www.catedraldesevilla.es/iglesia-de-el-salvador/visita-cultural-iglesia-de-el-salvador/horarios-y-tarifas-iglesia-de-el-salvador",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Cabildo Catedral de Sevilla",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Guía de hermandades sacramentales 2026",
+        "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Consejo General de Hermandades y Cofradías de la Ciudad de Sevilla",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Hermandad de la Cena · horario de visitas y misas",
+        "url": "https://lacenadesevilla.es/elementor-827",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Hermandad de la Cena",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Hermandad de la Sagrada Lanzada · inicio curso 2026 2027",
+        "url": "https://lanzada.org/inicio-curso-2026-2027",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Hermandad de la Sagrada Lanzada",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Hermandad de la Sagrada Lanzada · besamanos nuestra senora de guia 2",
+        "url": "https://lanzada.org/evento/besamanos-nuestra-senora-de-guia-2",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Hermandad de la Sagrada Lanzada",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Iglesia de Santa María la Blanca · horarios de visita",
+        "url": "https://www.santamarialablanca.com",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Iglesia de Santa María la Blanca",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Hermandad de la Resurrección · contacto",
+        "url": "https://www.hermandaddelaresurreccion.com/contacto",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Hermandad de la Resurrección",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Hermandad de los Javieres · horario apertura de la iglesia del sagrado corazon",
+        "url": "https://javieres.com/horario-apertura-de-la-iglesia-del-sagrado-corazon",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Hermandad de los Javieres",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Parroquia de San Bernardo · horarios de la parroquia julio 2025.html",
+        "url": "https://parroquiadesanbernardodesevilla.blogspot.com/2025/06/horarios-de-la-parroquia-julio-2025.html",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Parroquia de San Bernardo",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Hermandad de la O · parroquia",
+        "url": "https://www.hermandaddelao.es/parroquia",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Hermandad de la O",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Hermandad de la O · visita cultural al templo y dependencias",
+        "url": "https://www.hermandaddelao.es/visita-cultural-al-templo-y-dependencias",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Hermandad de la O",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Parroquia de San Benito · apertura",
+        "url": "https://parroquiasanbenito.es/apertura",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Parroquia de San Benito",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Parroquia de San Benito · 2026 12",
+        "url": "https://parroquiasanbenito.es/events-mes/mes/2026-12",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Parroquia de San Benito",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Parroquia de San Gonzalo · apertura del templo",
+        "url": "https://parroquiasangonzalosevilla.es/apertura-del-templo",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Parroquia de San Gonzalo",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Parroquia de Nuestra Señora de las Mercedes y Santa Genoveva · horario",
+        "url": "https://www.parroquiasantagenovevasevilla.com/gestion-parroquial/horario",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Parroquia de Nuestra Señora de las Mercedes y Santa Genoveva",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Casa Salesiana Jesús Obrero · parroquia jesus obrero",
+        "url": "https://jesusobrero.es/parroquia-jesus-obrero",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Casa Salesiana Jesús Obrero",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Hermandad del Carmen · horarios de visita",
+        "url": "https://www.hermandaddelcarmen.es",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Hermandad del Carmen",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Hermandad de los Gitanos · horario de invierno de apertura del santuario 5",
+        "url": "https://www.hermandaddelosgitanos.com/horario-de-invierno-de-apertura-del-santuario-5",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Hermandad de los Gitanos",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Oferta turística de Estepa · horarios de iglesias",
+        "url": "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Ayuntamiento de Estepa",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Colegiata de Osuna · horarios de visita",
+        "url": "https://www.colegiatadeosuna.es",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Colegiata de Osuna",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Turismo de Osuna · 01 Horario invierno monumentos.pdf",
+        "url": "https://turismodeosuna.es/wp-content/uploads/2026/09/01-Horario-invierno-monumentos.pdf",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Turismo de Osuna",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Convenios de apertura de iglesias de Marchena",
+        "url": "https://turismodemarchena.org/convenios-firmados",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Turismo de Marchena",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Horario de monumentos de Écija · septiembre 2026 a junio 2027",
+        "url": "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Oficina Municipal de Turismo de Écija",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "sources",
+      "operation": "insert",
+      "data": {
+        "name": "Santuario Diocesano de Consolación · horarios de visita",
+        "url": "https://santuariodeconsolacion.org",
+        "source_type": "Web oficial",
+        "author_or_publisher": "Santuario Diocesano de Consolación",
+        "accessed_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "57ffd722-b72b-4cc7-bc1e-eeefa0878cd5",
+        "opening_hours_text": "Apertura · L–V laborables 18:00–20:00. En junio y septiembre, 19:00–21:00. Julio y agosto, cerrada. Puede variar por acondicionamiento.\nMisas · V 20:30, S 20:00, D y festivos 11:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "0c2cdcea-f026-4bd6-95e6-f24d5fbe111e",
+        "opening_hours_text": "Apertura · L, M, X y V 11:00–13:00 y 19:00–21:00.\nJ 19:00–21:00. S 11:00–13:00. D cerrado.\nMisa de hermandad · J 21:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "612215be-f565-46b4-965f-1193d08bf428",
+        "opening_hours_text": "Apertura · L–V 10:00–13:30 y 17:00–21:00. S 10:00–13:30. D y festivos, cerrada.\nSábado tarde · Consultar antes de acudir.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "65e37807-1737-4773-ae58-86972ba6d145",
+        "opening_hours_text": "Apertura · M y X 19:30–21:00. S 11:30–13:30. D 11:30–13:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "cb5dc8bf-87a8-45be-b1e5-0aa2a5c331d3",
+        "opening_hours_text": "Oración en la capilla sacramental · L–S 19:00–21:00. D y festivos 10:00–13:30. Acceso por el Patio de los Naranjos, calle Córdoba.\nMisas · L–S 20:00. D 12:30.\nVisita cultural · L–J 10:15–18:00. V y S 10:15–17:00. D 14:30–19:30. La taquilla cierra 30 min antes.\nFestivos · Sin visita cultural el 25 dic., 1 y 6 ene., Corpus y 15 ago. En Semana Santa, solo visita a los pasos. Horario reducido el 8, 24 y 31 dic., 5 ene. y 1 nov. Consultar hora de cierre.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "a37dd797-61eb-449c-9904-2a780a745e4c",
+        "opening_hours_text": "Apertura · L cerrado. M–S 10:30–13:30 y 18:00–21:00. D y festivos 11:00–14:00.\nMisas · J y S 20:30. El primer J del mes, exposición 19:30 y misa 20:00. D 12:30.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "2064f691-5d03-4dfc-84ed-d85f9c2e6a2c",
+        "opening_hours_text": "Apertura · M y V 19:00–21:00. X 18:30–21:30. S 18:00–20:30. D 11:00–14:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "12f55ed3-b354-47fb-9a22-6db5c8066078",
+        "opening_hours_text": "Apertura · 10:00–13:00 y 19:30–21:00. La guía no desglosa los días.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "4f151229-319b-4388-a18c-a98ada124e39",
+        "opening_hours_text": "Apertura · Curso 2026/27. L–V 11:00–13:00 y 18:00–21:00. S 10:00–13:00.\nMisa de hermandad · X 20:45.\n8 dic. 2026 · Besamanos de la Virgen de Guía, 10:00–13:30 y 18:00–21:00. Se interrumpe durante la misa.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "1d7c8e53-4a96-42fb-b105-9e63f2d784ca",
+        "opening_hours_text": "Apertura · Todos los días 10:00–13:00 y 17:00–21:00.\nMisas · Diarias 10:00 y 20:30. D también 13:30.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "061a22c2-90d2-4ce9-819e-0d44a9c534d0",
+        "opening_hours_text": "Visita cultural · L–J 11:30–13:00 y 17:00–18:45. Grupos con reserva previa. S y D se reservan al culto.\nTemporada · Visitas culturales suspendidas en julio y agosto. Pueden variar por cultos u obras.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "0f5d685a-cceb-4dd7-afc4-38fdbde0249a",
+        "opening_hours_text": "Apertura · L–V 11:00–13:00 y 19:00–21:00. S 11:00–13:00. D y preceptos 11:30–13:30.\nMisa · D y preceptos 12:30. El 25 dic. 2026, misa de Navidad a las 12:30.\nVerano · Cierre del 19 jul. al 4 sep., ambos incluidos.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "b256efc9-c656-4401-bcd5-baddb6dc68f3",
+        "opening_hours_text": "Apertura · L 18:00–21:00. M 10:30–12:00. X, J y S 18:00–20:00.\nV 10:00–13:00 y 18:00–20:00. D 10:30–12:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "14de2a85-e68d-4d19-bff1-a4297b97b95d",
+        "opening_hours_text": "Apertura · M–S 11:00–13:00 y 19:00–21:00. D 10:00–14:00, tarde cerrada.\nMisas · M 20:30 y D 12:30.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "b92656bc-1c4b-42aa-bae1-25eb59c4ab37",
+        "opening_hours_text": "Apertura desde el 14 sep. 2026 · L–V 08:00–13:00. L 18:30–20:30. M–V 18:30–21:00. D y festivos religiosos 10:30–14:00 y 19:30–21:15.\nMisas · L–V 08:30 y 19:30. S y vísperas 20:00. D y festivos religiosos 11:00, 13:00 y 20:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "7e3c823f-7ebe-456a-9bec-65323f308a74",
+        "opening_hours_text": "Apertura desde el 1 oct. · M–J y S 11:00–13:00 y 18:15–20:15. V 11:00–13:00 y 18:15–21:15. D 11:00–13:00. L cerrado.\nMisas · M–J y S 19:30. V 20:30. D 12:00.\nVisita cultural · Se interrumpe desde 30 min antes del culto hasta su final. Tesoro y sala capitular con cita.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "086f0fea-3705-4e5f-a157-9b3fe9cf1d48",
+        "opening_hours_text": "Apertura · Laborables 19:00–20:30. D 11:30–13:00.\nMisas · Diaria 19:30 de octubre a abril y 20:00 de mayo a septiembre. D también 12:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "532f2506-0b5d-44fb-8357-e536d50e9a00",
+        "opening_hours_text": "Apertura · M, J y S 18:30–20:30. V 10:00–13:30. D 10:30–12:00 y 18:30–20:30.\nMisas · M–S 19:30. D 11:00 y 19:30.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "850cfa4d-9b76-412f-aeca-a38e3e2fa91f",
+        "opening_hours_text": "Apertura · Laborables 11:00–13:00 y 18:00–20:00. Los martes, hasta las 21:00. D 10:00–14:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "30bd0fcc-ab46-436c-99c0-cf7e19b3a71d",
+        "opening_hours_text": "Apertura · M–S 18:30–19:30 en invierno y 19:30–20:30 en verano. D 10:30–11:30.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "ac35129c-a19a-4f08-bb50-dc48e0e45c22",
+        "opening_hours_text": "Apertura · 18:30–21:00. También durante las misas, según la guía del templo.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "5996cf32-7c15-4d70-8019-0e6258228803",
+        "opening_hours_text": "Apertura · Octubre–abril. L–S 18:00–20:00. J también 10:00–12:00. D 09:30–13:00 y 18:30–20:15.\nMayo–septiembre · L–S 19:00–21:00. J también 10:00–12:00. D 09:30–13:00 y 19:30–21:15. En julio, D por la mañana 10:00–12:00. Agosto cerrado.\nNavidad 2026 · Misa de Nochebuena el 24 dic. a las 19:30 y misa de Navidad el 25 dic. a las 12:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "a7f4724d-4b08-44b1-8974-3e395a058192",
+        "opening_hours_text": "Apertura · Septiembre–mayo. L–S 09:30–12:00 y 18:00–20:30. D 09:30–14:00 y 19:00–20:45.\nJunio–agosto · L–S 09:30–11:00 y 19:00–20:30. D 09:30–13:00 y 19:00–20:45.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "b77203b0-3e5d-4185-9c9c-bb742963df3e",
+        "opening_hours_text": "Apertura · L, X, J y S desde las 18:00. M desde las 10:30. V desde las 10:30 y desde las 18:00. D desde las 10:00. La guía solo indica la hora de apertura.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "d3d961bb-2bca-409c-8b91-f30f04c02fc2",
+        "opening_hours_text": "Apertura · Laborables 19:00–21:00. D 11:00–13:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "7f94ef03-dcfa-4991-aea8-bfd83cd0c20c",
+        "opening_hours_text": "Apertura · L 10:00–13:30 y 17:00–20:00. M 18:30–21:00. X–S 18:30–20:00. D 11:00–13:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "d60d0ca2-858e-4558-9a8d-6c7291beb0bb",
+        "opening_hours_text": "Apertura · L–S 08:30–12:00 y 18:30–20:30. D 09:30–14:00 y 18:30–21:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "e0474a1b-1b1f-4ef8-a93d-0850837ad624",
+        "opening_hours_text": "Apertura · L–V 09:30–12:30. S 10:30–13:00. D 09:30–14:00. Todas las tardes 19:00–21:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "ffb97fbf-63a5-4753-aa92-c7fab68c1013",
+        "opening_hours_text": "Apertura · Viernes 11:30–13:30 y 18:00–20:30. Para el horario ordinario, la guía indica apertura de mañana a las 08:30, sin hora de cierre, y de tarde 19:00–20:30, sin desglose de días.\nMisas · L–S 20:00. D 12:30 y 20:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "36bc86a4-829f-45f9-9f3c-1408b99637c6",
+        "opening_hours_text": "Apertura · L–S 18:00–20:00. D 10:00–13:00.\nMisas · L–S 19:30. D 12:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "41908eac-b250-43fd-af71-5336329cf82c",
+        "opening_hours_text": "Visitas · L–V después de la misa de tarde. D 11:30–12:00. Para otras horas, concertar con la parroquia.\nMisas · L–V 19:30 en invierno y 20:00 en verano. D 12:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "09e04551-50c9-46c6-a5e2-24239bed9791",
+        "opening_hours_text": "Apertura · Octubre–marzo. M–S 11:00–13:00 y 18:30–20:00. D 10:00–13:00. L cerrado.\nAbril–septiembre · M–S 11:00–13:00 y 19:30–21:00. D 10:00–13:00.\nAgosto · Solo abre para la misa dominical de las 11:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "2fa34697-c3d0-4f0e-a34b-e8776ba71a37",
+        "opening_hours_text": "Apertura · Invierno desde el 26 oct. 2026. Mañanas 10:00–13:00 y tardes 17:30–20:30.\nMisas · L–V 12:00. L–J y D 19:30. V 20:30 y S 20:00. D también 11:00 y 12:30.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c0160032-0211-4000-8000-000000000001",
+        "opening_hours_text": "Visita cultural · Octubre–mayo. V 11:00–14:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c0160034-0206-4000-8000-000000000006",
+        "opening_hours_text": "Visita guiada · Invierno, del 16 sep. al 15 jun. M–D a las 10:15, 11:15, 12:15 y 13:15. M–S también a las 16:00 y 17:00. L festivos, consultar los pases.\nNavidad 2026 · Cerrada el 24 y 25 dic.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "0f778475-4ef8-4152-984a-761f24c8edb2",
+        "opening_hours_text": "Visita cultural · V–D 11:15–13:30. Grupos, concertar con Turismo.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c0160036-0210-4000-8000-000000000010",
+        "opening_hours_text": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nM–S 11:00–13:00. L cerrado.\nMisa · D y festivos 09:30.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c0160032-0212-4000-8000-000000000002",
+        "opening_hours_text": "Visita cultural · Octubre–diciembre. M–D 11:00–14:00 y 16:30–18:30.\nEnero–mayo · M–D 11:00–13:00. M–V también 19:00–20:00. S y D también 16:30–18:30.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c0160032-0213-4000-8000-000000000003",
+        "opening_hours_text": "Visita cultural · Octubre–mayo. M 11:30–13:00. X–D 11:00–13:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c0160032-0214-4000-8000-000000000004",
+        "opening_hours_text": "Visita cultural · Octubre–diciembre. M–D 11:00–14:00 y 16:30–18:30. Confirmar el viernes por la mañana.\nEnero–mayo · M–J, S y D 11:00–13:00. M–V también 19:00–20:00. S y D también 16:30–18:30. Viernes por la mañana, cerrado.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c0160036-0201-4000-8000-000000000001",
+        "opening_hours_text": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nL–S 11:00–12:00 y 18:00–20:00. D y festivos 08:00–12:30 y 17:00–18:30.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c0160036-0206-4000-8000-000000000006",
+        "opening_hours_text": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nL–S 10:30–12:30. V también 17:00–21:00. D y festivos 10:30–12:00.\nMisa · Diaria 11:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c0160036-0208-4000-8000-000000000008",
+        "opening_hours_text": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nM–D y festivos 10:30–13:30. V también 18:00–20:00. L ordinarios, cerrado.\nMisa · D y festivos 13:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "23ba5622-411f-4e56-a665-f23f69e62357",
+        "opening_hours_text": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nTodos los días 18:00–19:00.\nMisa · Diaria 19:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "0c9ab35d-171f-4814-af76-e669ace8c295",
+        "opening_hours_text": "Visita cultural · Octubre–mayo. M–V 11:00–13:00. S, consultar.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c0160036-0205-4000-8000-000000000005",
+        "opening_hours_text": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nL y V 09:00–10:30. M–J 09:00–12:30.\nMisas · S 10:30 y 20:00. D y festivos 10:30, 12:00 y 20:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c0160036-0202-4000-8000-000000000002",
+        "opening_hours_text": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nL–S 10:00–13:00 y 17:00–20:00. D y festivos 10:00–13:00.\nMisa · D y festivos 11:00.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "ba238706-78ac-4550-91d4-b826508fcb03",
+        "opening_hours_text": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nL 10:00–13:00. M–S 10:00–13:00 y 17:30–20:00. D y festivos 10:00–13:00 y 18:00–20:30.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c0160042-0200-4000-8000-000000000001",
+        "opening_hours_text": "Visita cultural · X, V y S 10:00–14:00. D y festivos 10:00–12:00. Avisar con antelación. Las visitas se interrumpen durante la liturgia. Grupos con reserva.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "places",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "09fb4082-dd92-4fc4-bb25-41fff021d284",
+        "opening_hours_text": "Apertura · Invierno desde el 25 oct. 2026. L–V 08:00–13:00 y 15:30–18:30. S y D 09:00–14:00 y 15:30–18:30.\nMisas · M, X, V y S 10:00. D 10:00 y 12:30.\nJueves eucarísticos · 17:00–18:00 y misa.",
+        "opening_hours_verified_at": "2026-12-08"
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "b8216055-afe1-597a-8afb-f5cc9a9e6c91",
+        "entity_id": "c1000000-0000-0000-0000-000000000007",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Capilla de Nuestra Señora del Mayor Dolor · Sevilla · capilla-mayor-dolor-carreteria-sevilla. Consulta 2026-12-08. Hermandad de la Carretería · contacto."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://hermandaddelacarreteria.org/contacto"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "049c5404-ca03-5c6a-87e1-1b113be62952",
+        "entity_id": "947590f0-b8f5-4056-8914-90c833819d18",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Capilla de Nuestra Señora del Rosario de Monte-Sión · Sevilla · capilla-rosario-monte-sion-sevilla. Consulta 2026-12-08. Hermandad de Monte-Sión · contacta."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://hermandaddemontesion.com/contacta"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "27ef1d90-ed78-57c3-8c22-a2f96c9d5ad4",
+        "entity_id": "c1000000-0000-0000-0000-000000000005",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Capilla de San Andrés · Sevilla · capilla-san-andres-sevilla. Consulta 2026-12-08. Hermandad de los Panaderos · contacto."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hdadpanaderos.es/contacto"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "4a5c78f8-c1f5-5196-b23a-9aa9a9216d3d",
+        "entity_id": "c1000000-0000-0000-0000-000000000005",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Capilla de San Andrés · Sevilla · capilla-san-andres-sevilla. Consulta 2026-12-08. Hermandad de los Panaderos · nuevo horario capilla san andres."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hdadpanaderos.es/nuevo-horario-capilla-san-andres"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "3aa08623-c4db-5f9c-acda-6c76071133d5",
+        "entity_id": "417a2bc3-0396-435f-af3f-44e2cb711c86",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Capilla Sacramental de Nuestra Señora del Sol · Sevilla · capilla-sacramental-nuestra-senora-sol-sevilla. Consulta 2026-12-08. Hermandad del Sol · contacto."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://hermandaddelsol.org/contacto"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "6058431e-94eb-5890-8237-d2097f41ddd9",
+        "entity_id": "165e5e9a-b28b-44dc-97e6-b7a8f39c97e4",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Colegial del Divino Salvador · Sevilla · iglesia-colegial-divino-salvador-sevilla. Consulta 2026-12-08. Cabildo Catedral de Sevilla · horarios de culto iglesia salvador."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.catedraldesevilla.es/iglesia-de-el-salvador/horarios-de-culto-iglesia-salvador"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c0687c56-5d76-5fed-bfe8-8fedc7b7fcd8",
+        "entity_id": "d660956a-d74a-4b4d-9909-6920aba8d07d",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Colegial del Divino Salvador · Sevilla · iglesia-colegial-divino-salvador-sevilla. Consulta 2026-12-08. Cabildo Catedral de Sevilla · horarios de culto iglesia salvador."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.catedraldesevilla.es/iglesia-de-el-salvador/horarios-de-culto-iglesia-salvador"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "57df040e-f4d7-5312-86e8-799946a248b0",
+        "entity_id": "e9391be0-b38a-4667-bd58-92c5368c8666",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Colegial del Divino Salvador · Sevilla · iglesia-colegial-divino-salvador-sevilla. Consulta 2026-12-08. Cabildo Catedral de Sevilla · horarios de culto iglesia salvador."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.catedraldesevilla.es/iglesia-de-el-salvador/horarios-de-culto-iglesia-salvador"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "fc79f7ac-f106-5bc9-8803-cdf5dd784169",
+        "entity_id": "165e5e9a-b28b-44dc-97e6-b7a8f39c97e4",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Colegial del Divino Salvador · Sevilla · iglesia-colegial-divino-salvador-sevilla. Consulta 2026-12-08. Cabildo Catedral de Sevilla · horarios y tarifas iglesia de el salvador."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.catedraldesevilla.es/iglesia-de-el-salvador/visita-cultural-iglesia-de-el-salvador/horarios-y-tarifas-iglesia-de-el-salvador"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "2b17205d-d437-5fcd-a304-be8d561cd68e",
+        "entity_id": "d660956a-d74a-4b4d-9909-6920aba8d07d",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Colegial del Divino Salvador · Sevilla · iglesia-colegial-divino-salvador-sevilla. Consulta 2026-12-08. Cabildo Catedral de Sevilla · horarios y tarifas iglesia de el salvador."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.catedraldesevilla.es/iglesia-de-el-salvador/visita-cultural-iglesia-de-el-salvador/horarios-y-tarifas-iglesia-de-el-salvador"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "426e2ddc-88cf-5d21-b619-ea217c229d01",
+        "entity_id": "e9391be0-b38a-4667-bd58-92c5368c8666",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Colegial del Divino Salvador · Sevilla · iglesia-colegial-divino-salvador-sevilla. Consulta 2026-12-08. Cabildo Catedral de Sevilla · horarios y tarifas iglesia de el salvador."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.catedraldesevilla.es/iglesia-de-el-salvador/visita-cultural-iglesia-de-el-salvador/horarios-y-tarifas-iglesia-de-el-salvador"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "50ce0e23-f6e8-5424-8542-d2267175f7c1",
+        "entity_id": "165e5e9a-b28b-44dc-97e6-b7a8f39c97e4",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Colegial del Divino Salvador · Sevilla · iglesia-colegial-divino-salvador-sevilla. Consulta 2026-12-08. Página 36."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "8ce1f037-a94f-5e0b-a881-603f742bf465",
+        "entity_id": "d660956a-d74a-4b4d-9909-6920aba8d07d",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Colegial del Divino Salvador · Sevilla · iglesia-colegial-divino-salvador-sevilla. Consulta 2026-12-08. Página 36."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "dcc6c9d8-4b70-554c-9139-400cf13b4bb9",
+        "entity_id": "e9391be0-b38a-4667-bd58-92c5368c8666",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Colegial del Divino Salvador · Sevilla · iglesia-colegial-divino-salvador-sevilla. Consulta 2026-12-08. Página 36."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "3d5f87fc-4716-5805-ac20-9b0c0efba7bc",
+        "entity_id": "c1000000-0000-0000-0000-000000000002",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Nuestra Señora de Consolación (vulgo de Los Terceros) · Sevilla · iglesia-nuestra-senora-consolacion-los-terceros. Consulta 2026-12-08. Hermandad de la Cena · horario de visitas y misas."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://lacenadesevilla.es/elementor-827"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "7e9e126a-b421-513d-a0e8-0bda2247895b",
+        "entity_id": "d71b4c6c-af75-467d-be1e-de7bc8d4c29d",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de San Antonio de Padua · Sevilla · iglesia-san-antonio-padua-sevilla. Consulta 2026-12-08. Página 138."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "b804c5f7-93d3-55cd-9bc7-ce1920c712d0",
+        "entity_id": "4e4034ab-f8f6-46dd-a458-26314edfd510",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de San Antonio de Padua · Sevilla · iglesia-san-antonio-padua-sevilla. Consulta 2026-12-08. Página 138."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "664c1a02-917b-5670-ae66-242bba0182bc",
+        "entity_id": "f69e5728-af3d-4f3a-963a-81068b417a85",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de San Gregorio · Sevilla · iglesia-san-gregorio-sevilla. Consulta 2026-12-08. Página 95."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "58f10f0e-96be-5c8a-9911-88cbf619da9b",
+        "entity_id": "48ee9020-71ed-473e-8693-34809f2d083c",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de San Martín · Sevilla · iglesia-san-martin-sevilla. Consulta 2026-12-08. Hermandad de la Sagrada Lanzada · inicio curso 2026 2027."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://lanzada.org/inicio-curso-2026-2027"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "16a733f5-5b12-5c3e-acc1-181559a29879",
+        "entity_id": "48ee9020-71ed-473e-8693-34809f2d083c",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de San Martín · Sevilla · iglesia-san-martin-sevilla. Consulta 2026-12-08. Hermandad de la Sagrada Lanzada · besamanos nuestra senora de guia 2."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://lanzada.org/evento/besamanos-nuestra-senora-de-guia-2"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "7ffc08ec-06c7-56f0-91ab-dd3222348e82",
+        "entity_id": "76eebd4c-3364-4744-9b12-2f4f37331e83",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Santa Catalina · Sevilla · iglesia-santa-catalina-sevilla. Consulta 2026-12-08. Página 58."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "f03e7358-6172-5919-82b9-7eddb543281c",
+        "entity_id": "a30dc45e-1614-4da8-a1dd-04c47f9cb5b2",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Santa Catalina · Sevilla · iglesia-santa-catalina-sevilla. Consulta 2026-12-08. Página 58."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "3f54f41d-fbfe-5966-b532-6744b5025c19",
+        "entity_id": "55087e87-9fe7-4f8b-9a01-0fe8c3142751",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Santa María la Blanca · Sevilla · iglesia-santa-maria-la-blanca-sevilla. Consulta 2026-12-08. Iglesia de Santa María la Blanca · horarios de visita."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.santamarialablanca.com"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "cf41082d-28a1-5859-85bd-cf7d66d0bbd1",
+        "entity_id": "4994d166-adcc-4a52-84ec-61473540ed82",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Santa Marina y San Juan Bautista de La Salle · Sevilla · iglesia-santa-marina-san-juan-bautista-la-salle-sevilla. Consulta 2026-12-08. Hermandad de la Resurrección · contacto."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandaddelaresurreccion.com/contacto"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "1b5e13a3-2fa1-5196-b8ce-2bdbb394be95",
+        "entity_id": "9a4f75e5-16c4-414c-ad4f-6d4afeca5103",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Santiago el Mayor · Sevilla · iglesia-santiago-el-mayor-sevilla. Consulta 2026-12-08. Página 77."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "3d675a80-57c3-5be4-af0f-0ff28b57536a",
+        "entity_id": "fe21b491-a72f-4312-a2a1-45f0446f1ac8",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia del Sagrado Corazón de Jesús y Capilla de los Luises · Sevilla · iglesia-sagrado-corazon-capilla-luises-sevilla. Consulta 2026-12-08. Hermandad de los Javieres · horario apertura de la iglesia del sagrado corazon."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://javieres.com/horario-apertura-de-la-iglesia-del-sagrado-corazon"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "2a7b85f8-b462-5cba-8564-d4772f891274",
+        "entity_id": "e1000000-0000-0000-0000-000000000001",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Parroquial de San Bernardo · Sevilla · parroquia-san-bernardo-sevilla. Consulta 2026-12-08. Parroquia de San Bernardo · horarios de la parroquia julio 2025.html."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://parroquiadesanbernardodesevilla.blogspot.com/2025/06/horarios-de-la-parroquia-julio-2025.html"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "f9fd7139-426b-5b4f-bed4-fb20a9be8bdb",
+        "entity_id": "75667214-b7e2-4997-8ee5-0b68bb7dfbc7",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de Nuestra Señora de la O · Sevilla · parroquia-nuestra-senora-de-la-o-sevilla. Consulta 2026-12-08. Hermandad de la O · parroquia."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandaddelao.es/parroquia"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "0bef7b97-e826-5f42-bf47-d5681166d252",
+        "entity_id": "75667214-b7e2-4997-8ee5-0b68bb7dfbc7",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de Nuestra Señora de la O · Sevilla · parroquia-nuestra-senora-de-la-o-sevilla. Consulta 2026-12-08. Hermandad de la O · visita cultural al templo y dependencias."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandaddelao.es/visita-cultural-al-templo-y-dependencias"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "91c1e787-b489-565d-a85b-a386054e39ce",
+        "entity_id": "f4fc742b-3ec0-4ec0-8fdf-4e8e9353ad8f",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de Nuestra Señora de los Dolores · Sevilla · parroquia-nuestra-senora-dolores-cerro-aguila-sevilla. Consulta 2026-12-08. Página 120."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "879fe6ee-b2fd-5c01-a57b-39a05ee110d5",
+        "entity_id": "746c2a90-3851-48de-ae9f-2f6ad5c2b302",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de Nuestra Señora de los Dolores · Sevilla · parroquia-nuestra-senora-dolores-cerro-aguila-sevilla. Consulta 2026-12-08. Página 120."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "73421621-6e72-56d4-bd11-964a3c8d8b9c",
+        "entity_id": "fbd4fb0c-6fb6-4dc5-8667-5b681ce371f2",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de Nuestra Señora del Juncal · Sevilla · parroquia-nuestra-senora-juncal-sevilla. Consulta 2026-12-08. Página 144."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "ae70245c-88f3-53ca-bd4d-5ec985dc718d",
+        "entity_id": "fbf7ebe0-9655-4d24-9beb-4fa0ab5039ca",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de San Andrés y San Martín · Sevilla · parroquia-san-andres-san-martin-sevilla. Consulta 2026-12-08. Página 73."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "a22c5f27-32c6-5a65-bf5c-0c2715128312",
+        "entity_id": "655ccb4b-7878-4f76-a574-6e57e1266303",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de San Andrés y San Martín · Sevilla · parroquia-san-andres-san-martin-sevilla. Consulta 2026-12-08. Página 73."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "748c8cb7-37e3-581c-8fdd-472d6cde646b",
+        "entity_id": "ce7dd915-3992-43d9-af72-d555b17c2c88",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de San Antonio de Padua · Sevilla · parroquia-san-antonio-padua-torreblanca-sevilla. Consulta 2026-12-08. Página 167."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "6d33313e-5dc6-5972-9f1d-6a7ceab4f404",
+        "entity_id": "c1000000-0000-0000-0000-000000000001",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de San Antonio María Claret · Sevilla · parroquia-san-antonio-maria-claret-sevilla. Consulta 2026-12-08. Página 163."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "3900a853-197c-5fbc-a063-2e455ccf332e",
+        "entity_id": "83c2ed5c-4f63-42da-89e8-8f8d9eb1f9e6",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de San Benito Abad · Sevilla · parroquia-de-san-benito-abad. Consulta 2026-12-08. Parroquia de San Benito · apertura."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://parroquiasanbenito.es/apertura"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "ec26426b-4f1b-5e42-b9ae-0e6d96ebaa92",
+        "entity_id": "206cf962-fd63-4fae-ad0d-9454554283d8",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de San Benito Abad · Sevilla · parroquia-de-san-benito-abad. Consulta 2026-12-08. Parroquia de San Benito · apertura."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://parroquiasanbenito.es/apertura"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "21117bdf-3c17-56d5-be26-f2cc0192f5a5",
+        "entity_id": "83c2ed5c-4f63-42da-89e8-8f8d9eb1f9e6",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de San Benito Abad · Sevilla · parroquia-de-san-benito-abad. Consulta 2026-12-08. Parroquia de San Benito · 2026 12."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://parroquiasanbenito.es/events-mes/mes/2026-12"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "ade924c4-aaba-5a03-b595-21d0c2dc8425",
+        "entity_id": "206cf962-fd63-4fae-ad0d-9454554283d8",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de San Benito Abad · Sevilla · parroquia-de-san-benito-abad. Consulta 2026-12-08. Parroquia de San Benito · 2026 12."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://parroquiasanbenito.es/events-mes/mes/2026-12"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "89ca25f2-f695-5a8c-bde6-e3c5ffcf20bc",
+        "entity_id": "c1000000-0000-0000-0000-000000000003",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de San Gonzalo · Sevilla · parroquia-san-gonzalo-sevilla. Consulta 2026-12-08. Parroquia de San Gonzalo · apertura del templo."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://parroquiasangonzalosevilla.es/apertura-del-templo"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "75aad9b0-76b6-5150-a5c0-2980dabb169a",
+        "entity_id": "7bb3050f-c6ab-4159-bfa3-484a7095bee6",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de San Ildefonso y Santiago · Sevilla · parroquia-san-ildefonso-santiago-sevilla. Consulta 2026-12-08. Página 20."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "eee0a84b-0f5c-5461-9537-451581b1c8f5",
+        "entity_id": "33cb7482-167e-40ac-a25f-018751b979ac",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de San Isidoro · Sevilla · parroquia-san-isidoro-sevilla. Consulta 2026-12-08. Página 89."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "bb43ff1f-754e-51cf-8b80-2266d2bd7d36",
+        "entity_id": "c6100000-0000-4000-8000-000000000003",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de San Nicolás de Bari · Sevilla · parroquia-san-nicolas-bari-sevilla. Consulta 2026-12-08. Página 83."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c708bd41-03e2-50eb-bbf9-69a1b017283f",
+        "entity_id": "a4220000-0000-0000-0000-000000000003",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de San Sebastián · Sevilla · parroquia-san-sebastian-sevilla. Consulta 2026-12-08. Página 108."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "4cc67b99-4688-5329-a1f1-e75975ab70d0",
+        "entity_id": "f85070f1-3f73-4dad-81d5-ed03f1a162cf",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de Santa Cruz · Sevilla · parroquia-santa-cruz-sevilla. Consulta 2026-12-08. Página 80."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "7e17bc9c-d71a-5ffd-9520-06193580bb5d",
+        "entity_id": "0e4d1e8e-54ed-4a3f-a3b3-951be6d43505",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de Santa Genoveva · Sevilla · parroquia-santa-genoveva-sevilla. Consulta 2026-12-08. Página 117."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "7a51843b-bc7c-506d-896c-34f5a51b2046",
+        "entity_id": "0e4d1e8e-54ed-4a3f-a3b3-951be6d43505",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia de Santa Genoveva · Sevilla · parroquia-santa-genoveva-sevilla. Consulta 2026-12-08. Parroquia de Nuestra Señora de las Mercedes y Santa Genoveva · horario."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.parroquiasantagenovevasevilla.com/gestion-parroquial/horario"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c09f0adb-8848-55ab-8af3-3482bee8543a",
+        "entity_id": "57856427-ae39-4e6d-9153-ac2ce3e01dd8",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia del Buen Pastor y San Juan de la Cruz · Sevilla · parroquia-buen-pastor-san-juan-cruz-padre-pio. Consulta 2026-12-08. Página 170."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "18981fc3-e1a5-53c9-a702-b9b51e92fb18",
+        "entity_id": "b0d76cda-d872-4f0f-b1a7-6cb6867b6735",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia del Buen Pastor y San Juan de la Cruz · Sevilla · parroquia-buen-pastor-san-juan-cruz-padre-pio. Consulta 2026-12-08. Página 170."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "4ab3b1cb-c925-5a47-9aba-3da64a4a8b16",
+        "entity_id": "c79f16ad-8b87-4a1e-9785-4252309cd05f",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia Jesús Obrero · Sevilla · parroquia-jesus-obrero-sevilla. Consulta 2026-12-08. Casa Salesiana Jesús Obrero · parroquia jesus obrero."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://jesusobrero.es/parroquia-jesus-obrero"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "16ab9c7a-bae5-5c95-ac97-23f417d5059b",
+        "entity_id": "eed0dc91-db66-4bb1-a194-c13a0a5900fc",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Real Parroquia de Omnium Sanctorum · Sevilla · real-parroquia-omnium-sanctorum-sevilla. Consulta 2026-12-08. Hermandad del Carmen · horarios de visita."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandaddelcarmen.es"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "15d04ca0-69c4-5855-a2de-e1987858f094",
+        "entity_id": "73ab8507-9ee3-4d03-914e-ca7e813061a0",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Real Parroquia de Omnium Sanctorum · Sevilla · real-parroquia-omnium-sanctorum-sevilla. Consulta 2026-12-08. Hermandad del Carmen · horarios de visita."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandaddelcarmen.es"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "b0032772-8b1c-5d56-8c4e-8a62aa9c6e7c",
+        "entity_id": "c6100000-0000-4000-8000-000000000015",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Santuario de Nuestro Padre Jesús de la Salud y María Santísima de las Angustias · Sevilla · santuario-gitanos-sevilla. Consulta 2026-12-08. Hermandad de los Gitanos · horario de invierno de apertura del santuario 5."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.hermandaddelosgitanos.com/horario-de-invierno-de-apertura-del-santuario-5"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "58aa9054-6087-570e-b956-914fbd11c3cf",
+        "entity_id": "c0160032-0302-4000-8000-000000000002",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Ermita de Santa Ana · Estepa · ermita-santa-ana-estepa. Consulta 2026-12-08. Página 2."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c64dfb61-dc07-5c99-aff3-8fbc38562ff9",
+        "entity_id": "c0160032-0312-4000-8000-000000000012",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Ermita de Santa Ana · Estepa · ermita-santa-ana-estepa. Consulta 2026-12-08. Página 2."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "e08c09c6-23a4-50cf-8f01-625711a4e585",
+        "entity_id": "c0160034-0305-4000-8000-000000000005",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Colegiata de Nuestra Señora de la Asunción · Osuna · colegiata-asuncion-osuna. Consulta 2026-12-08. Colegiata de Osuna · horarios de visita."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.colegiatadeosuna.es"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "543b2ecb-5fe6-5e5c-b937-3ea36c765cf2",
+        "entity_id": "c0160034-0305-4000-8000-000000000005",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Colegiata de Nuestra Señora de la Asunción · Osuna · colegiata-asuncion-osuna. Consulta 2026-12-08. Página 1."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismodeosuna.es/wp-content/uploads/2026/09/01-Horario-invierno-monumentos.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "f1273aa7-9f45-5159-8eea-ee9bd8c79326",
+        "entity_id": "08373373-d283-4712-b385-29be8c1412ae",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Conventual de San Agustín · Marchena · iglesia-conventual-san-agustin-marchena. Consulta 2026-12-08. Convenios de apertura de iglesias de Marchena."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismodemarchena.org/convenios-firmados"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "553549f1-e29c-5e08-a400-23eb2cbc34c9",
+        "entity_id": "5d6d9440-a7ab-4f35-96b9-277f7c4f3d4a",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Conventual de San Agustín · Marchena · iglesia-conventual-san-agustin-marchena. Consulta 2026-12-08. Convenios de apertura de iglesias de Marchena."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismodemarchena.org/convenios-firmados"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "09f70380-2b1e-5a87-9a40-b36dc7fe2d76",
+        "entity_id": "c0160036-0312-4000-8000-000000000012",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de los Descalzos · Écija · iglesia-descalzos-ecija. Consulta 2026-12-08. Página 1."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "e5863152-e47d-595a-9766-1bdf79d012df",
+        "entity_id": "c0160032-0309-4000-8000-000000000009",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Nuestra Señora de la Asunción · Estepa · iglesia-nuestra-senora-asuncion-estepa. Consulta 2026-12-08. Página 2."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c5e4019f-bc22-52c7-853a-b0cb10d203c6",
+        "entity_id": "c0160032-0303-4000-8000-000000000003",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Nuestra Señora de la Asunción · Estepa · iglesia-nuestra-senora-asuncion-estepa. Consulta 2026-12-08. Página 2."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "bbd6d2e3-5069-57ad-a550-6ddea9088798",
+        "entity_id": "c0160032-0305-4000-8000-000000000005",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Nuestra Señora de los Remedios · Estepa · iglesia-nuestra-senora-remedios-estepa. Consulta 2026-12-08. Página 2."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "3c2d5ebf-3693-5bab-896a-6f7767110f4e",
+        "entity_id": "c0160032-0307-4000-8000-000000000007",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Nuestra Señora de los Remedios · Estepa · iglesia-nuestra-senora-remedios-estepa. Consulta 2026-12-08. Página 2."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "7df438ce-a2af-5269-864d-95228073ac70",
+        "entity_id": "c0160032-0310-4000-8000-000000000010",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Nuestra Señora de los Remedios · Estepa · iglesia-nuestra-senora-remedios-estepa. Consulta 2026-12-08. Página 2."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "f440150c-ff6b-56be-914e-c22a3faff724",
+        "entity_id": "c0160032-0311-4000-8000-000000000011",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Nuestra Señora del Carmen · Estepa · iglesia-nuestra-senora-carmen-estepa. Consulta 2026-12-08. Página 2."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "22ebc000-afa4-591f-8c25-95603418ae6d",
+        "entity_id": "c0160032-0306-4000-8000-000000000006",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Nuestra Señora del Carmen · Estepa · iglesia-nuestra-senora-carmen-estepa. Consulta 2026-12-08. Página 2."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "1831d728-0abe-5fdb-881c-b3c213cd6211",
+        "entity_id": "c0160036-0314-4000-8000-000000000014",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Nuestra Señora del Carmen · Écija · iglesia-nuestra-senora-carmen-ecija. Consulta 2026-12-08. Página 1."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "20d34d4e-29a4-5678-b869-c527f259357a",
+        "entity_id": "c0160036-0301-4000-8000-000000000001",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Nuestra Señora del Carmen · Écija · iglesia-nuestra-senora-carmen-ecija. Consulta 2026-12-08. Página 1."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "e50ca8c0-a049-59fc-8c5f-eaf35696c45b",
+        "entity_id": "c0160036-0306-4000-8000-000000000006",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de San Gil Abad · Écija · iglesia-san-gil-abad-ecija. Consulta 2026-12-08. Página 1."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "765690d3-10c3-5282-8e22-48c2840c22d1",
+        "entity_id": "c0160036-0310-4000-8000-000000000010",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de San Juan Bautista · Écija · iglesia-san-juan-bautista-ecija. Consulta 2026-12-08. Página 1."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "3816f0aa-87f7-5fb8-b8a8-e0ef939a47ea",
+        "entity_id": "ae71c505-9cbc-49d9-89cf-5520665e1b9e",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de San Pablo y Santo Domingo · Écija · iglesia-san-pablo-santo-domingo-ecija. Consulta 2026-12-08. Página 1."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "a21a3dc9-55c2-52c1-a6b0-2e3fc048cf23",
+        "entity_id": "c0160032-0301-4000-8000-000000000001",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de San Sebastián · Estepa · iglesia-san-sebastian-estepa. Consulta 2026-12-08. Página 2."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "5673fdf0-d846-5f09-a337-5c239194d7ad",
+        "entity_id": "c0160032-0304-4000-8000-000000000004",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de San Sebastián · Estepa · iglesia-san-sebastian-estepa. Consulta 2026-12-08. Página 2."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "804c14c3-265f-5def-bf18-d69cdf0c05d6",
+        "entity_id": "25d7900f-5518-4e22-84a3-b5b3b44e9ab1",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de San Sebastián · Estepa · iglesia-san-sebastian-estepa. Consulta 2026-12-08. Página 2."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "c7b203c7-072c-52ac-85bc-63bc16bba458",
+        "entity_id": "c0160032-0308-4000-8000-000000000008",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de San Sebastián · Estepa · iglesia-san-sebastian-estepa. Consulta 2026-12-08. Página 2."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "36fcc9d8-d201-51b9-b67f-bcb62842389b",
+        "entity_id": "c6100000-0000-4000-8000-000000000009",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia de Santiago el Mayor · Écija · iglesia-santiago-mayor-ecija. Consulta 2026-12-08. Página 1."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "8f75d2fa-43ac-5086-9a5e-fe551ef96258",
+        "entity_id": "c0160036-0302-4000-8000-000000000002",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Parroquial de Santa María Nuestra Señora · Écija · iglesia-santa-maria-nuestra-senora-ecija. Consulta 2026-12-08. Página 1."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "b6ad4c15-e984-5aa8-b788-ddbba4f1d0e8",
+        "entity_id": "c0160036-0315-4000-8000-000000000015",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Parroquial Mayor de Santa Cruz · Écija · iglesia-parroquial-mayor-santa-cruz-ecija. Consulta 2026-12-08. Página 1."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "dff9933d-ed58-5aab-a7ff-54c2fe0b8173",
+        "entity_id": "c0160036-0309-4000-8000-000000000009",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Parroquial Mayor de Santa Cruz · Écija · iglesia-parroquial-mayor-santa-cruz-ecija. Consulta 2026-12-08. Página 1."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "10a2b1a7-02fb-5751-b487-c3a5a1bbbf06",
+        "entity_id": "c0160036-0308-4000-8000-000000000008",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Parroquial Mayor de Santa Cruz · Écija · iglesia-parroquial-mayor-santa-cruz-ecija. Consulta 2026-12-08. Página 1."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "25f3b365-d1df-516e-895c-0f977a74e8e5",
+        "entity_id": "c68b76d4-411e-4bcb-8c86-4535ed4bd984",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Iglesia Parroquial Mayor de Santa Cruz · Écija · iglesia-parroquial-mayor-santa-cruz-ecija. Consulta 2026-12-08. Página 1."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "d3ad1359-2547-5de3-9cdc-18129cae2ece",
+        "entity_id": "15e73dd0-c6da-4116-8801-9c868bc09b86",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Parroquia Matriz de San Juan Bautista · Marchena · parroquia-matriz-san-juan-bautista-marchena. Consulta 2026-12-08. Convenios de apertura de iglesias de Marchena."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://turismodemarchena.org/convenios-firmados"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "f6f56d46-2fa0-5e29-add2-3ce2463f1266",
+        "entity_id": "8d4e62d9-a428-4363-afc7-6a2f9e8c1450",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Santuario de Nuestra Señora de Consolación · Utrera · santuario-nuestra-senora-consolacion-utrera. Consulta 2026-12-08. Santuario Diocesano de Consolación · horarios de visita."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://santuariodeconsolacion.org"
+          },
+          "column": "id"
+        }
+      }
+    },
+    {
+      "table": "source_links",
+      "operation": "upsert",
+      "on_conflict": "id",
+      "data": {
+        "id": "e9c9892d-8a2d-5aaf-8f95-df118469b4f8",
+        "entity_id": "c0160038-0300-4000-8000-97cecd61de50",
+        "scope": "Sede y visita · horarios del templo",
+        "notes": "Santuario de Nuestra Señora de Consolación · Utrera · santuario-nuestra-senora-consolacion-utrera. Consulta 2026-12-08. Santuario Diocesano de Consolación · horarios de visita."
+      },
+      "refs": {
+        "source_id": {
+          "table": "sources",
+          "match": {
+            "url": "https://santuariodeconsolacion.org"
+          },
+          "column": "id"
+        }
+      }
+    }
+  ]
+}
