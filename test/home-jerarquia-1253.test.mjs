@@ -64,8 +64,8 @@ test('Descubre: la ficha del día es el único bloque azul; marcha y juego en bl
 
 test('índice de noticias: principal, secundarias discretas y archivo', () => {
   const hub = read('app/el-hilo-se-mueve/page.js')
-  assert.match(hub, /<HiloMovementCards items=\{selected\.slice\(0, 1\)\} headingLevel=\{2\} featured \/>/)
-  assert.match(hub, /<HiloMovementCards items=\{selected\.slice\(1, HILO_INDEX_CARDS\)\} headingLevel=\{3\} secondary \/>/)
+  assert.match(hub, /<HiloMovementCards items=\{lead\} headingLevel=\{2\} featured \/>/)
+  assert.match(hub, /<HiloMovementCards items=\{highlights\} headingLevel=\{3\} secondary \/>/)
   assert.match(hub, /compact anchors/)
   const cards = read('components/HiloMovementCards.js')
   assert.match(cards, /secondary = false/)

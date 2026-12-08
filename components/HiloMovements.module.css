@@ -154,3 +154,31 @@
 
 /* Ficha propia: sin escudo ni nombre repetidos, solo el tipo de movimiento. */
 .kindOnly { margin: 0 0 8px; }
+
+/* Portada de actualidad: jerarquía editorial, sin alterar las fichas. */
+.newsHero { padding: 20px 0 22px; gap: 20px; }
+.newsHero h1 { font-size: clamp(36px, 5vw, 60px); margin: 8px 0 12px; }
+.newsHero p { font-size: 15px; }
+.newsFront { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 30px; align-items: start; }
+.newsFront .featured { display: block; }
+.newsFront .featured .visual { min-height: 0; aspect-ratio: 16 / 9; }
+.newsFront .featured .cardBody { padding: 24px; }
+.newsFront .featured .story h2 { font-size: clamp(29px, 3.2vw, 40px); }
+.newsHighlights { min-width: 0; }
+.newsHighlights > h2 { font: 700 24px Georgia, serif; margin: 0; padding: 0 0 12px; border-bottom: 2px solid var(--wine); }
+.newsHighlights .secondaryList { grid-template-columns: minmax(0, 1fr); }
+.newsHighlights .secondaryCard { grid-template-columns: minmax(0, 1fr) 110px; }
+.newsLatest .secondaryList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .newsFront { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .newsHighlights .secondaryList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .newsHero { gap: 12px; padding: 14px 0 18px; }
+  .newsHero h1 { font-size: 38px; margin: 6px 0 10px; }
+  .newsHero .heroLink { display: none; }
+  .newsFront .featured .cardBody { padding: 18px; }
+  .newsFront .featured .story h2 { font-size: 28px; }
+  .newsHighlights .secondaryList, .newsLatest .secondaryList { grid-template-columns: minmax(0, 1fr); }
+  .newsHighlights .secondaryCard { grid-template-columns: minmax(0, 1fr) 104px; }
+}

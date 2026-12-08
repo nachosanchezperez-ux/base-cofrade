@@ -62,10 +62,11 @@ test('el Panel avisa de revisar el texto cuando el acto ya pasó', () => {
   assert.match(editor, /name="subject_label"/)
 })
 
-test('índice ligero: 12 tarjetas completas y el resto en archivo breve con su ancla', () => {
+test('índice ligero: resultados filtrados limitados y archivo breve con su ancla', () => {
   const hub = readFileSync(new URL('../app/el-hilo-se-mueve/page.js', import.meta.url), 'utf8')
   assert.match(hub, /const HILO_INDEX_CARDS = 12/)
-  assert.match(hub, /selected\.slice\(HILO_INDEX_CARDS\)\} headingLevel=\{3\} compact anchors/)
+  assert.match(hub, /filtered\.slice\(HILO_INDEX_CARDS\)\} headingLevel=\{3\} compact anchors/)
+  assert.match(hub, /items=\{archive\} headingLevel=\{3\} compact anchors/)
   const cards = readFileSync(new URL('../components/HiloMovementCards.js', import.meta.url), 'utf8')
   assert.match(cards, /id=\{anchors \? item\.id : undefined\}/)
 })

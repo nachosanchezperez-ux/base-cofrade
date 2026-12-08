@@ -2,7 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { featuredFirstHiloMovements, isFeaturedHiloMovement, isFreshHiloMovement } from '../lib/hilo-movements.js'
+import { buildHiloNewsFront, featuredFirstHiloMovements, isFeaturedHiloMovement, isFreshHiloMovement } from '../lib/hilo-movements.js'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const TODAY = '2026-10-18'
@@ -27,7 +27,7 @@ test('la destacada vigente pasa delante; sin destacada, el orden no cambia', () 
 
 test('portada e índice usan la destacada; el Panel la edita y la lista la indica', () => {
   assert.match(read('lib/home-news.js'), /selectHiloMovements\(featuredFirstHiloMovements\(/)
-  assert.match(read('app/el-hilo-se-mueve/page.js'), /featuredFirstHiloMovements\(filterHiloMovements\(items, filters\)\)/)
+  assert.match(read('app/el-hilo-se-mueve/page.js'), /buildHiloNewsFront\(filtered\)/)
   assert.match(read('lib/hilo-movements-editorial.js'), /featuredUntil: row\.featured_until \|\| null/)
   assert.match(read('lib/supabase/hilo-movements.js'), /featured_until/)
   assert.match(read('app/panel/(protected)/noticias/[id]/page.js'), /name="featured_until" type="date"/)
@@ -42,4 +42,18 @@ test('portada e índice usan la destacada; el Panel la edita y la lista la indic
 test('si la migración aún no está aplicada, las noticias se leen sin destacada', () => {
   const loader = read('lib/supabase/hilo-movements.js')
   assert.match(loader, /if \(result\.error && \/featured_until\/\.test\(result\.error\.message \|\| ''\)\) return query\(LEGACY_NEWS_COLUMNS\)/)
+})
+
+test('portada agrupa sin repetir, conserva todas las noticias y respeta la destacada vigente', () => {
+  const items = Array.from({ length: 25 }, (_, index) => ({ id: String(index), topic: index % 2 ? 'musica' : 'patrimonio', title: index % 3 === 0 ? 'Estrenos 2027' : 'Novedad', featuredUntil: index === 12 ? '2026-10-25' : null }))
+  const { lead, highlights, latest, sections, archive } = buildHiloNewsFront(items, TODAY)
+  assert.equal(lead[0].id, '12')
+  assert.equal(highlights.length, 3)
+  assert.equal(latest.length, 5)
+  assert.deepEqual(latest.map(item => item.id), ['3', '4', '5', '6', '7'])
+  assert.ok(sections.some(section => section.id === 'camino-2027'))
+  const all = [...lead, ...highlights, ...latest, ...sections.flatMap(section => section.stories), ...archive]
+  assert.equal(all.length, items.length)
+  assert.equal(new Set(all.map(item => item.id)).size, items.length)
+  assert.deepEqual(buildHiloNewsFront([], TODAY), { lead: [], highlights: [], latest: [], sections: [], archive: [] })
 })
