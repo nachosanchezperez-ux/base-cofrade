@@ -15,8 +15,10 @@ test('el acompañamiento trae el logo de la banda', () => {
 
 test('el paso pinta el logo de la banda y deja la nota solo sin logo', () => {
   const component = read('components/BrotherhoodChapterProcession.js')
-  assert.match(component, /function BandLogos\(\{ items = \[\] \}\)/)
-  assert.match(component, /<BandLogos items=\{items\} \/>/)
-  assert.match(component, /if \(!logos\.length\) return <span className=\{styles\.musicIcon\} aria-hidden="true">♪<\/span>/)
+  assert.match(component, /function BandLogo\(\{ item \}\)/)
+  assert.match(component, /if \(!item\.bandaLogo\) return <span className=\{styles\.musicIcon\} aria-hidden="true">♪<\/span>/)
+  // Con logo, cada banda en su línea con su logo delante.
+  assert.match(component, /items\.some\(\(item\) => item\.bandaLogo\)/)
+  assert.match(component, /<BandLogo item=\{item\} \/>\s*<BandLink item=\{item\} \/>/)
   assert.match(component, /^import Image from 'next\/image'$/m)
 })

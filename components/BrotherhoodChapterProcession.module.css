@@ -191,14 +191,23 @@
   font-size: 15px;
 }
 
-.bandLogos {
+.musicBands {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.bandRow {
   display: flex;
-  flex: 0 0 auto;
-  gap: 4px;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  line-height: 1.25;
 }
 
 .bandLogo {
   display: grid;
+  flex: 0 0 auto;
   place-items: center;
   width: 36px;
   height: 36px;
