@@ -8,8 +8,8 @@ import JsonLd from '@/components/JsonLd'
 import { buildEsperanzaRoute, esperanzaHeroSummary, esperanzaRouteEventItems, esperanzaSeoCopy, esperanzaWindow, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
 import { madridDateKey } from '@/lib/relative-day'
 import { ESPERANZA_EMBLEM_PATH, ESPERANZA_EMBLEM_SIZE } from '@/lib/esperanza-emblem'
+import CandelaCard from './CandelaCard'
 import { pluralWord } from '@/lib/plural'
-import { agendaItemSharePath } from '@/lib/share'
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade'
 import styles from '../besamanos-inmaculada/besamanos-inmaculada.module.css'
 import hero from './esperanza-hero.module.css'
@@ -122,15 +122,7 @@ export default async function EsperanzaRoutePage() {
       {relatedMusic.length ? (
         <section className="shell" aria-labelledby="esperanza-musica">
           <h2 id="esperanza-musica">Música y tradición</h2>
-          {relatedMusic.map(item => (
-            <article key={item.id} className={styles.note}>
-              <time dateTime={item.date}>{Number(item.date.slice(-2))} de diciembre</time>
-              <h3><Link href={agendaItemSharePath(item)}>{item.title}</Link></h3>
-              <p>{[item.timeText || 'Hora por confirmar', item.place, item.municipality].filter(Boolean).join(' · ')}</p>
-              {item.bands?.length ? <p>{item.bands.map(band => band.name).filter(Boolean).join(' · ')}</p> : null}
-              {item.summary ? <p>{item.summary}</p> : null}
-            </article>
-          ))}
+          {relatedMusic.map(item => <CandelaCard key={item.id} item={item} />)}
         </section>
       ) : null}
 
