@@ -15,3 +15,7 @@ test('la ficha por capítulos usa el archivo compacto, sin el bloque oscuro ni l
   // La ficha clásica (lectura) conserva su sección.
   assert.match(page, /const outingsSection = \(<>\s*<BrotherhoodOutingsSection outings=\{h\.salidas\} \/>/)
 })
+
+test('el archivo no usa el ancla #salidas (estilos oscuros de la ficha clásica)', () => {
+  assert.doesNotMatch(read('components/BrotherhoodOutingsArchive.js'), /id="salidas"/)
+})
