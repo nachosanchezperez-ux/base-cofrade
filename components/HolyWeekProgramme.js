@@ -13,7 +13,7 @@ import {
   toggleFollowed,
   writeFollowed,
 } from '@/lib/followed-brotherhoods'
-import { dayPath, daySeo, normalizeSearch } from '@/lib/holy-week-programme'
+import { dayPath, daySeo, normalizeSearch, programmeCountLabel } from '@/lib/holy-week-programme'
 import {
   ALL_PROVINCE,
   CAPITAL_MUNICIPALITY,
@@ -590,7 +590,7 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
             </>}
           {/* En la página de la jornada, la fecha y el número ya van en la
               cabecera y el rótulo del orden es el propio H2: sin repetirlos. */}
-          {mode === 'day' ? null : <p className={styles.dayMeta}>{dateLabels[day.id]?.long} · {day.items.length} {day.items.length === 1 ? 'hermandad' : 'hermandades'}</p>}
+          {mode === 'day' ? null : <p className={styles.dayMeta}>{dateLabels[day.id]?.long} · {programmeCountLabel(day.items)}</p>}
           {(badge && mode !== 'day') || day.note ? <p className={styles.dayNote}>
             {badge && mode !== 'day' ? <span data-tone={badge.tone}>{badge.label}</span> : null}
             {day.note ? <span>{day.note}</span> : null}
@@ -646,9 +646,9 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
 
         <p className={styles.count} aria-live="polite">
           {filtering
-            ? <>{visible.length} de {baseItems.length} {baseItems.length === 1 ? 'hermandad' : 'hermandades'}{municipality !== CAPITAL_MUNICIPALITY.slug ? ` en ${selectedName}` : ''}</>
+            ? <>{visible.length} de {baseItems.length} {baseItems.length === 1 ? 'salida' : 'salidas'}{municipality !== CAPITAL_MUNICIPALITY.slug ? ` en ${selectedName}` : ''}</>
             : municipality !== CAPITAL_MUNICIPALITY.slug && baseItems.length
-              ? <>{baseItems.length} {baseItems.length === 1 ? 'hermandad' : 'hermandades'} en {selectedName}, por hora de salida</>
+              ? <>{baseItems.length} {baseItems.length === 1 ? 'salida' : 'salidas'} en {selectedName}, por hora de salida</>
               : null}
           {filtering ? <button type="button" onClick={() => { setNeighborhood(''); setBand('') }}>Quitar filtros</button> : null}
         </p>
