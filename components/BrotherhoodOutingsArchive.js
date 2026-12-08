@@ -59,7 +59,12 @@ export default function BrotherhoodOutingsArchive({ outings = [] }) {
                 {edition.entrada ? <span><small>Entrada</small><strong>{edition.entrada}</strong></span> : null}
               </p>
             ) : null}
-            {outing.destino ? <p className={styles.destination}>{outing.destino}</p> : null}
+            {/* Un recorrido largo (calle a calle) va plegado; un destino corto, a la vista. */}
+            {outing.destino && !edition?.recorrido?.length ? (
+              outing.destino.length > 80
+                ? <details className={styles.route}><summary>Recorrido</summary><p>{outing.destino}</p></details>
+                : <p className={styles.destination}>{outing.destino}</p>
+            ) : null}
             {edition?.recorrido?.length ? (
               <details className={styles.route}>
                 <summary>Recorrido {edition.ano ? `de ${edition.ano}` : ''} <small>{edition.recorrido.length} puntos</small></summary>
