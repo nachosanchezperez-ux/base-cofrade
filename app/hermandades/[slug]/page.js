@@ -51,6 +51,7 @@ import BrotherhoodChapterHeritage from '@/components/BrotherhoodChapterHeritage'
 import BrotherhoodThread from '@/components/BrotherhoodThread';
 import BrotherhoodChapterProcession from '@/components/BrotherhoodChapterProcession';
 import BrotherhoodChapterHabit from '@/components/BrotherhoodChapterHabit';
+import { orderBrotherhoodSteps, isOtherProcessionalStep } from '@/lib/brotherhood-processional-order';
 import { documentedHabits as habitsWithFields, habitsBeforeSteps } from '@/lib/brotherhood-habits';
 import { brotherhoodThread } from '@/lib/brotherhood-thread';
 import EntitySectionNav from '@/components/EntitySectionNav';
@@ -303,7 +304,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
   const outingOccasion = featuredOutingDetail?.occasion || null;
   const occasionTitle = outingOccasion ? outingCardTitle(outingOccasion.name, { names: outingNames, fallback: outingOccasion.type || outingOccasion.name }) : '';
   const brotherhoodTypeLabel = brotherhoodPublicTypeLabel(h);
-  const steps = h.pasos || [];
+  const steps = orderBrotherhoodSteps(h.pasos || []);
   // Música actual: la de cada paso y la Cruz de Guía se muestran en «Pasos
   // procesionales»; «Acompañamiento musical» solo recoge el resto.
   const currentMusicItems = h.acompanamientoActual || [];
@@ -613,6 +614,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
         const music = stepAccompaniments(currentMusicItems, paso.id);
         return {
           ...paso,
+          separateProcession: isPenitencia && isOtherProcessionalStep(paso),
           media: entityCoverMedia.get(paso.id) || null,
           framing: getStepPhotoFraming(paso.slug).card,
           // La ficha del titular completa (descripción, técnica, iconografía) y,
@@ -646,7 +648,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
             ))}</div>
           </div>
         ) : null}
-        <div className="processional-grid">{h.pasos.map((paso) => {
+        <div className="processional-grid">{steps.map((paso) => {
           const media = entityCoverMedia.get(paso.id);
           const music = stepAccompaniments(currentMusicItems, paso.id);
           // Sin periodos publicados con banda se conserva el texto libre del paso.
