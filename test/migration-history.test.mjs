@@ -44,6 +44,7 @@ const EXECUTABLE_SCHEMA_MIGRATIONS = [
   "20261120160000_cults_without_brotherhood.sql",
   "20261203130000_extraordinary_outings_andalucia.sql",
   "20261207130000_contributions_categories_payload.sql",
+  "20261207150000_hilo_public_account_progress.sql",
 
 ];
 
