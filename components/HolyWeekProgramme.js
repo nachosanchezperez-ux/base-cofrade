@@ -208,14 +208,14 @@ function itemMeta(item) {
   ].filter(Boolean).join(' · ')
 }
 
-function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull }) {
+function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, hidden = false }) {
   const panelId = `panel-${day.id}--${item.key}`
   const accent = item.color || 'var(--hc-navy, #112339)'
   const hasTimes = item.departure && !item.legs.length
   const empty = !item.cortejo.length && !item.legs.length && !item.departure
   const meta = itemMeta(item)
 
-  return <li id={`${day.id}--${item.key}`} className={styles.item} style={{ '--entity-color': accent }}>
+  return <li id={`${day.id}--${item.key}`} className={styles.item} style={{ '--entity-color': accent }} hidden={hidden}>
     <h3 className={styles.itemTitle}><button type="button" className={styles.itemHead} aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
       <span className={styles.crestWrap}>
         <Crest item={item} />
@@ -460,18 +460,24 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
   const baseItems = useMemo(() => (day ? itemsForMunicipality(day, municipality) : []), [day, municipality])
   const options = useMemo(() => filterOptions(baseItems), [baseItems])
   const visible = useMemo(() => filterItems(baseItems, { neighborhood, band }), [baseItems, neighborhood, band])
+  const visibleKeys = useMemo(() => new Set(visible.map((item) => item.key)), [visible])
   const filtering = Boolean(neighborhood || band)
+  // Todas las hermandades de la jornada van en el HTML (SEO local: Google lee
+  // también las de cada pueblo y sus enlaces); el municipio elegido decide qué
+  // grupo se ve. Sevilla, sin rótulo; cada pueblo, con el suyo.
   const groups = useMemo(() => {
-    if (municipality !== ALL_PROVINCE) return [{ slug: municipality, name: '', items: visible }]
-    const map = new Map()
-    for (const item of visible) {
-      const { slug, name } = municipalityOf(item)
-      const group = map.get(slug) || { slug, name, items: [] }
-      group.items.push(item)
-      map.set(slug, group)
-    }
-    return [...map.values()]
-  }, [municipality, visible])
+    if (!day) return []
+    const province = facets.province.map((entry) => ({
+      slug: entry.slug,
+      name: entry.name,
+      items: itemsForMunicipality(day, entry.slug),
+    }))
+    return [{ slug: CAPITAL_MUNICIPALITY.slug, name: '', items: day.items || [] }, ...province].map((group) => {
+      const inView = municipality === ALL_PROVINCE ? group.slug !== CAPITAL_MUNICIPALITY.slug : group.slug === municipality
+      const shown = inView ? group.items.filter((item) => visibleKeys.has(item.key)) : []
+      return { ...group, inView: inView && shown.length > 0, shownCount: shown.length }
+    })
+  }, [day, facets, municipality, visibleKeys])
 
   function goTo(dayId, item = null) {
     setQuery('')
@@ -648,8 +654,8 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
           {filtering ? <button type="button" onClick={() => { setNeighborhood(''); setBand('') }}>Quitar filtros</button> : null}
         </p>
 
-        {visible.length ? groups.map((group) => <div key={group.slug || 'lista'} className={styles.group}>
-          {group.name ? <p className={styles.groupTitle}>{group.name} <span>{group.items.length}</span></p> : null}
+        {groups.map((group) => <div key={group.slug} className={styles.group} hidden={!group.inView}>
+          {group.name ? <h3 className={styles.groupTitle}>{group.slug !== CAPITAL_MUNICIPALITY.slug ? `Semana Santa de ${group.name}` : group.name} <span>{group.inView ? group.shownCount : group.items.length}</span></h3> : null}
           <ol className={styles.list}>
             {group.items.map((item) => {
               const key = `${day.id}--${item.key}`
@@ -657,6 +663,7 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
                 key={key}
                 item={item}
                 day={day}
+                hidden={group.inView && !visibleKeys.has(item.key)}
                 open={openKey === key}
                 onToggle={() => setOpenKey(openKey === key ? '' : key)}
                 followed={followedSlugs.has(item.slug)}
@@ -665,7 +672,8 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
               />
             })}
           </ol>
-        </div>) : <p className={styles.noResults}>
+        </div>)}
+        {visible.length ? null : <p className={styles.noResults}>
           {filtering ? 'Ninguna hermandad de la jornada cumple esos filtros.' : `No hay hermandades de ${selectedName} en el programa del ${day.name}.`}
           {municipality !== CAPITAL_MUNICIPALITY.slug ? <> <button type="button" className={styles.inlineButton} onClick={() => chooseMunicipality(CAPITAL_MUNICIPALITY.slug)}>Ver Sevilla</button></> : null}
         </p>}

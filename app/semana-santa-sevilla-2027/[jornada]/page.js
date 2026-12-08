@@ -59,7 +59,8 @@ export default async function HolyWeekDayPage({ params }) {
       { name: 'Semana Santa de Sevilla 2027', path: PROGRAMME_PATH },
       { name: day.name, path },
     ])} />
-    <JsonLd data={programmeDayJsonLd(day, day.items)} />
+    {/* Capital (orden de paso) y provincia, cada salida con su municipio: SEO local. */}
+    <JsonLd data={programmeDayJsonLd(day, day.items, day.provinceItems)} />
     <ProgrammeShell
       days={days}
       activeDayId={day.id}

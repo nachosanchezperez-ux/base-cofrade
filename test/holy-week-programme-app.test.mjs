@@ -22,6 +22,7 @@ import {
   whatsAppUrl,
 } from '../lib/holy-week-programme-app.js'
 import { PROGRAMME_DAYS, pickYearOuting } from '../lib/holy-week-programme.js'
+import { programmeDayJsonLd } from '../lib/holy-week-programme-jsonld.js'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const ROUTE_2026 = 'Capilla de la Piedad → Adriano → Reyes Católicos → Carrera Oficial → Catedral → Arfe → Adriano'
@@ -236,10 +237,43 @@ test('la interfaz: municipios, filtros, foto del paso, WhatsApp y Mi programa si
   assert.match(shell, /clientProgrammeDays\(days, activeDayId\)/)
 })
 
-test('los datos estructurados siguen siendo solo los de la capital', () => {
+test('SEO local: la página de la jornada publica también los Event de la provincia', () => {
   const page = read('app/semana-santa-sevilla-2027/[jornada]/page.js')
-  assert.match(page, /programmeDayJsonLd\(day, day\.items\)/)
-  assert.doesNotMatch(page, /programmeDayJsonLd\([^)]*provinceItems/)
+  assert.match(page, /programmeDayJsonLd\(day, day\.items, day\.provinceItems\)/)
+  // Y sus enlaces van en el HTML aunque el pueblo no esté elegido.
+  const component = read('components/HolyWeekProgramme.js')
+  assert.match(component, /hidden=\{!group\.inView\}/)
+  assert.match(component, /Semana Santa de \$\{group\.name\}/)
+})
+
+test('Event de la provincia: su pueblo en nombre y dirección; referencia 2026 honesta', () => {
+  const day = PROGRAMME_DAYS.find((entry) => entry.id === 'jueves-santo')
+  const item = { key: 'hermandad-confalon-ecija', name: 'Confalón', sentenceName: 'la Hermandad del Confalón', scope: 'provincia', municipality: 'Écija', municipalitySlug: 'ecija', departure: '19:15', arrival: '00:30', timesSource: 'hilo', href: '/hermandades/hermandad-confalon-ecija', origin: 'Iglesia de la Victoria' }
+  const graph = programmeDayJsonLd(day, [], [item, { ...item, key: 'dudosa', uncertainDay: true }])['@graph']
+  const events = graph.filter((node) => node['@type'] === 'Event')
+  assert.equal(events.length, 1)
+  const [event] = events
+  assert.equal(event.name, 'Estación de penitencia de la Hermandad del Confalón · Jueves Santo 2027 en Écija')
+  assert.equal(event.location.address.addressLocality, 'Écija')
+  assert.equal(event.startDate, '2027-03-25')
+  assert.match(event.description, /^Semana Santa de Écija 2027: Jueves Santo\./)
+  assert.match(event.description, /Referencia 2026: salida a las 19:15 y entrada a las 00:30\./)
+  assert.doesNotMatch(event.description, /Consejo|Carrera Oficial/)
+  assert.equal(event.url, 'https://hilocofrade.es/semana-santa-sevilla-2027/jueves-santo#jueves-santo--hermandad-confalon-ecija')
+  const list = graph.find((node) => node['@id']?.endsWith('#provincia'))
+  assert.equal(list.numberOfItems, 1)
+  assert.equal(list.itemListElement[0].name, 'Confalón (Écija)')
+  // Oficial de 2027 en la provincia: hora en startDate.
+  const official = programmeDayJsonLd(day, [], [{ ...item, timesSource: 'oficial' }])['@graph'].find((node) => node['@type'] === 'Event')
+  assert.equal(official.startDate, '2027-03-25T19:15:00+01:00')
+  assert.match(official.description, /Horario oficial de 2027/)
+})
+
+test('la capital sigue igual: Sevilla en la dirección y sin lista de provincia si no hay pueblos', () => {
+  const day = PROGRAMME_DAYS.find((entry) => entry.id === 'jueves-santo')
+  const graph = programmeDayJsonLd(day, [{ key: 'x', name: 'X', href: '/hermandades/x', timesSource: 'hilo', departure: '19:00' }])['@graph']
+  assert.equal(graph.filter((node) => node['@type'] === 'ItemList').length, 1)
+  assert.equal(graph.find((node) => node['@type'] === 'Event').location.address.addressLocality, 'Sevilla')
 })
 
 test('PROGRAMME_DAYS: Madrugada y Viernes Santo comparten fecha', () => {
