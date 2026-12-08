@@ -44,8 +44,9 @@
   border-left: 1px solid rgba(239, 213, 160, .35);
 }
 .stat:first-child { padding-left: 0; border-left: 0; }
-.stat dt { margin: 0; color: #e3ebe6; font-size: 12.5px; line-height: 1.25; }
-.stat dd { margin: 0; color: var(--esperanza-gold); font-size: 30px; font-weight: 850; line-height: 1; font-variant-numeric: tabular-nums; }
+/* «#hc-app dd» fija un tamaño de lectura global: aquí la cifra manda. */
+:global(#hc-app) .stat dt { margin: 0; color: #e3ebe6; font-size: 12.5px; line-height: 1.25; }
+:global(#hc-app) .stat dd { margin: 0; color: var(--esperanza-gold); font-size: 30px; font-weight: 850; line-height: 1; font-variant-numeric: tabular-nums; }
 
 .cta {
   display: inline-flex;
@@ -92,7 +93,7 @@
   .layout { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 36px; }
   .layoutSolo { grid-template-columns: minmax(0, 1fr); }
   .lead { font-size: 17px; }
-  .stat dd { font-size: 36px; }
+  :global(#hc-app) .stat dd { font-size: 36px; }
   .photos {
     grid-template-columns: 1.25fr 1fr;
     grid-template-rows: 1fr 1fr;
