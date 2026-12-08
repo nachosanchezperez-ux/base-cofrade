@@ -56,6 +56,10 @@
 .subtitle { margin: 4px 0 0; color: #e3ebe6; font-size: 14px; line-height: 1.4; }
 .anchor { position: absolute; top: 50%; right: -14px; width: 104px; transform: translateY(-50%); opacity: .16; pointer-events: none; line-height: 0; }
 .anchor svg { display: block; width: 100%; height: auto; }
+/* Un solo botón: ocupa la fila entera en móvil, sin partirse en tres líneas. */
+@media (max-width: 899px) {
+  .esperanza .actions { grid-template-columns: 1fr; }
+}
 @media (min-width: 900px) {
   .anchor { right: 48px; width: 92px; opacity: 1; }
 }
