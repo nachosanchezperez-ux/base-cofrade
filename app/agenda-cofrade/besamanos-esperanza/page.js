@@ -6,6 +6,7 @@ import { absoluteUrl, breadcrumbJsonLd, socialMetadata } from '@/lib/seo'
 import { agendaEventListJsonLd } from '@/lib/agenda-event-jsonld'
 import JsonLd from '@/components/JsonLd'
 import { buildEsperanzaRoute, esperanzaRouteEventItems, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
+import { agendaItemSharePath } from '@/lib/share'
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade'
 import styles from '../besamanos-inmaculada/besamanos-inmaculada.module.css'
 
@@ -29,7 +30,8 @@ export default async function EsperanzaRoutePage() {
   const agendaData = await getAgendaCofrade()
   const route = buildEsperanzaRoute(agendaData.items, agendaData.today)
   const year = route?.window.year || ''
-  const eventList = agendaEventListJsonLd(esperanzaRouteEventItems(agendaData.items, agendaData.today), { name: TITLE, url: absoluteUrl(ESPERANZA_ROUTE_PATH), limit: 60 })
+  const relatedMusic = agendaData.items.filter(item => item.category === 'concerts' && !item.isCancelled && item.date >= route?.window.start && item.date <= route?.window.end && /candel[aá].*\bla o\b/i.test(item.title || ''))
+  const eventList = agendaEventListJsonLd([...esperanzaRouteEventItems(agendaData.items, agendaData.today), ...relatedMusic], { name: TITLE, url: absoluteUrl(ESPERANZA_ROUTE_PATH), limit: 60 })
   const crumbs = [
     { label: 'Inicio', href: '/' },
     { label: 'Agenda cofrade', href: '/agenda-cofrade' },
@@ -64,6 +66,20 @@ export default async function EsperanzaRoutePage() {
           </p>
         </section>
       )}
+
+      {relatedMusic.length ? (
+        <section className="shell" aria-labelledby="esperanza-musica">
+          <h2 id="esperanza-musica">Música y tradición</h2>
+          {relatedMusic.map(item => (
+            <article key={item.id} className={styles.note}>
+              <time dateTime={item.date}>{Number(item.date.slice(-2))} de diciembre</time>
+              <h3><Link href={agendaItemSharePath(item)}>{item.title}</Link></h3>
+              <p>{[item.timeText || 'Hora por confirmar', item.place, item.municipality].filter(Boolean).join(' · ')}</p>
+              {item.description ? <p>{item.description}</p> : null}
+            </article>
+          ))}
+        </section>
+      ) : null}
 
       <section className="shell">
         <p className={styles.note}>
