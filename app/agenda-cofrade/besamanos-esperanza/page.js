@@ -8,6 +8,7 @@ import JsonLd from '@/components/JsonLd'
 import { buildEsperanzaRoute, esperanzaHeroSummary, esperanzaRouteEventItems, esperanzaSeoCopy, esperanzaWindow, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
 import { madridDateKey } from '@/lib/relative-day'
 import { esperanzaAnchorSvg } from '@/lib/esperanza-anchor'
+import { ESPERANZA_EMBLEM_PATH, ESPERANZA_EMBLEM_SIZE } from '@/lib/esperanza-emblem'
 import { pluralWord } from '@/lib/plural'
 import { agendaItemSharePath } from '@/lib/share'
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade'
@@ -34,7 +35,9 @@ export async function generateMetadata() {
   }
 }
 
-// El ancla, símbolo de la Esperanza, en lugar de fotografías (08/12/2026).
+// En lugar de fotografías (08/12/2026): en escritorio, el emblema del ancla con
+// la mariquilla; en móvil, el ancla lisa como marca de agua (a tan poca
+// opacidad, las piedras de color se verían sucias).
 const ANCHOR = esperanzaAnchorSvg({ width: 120, height: 160 })
 
 export default async function EsperanzaRoutePage() {
@@ -97,6 +100,8 @@ export default async function EsperanzaRoutePage() {
             </div>
             <div className={hero.emblem} aria-hidden="true">
               <span className={hero.anchor} dangerouslySetInnerHTML={{ __html: ANCHOR }} />
+              {/* Oculta en móvil; «lazy» evita que el móvil la descargue. */}
+              <img className={hero.jewel} src={ESPERANZA_EMBLEM_PATH} alt="" width={ESPERANZA_EMBLEM_SIZE.width} height={ESPERANZA_EMBLEM_SIZE.height} loading="lazy" decoding="async" />
             </div>
           </div>
         </div>

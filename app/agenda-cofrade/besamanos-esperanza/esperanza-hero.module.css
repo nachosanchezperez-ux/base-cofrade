@@ -70,6 +70,7 @@
 .emblem { display: flex; justify-content: center; align-items: center; }
 .anchor { display: block; line-height: 0; }
 .anchor svg { display: block; width: 100%; height: auto; }
+.jewel { display: none; }
 
 /* Móvil: el ancla queda como marca de agua tras el texto, sin ocupar sitio. */
 @media (max-width: 719px) {
@@ -93,5 +94,6 @@
     background: radial-gradient(circle at 50% 45%, rgba(239, 213, 160, .16), rgba(15, 42, 33, .35) 70%);
     box-shadow: inset 0 0 0 10px rgba(15, 42, 33, .25), 0 0 0 6px rgba(239, 213, 160, .08);
   }
-  .anchor { width: 46%; }
+  .anchor { display: none; }
+  .jewel { display: block; width: 50%; height: auto; }
 }

@@ -60,7 +60,9 @@
 @media (max-width: 899px) {
   .esperanza .actions { grid-template-columns: 1fr; }
 }
+.jewel { display: none; }
 @media (min-width: 900px) {
-  .anchor { right: 48px; width: 92px; opacity: 1; }
+  .anchor { display: none; }
+  .jewel { display: block; position: absolute; top: 50%; right: 48px; width: 96px; height: auto; transform: translateY(-50%); pointer-events: none; }
 }
 .more { display: inline-flex; gap: 6px; margin-top: 8px; color: #f1cf86; font-size: 13px; font-weight: 800; text-decoration: none; }

@@ -40,16 +40,27 @@ test('SEO copy keeps the year in the title and fits the description', async () =
   assert.equal(esperanzaSeoCopy('').title, 'Besamanos de la Esperanza en Sevilla')
 })
 
-test('the Esperanza anchor is one self-contained SVG reused by header, home card and share image', async () => {
-  const { esperanzaAnchorSvg, esperanzaAnchorDataUri } = await import('../lib/esperanza-anchor.js')
+test('the plain anchor is a self-contained SVG for the mobile watermarks', async () => {
+  const { esperanzaAnchorSvg } = await import('../lib/esperanza-anchor.js')
   const svg = esperanzaAnchorSvg({ color: '#123456' })
   assert.match(svg, /^<svg [^>]*viewBox="0 0 120 160"/)
   assert.match(svg, /<\/svg>$/)
   assert.match(svg, /#123456/)
   assert.doesNotMatch(svg, /<script|href=/)
-  assert.match(esperanzaAnchorDataUri(), /^data:image\/svg\+xml;base64,/)
+})
+
+test('the anchor-and-mariquilla emblem file matches its generator and is reused everywhere', async () => {
   const { readFileSync } = await import('node:fs')
-  for (const file of ['../app/agenda-cofrade/besamanos-esperanza/page.js', '../components/HomeInmaculada.js', '../lib/esperanza-social-image.js']) {
-    assert.match(readFileSync(new URL(file, import.meta.url), 'utf8'), /esperanzaAnchor(Svg|DataUri)/)
+  const { esperanzaEmblemSvg, ESPERANZA_EMBLEM_PATH } = await import('../lib/esperanza-emblem.js')
+  const svg = esperanzaEmblemSvg()
+  assert.equal(readFileSync(new URL(`../public${ESPERANZA_EMBLEM_PATH}`, import.meta.url), 'utf8'), `${svg}\n`, 'regenera con node scripts/esperanza-emblem.mjs')
+  assert.match(svg, /^<svg [^>]*viewBox="0 0 240 330"/)
+  assert.doesNotMatch(svg, /<script|href=|<image/)
+  // Todos los degradados llevan prefijo propio para no chocar con otros SVG.
+  for (const [, id] of svg.matchAll(/id="([^"]+)"/g)) assert.match(id, /^esp-/)
+  assert.ok(svg.length < 40_000)
+  for (const file of ['../app/agenda-cofrade/besamanos-esperanza/page.js', '../components/HomeInmaculada.js']) {
+    assert.match(readFileSync(new URL(file, import.meta.url), 'utf8'), /ESPERANZA_EMBLEM_PATH/)
   }
+  assert.match(readFileSync(new URL('../lib/esperanza-social-image.js', import.meta.url), 'utf8'), /esperanzaEmblemSvg\(\)/)
 })
