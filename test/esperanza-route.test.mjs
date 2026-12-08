@@ -40,15 +40,6 @@ test('SEO copy keeps the year in the title and fits the description', async () =
   assert.equal(esperanzaSeoCopy('').title, 'Besamanos de la Esperanza en Sevilla')
 })
 
-test('the plain anchor is a self-contained SVG for the mobile watermarks', async () => {
-  const { esperanzaAnchorSvg } = await import('../lib/esperanza-anchor.js')
-  const svg = esperanzaAnchorSvg({ color: '#123456' })
-  assert.match(svg, /^<svg [^>]*viewBox="0 0 120 160"/)
-  assert.match(svg, /<\/svg>$/)
-  assert.match(svg, /#123456/)
-  assert.doesNotMatch(svg, /<script|href=/)
-})
-
 test('the anchor-and-mariquilla emblem file matches its generator and is reused everywhere', async () => {
   const { readFileSync } = await import('node:fs')
   const { esperanzaEmblemSvg, ESPERANZA_EMBLEM_PATH } = await import('../lib/esperanza-emblem.js')
@@ -60,7 +51,11 @@ test('the anchor-and-mariquilla emblem file matches its generator and is reused 
   for (const [, id] of svg.matchAll(/id="([^"]+)"/g)) assert.match(id, /^esp-/)
   assert.ok(svg.length < 40_000)
   for (const file of ['../app/agenda-cofrade/besamanos-esperanza/page.js', '../components/HomeInmaculada.js']) {
-    assert.match(readFileSync(new URL(file, import.meta.url), 'utf8'), /ESPERANZA_EMBLEM_PATH/)
+    const source = readFileSync(new URL(file, import.meta.url), 'utf8')
+    assert.match(source, /ESPERANZA_EMBLEM_PATH/)
+    // Visible también en móvil: sin carga diferida, que dejaba el hueco vacío.
+    assert.doesNotMatch(source, /loading="lazy"/)
+    assert.match(source, /jewelInline/)
   }
   assert.match(readFileSync(new URL('../lib/esperanza-social-image.js', import.meta.url), 'utf8'), /esperanzaEmblemSvg\(\)/)
 })

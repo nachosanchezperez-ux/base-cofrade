@@ -7,7 +7,6 @@ import { agendaEventListJsonLd } from '@/lib/agenda-event-jsonld'
 import JsonLd from '@/components/JsonLd'
 import { buildEsperanzaRoute, esperanzaHeroSummary, esperanzaRouteEventItems, esperanzaSeoCopy, esperanzaWindow, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
 import { madridDateKey } from '@/lib/relative-day'
-import { esperanzaAnchorSvg } from '@/lib/esperanza-anchor'
 import { ESPERANZA_EMBLEM_PATH, ESPERANZA_EMBLEM_SIZE } from '@/lib/esperanza-emblem'
 import { pluralWord } from '@/lib/plural'
 import { agendaItemSharePath } from '@/lib/share'
@@ -35,10 +34,10 @@ export async function generateMetadata() {
   }
 }
 
-// En lugar de fotografías (08/12/2026): en escritorio, el emblema del ancla con
-// la mariquilla; en móvil, el ancla lisa como marca de agua (a tan poca
-// opacidad, las piedras de color se verían sucias).
-const ANCHOR = esperanzaAnchorSvg({ width: 120, height: 160 })
+// En lugar de fotografías: el emblema del ancla con la mariquilla. En móvil va
+// junto al título y en escritorio en su círculo (08/12/2026). Es el mismo
+// archivo (4,6 KB comprimido), así que se descarga una vez y sin esperar.
+const EMBLEM = { src: ESPERANZA_EMBLEM_PATH, alt: '', width: ESPERANZA_EMBLEM_SIZE.width, height: ESPERANZA_EMBLEM_SIZE.height, decoding: 'async' }
 
 export default async function EsperanzaRoutePage() {
   await connection()
@@ -70,7 +69,10 @@ export default async function EsperanzaRoutePage() {
           <div className={hero.layout}>
             <div className={hero.copy}>
               <p className={hero.eyebrow}>Especial · 14–21 de diciembre{year ? ` ${year}` : ''}</p>
-              <h1 className={hero.title}>{H1}</h1>
+              <div className={hero.titleRow}>
+                <h1 className={hero.title}>{H1}</h1>
+                <img className={hero.jewelInline} {...EMBLEM} />
+              </div>
               <p className={hero.lead}>
                 Las Esperanzas, La O y el Sol en Sevilla y su provincia: horarios y templos día a día y una ruta a tu medida en Google Maps.
               </p>
@@ -99,9 +101,7 @@ export default async function EsperanzaRoutePage() {
               ) : null}
             </div>
             <div className={hero.emblem} aria-hidden="true">
-              <span className={hero.anchor} dangerouslySetInnerHTML={{ __html: ANCHOR }} />
-              {/* Oculta en móvil; «lazy» evita que el móvil la descargue. */}
-              <img className={hero.jewel} src={ESPERANZA_EMBLEM_PATH} alt="" width={ESPERANZA_EMBLEM_SIZE.width} height={ESPERANZA_EMBLEM_SIZE.height} loading="lazy" decoding="async" />
+              <img className={hero.jewel} {...EMBLEM} />
             </div>
           </div>
         </div>

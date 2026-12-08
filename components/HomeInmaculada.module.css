@@ -45,8 +45,8 @@
   .primary, .secondary { justify-content: center; padding: 0 10px; font-size: 13px; }
   .lists > div:last-child .rows li:nth-child(n+4) { display: none; }
 }
-/* Esperanza: verde y oro, con el ancla. Si coinciden las dos tarjetas, se
-   separan con aire; el ancla es decorativa y no ocupa sitio en móvil. */
+/* Esperanza: verde y oro, con el emblema del ancla y la mariquilla. Si
+   coinciden las dos tarjetas, se separan con aire. */
 .card + .card { margin-top: 12px; }
 .esperanza { position: relative; overflow: hidden; background: linear-gradient(150deg, #0f2a21 0%, #1f5a41 100%); box-shadow: 0 12px 30px rgba(15, 42, 33, .2); }
 .esperanza .eyebrow, .esperanza .feast { color: #efd5a0; }
@@ -54,15 +54,14 @@
 .esperanza .intro { position: relative; z-index: 1; }
 .esperanza .primary { background: #efd5a0; color: #13372a; }
 .subtitle { margin: 4px 0 0; color: #e3ebe6; font-size: 14px; line-height: 1.4; }
-.anchor { position: absolute; top: 50%; right: -14px; width: 104px; transform: translateY(-50%); opacity: .16; pointer-events: none; line-height: 0; }
-.anchor svg { display: block; width: 100%; height: auto; }
+.jewelInline { flex: 0 0 auto; width: 54px; height: auto; margin-left: auto; }
 /* Un solo botón: ocupa la fila entera en móvil, sin partirse en tres líneas. */
 @media (max-width: 899px) {
   .esperanza .actions { grid-template-columns: 1fr; }
 }
 .jewel { display: none; }
 @media (min-width: 900px) {
-  .anchor { display: none; }
+  .jewelInline { display: none; }
   .jewel { display: block; position: absolute; top: 50%; right: 48px; width: 96px; height: auto; transform: translateY(-50%); pointer-events: none; }
 }
 .more { display: inline-flex; gap: 6px; margin-top: 8px; color: #f1cf86; font-size: 13px; font-weight: 800; text-decoration: none; }
