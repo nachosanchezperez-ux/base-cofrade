@@ -295,3 +295,72 @@ test('cada componente usado en el programa de mano está importado', () => {
     for (const name of used) assert.ok(declared.has(name), `${file}: <${name}> sin importar ni declarar`)
   }
 })
+
+// ─── Escudo y túnicas de los nazarenos (08/12/2026) ────────────────────────
+
+const HABIT_ROWS = [
+  { id: 'h1', name: 'Cortejo del Cristo', tunic_description: 'Túnica blanca', hood_description: 'morado', cord_description: 'morado' },
+  { id: 'h2', name: 'Cortejo del paso de palio', tunic_description: 'Túnica blanca', hood_description: 'azul', image_path: 'https://example.org/t.png' },
+]
+const FULL_STEPS = [{ key: 'misterio', type: 'Misterio', name: 'Paso de misterio' }, { key: 'palio', type: 'Palio', name: 'Paso de palio' }]
+
+test('un tramo de nazarenos: su túnica va junto al escudo y enlaza a su cromo', async () => {
+  const { programmeHabits } = await import('../lib/holy-week-programme-app.js')
+  const { habits, before } = programmeHabits({ rows: [HABIT_ROWS[0]], slug: 'la-x', fullSteps: FULL_STEPS, stepKeys: ['misterio', 'palio'] })
+  assert.equal(habits.length, 1)
+  assert.equal(habits[0].summary, 'Túnica blanca · antifaz morado · cíngulo morado')
+  assert.equal(habits[0].href, '/hermandades/la-x#tunica-h1')
+  assert.deepEqual(before, {})
+})
+
+test('varios tramos: cada túnica delante de su paso, sin repetirla arriba', async () => {
+  const { programmeHabits } = await import('../lib/holy-week-programme-app.js')
+  const { habits, before } = programmeHabits({ rows: HABIT_ROWS, slug: 'la-x', fullSteps: FULL_STEPS, stepKeys: ['misterio', 'palio'] })
+  assert.deepEqual(habits, [])
+  assert.deepEqual(Object.keys(before), ['misterio', 'palio'])
+  assert.equal(before.misterio[0].name, 'Cristo')
+  assert.equal(before.palio[0].name, 'Palio')
+  assert.equal(before.palio[0].imagenPath, 'https://example.org/t.png')
+})
+
+test('cortejo parcial (la Borriquita del Amor): solo la túnica de sus pasos', async () => {
+  const { programmeHabits } = await import('../lib/holy-week-programme-app.js')
+  const { habits, before } = programmeHabits({ rows: HABIT_ROWS, slug: 'la-x', fullSteps: FULL_STEPS, stepKeys: ['palio'] })
+  assert.deepEqual(before, {})
+  assert.deepEqual(habits.map((habit) => habit.id), ['h2'])
+})
+
+test('sin cortejo: todas sus túnicas junto al escudo; sin túnica documentada, nada', async () => {
+  const { programmeHabits } = await import('../lib/holy-week-programme-app.js')
+  assert.equal(programmeHabits({ rows: HABIT_ROWS, slug: 'la-x' }).habits.length, 2)
+  assert.deepEqual(programmeHabits({ rows: [{ id: 'h9', name: 'Cortejo' }], slug: 'la-x' }), { habits: [], before: {} })
+})
+
+test('la interfaz enlaza el escudo a la ficha y cada túnica a su cromo', () => {
+  const component = read('components/HolyWeekProgramme.js')
+  assert.match(component, /aria-label=\{`Escudo de \$\{item\.name\}: ver su ficha`\}/)
+  assert.match(component, /<HabitLink key=\{habit\.id\} habit=\{habit\}/)
+  assert.match(component, /\(step\.habits \|\| \[\]\)\.map/)
+  const loader = read('lib/supabase/holy-week-programme.js')
+  assert.match(loader, /from\('brotherhood_habits'\)[^\n]*\.eq\('status', 'published'\)/)
+})
+
+test('la túnica en pocas palabras: sin puntos, sin prendas repetidas y corta', async () => {
+  const { habitStreetSummary, programmeHabits } = await import('../lib/holy-week-programme-app.js')
+  assert.equal(habitStreetSummary({ tunica: 'Túnica blanca de cola.', antifaz: 'Antifaz blanco.', cordon: 'Cordón y escapulario azules.' }), 'Túnica blanca de cola · antifaz blanco · cordón y escapulario azules')
+  assert.equal(habitStreetSummary({ tunica: 'Túnica morada.', antifaz: 'Morado.', cordon: 'Cíngulo morado.' }), 'Túnica morada · antifaz morado · cíngulo morado')
+  assert.equal(habitStreetSummary({ tunica: 'Morada, de cola larga recogida sobre el brazo contrario al que porta cirio', antifaz: 'Morado; capirote de al menos 90 cm', cordon: 'Cordón franciscano blanco, tres nudos, caído al lado derecho' }), 'Túnica morada · antifaz morado · cordón franciscano blanco')
+  // Variantes del mismo hábito («con capa / sin capa»): juntas arriba, no en el cortejo.
+  const rows = [{ id: 'a', name: 'Hábito de nazareno con capa', tunic_description: 'Túnica de raso morado.' }, { id: 'b', name: 'Hábito de nazareno sin capa', tunic_description: 'Túnica de raso morado.' }]
+  const result = programmeHabits({ rows, slug: 'c', fullSteps: FULL_STEPS, stepKeys: ['misterio', 'palio'] })
+  assert.deepEqual(result.before, {})
+  assert.deepEqual(result.habits.map((habit) => habit.name), ['Con capa', 'Sin capa'])
+})
+
+test('nombres de tramo y antifaz que repite la túnica', async () => {
+  const { habitStreetSummary, programmeHabits } = await import('../lib/holy-week-programme-app.js')
+  assert.equal(habitStreetSummary({ tunica: 'Túnica y antifaz negros de ruán.', antifaz: 'Túnica y antifaz negros de ruán.', cordon: 'Cinturón de esparto.' }), 'Túnica y antifaz negros de ruán · cinturón de esparto')
+  assert.equal(habitStreetSummary({ tunica: 'Túnica blanca de cola.', antifaz: 'Túnica blanca de cola.' }), 'Túnica blanca de cola')
+  const rows = [{ id: 'a', name: 'Hábito de nazareno', tunic_description: 'Crema' }, { id: 'b', name: 'De manigüetero', tunic_description: 'Azul añil' }]
+  assert.deepEqual(programmeHabits({ rows, slug: 's' }).habits.map((habit) => habit.name), ['', 'Manigüetero'])
+})

@@ -4,7 +4,7 @@ import FramedCrest from '@/components/FramedCrest'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { Fragment, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { trackEvent } from '@/lib/analytics/client'
 import {
   followedServerSnapshot,
@@ -207,12 +207,37 @@ function itemMeta(item) {
   ].filter(Boolean).join(' · ')
 }
 
+function CapiroteIcon() {
+  return <svg viewBox="0 0 24 36" width="22" height="33" aria-hidden="true" fill="currentColor">
+    <path d="M12 1 21 25c-2.6 1.6-5.6 2.4-9 2.4S5.6 26.6 3 25Z" />
+    <path d="M3 25c2.6 1.6 5.6 2.4 9 2.4s6.4-.8 9-2.4l1.6 10H1.4Z" opacity=".55" />
+    <ellipse cx="9.2" cy="16.5" rx="1.3" ry="1.7" fill="#fff" />
+    <ellipse cx="14.8" cy="16.5" rx="1.3" ry="1.7" fill="#fff" />
+  </svg>
+}
+
+// Túnica de un tramo de nazarenos: lleva a su cromo en la ficha (#tunica-<id>).
+// Con dibujo publicado, la figura; sin él, un capirote en el color de la Hermandad.
+function HabitLink({ habit, named = false }) {
+  return <Link href={habit.href} className={styles.habit}>
+    {habit.imagenPath
+      ? <span className={styles.habitFigure}><Image src={habit.imagenPath} alt="" width={40} height={60} sizes="40px" loading="lazy" /></span>
+      : <span className={styles.habitIcon}><CapiroteIcon /></span>}
+    <span className={styles.habitText}>
+      <small>{named && habit.name ? `Nazarenos · ${habit.name}` : 'Sus nazarenos'}</small>
+      <span>{habit.summary || 'Ver su túnica'}</span>
+    </span>
+    <span className={styles.habitArrow} aria-hidden="true">→</span>
+  </Link>
+}
+
 function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, hidden = false }) {
   const panelId = `panel-${day.id}--${item.key}`
   const accent = item.color || 'var(--hc-navy, #112339)'
   const hasTimes = item.departure && !item.legs.length
   const empty = !item.cortejo.length && !item.legs.length && !item.departure
   const meta = itemMeta(item)
+  const hasHabits = Boolean(item.habits?.length) || item.cortejo.some((step) => step.habits?.length)
 
   return <li id={`${day.id}--${item.key}`} className={styles.item} style={{ '--entity-color': accent }} hidden={hidden}>
     <h3 className={styles.itemTitle}><button type="button" className={styles.itemHead} aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
@@ -235,6 +260,20 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
 
     <div id={panelId} className={styles.panel} hidden={!open}>
       {open ? <>
+      {/* Cómo reconocerla en la calle: el escudo (lleva a su ficha) y la túnica
+          de sus nazarenos. Con varios tramos, cada túnica va en el cortejo,
+          delante de su paso, y aquí solo el escudo con el aviso. */}
+      {hasHabits ? <div className={styles.identity}>
+        <Link href={item.href} className={styles.identityCrest} aria-label={`Escudo de ${item.name}: ver su ficha`}>
+          <Crest item={item} size={56} />
+        </Link>
+        <div className={styles.identityHabits}>
+          {item.habits?.length
+            ? item.habits.map((habit) => <HabitLink key={habit.id} habit={habit} named={item.habits.length > 1} />)
+            : <p className={styles.identityNote}>Cada tramo de nazarenos, con su túnica, va delante de su paso en el cortejo.</p>}
+        </div>
+      </div> : null}
+
       {hasTimes ? <div className={styles.block}>
         <div className={styles.blockHead}>
           <h4>Horario</h4>
@@ -250,7 +289,12 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
       {item.cortejo.length ? <div className={styles.block}>
         <div className={styles.blockHead}><h4>Qué verás pasar</h4></div>
         <ol className={styles.cortejo}>
-          {item.cortejo.map((step) => <li key={step.key}>
+          {item.cortejo.map((step) => <Fragment key={step.key}>
+          {(step.habits || []).map((habit) => <li key={`tunica-${habit.id}`} className={styles.cortejoHabit}>
+            <span className={styles.cortejoDot} aria-hidden="true" />
+            <HabitLink habit={habit} named />
+          </li>)}
+          <li>
             <span className={styles.cortejoDot} aria-hidden="true" />
             <div className={styles.stepBody}>
               <div>
@@ -268,7 +312,8 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
               </div>
               <StepPhoto photo={step.photo} size={72} className={styles.stepPhoto} />
             </div>
-          </li>)}
+          </li>
+          </Fragment>)}
         </ol>
       </div> : null}
 
