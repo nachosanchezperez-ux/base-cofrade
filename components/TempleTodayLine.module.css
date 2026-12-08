@@ -1,0 +1,108 @@
+/* «Hoy en el templo» bajo la portada: una línea, un toque al horario completo. */
+
+.line {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--brotherhood-primary, #112339) 14%, #e6e6e6);
+  border-left: 3px solid var(--brotherhood-secondary, var(--brotherhood-primary, #112339));
+  border-radius: 4px 12px 12px 4px;
+  color: #1f2529;
+  background: #fff;
+  text-decoration: none;
+}
+
+.line:hover,
+.line:focus-visible {
+  border-color: color-mix(in srgb, var(--brotherhood-primary, #112339) 30%, #e6e6e6);
+  border-left-color: var(--brotherhood-secondary, var(--brotherhood-primary, #112339));
+}
+
+.line:focus-visible {
+  outline: 2px solid var(--brotherhood-primary, #112339);
+  outline-offset: 2px;
+}
+
+.icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--brotherhood-dark, var(--brotherhood-primary, #112339));
+  background: color-mix(in srgb, var(--brotherhood-primary, #112339) 9%, #fff);
+}
+
+.icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 7px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.headline i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.headline b {
+  font-weight: 850;
+}
+
+.headline span {
+  color: #3f454b;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tone_open { color: #1b7a43; }
+.tone_soon { color: #9a5b00; }
+.tone_closed { color: #8a2f3d; }
+.tone_special { color: var(--brotherhood-dark, var(--brotherhood-primary, #112339)); }
+.tone_neutral { color: var(--brotherhood-dark, var(--brotherhood-primary, #112339)); }
+
+.meta {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #5f656b;
+  font-size: 13px;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.chevron {
+  color: var(--brotherhood-dark, var(--brotherhood-primary, #112339));
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+@media (min-width: 900px) {
+  .line {
+    max-width: 62ch;
+  }
+}

@@ -214,3 +214,28 @@ test('El culto en el Sagrario y las misas en Coria no abren franjas de visita', 
     }
   }
 })
+
+test('«Hoy en el templo»: solo con datos fiables y lo esencial primero', async () => {
+  const { templeTodaySummary } = await import('../lib/temple-hours.js')
+  const known = buildHolidayPayload([
+    { holiday_date: '2026-12-08', name: 'Inmaculada Concepción', scope: 'autonomico' },
+    { holiday_date: '2026-06-04', name: 'Corpus', scope: 'local', municipality_id: 'sev' },
+  ], { municipalityId: 'sev' })
+  // 8/12/2026 a las 11:00 de Madrid (festivo, invierno): abierto hasta las 14:00.
+  const open = templeTodaySummary({ hours: sample, holidays: known, verifiedAt: '2026-12-01', now: '2026-12-08T10:00:00Z' })
+  assert.deepEqual(open.headline, { tone: 'open', label: 'Abierto ahora', detail: 'hasta las 14:00' })
+  assert.deepEqual(open.extras, ['Próxima misa 11:00', 'Festivo'])
+  // Besamanos (culto extraordinario) va por delante del estado.
+  const special = templeTodaySummary({ hours: sample, holidays: known, verifiedAt: '2026-12-01', now: '2026-12-12T10:00:00Z' })
+  assert.equal(special.headline.label, 'Hoy besamanos')
+  assert.equal(special.headline.detail, '10:00–20:00')
+  assert.match(special.extras[0], /^Abierto ahora/)
+  // Sin festivos cargados, sin fecha o con datos antiguos: no se dice nada.
+  assert.equal(templeTodaySummary({ hours: sample, holidays: null, verifiedAt: '2026-12-01', now: '2026-12-09T10:00:00Z' }), null)
+  assert.equal(templeTodaySummary({ hours: sample, holidays: known, verifiedAt: '', now: '2026-12-09T10:00:00Z' }), null)
+  assert.equal(templeTodaySummary({ hours: sample, holidays: known, verifiedAt: '2026-01-01', now: '2026-12-09T10:00:00Z' }), null)
+  // Solo misas: la próxima misa; cuando ya no quedan, nada.
+  const massesOnly = normalizeOpeningHours({ slots: [{ kind: 'mass', days: ['wed'], start: '20:00' }] }).value
+  assert.equal(templeTodaySummary({ hours: massesOnly, holidays: known, verifiedAt: '2026-12-01', now: '2026-12-09T10:00:00Z' }).headline.label, 'Próxima misa 20:00')
+  assert.equal(templeTodaySummary({ hours: massesOnly, holidays: known, verifiedAt: '2026-12-01', now: '2026-12-09T20:30:00Z' }), null)
+})
