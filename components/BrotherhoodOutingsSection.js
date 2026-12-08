@@ -11,20 +11,20 @@ function normalized(value = '') {
     .trim()
 }
 
-function characterLabel(outing) {
+export function characterLabel(outing) {
   const character = String(outing?.caracter || '').trim()
   if (!character) return ''
   return normalized(outing?.tipo).includes(normalized(character)) ? '' : character
 }
 
-function guideHref(outing) {
+export function guideHref(outing) {
   const slug = String(outing?.slug || '').trim()
   if (!slug) return ''
   if (slug.startsWith('gloria/')) return `/procesiones-de-gloria/${slug.slice('gloria/'.length)}`
   return `/extraordinarias/${slug}`
 }
 
-function outingCategory(outing) {
+export function outingCategory(outing) {
   const type = normalized(outing?.tipo)
   const title = normalized(outing?.nombre)
 
@@ -159,7 +159,7 @@ function Video({ outing }) {
   )
 }
 
-function outingCardTitle(outing, categoryKey) {
+export function outingCardTitle(outing, categoryKey) {
   if (categoryKey !== 'penitence') return outing.nombre
 
   const year = String(`${outing.momento || ''} ${outing.nombre || ''}`).match(/\b(?:19|20)\d{2}\b/)?.[0]

@@ -1,0 +1,140 @@
+/* Archivo de salidas en la ficha por capítulos: claro, compacto y legible. */
+.list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  gap: 8px;
+  padding: 14px 0;
+  border-top: 1px solid #e3e8ed;
+}
+
+.item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.year {
+  min-width: 56px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--brotherhood-primary, #153b69);
+  color: var(--brotherhood-light, #fff);
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.kind {
+  color: #5a6570;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.list .title {
+  margin: 0;
+  color: #1d2730;
+  font-size: 17px !important;
+  line-height: 1.3;
+}
+
+.when {
+  color: #3d4852;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.photo {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #eef1f4;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.times {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+}
+
+.times span {
+  display: grid;
+}
+
+.times small {
+  color: #5a6570;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.times strong {
+  color: #1d2730;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.destination {
+  margin: 0;
+  color: #3d4852;
+  font-size: 14px;
+}
+
+.route summary {
+  cursor: pointer;
+  color: var(--brotherhood-primary, #153b69);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.route summary small {
+  color: #5a6570;
+  font-weight: 400;
+}
+
+.route p {
+  margin: 8px 0 0;
+  color: #3d4852;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.links a {
+  color: var(--brotherhood-primary, #153b69);
+  text-decoration: none;
+}
