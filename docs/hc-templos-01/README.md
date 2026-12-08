@@ -23,9 +23,9 @@
 Solo si se cumplen **todas**: horario estructurado; comprobado hace ≤ 180 días; fecha dentro de la vigencia y de una temporada; calendario de festivos del año cargado (autonómico **y** local del municipio). Se calcula en el navegador con la hora de Madrid (la ficha está en caché 15 min). Si falla algo, se ve el horario semanal abierto o el texto publicado, sin afirmar si está abierto.
 
 ## Datos
-- `horarios-estructurados.mjs`: transcripción de los 14 textos sin ambigüedad (sin añadir nada que no diga el texto) y festivos 2026-2027 (Andalucía y Sevilla capital) con fuente oficial.
+- `horarios-estructurados.mjs`: transcripción de los 13 textos sin ambigüedad (sin añadir nada que no diga el texto) y festivos 2026-2027 (Andalucía y Sevilla capital) con fuente oficial.
 - `carga-propuesta.sql`: generado con `node docs/hc-templos-01/generar-sql.mjs`. **No aplicado.** Idempotente, con reversión al final.
-- Quedan solo con texto 5 templos ambiguos (ver cabecera del SQL). Se estructuran desde el Panel.
+- Quedan solo con texto 6 templos ambiguos (ver cabecera del SQL). Se estructuran desde el Panel.
 
 ## Panel
 - `/panel/datos/lugares/horarios`: índice de templos (por franjas, solo texto, sin horario, a comprobar).

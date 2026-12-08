@@ -9,6 +9,7 @@
 --   basilica-del-santisimo-cristo-de-la-expiracion-sevilla: La apertura de tarde termina «con la finalización de la misa», sin hora.
 --   parroquia-concepcion-inmaculada-nervion-sevilla: Invierno y verano sin fechas de temporada.
 --   real-parroquia-santa-maria-magdalena-sevilla: Invierno y verano sin fechas de temporada.
+--   parroquia-de-la-milagrosa-sevilla: Texto fechado en septiembre de 2026: revisar su vigencia antes de estructurarlo (HC-TEMPLOS-DATA-01).
 --   real-parroquia-senora-santa-ana-triana: Agosto con días sueltos y visita cultural por quincenas: se estructura a mano en el Panel.
 
 begin;
@@ -48,10 +49,6 @@ where slug = 'capilla-virgen-de-la-estrella-sevilla' and opening_hours is null a
 -- Iglesia de San Esteban
 update public.places set opening_hours = $hc${"version":1,"seasons":[],"slots":[{"kind":"mass","start":"09:00","days":["mon","tue","wed","thu","fri","sat"]},{"kind":"mass","start":"19:45","days":["sat"],"note":"Rosario, misa y sabatina"},{"kind":"mass","start":"11:00","days":["sun","hol"]},{"kind":"cult","start":"20:30","days":["tue"],"note":"Cultos semanales de San Esteban"}],"exceptions":[],"notes":"Segundo martes de mes, 20:30: misa de Hermandad. Primer domingo de mes, 13:00: misa por sus intenciones. Visitas turísticas (lunes 10:30–13:00; martes y jueves 18:00–21:00) suspendidas según la web oficial."}$hc$::jsonb
 where slug = 'iglesia-de-san-esteban-sevilla' and opening_hours is null and opening_hours_text is not null;
-
--- Parroquia de la Milagrosa
-update public.places set opening_hours = $hc${"version":1,"seasons":[],"slots":[{"kind":"visit","start":"19:00","end":"21:00","days":["mon","tue","wed","thu","fri","sat"]},{"kind":"visit","start":"10:00","end":"13:00","days":["sun"]},{"kind":"mass","start":"20:00","days":["mon","tue","wed","thu","fri","sat"]},{"kind":"mass","start":"10:00","days":["sun"]},{"kind":"mass","start":"12:00","days":["sun"]},{"kind":"office","start":"19:00","end":"20:00","days":["mon","tue","wed","thu","fri"],"note":"Despacho parroquial"}],"exceptions":[]}$hc$::jsonb
-where slug = 'parroquia-de-la-milagrosa-sevilla' and opening_hours is null and opening_hours_text is not null;
 
 -- Parroquia de San Ignacio de Loyola
 update public.places set opening_hours = $hc${"version":1,"seasons":[],"slots":[{"kind":"mass","start":"20:00","days":["tue","wed","thu","fri","sat"]},{"kind":"mass","start":"10:00","days":["sun"]},{"kind":"mass","start":"12:30","days":["sun"]}],"exceptions":[],"notes":"Lunes: cerrado. De martes a sábado abre 30 minutos antes de la misa y cierra al terminar."}$hc$::jsonb
@@ -100,10 +97,10 @@ insert into public.public_holidays (holiday_date, name, scope, municipality_id, 
 insert into public.public_holidays (holiday_date, name, scope, municipality_id, source_label, source_url) select date '2027-05-27', 'Corpus Christi', 'local', m.id, 'Resolución de 23/10/2026 (BOJA núm. 210)', 'https://juntadeandalucia.es/boja/2026/210/25' from public.municipalities m where m.slug = 'sevilla' on conflict do nothing;
 
 insert into public.audit_log (actor_label, action_type, object_type, summary, changed_fields)
-values ('Claude · HC-TEMPLOS-01', 'update', 'place', 'Horario estructurado de 14 templos y festivos 2026-2027', '{"places":["basilica-jesus-del-gran-poder","basilica-esperanza-macarena","capilla-de-la-piedad-sevilla","capilla-montserrat-sevilla","capilla-nuestra-senora-angeles-negritos-sevilla","capilla-mayor-dolor-molviedro","capilla-nuestra-senora-rosario-dos-mayo","capilla-virgen-de-la-estrella-sevilla","iglesia-de-san-esteban-sevilla","parroquia-de-la-milagrosa-sevilla","parroquia-san-ignacio-loyola-sevilla","parroquia-san-jose-san-jose-rinconada","parroquia-santa-maria-estrella-coria-del-rio","parroquia-sagrario-catedral-sevilla"],"holidays":["andalucia2026","andalucia2027","sevilla2026","sevilla2027"]}'::jsonb);
+values ('Claude · HC-TEMPLOS-01', 'update', 'place', 'Horario estructurado de 13 templos y festivos 2026-2027', '{"places":["basilica-jesus-del-gran-poder","basilica-esperanza-macarena","capilla-de-la-piedad-sevilla","capilla-montserrat-sevilla","capilla-nuestra-senora-angeles-negritos-sevilla","capilla-mayor-dolor-molviedro","capilla-nuestra-senora-rosario-dos-mayo","capilla-virgen-de-la-estrella-sevilla","iglesia-de-san-esteban-sevilla","parroquia-san-ignacio-loyola-sevilla","parroquia-san-jose-san-jose-rinconada","parroquia-santa-maria-estrella-coria-del-rio","parroquia-sagrario-catedral-sevilla"],"holidays":["andalucia2026","andalucia2027","sevilla2026","sevilla2027"]}'::jsonb);
 
 commit;
 
 -- Reversión (en este orden):
--- update public.places set opening_hours = null where slug in ('basilica-jesus-del-gran-poder', 'basilica-esperanza-macarena', 'capilla-de-la-piedad-sevilla', 'capilla-montserrat-sevilla', 'capilla-nuestra-senora-angeles-negritos-sevilla', 'capilla-mayor-dolor-molviedro', 'capilla-nuestra-senora-rosario-dos-mayo', 'capilla-virgen-de-la-estrella-sevilla', 'iglesia-de-san-esteban-sevilla', 'parroquia-de-la-milagrosa-sevilla', 'parroquia-san-ignacio-loyola-sevilla', 'parroquia-san-jose-san-jose-rinconada', 'parroquia-santa-maria-estrella-coria-del-rio', 'parroquia-sagrario-catedral-sevilla');
+-- update public.places set opening_hours = null where slug in ('basilica-jesus-del-gran-poder', 'basilica-esperanza-macarena', 'capilla-de-la-piedad-sevilla', 'capilla-montserrat-sevilla', 'capilla-nuestra-senora-angeles-negritos-sevilla', 'capilla-mayor-dolor-molviedro', 'capilla-nuestra-senora-rosario-dos-mayo', 'capilla-virgen-de-la-estrella-sevilla', 'iglesia-de-san-esteban-sevilla', 'parroquia-san-ignacio-loyola-sevilla', 'parroquia-san-jose-san-jose-rinconada', 'parroquia-santa-maria-estrella-coria-del-rio', 'parroquia-sagrario-catedral-sevilla');
 -- delete from public.public_holidays where source_url in ('https://www.juntadeandalucia.es/boja/2025/93/1', 'https://www.juntadeandalucia.es/eboja/2026/84/BOJA26-084-00002-5812-01_00337048.pdf', 'https://www.elespanol.com/sevilla/20250717/ayuntamiento-aprueba-nuevos-festivos-locales-sevilla-abril-junio/1003743852142_0.html', 'https://juntadeandalucia.es/boja/2026/210/25');

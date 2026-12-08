@@ -8,7 +8,7 @@
 //
 // Quedan SOLO CON TEXTO, sin estructurar, los templos cuyo texto es ambiguo:
 // temporadas sin fechas (María Auxiliadora, Concepción Inmaculada, Magdalena),
-// cierre «hasta la finalización de la misa» (Expiración) o calendario con días
+// cierre «hasta la finalización de la misa» (Expiración), texto fechado solo para septiembre (Milagrosa) o calendario con días
 // sueltos de agosto y visita cultural por quincenas (Santa Ana). Se estructurarán
 // desde el Panel cuando se compruebe la fuente.
 
@@ -197,19 +197,6 @@ export const STRUCTURED_TEMPLES = [
     },
   },
   {
-    slug: 'parroquia-de-la-milagrosa-sevilla',
-    name: 'Parroquia de la Milagrosa',
-    hours: {
-      slots: [
-        visit(LS, '19:00', '21:00'),
-        visit(['sun'], '10:00', '13:00'),
-        ...masses(LS, ['20:00']),
-        ...masses(['sun'], ['10:00', '12:00']),
-        office(LV, '19:00', '20:00', { note: 'Despacho parroquial' }),
-      ],
-    },
-  },
-  {
     slug: 'parroquia-san-ignacio-loyola-sevilla',
     name: 'Parroquia de San Ignacio de Loyola',
     hours: {
@@ -266,6 +253,7 @@ export const TEXT_ONLY_TEMPLES = [
   { slug: 'basilica-del-santisimo-cristo-de-la-expiracion-sevilla', reason: 'La apertura de tarde termina «con la finalización de la misa», sin hora.' },
   { slug: 'parroquia-concepcion-inmaculada-nervion-sevilla', reason: 'Invierno y verano sin fechas de temporada.' },
   { slug: 'real-parroquia-santa-maria-magdalena-sevilla', reason: 'Invierno y verano sin fechas de temporada.' },
+  { slug: 'parroquia-de-la-milagrosa-sevilla', reason: 'Texto fechado en septiembre de 2026: revisar su vigencia antes de estructurarlo (HC-TEMPLOS-DATA-01).' },
   { slug: 'real-parroquia-senora-santa-ana-triana', reason: 'Agosto con días sueltos y visita cultural por quincenas: se estructura a mano en el Panel.' },
 ]
 

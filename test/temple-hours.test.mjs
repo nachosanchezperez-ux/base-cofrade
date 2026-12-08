@@ -174,8 +174,8 @@ test('schema.org: solo la visita, comprobada y vigente', () => {
   assert.deepEqual(openingHoursSpecification(sample, { verifiedAt: '2025-01-01', isoDate: '2026-12-08' }), [])
 })
 
-test('HC-TEMPLOS-01: la transcripción propuesta valida sin errores', () => {
-  assert.equal(STRUCTURED_TEMPLES.length, 14)
+test('HC-TEMPLOS-01: la transcripción propuesta valida sin errores (13 templos)', () => {
+  assert.equal(STRUCTURED_TEMPLES.length, 13)
   for (const temple of STRUCTURED_TEMPLES) {
     const { value, errors } = normalizeOpeningHours(temple.hours)
     assert.deepEqual(errors, [], temple.slug)
