@@ -1,16 +1,15 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import ShareActions from '@/components/ShareActions'
-import { candelaIllustrationSvg } from '@/lib/candela-illustration'
 import { agendaDirectionsHref, agendaEventAnchor } from '@/lib/agenda-event-presentation'
 import { agendaItemShare, agendaItemSharePath } from '@/lib/share'
 import styles from './candela.module.css'
 
 // Tarjeta visual de la Candelá de la O (08/12/2026), en «Música y tradición» del
 // especial de la Esperanza. Los datos son los del acto en la Agenda (fecha,
-// hora, lugar, banda, Hermandad y descripción); la ilustración es propia, sin
-// fotos. Calendario y compartir reutilizan ShareActions, como en la Agenda.
-const ART = candelaIllustrationSvg({ width: 200, height: 220 })
+// hora, lugar, banda, Hermandad y descripción) y la imagen es el escudo de la
+// Hermandad, el mismo de su ficha. Sin escudo no queda hueco. Calendario y
+// compartir reutilizan ShareActions, como en la Agenda.
 
 function dayLabel(date = '') {
   const day = Number(date.slice(8, 10))
@@ -23,9 +22,16 @@ export default function CandelaCard({ item }) {
   const directions = agendaDirectionsHref(item.place, item.municipality)
   const isEve = item.date?.endsWith('-12-17')
   const bands = (item.bands || []).filter((band) => band?.name)
+  const crest = item.relatedBrotherhoodCrestPath || ''
   return (
-    <article className={styles.card} id={`candela-${agendaEventAnchor(item)}`}>
-      <div className={styles.art} aria-hidden="true" dangerouslySetInnerHTML={{ __html: ART }} />
+    <article className={`${styles.card} ${crest ? '' : styles.noArt}`} id={`candela-${agendaEventAnchor(item)}`}>
+      {crest ? (
+        <div className={styles.art}>
+          <span className={styles.medallion}>
+            <Image src={crest} alt={`Escudo de ${item.relatedBrotherhoodName || 'la Hermandad'}`} width={132} height={132} className={styles.crest} />
+          </span>
+        </div>
+      ) : null}
       <div className={styles.body}>
         <p className={styles.kicker}>
           <time dateTime={item.date}>{dayLabel(item.date)}</time>
