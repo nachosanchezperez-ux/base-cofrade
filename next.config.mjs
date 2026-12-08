@@ -7,6 +7,9 @@ const nextConfig = {
   // tipografías de assets/og-fonts.
   outputFileTracingIncludes: {
     '/salidas/[id]/estado': ['./assets/og-fonts/*.ttf'],
+    // Tarjeta del especial de la Esperanza: se regenera cada hora (ISR).
+    '/agenda-cofrade/besamanos-esperanza/opengraph-image': ['./assets/og-fonts/*.ttf'],
+    '/agenda-cofrade/besamanos-esperanza/twitter-image': ['./assets/og-fonts/*.ttf'],
   },
   experimental: {
     staticGenerationRetryCount: 1,

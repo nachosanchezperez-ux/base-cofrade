@@ -1,12 +1,19 @@
 import Link from 'next/link'
 import { esperanzaWindow, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
 import { plural } from '@/lib/plural'
+import { esperanzaAnchorSvg } from '@/lib/esperanza-anchor'
+import { ESPERANZA_EMBLEM_PATH, ESPERANZA_EMBLEM_SIZE } from '@/lib/esperanza-emblem'
 import styles from './HomeInmaculada.module.css'
 
 // Destacado de la Inmaculada (02/12/2026): del 25 de noviembre al 13 de
 // diciembre, todo lo de la Inmaculada en Sevilla y su provincia en un bloque
 // propio: salidas (procesiones y rosarios) y besamanos, sin misas ni cultos.
 // Componente de servidor, sin JS.
+//
+// La tarjeta de la Esperanza va en verde y oro, igual que la cabecera de su
+// especial (08/12/2026): en escritorio, el ancla con la mariquilla; en móvil,
+// el ancla lisa como marca de agua.
+const ESPERANZA_ANCHOR = esperanzaAnchorSvg({ width: 120, height: 160 })
 function Row({ entry }) {
   return (
     <li>
@@ -77,15 +84,17 @@ export default function HomeInmaculada({ data = null }) {
           </div>
         </div> : null}
         {esperanzaVisible ? (
-          <div className={styles.card}>
+          <div className={`${styles.card} ${styles.esperanza}`}>
             <div className={styles.intro}>
               <p className={styles.eyebrow}>Festividad de la Expectación</p>
               <div className={styles.titleRow}>
                 <span className={styles.feast} aria-hidden="true"><b>18</b>DIC</span>
-                <div><h2 id="esperanza-title" className={styles.title}>Besamanos de la Esperanza</h2><p>Las Esperanzas, La O y el Sol · Horarios y ruta de visitas</p></div>
+                <div><h2 id="esperanza-title" className={styles.title}>Besamanos de la Esperanza</h2><p className={styles.subtitle}>Las Esperanzas, La O y el Sol · Horarios y ruta de visitas</p></div>
               </div>
-              <div className={styles.actions}><Link className={styles.primary} href={ESPERANZA_ROUTE_PATH}>Ver especial y preparar mi ruta →</Link></div>
+              <div className={styles.actions}><Link className={styles.primary} href={ESPERANZA_ROUTE_PATH}>Ver especial y preparar mi ruta <span aria-hidden="true">→</span></Link></div>
             </div>
+            <span className={styles.anchor} aria-hidden="true" dangerouslySetInnerHTML={{ __html: ESPERANZA_ANCHOR }} />
+            <img className={styles.jewel} src={ESPERANZA_EMBLEM_PATH} alt="" width={ESPERANZA_EMBLEM_SIZE.width} height={ESPERANZA_EMBLEM_SIZE.height} loading="lazy" decoding="async" />
           </div>
         ) : null}
       </div>

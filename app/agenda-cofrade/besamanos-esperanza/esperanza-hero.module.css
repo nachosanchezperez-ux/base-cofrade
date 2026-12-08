@@ -1,0 +1,99 @@
+/* Cabecera del especial de la Esperanza (HC-ESPERANZA-02).
+   Verde Esperanza y oro; mobile-first. En lugar de fotos, el ancla (símbolo de
+   la Esperanza) en SVG en línea: sin peticiones ni saltos de contenido.
+   Contrastes: blanco y oro sobre el verde más claro (#1F5A41) superan 4,5:1. */
+.hero {
+  --esperanza-green-dark: #0f2a21;
+  --esperanza-green: #1f5a41;
+  --esperanza-gold: #efd5a0;
+  color: #fff;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(239, 213, 160, .14), transparent 60%),
+    linear-gradient(150deg, var(--esperanza-green-dark), var(--esperanza-green));
+  border-bottom: 3px solid var(--esperanza-gold);
+  padding: 12px 0 22px;
+  position: relative;
+  overflow: hidden;
+}
+.layout { display: grid; gap: 18px; align-items: center; }
+.copy { position: relative; z-index: 1; min-width: 0; }
+.eyebrow {
+  margin: 14px 0 8px;
+  color: var(--esperanza-gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+:global(#hc-app) .title {
+  color: #fff;
+  font-size: clamp(30px, 8.4vw, 54px);
+  line-height: 1.04;
+  letter-spacing: -.03em;
+  margin: 0;
+  font-weight: 850;
+  text-wrap: balance;
+}
+.lead { color: #eef3ef; font-size: 15.5px; line-height: 1.5; margin: 10px 0 0; max-width: 46ch; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 0; margin: 18px 0 16px; padding: 0; }
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  min-width: 0;
+  padding: 0 16px;
+  border-left: 1px solid rgba(239, 213, 160, .35);
+}
+.stat:first-child { padding-left: 0; border-left: 0; }
+/* «#hc-app dd» fija un tamaño de lectura global: aquí la cifra manda. */
+:global(#hc-app) .stat dt { margin: 0; color: #e3ebe6; font-size: 12.5px; line-height: 1.25; }
+:global(#hc-app) .stat dd { margin: 0; color: var(--esperanza-gold); font-size: 30px; font-weight: 850; line-height: 1; font-variant-numeric: tabular-nums; }
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--esperanza-gold);
+  color: #13372a;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+}
+.cta:hover { background: #f6e3bb; }
+.cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.emblem { display: flex; justify-content: center; align-items: center; }
+.anchor { display: block; line-height: 0; }
+.anchor svg { display: block; width: 100%; height: auto; }
+.jewel { display: none; }
+
+/* Móvil: el ancla queda como marca de agua tras el texto, sin ocupar sitio. */
+@media (max-width: 719px) {
+  .emblem { position: absolute; top: 58px; right: -34px; width: 190px; opacity: .13; pointer-events: none; }
+  .anchor { width: 100%; }
+}
+
+/* El destino de «Preparar mi ruta» no queda bajo la cabecera fija. */
+.routeAnchor { scroll-margin-top: 84px; }
+
+@media (min-width: 720px) {
+  .hero { padding: 18px 0 34px; }
+  .layout { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; }
+  .lead { font-size: 17px; }
+  :global(#hc-app) .stat dd { font-size: 36px; }
+  .emblem {
+    width: clamp(220px, 24vw, 290px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(239, 213, 160, .5);
+    background: radial-gradient(circle at 50% 45%, rgba(239, 213, 160, .16), rgba(15, 42, 33, .35) 70%);
+    box-shadow: inset 0 0 0 10px rgba(15, 42, 33, .25), 0 0 0 6px rgba(239, 213, 160, .08);
+  }
+  .anchor { display: none; }
+  .jewel { display: block; width: 62%; height: auto; }
+}

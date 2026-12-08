@@ -5,33 +5,52 @@ import InmaculadaRoute from '@/components/InmaculadaRoute'
 import { absoluteUrl, breadcrumbJsonLd, socialMetadata } from '@/lib/seo'
 import { agendaEventListJsonLd } from '@/lib/agenda-event-jsonld'
 import JsonLd from '@/components/JsonLd'
-import { buildEsperanzaRoute, esperanzaRouteEventItems, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
+import { buildEsperanzaRoute, esperanzaHeroSummary, esperanzaRouteEventItems, esperanzaSeoCopy, esperanzaWindow, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
+import { madridDateKey } from '@/lib/relative-day'
+import { esperanzaAnchorSvg } from '@/lib/esperanza-anchor'
+import { ESPERANZA_EMBLEM_PATH, ESPERANZA_EMBLEM_SIZE } from '@/lib/esperanza-emblem'
+import { pluralWord } from '@/lib/plural'
 import { agendaItemSharePath } from '@/lib/share'
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade'
 import styles from '../besamanos-inmaculada/besamanos-inmaculada.module.css'
+import hero from './esperanza-hero.module.css'
 
 // Besamanos de la Esperanza (29/11/2026): página anual y permanente.
 // Lee la Agenda ya cacheada (sin consultas nuevas) y se queda con los
 // besamanos del 14 al 21 de diciembre, día a día y por localidad.
 export const revalidate = 300
 
-const TITLE = 'Besamanos de la Esperanza en Sevilla'
-const DESCRIPTION = 'Besamanos de las Esperanzas, La O y el Sol en Sevilla y su provincia, día a día: horarios, templos y tu propia ruta en Google Maps.'
+// Un único H1 descriptivo; el año va en el title y en la cabecera visible.
+const H1 = 'Besamanos de la Esperanza en Sevilla'
 
-export const metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: ESPERANZA_ROUTE_PATH },
-  ...socialMetadata({ title: TITLE, description: DESCRIPTION, path: ESPERANZA_ROUTE_PATH, images: null }),
+export async function generateMetadata() {
+  const { title, description } = esperanzaSeoCopy(esperanzaWindow(madridDateKey())?.year)
+  // La imagen al compartir es opengraph-image.js / twitter-image.js de esta
+  // carpeta: por eso aquí no se pasa ninguna (socialMetadata la omite).
+  return {
+    title,
+    description,
+    alternates: { canonical: ESPERANZA_ROUTE_PATH },
+    ...socialMetadata({ title, description, path: ESPERANZA_ROUTE_PATH, images: null }),
+  }
 }
+
+// En lugar de fotografías (08/12/2026): en escritorio, el emblema del ancla con
+// la mariquilla; en móvil, el ancla lisa como marca de agua (a tan poca
+// opacidad, las piedras de color se verían sucias).
+const ANCHOR = esperanzaAnchorSvg({ width: 120, height: 160 })
 
 export default async function EsperanzaRoutePage() {
   await connection()
   const agendaData = await getAgendaCofrade()
   const route = buildEsperanzaRoute(agendaData.items, agendaData.today)
   const year = route?.window.year || ''
+  const summary = route?.total ? esperanzaHeroSummary(route) : null
+  const placeStat = summary?.municipalities > 1
+    ? { value: summary.municipalities, label: pluralWord(summary.municipalities, 'localidad', 'localidades') }
+    : { value: summary?.temples || 0, label: pluralWord(summary?.temples || 0, 'templo', 'templos') }
   const relatedMusic = agendaData.items.filter(item => item.category === 'concerts' && !item.isCancelled && item.date >= route?.window.start && item.date <= route?.window.end && /candel[aá].*\bla o\b/i.test(item.title || ''))
-  const eventList = agendaEventListJsonLd([...esperanzaRouteEventItems(agendaData.items, agendaData.today), ...relatedMusic], { name: TITLE, url: absoluteUrl(ESPERANZA_ROUTE_PATH), limit: 60 })
+  const eventList = agendaEventListJsonLd([...esperanzaRouteEventItems(agendaData.items, agendaData.today), ...relatedMusic], { name: H1, url: absoluteUrl(ESPERANZA_ROUTE_PATH), limit: 60 })
   const crumbs = [
     { label: 'Inicio', href: '/' },
     { label: 'Agenda cofrade', href: '/agenda-cofrade' },
@@ -45,19 +64,50 @@ export default async function EsperanzaRoutePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs.map((item) => ({ name: item.label, path: item.href })))) }}
       />
       {eventList ? <JsonLd data={eventList} /> : null}
-      <header className={styles.hero}>
+      <header className={hero.hero}>
         <div className="shell">
           <SiteBreadcrumb items={crumbs} tone="dark" />
-          <p className={styles.eyebrow}>Festividad de la Esperanza {year}</p>
-          <h1 className={styles.title}>Besamanos de la Esperanza</h1>
-          <p className={styles.lead}>
-            {route?.total
-              ? <>Del 14 al 21 de diciembre, <strong>{route.total} besamanos</strong> en Sevilla y su provincia{route.feastCount ? <>, {route.feastCount} el mismo día 18</> : null}. Elige tus paradas y ábrelas en Google Maps.</>
-              : <>Aquí aparecerán los besamanos del 14 al 21 de diciembre en cuanto las hermandades los anuncien.</>}
-          </p>
+          <div className={hero.layout}>
+            <div className={hero.copy}>
+              <p className={hero.eyebrow}>Especial · 14–21 de diciembre{year ? ` ${year}` : ''}</p>
+              <h1 className={hero.title}>{H1}</h1>
+              <p className={hero.lead}>
+                Las Esperanzas, La O y el Sol en Sevilla y su provincia: horarios y templos día a día y una ruta a tu medida en Google Maps.
+              </p>
+              {summary ? (
+                <>
+                  <dl className={hero.stats}>
+                    <div className={hero.stat}>
+                      <dt>besamanos</dt>
+                      <dd>{summary.besamanos}</dd>
+                    </div>
+                    <div className={hero.stat}>
+                      <dt>{placeStat.label}</dt>
+                      <dd>{placeStat.value}</dd>
+                    </div>
+                    {summary.feastCount ? (
+                      <div className={hero.stat}>
+                        <dt>el 18 de diciembre</dt>
+                        <dd>{summary.feastCount}</dd>
+                      </div>
+                    ) : null}
+                  </dl>
+                  <a className={hero.cta} href="#ruta-esperanza">
+                    Preparar mi ruta <span aria-hidden="true">↓</span>
+                  </a>
+                </>
+              ) : null}
+            </div>
+            <div className={hero.emblem} aria-hidden="true">
+              <span className={hero.anchor} dangerouslySetInnerHTML={{ __html: ANCHOR }} />
+              {/* Oculta en móvil; «lazy» evita que el móvil la descargue. */}
+              <img className={hero.jewel} src={ESPERANZA_EMBLEM_PATH} alt="" width={ESPERANZA_EMBLEM_SIZE.width} height={ESPERANZA_EMBLEM_SIZE.height} loading="lazy" decoding="async" />
+            </div>
+          </div>
         </div>
       </header>
 
+      <div id="ruta-esperanza" className={hero.routeAnchor}>
       {route?.days.length ? <InmaculadaRoute route={route} today={agendaData.today} routeKey="esperanza" feastLabel="La Esperanza" /> : (
         <section className="shell">
           <p className={styles.empty}>
@@ -66,6 +116,8 @@ export default async function EsperanzaRoutePage() {
           </p>
         </section>
       )}
+
+      </div>
 
       {relatedMusic.length ? (
         <section className="shell" aria-labelledby="esperanza-musica">
