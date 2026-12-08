@@ -1,0 +1,46 @@
+ORIGEN: chatgpt
+FUENTE: https://www.artesacro.org/Agenda/Index?fecha=08-12-2026
+TITULO: Agenda del 8 de diciembre de 2026
+EDITOR: Artesacro
+
+TIPO: procesion
+SALIDA: Rosario Público
+HERMANDAD: Anunciación de Juan XXIII
+TITULAR: Virgen de la Anunciación
+FECHA: 08/12/2026
+HORA: 10:30
+HORA_REGRESO: 14:00
+LUGAR: Parroquia de la Anunciación
+LOCALIDAD: Sevilla
+EVIDENCIA: Rosario de la Virgen de la Anunciación a las 10:30
+---
+TIPO: procesion
+SALIDA: Procesión de Gloria
+HERMANDAD: Hermandad Sacramental del Corpus Christi de Sevilla
+TITULO: Procesión de la Inmaculada Concepción · Corpus Christi
+FECHA: 08/12/2026
+HORA: 11:00
+LUGAR: Parroquia del Corpus Christi
+LOCALIDAD: Sevilla
+FUENTE_URL: https://infocofrade.com/agenda/
+EVIDENCIA: Procesión de la Inmaculada desde la parroquia del Corpus Christi a las 11:00
+---
+TIPO: procesion
+SALIDA: Rosario de la Aurora
+HERMANDAD: Misericordia
+LOCALIDAD: Arahal
+TITULAR: María Santísima de los Dolores
+FECHA: 08/12/2026
+HORA: 07:00
+FUENTE_URL: https://www.instagram.com/misericordiaarahal/
+EVIDENCIA: Rosario de la Aurora con María Santísima de los Dolores el 8 de diciembre a las 7:00
+---
+TIPO: procesion
+SALIDA: Rosario Público
+HERMANDAD: Rocío de Lebrija
+LOCALIDAD: Lebrija
+FECHA: 08/12/2026
+HORA: 12:00
+LUGAR: Parroquia de Nuestra Señora de la Oliva
+FUENTE_URL: https://www.elpespunte.es/cofrade/rocio-lebrija-llevara-calle-rosario-dia-inmaculada/20261120155606163530.html
+EVIDENCIA: el Rocío de Lebrija llevará a la calle su rosario el día de la Inmaculada

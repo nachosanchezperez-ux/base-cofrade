@@ -2,6 +2,7 @@ import { previousEventStartDate } from '@/lib/event-schedule-change'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { cache } from 'react'
+import CrewFrontEdit from '@/components/CrewFrontEdit'
 import JsonLd from '@/components/JsonLd'
 import SiteBreadcrumb from '@/components/SiteBreadcrumb'
 import AgendaCofradeNav from '@/components/AgendaCofradeNav'
@@ -189,6 +190,11 @@ export default async function CrewEventDetailPage({ params }) {
             <h1>{event.title}</h1>
             {event.brotherhoodHref ? <Link className={styles.brotherhood} href={event.brotherhoodHref}>{event.brotherhoodName}</Link> : <strong className={styles.brotherhood}>{event.brotherhoodName}</strong>}
             {event.summary ? <p>{event.summary}</p> : null}
+            {/* Solo con sesión del Panel (#igualas-edicion-rapida). */}
+            <div className={styles.frontEdit}>
+              <CrewFrontEdit kind="data" eventId={event.id} eventName={event.title} />
+              <CrewFrontEdit kind="photo" eventId={event.id} eventName={event.title} hasPhoto={Boolean(event.photo)} className={styles.inlineEdit} />
+            </div>
           </div>
         </header>
       </div>

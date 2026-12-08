@@ -6,6 +6,13 @@ import styles from './HomeAgendaTypes.module.css'
 // servidor, sin JavaScript en el navegador: todo es HTML enlazado que Google lee.
 // Modelo: lib/home-agenda-types.js.
 
+// Portada dinámica (07/12/2026): en el móvil, «Próximos actos» pesa menos que
+// «Hoy». Las salidas del día, los besamanos y el programa de un concierto conjunto muestran sus
+// primeras filas y un enlace al resto; en ordenador se ve todo.
+const MOBILE_OUTING_ROWS = 4
+const MOBILE_KISSING_ROWS = 4
+const MOBILE_PROGRAMME_PARTS = 3
+
 function tone(card) {
   return { '--c': card.color.bg, '--f': card.color.fg }
 }
@@ -74,8 +81,8 @@ function OutingGrid({ day }) {
         <div className={styles.hours} aria-hidden="true">{day.hours.map((hour) => <span key={hour}>{hour}</span>)}</div>
         {day.nowLine !== null ? <i className={styles.nowLine} aria-hidden="true" /> : null}
         <ul>
-          {day.cards.map((card) => (
-            <li key={card.key}>
+          {day.cards.map((card, index) => (
+            <li key={card.key} data-extra={index >= MOBILE_OUTING_ROWS ? 'true' : undefined}>
               <Link href={card.href} className={styles.row}>
                 <span className={styles.rowName}>
                   <strong>{card.municipality || card.organizer}</strong>
@@ -97,7 +104,11 @@ function OutingGrid({ day }) {
           ))}
         </ul>
       </div>
-      {day.more ? <Link className={styles.more} href={day.href}>Ver el día completo · {day.more} más</Link> : null}
+      {/* En el móvil se ven MOBILE_OUTING_ROWS filas: su enlace cuenta las que faltan. */}
+      {day.more ? <Link className={`${styles.more} ${day.cards.length > MOBILE_OUTING_ROWS ? styles.desktopOnly : ''}`} href={day.href}>Ver el día completo · {day.more} más</Link> : null}
+      {day.cards.length > MOBILE_OUTING_ROWS ? (
+        <Link className={`${styles.more} ${styles.mobileMore}`} href={day.href}>Ver el día completo · {(day.total || day.cards.length) - MOBILE_OUTING_ROWS} más</Link>
+      ) : null}
     </div>
   )
 }
@@ -110,8 +121,8 @@ function Kissing({ kissing }) {
         {kissing.days.map((day) => <span key={day.date} data-feast={day.isFeast ? 'true' : undefined}>{day.label}</span>)}
       </div>
       <ul>
-        {kissing.rows.map((row) => (
-          <li key={row.key}>
+        {kissing.rows.map((row, index) => (
+          <li key={row.key} data-extra={index >= MOBILE_KISSING_ROWS ? 'true' : undefined}>
             <Link href={row.href} className={styles.kissRow}>
               <span className={styles.kissName}><strong>{row.label}</strong>{row.organizer ? <small>{row.organizer}</small> : null}</span>
               <span className={styles.kissTrack} style={columns}>
@@ -125,6 +136,9 @@ function Kissing({ kissing }) {
       </ul>
       <div className={styles.kissFoot}>
         {kissing.routeHref ? <Link href={kissing.routeHref}>Ruta de besamanos de la Inmaculada →</Link> : null}
+        {kissing.rows.length > MOBILE_KISSING_ROWS ? (
+          <Link className={styles.mobileMore} href="/agenda-cofrade/besamanos">{kissing.rows.length - MOBILE_KISSING_ROWS} besamanos más →</Link>
+        ) : null}
         <Link href="/agenda-cofrade/besamanos">Todos los besamanos →</Link>
       </div>
     </div>
@@ -184,17 +198,37 @@ export default function HomeAgendaTypes({ types }) {
 
         {concerts.length ? (
           <div className={styles.block}>
-            <div className={styles.blockHead}><h3>Conciertos</h3></div>
-            {concerts.map((card) => (
-              <Link key={card.key} href={card.href} className={styles.concert}>
-                <span className={styles.concertIcon} aria-hidden="true">♪</span>
-                <span>
-                  <small>{card.dateLabel}{card.start ? ` · ${card.start}` : ''}</small>
-                  <strong>{card.title}</strong>
-                  <span>{[card.place, card.municipality].filter(Boolean).join(' · ')}</span>
-                </span>
-              </Link>
-            ))}
+            <div className={`${styles.blockHead} ${styles.concertsHead}`}>
+              <h3><span aria-hidden="true">♪</span> Conciertos</h3>
+              <Link href="/agenda-cofrade?categoria=concerts#agenda">Todos →</Link>
+            </div>
+            {concerts.map((card) => {
+              const band = card.bands?.[0]
+              if (card.jointProgramme?.length) return (
+                <article key={card.key} className={styles.concert}>
+                  <span className={styles.concertIcon} aria-hidden="true">♪</span>
+                  <span><small>{card.dateLabel} · {card.jointProgramme.length} bandas</small>
+                    <strong><Link href={card.href}>{card.title}</Link></strong>
+                    {card.jointProgramme.map((part, index) => <span key={part.key} style={{display: 'block'}} data-extra={index >= MOBILE_PROGRAMME_PARTS ? 'true' : undefined}>{part.time} · {part.href ? <Link href={part.href}>{part.name}</Link> : part.name}</span>)}
+                    {card.jointProgramme.length > MOBILE_PROGRAMME_PARTS ? <Link className={styles.mobileMore} href={card.href}>y {card.jointProgramme.length - MOBILE_PROGRAMME_PARTS} bandas más →</Link> : null}
+                  </span>
+                </article>
+              )
+              return (
+                <Link key={card.key} href={card.href} className={styles.concert}>
+                  {band?.logoPath ? (
+                    <span className={styles.concertLogo} style={band.logoBackground ? { background: band.logoBackground } : undefined} aria-hidden="true">
+                      <Image src={band.logoPath} alt="" width={52} height={52} unoptimized={/\.svg(?:$|\?)/i.test(band.logoPath)} />
+                    </span>
+                  ) : <span className={styles.concertIcon} aria-hidden="true">♪</span>}
+                  <span>
+                    <small>{card.dateLabel}{card.start ? ` · ${card.start}` : ''}</small>
+                    <strong>{card.title}</strong>
+                    <span>{[card.place, card.municipality].filter(Boolean).join(' · ')}</span>
+                  </span>
+                </Link>
+              )
+            })}
           </div>
         ) : null}
         </div>

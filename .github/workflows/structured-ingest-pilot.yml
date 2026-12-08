@@ -1,0 +1,76 @@
+name: Piloto ingesta estructurada
+
+# HC-INGEST-01A · Piloto de la ingestión estructurada con documentos reales.
+# Solo lectura (clave publicable: solo lo publicado) y sin IA: interpreta los
+# documentos de test/fixtures/hc-ingest-01a, los cruza con producción y valida
+# el lote que se generaría. Falla si contacta con algún host que no sea Supabase.
+# Coste: GitHub Actions gratuito (repositorio público), <1 min.
+
+on:
+  pull_request:
+    paths:
+      - 'lib/ingest/**'
+      - 'lib/panel/structured-ingestion.js'
+      - 'lib/panel/assisted-ingestion.js'
+      - 'lib/panel/bulk-import-config.js'
+      - 'scripts/structured-ingest/**'
+      - 'test/fixtures/hc-ingest-01a/**'
+      - '.github/workflows/structured-ingest-pilot.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: structured-ingest-pilot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Europe/Madrid
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - name: Comprobar configuración
+        id: config
+        run: |
+          if [ -z "$NEXT_PUBLIC_SUPABASE_URL" ] || [ -z "$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "### Piloto ingesta estructurada · sin configurar" >> "$GITHUB_STEP_SUMMARY"
+            echo "Faltan NEXT_PUBLIC_SUPABASE_URL o NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. No se ha leído nada." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.configured == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.config.outputs.configured == 'true'
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependencias
+        if: steps.config.outputs.configured == 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Piloto (solo lectura, sin IA)
+        if: steps.config.outputs.configured == 'true'
+        run: node --import ./scripts/structured-ingest/register.mjs scripts/structured-ingest/pilot.mjs --out=pilot-report
+
+      - name: Resumen
+        if: always() && steps.config.outputs.configured == 'true'
+        run: |
+          if [ -f pilot-report/pilot.md ]; then cat pilot-report/pilot.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.config.outputs.configured == 'true'
+        with:
+          name: structured-ingest-pilot
+          path: pilot-report/
+          retention-days: 30
+          if-no-files-found: ignore

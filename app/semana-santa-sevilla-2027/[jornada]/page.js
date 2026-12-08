@@ -51,6 +51,7 @@ export default async function HolyWeekDayPage({ params }) {
   if (!day) notFound()
   const path = dayPath(day.id)
   const when = capitalized(config.dateLabel || dateLabel(config.date))
+  const provinceCount = (day.provinceItems || []).length
 
   return <>
     <JsonLd data={breadcrumbJsonLd([
@@ -58,7 +59,8 @@ export default async function HolyWeekDayPage({ params }) {
       { name: 'Semana Santa de Sevilla 2027', path: PROGRAMME_PATH },
       { name: day.name, path },
     ])} />
-    <JsonLd data={programmeDayJsonLd(day, day.items)} />
+    {/* Capital (orden de paso) y provincia, cada salida con su municipio: SEO local. */}
+    <JsonLd data={programmeDayJsonLd(day, day.items, day.provinceItems)} />
     <ProgrammeShell
       days={days}
       activeDayId={day.id}
@@ -70,7 +72,7 @@ export default async function HolyWeekDayPage({ params }) {
       ]}
       eyebrow={`Semana Santa de Sevilla ${PROGRAMME_YEAR} · Programa de mano`}
       heading={day.name}
-      lead={`${when} · ${day.items.length} ${day.items.length === 1 ? 'hermandad' : 'hermandades'}`}
+      lead={`${when} · ${day.items.length} ${day.items.length === 1 ? 'hermandad' : 'hermandades'}${provinceCount ? ` en Sevilla y ${provinceCount} en la provincia` : ''}`}
     />
   </>
 }

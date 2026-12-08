@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import EntityPicker from '@/components/panel/EntityPicker'
+import CrewEventPhotoEditor from '@/components/panel/CrewEventPhotoEditor'
+import photoStyles from '@/components/panel/CrewEventPhotoEditor.module.css'
 import { CREW_EVENT_TYPES } from '@/lib/crew-events'
 import { requirePanelUser } from '@/lib/panel/auth'
 import { getCrewEventReferenceOptions, getPanelCrewEvents } from '@/lib/panel/crew-events'
@@ -18,7 +20,7 @@ export default async function PanelCrewEventsPage({ searchParams }) {
   const status = ['published', 'review', 'draft', 'archived'].includes(query?.status) ? query.status : ''
   const [user, events, options] = await Promise.all([
     requirePanelUser(),
-    getPanelCrewEvents({ query: q, status }),
+    getPanelCrewEvents({ query: q, status, withPhotos: true }),
     getCrewEventReferenceOptions(),
   ])
   const canEdit = ['admin', 'editor'].includes(user.role)
@@ -36,9 +38,9 @@ export default async function PanelCrewEventsPage({ searchParams }) {
 
       <section className={styles.panelCard}>
         <div className={styles.listHeading}><strong>{plural(events.length, 'convocatoria', 'convocatorias')}</strong><small>Las publicadas alimentan el calendario y conservan su ficha en el histórico.</small></div>
-        {events.length ? <div className={styles.brotherhoodList}>{events.map((item) => (
-          <article key={item.id}>
-            <span className={styles.listMonogram}>I/E</span>
+        {events.length ? <div className={`${styles.brotherhoodList} ${photoStyles.list}`}>{events.map((item) => (
+          <article key={item.id} className={photoStyles.row}>
+            <CrewEventPhotoEditor eventId={item.id} eventName={item.name} photo={item.photo} crestPath={item.crestPath} canEdit={canEdit} />
             <div className={styles.listIdentity}><strong>{item.name}</strong><span>{item.event.eventTypeLabel} · {item.event.brotherhoodName}</span><small>{item.event.event_date || 'Fecha por documentar'}{item.event.municipalityName ? ` · ${item.event.municipalityName}` : ''}</small></div>
             <span className={`${styles.statusBadge} ${styles[item.status]}`}>{STATUS_LABELS[item.status]}</span>
             <Link className={styles.rowLink} href={`/panel/igualas-y-ensayos/${item.id}`}>Editar <span>→</span></Link>

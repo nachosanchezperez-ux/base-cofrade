@@ -94,7 +94,8 @@
   display: block;
   width: auto;
   max-width: 100%;
-  height: min(296px, 76vw);
+  /* Ficha visual: la túnica, a buen tamaño en el móvil. */
+  height: min(380px, 96vw);
   object-fit: contain;
   filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .16));
 }
@@ -170,6 +171,6 @@
   }
 
   .figure img {
-    height: 320px;
+    height: 380px;
   }
 }

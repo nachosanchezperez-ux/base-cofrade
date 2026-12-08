@@ -9,6 +9,8 @@ export default function DataWorkspaceLayout({ children }) {
     { label: 'Advocaciones', href: '/panel/datos/advocaciones', mark: '05' },
     { label: 'Municipios', href: '/panel/datos/municipios', mark: '06' },
     { label: 'Lugares', href: '/panel/datos/lugares', mark: '07' },
+    { label: 'Fotos y cuadrillas', href: '/panel/datos/fotos-y-cuadrillas', mark: '08' },
+    { label: 'Ingesta estructurada', href: '/panel/datos/ingestion/estructurada', mark: '09' },
   ]
 
   return (

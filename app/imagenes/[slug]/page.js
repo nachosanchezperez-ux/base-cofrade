@@ -1,3 +1,4 @@
+import ImageNextCult from '@/components/ImageNextCult';
 import Link from 'next/link';
 import { cache } from 'react';
 import { notFound } from 'next/navigation';
@@ -289,6 +290,8 @@ export default async function ImagenPage({ params }) {
               <small>Localidad</small>
               <Link href={municipalityHubHref}>Guía cofrade de {hermandad.localidad}</Link>
             </article> : null}
+
+            <ImageNextCult imageId={imagen.id} />
 
             {summaryShowsAuthor ? <article>
               <small>{imageAuthors.length === 1 ? 'Autor' : 'Autores'}</small>

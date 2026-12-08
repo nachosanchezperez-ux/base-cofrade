@@ -1,0 +1,25 @@
+Aquí tienes los datos de la fuente en el formato pedido:
+
+```json
+{
+  "contrato": "hilo-cofrade/ingesta",
+  "version": 1,
+  "origen": "claude",
+  "fuente": {
+    "url": "https://consejodebandas.es/celebracion-del-dia-de-la-inmaculada-concepcion",
+    "titulo": "Celebración del Día de la Inmaculada Concepción",
+    "tipo": "Fuente institucional",
+    "editor": "Consejo de Bandas de Sevilla",
+    "fecha_publicacion": "2026-12-04"
+  },
+  "registros": [
+    { "tipo": "concierto", "titulo": "Pasacalles de la Inmaculada · Las Angustias Coronada", "bandas": ["Agrupación Musical María Santísima de las Angustias Coronada"], "fecha": "2026-12-08", "hora": "12:30", "lugar": "Plaza de la Magdalena", "localidad": "Sevilla", "notas": "Recorrido: Plaza de la Magdalena, Rioja, Tetuán, Plaza Nueva, Avenida de la Constitución, Fray Ceferino González y Plaza del Triunfo.", "evidencia": "12:30 A.M. María Santísima de las Angustias Coronada" },
+    { "tipo": "concierto", "titulo": "Pasacalles de la Inmaculada · San Juan Evangelista", "bandas": ["Banda de Cornetas y Tambores San Juan Evangelista"], "fecha": "2026-12-08", "hora": "13:00", "lugar": "Plaza de la Magdalena", "localidad": "Sevilla", "evidencia": "13:00 B. CC. TT. San Juan Evangelista" },
+    { "tipo": "concierto", "titulo": "Pasacalles de la Inmaculada · Nuestra Señora del Sol", "bandas": ["Banda de Cornetas y Tambores Nuestra Señora del Sol"], "fecha": "2026-12-08", "hora": "13:30", "lugar": "Plaza de la Magdalena", "localidad": "Sevilla", "evidencia": "13:30 B. CC. TT. Nuestra Señora del Sol" },
+    { "tipo": "concierto", "titulo": "Pasacalles de la Inmaculada · Cristo de la Sangre", "bandas": ["Banda de Cornetas y Tambores Santísimo Cristo de la Sangre"], "fecha": "2026-12-08", "hora": "14:00", "lugar": "Plaza de la Magdalena", "localidad": "Sevilla", "evidencia": "14:00 B. CC. TT. Santísimo Cristo de la Sangre" },
+    { "tipo": "concierto", "titulo": "Pasacalles de la Inmaculada · Jesús Nazareno", "bandas": ["Banda de Cornetas y Tambores Jesús Nazareno"], "fecha": "2026-12-08", "hora": "17:00", "lugar": "Plaza de la Magdalena", "localidad": "Sevilla", "evidencia": "17:00 B. CC. TT. Jesús Nazareno" },
+    { "tipo": "concierto", "titulo": "Pasacalles de la Inmaculada · Centuria Romana Macarena Juvenil", "bandas": ["Banda de Cornetas y Tambores Juvenil Centuria Romana Macarena"], "fecha": "2026-12-08", "hora": "18:00", "lugar": "Plaza de la Magdalena", "localidad": "Sevilla", "evidencia": "18:00 B. CC. TT. Juvenil Centuria Romana Macarena" },
+    { "tipo": "concierto", "titulo": "Pasacalles de la Inmaculada · Rocío", "bandas": ["Agrupación Musical María Santísima del Rocío"], "fecha": "2026-12-08", "hora": "19:00", "lugar": "Plaza de la Magdalena", "localidad": "Sevilla", "evidencia": "19:00 A.M. María Santísima del Rocío" }
+  ]
+}
+```

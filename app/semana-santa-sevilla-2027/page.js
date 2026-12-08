@@ -29,6 +29,7 @@ export default async function HolyWeekProgrammePage() {
   await connection()
   const { days } = await getHolyWeekProgramme()
   const total = new Set(days.flatMap((day) => day.items.map((item) => item.slug))).size
+  const provinceTotal = new Set(days.flatMap((day) => (day.provinceItems || []).map((item) => item.slug))).size
 
   return <>
     <JsonLd data={breadcrumbJsonLd([
@@ -50,7 +51,7 @@ export default async function HolyWeekProgrammePage() {
       breadcrumb={[{ label: 'Inicio', href: '/' }, { label: 'Semana Santa 2027' }]}
       eyebrow="Programa de mano"
       heading="Semana Santa de Sevilla 2027"
-      lead={`Del 19 al 28 de marzo · ${total} hermandades`}
+      lead={`Del 19 al 28 de marzo · ${total} hermandades${provinceTotal ? ` en Sevilla y ${provinceTotal} en la provincia` : ''}`}
     />
   </>
 }

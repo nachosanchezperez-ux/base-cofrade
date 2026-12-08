@@ -4,6 +4,7 @@ import HolyWeekProgramme from '@/components/HolyWeekProgramme'
 import ProgrammeOfflineSave from '@/components/ProgrammeOfflineSave'
 import SiteBreadcrumb from '@/components/SiteBreadcrumb'
 import { PROGRAMME_DAYS, PROGRAMME_PATH, PROGRAMME_SOURCES, dateLabel } from '@/lib/holy-week-programme'
+import { clientProgrammeDays } from '@/lib/holy-week-programme-app'
 import styles from './page.module.css'
 
 export function programmeDateLabels() {
@@ -67,7 +68,8 @@ export default function ProgrammeShell({ days, activeDayId, mode, breadcrumb, ey
 
     <div className={`shell ${styles.content}`}>
       <ProgrammeOfflineSave />
-      <HolyWeekProgramme key={activeDayId} days={days} activeDayId={activeDayId} dateLabels={programmeDateLabels()} mode={mode} />
+      {/* Solo la jornada de la página viaja completa al navegador. */}
+      <HolyWeekProgramme key={activeDayId} days={clientProgrammeDays(days, activeDayId)} activeDayId={activeDayId} dateLabels={programmeDateLabels()} mode={mode} />
 
       {mode === 'day' ? <DayBands day={day} /> : null}
 
@@ -82,6 +84,7 @@ export default function ProgrammeShell({ days, activeDayId, mode, breadcrumb, ey
           Orden de paso: <a href={PROGRAMME_SOURCES.consejoOrden2027.url} rel="noopener noreferrer" target="_blank">Consejo General de Hermandades y Cofradías de Sevilla</a> (<a href={PROGRAMME_SOURCES.consejoLunes2027.url} rel="noopener noreferrer" target="_blank">Lunes Santo</a>).
           Horarios de vísperas: <a href={PROGRAMME_SOURCES.consejoPrevias2026.url} rel="noopener noreferrer" target="_blank">nómina de 2026 del Consejo</a>.
           Cortejo, bandas, horarios y recorridos de referencia: Hilo Cofrade.
+          Provincia: la salida de Semana Santa de cada Hermandad en Hilo Cofrade.
         </p>
         <p>Los horarios e itinerarios de 2027 se publican antes de la Cuaresma. Cuando una Hermandad publica los suyos, aparecen marcados como «Oficial 2027»; mientras tanto se muestran los de 2026 como referencia.</p>
       </footer>

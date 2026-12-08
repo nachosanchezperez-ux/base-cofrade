@@ -7,7 +7,7 @@
 .featuredDate time span{margin-top:6px;color:var(--hc-red,#b71f37);font-size:.82rem;font-weight:800;letter-spacing:.14em}
 .featuredDate time small{margin-top:7px;color:#71808f;font-size:.76rem;font-weight:700}
 .status{display:inline-flex;width:max-content;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;background:#eaf1f7;color:#123a67;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.status[data-status="cancelled"]{background:#f6e8ea;color:#9f2335}.status[data-status="postponed"]{background:#fff2d8;color:#7d5712}.status[data-status="held"]{background:#eaf4ee;color:#286b43}.status[data-status="past"]{background:#eef1f4;color:#5b6876}
+.status[data-status="cancelled"],.status[data-status="suspended"]{background:#f6e8ea;color:#9f2335}.status[data-status="postponed"],.status[data-status="rescheduled"]{background:#fff2d8;color:#7d5712}.status[data-status="held"]{background:#eaf4ee;color:#286b43}.status[data-status="past"]{background:#eef1f4;color:#5b6876}
 .featuredCopy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(30px,5vw,58px);padding-right:clamp(110px,14vw,180px)}
 .featuredCopy h2{max-width:760px;margin:10px 0 9px;font-size:clamp(2rem,4vw,3.55rem);line-height:.98;letter-spacing:-.045em}
 .featuredCopy h2 a,.card h3 a{color:inherit;text-decoration:none}
@@ -205,3 +205,28 @@ button.twoWeeksDay:focus-visible{outline:3px solid #123a6733;outline-offset:2px}
   .cardVisual[data-kind="photo"],.cardVisual[data-kind="photo"] .visualMedia{width:100%}
   .cardVisual[data-kind="photo"] .visualMedia{aspect-ratio:3/2;border-radius:0}
 }
+
+/* Lápiz para editar la foto desde la tarjeta, solo con sesión del Panel
+   (#igualas-foto-front). Arriba a la derecha de la foto o del escudo. */
+.cardVisual{position:relative}
+/* «Editar datos» (#igualas-edicion-rapida): discreto, en el pie de la tarjeta
+   y bajo la destacada. Solo existe con sesión del Panel. */
+.dataEdit{display:inline-flex;min-height:36px;align-items:center;gap:6px;padding:0 12px;border:1px solid #c9d6e3;border-radius:999px;color:#112339;background:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.dataEdit:focus-visible{outline:3px solid #b71f37;outline-offset:2px}
+.featuredEdit{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.photoEdit.inlineEdit{position:static}
+.featuredEdit:empty{display:none}
+.photoEdit{position:absolute;top:8px;right:8px;z-index:2;display:grid;width:36px;height:36px;padding:0;place-items:center;border:2px solid #fff;border-radius:50%;color:#fff;background:#112339;box-shadow:0 3px 10px rgba(17,35,57,.3);cursor:pointer}
+.photoEdit:focus-visible{outline:3px solid #b71f37;outline-offset:2px}
+
+/* Destacada con foto (#igualas-destacada-foto): la foto ocupa la columna del
+   escudo en PC y va arriba, a todo el ancho, en móvil. */
+.featuredPhoto{position:relative;min-height:100%;overflow:hidden;background:#e9eff5}
+.featuredPhoto img{object-position:var(--photo-position,50% 40%)}
+.featuredPhoto .photoEdit{top:12px;right:12px}
+.featuredCredit{position:absolute;left:0;right:0;bottom:0;padding:18px 14px 9px;color:#fff;background:linear-gradient(transparent,rgba(10,24,40,.72));font-size:12px;font-weight:600;line-height:1.3}
+.featured[data-photo]{grid-template-columns:minmax(190px,.5fr) minmax(0,1.25fr) minmax(260px,.85fr)}
+.featured[data-photo] .featuredCopy{padding-right:clamp(30px,4vw,48px)}
+@media(max-width:900px){.featured[data-photo]{grid-template-columns:170px minmax(0,1fr) minmax(200px,.75fr)}.featured[data-photo] .featuredCopy{padding-right:24px}}
+@media(max-width:640px){.featured[data-photo]{grid-template-columns:1fr}.featuredPhoto{order:-1;min-height:0;aspect-ratio:3/2}.featuredPhoto img{object-position:var(--photo-position-mobile,var(--photo-position,50% 40%))}}
+@media(min-width:1100px){.featured[data-photo]{grid-template-columns:150px minmax(0,1fr) minmax(220px,.7fr)}.featured[data-photo] .featuredCopy{padding-right:28px}}

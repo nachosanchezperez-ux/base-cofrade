@@ -30,7 +30,7 @@ import concertStyles from './AgendaCofradeDirectoryV4Concerts.module.css'
 import routeStyles from './AgendaCofradeDirectoryV4Routes.module.css'
 import visualStyles from './AgendaCofradeDirectoryV4Visuals.module.css'
 import mobileStyles from './AgendaCofradeDirectoryMobile.module.css'
-import { agendaJointPart, agendaJointSummary, groupAgendaDays } from '@/lib/agenda-day-groups'
+import { agendaJointPart, agendaJointSummary, groupAgendaDays, isPasacallesJoint, pasacallesProgramme } from '@/lib/agenda-day-groups'
 
 const AGENDA_TYPE = 'agenda_cofrade'
 
@@ -792,6 +792,18 @@ export default function AgendaCofradeDirectoryV4({
   // las tarjetas de cada imagen (conservan su ancla para los enlaces compartidos).
   function renderJointCard(joint) {
     const summary = agendaJointSummary(joint.items)
+    const isPasacalles = isPasacallesJoint(joint.title, summary.category)
+    if (isPasacalles) return (
+      <article className={`${styles.card} ${mobileStyles.card} ${mobileStyles.jointCard}`} key={joint.key} id={joint.key} data-category={summary.category}>
+        <div className={`${styles.cardBody} ${mobileStyles.cardBody}`}>
+          <div className={styles.cardTopline}><span data-category={summary.category}>Pasacalles</span><b>{summary.count} bandas</b></div>
+          <h4>{joint.title}</h4><p>Ayuntamiento de Sevilla · {summary.municipality}</p>
+          <ul>{pasacallesProgramme(joint.items).map(part => <li key={part.key}><strong>{part.time} h</strong> · {part.href ? <Link href={part.href}>{part.name}</Link> : part.name}</li>)}</ul>
+          {joint.items[0]?.summary ? <p>{joint.items[0].summary}</p> : null}
+          <details className={`${mobileStyles.eventDetails} ${mobileStyles.jointDetails}`}><summary>Ver fichas y detalles</summary><div className={`${styles.cards} ${mobileStyles.jointList}`}>{joint.items.map(item => renderCard({ ...item, summary: item.summary === joint.items[0]?.summary ? '' : item.summary }, { title: agendaJointPart(item.title) }))}</div></details>
+        </div>
+      </article>
+    )
     const noun = /besamanos|besapi[eé]s/i.test(joint.title) ? (summary.count === 1 ? 'imagen' : 'imágenes') : 'actos'
     return (
       <article className={`${styles.card} ${mobileStyles.card} ${mobileStyles.jointCard}`} key={joint.key} id={joint.key} data-category={summary.category}>

@@ -1,0 +1,25 @@
+{
+  "contrato": "hilo-cofrade/ingesta",
+  "version": 1,
+  "origen": "chatgpt",
+  "fuente": {
+    "url": "https://www.elpespunte.es/cofrade/banda-bollullos-condado-toma-relevo-mairena-dolores-san-blas-carmona-que-vuelve-cambiar-sones/20261021173244157535.html",
+    "titulo": "La Banda de Bollullos del Condado toma el relevo de Mairena tras los Dolores de San Blas",
+    "tipo": "Prensa cofrade",
+    "editor": "El Pespunte",
+    "fecha_publicacion": "2026-10-21"
+  },
+  "registros": [
+    {
+      "tipo": "cambio_musical",
+      "hermandad": "Hermandad de la Sagrada Expiración de San Blas",
+      "localidad": "Carmona",
+      "banda": "Banda Municipal de Bollullos del Condado",
+      "banda_anterior": "Banda Municipal de Música de Mairena del Alcor",
+      "posicion": "Tras el palio de María Santísima de los Dolores",
+      "jornada": "Martes Santo",
+      "desde": 2027,
+      "evidencia": "se estrenará tras María Santísima de los Dolores el Martes Santo de 2027"
+    }
+  ]
+}

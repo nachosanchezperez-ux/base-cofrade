@@ -1,0 +1,36 @@
+{
+  "contrato": "hilo-cofrade/ingesta",
+  "version": 1,
+  "origen": "claude",
+  "fuente": {
+    "url": "https://www.lalineacofrade.com/la-hermandad-del-silencio-convoca-las-igualas-de-las-cuadrillas-del-cristo-de-la-esperanza-y-virgen-de-la-concepcion-para-la-semana-santa-de-2027/",
+    "titulo": "La Hermandad del Silencio convoca las igualás de las cuadrillas del Cristo de la Esperanza y Virgen de la Concepción",
+    "tipo": "Prensa cofrade",
+    "editor": "La Línea Cofrade",
+    "fecha_publicacion": "2026-12-03"
+  },
+  "registros": [
+    {
+      "tipo": "iguala",
+      "hermandad": "Hermandad del Silencio",
+      "localidad": "La Línea de la Concepción",
+      "paso": "María Santísima de la Concepción",
+      "fecha": "2026-12-21",
+      "hora": "21:00",
+      "lugar": "Parroquia de San Pío X",
+      "evidencia": "lunes 21 de diciembre de 2026, a las 21:00 horas, también en la Parroquia de San Pío X"
+    },
+    {
+      "tipo": "iguala",
+      "hermandad": "Hermandad Salesiana",
+      "localidad": "La Línea de la Concepción",
+      "paso": "María Santísima de la Alegría",
+      "fecha": "2026-12-27",
+      "hora": "17:00",
+      "lugar": "Colegio Salesiano",
+      "notas": "Obligatorio acudir con el calzado blanco de salida.",
+      "fuente_url": "https://www.lalineacofrade.com/fechas-de-las-igualas-de-las-cuadrillas-de-costaleros-de-la-hermandad-salesiana/",
+      "evidencia": "domingo 27 de diciembre de 2026, a las 17:00 horas, en el Colegio Salesiano"
+    }
+  ]
+}

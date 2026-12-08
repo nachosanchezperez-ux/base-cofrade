@@ -18,6 +18,7 @@ import { loadIntegritySnapshot } from '../lib/integrity/snapshot.js'
 import { runIntegrityChecks } from '../lib/integrity/index.js'
 import { integrityExitCode, renderIntegrityMarkdown } from '../lib/integrity/report.js'
 import { preservedAgendaEventPaths } from '../lib/agenda-preserved-event-paths.js'
+import { preservedAgendaEventRedirects } from '../lib/agenda-preserved-redirects.js'
 
 const ALLOWED = {
   mode: ['public', 'full'],
@@ -67,7 +68,7 @@ async function main() {
   const client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
 
   const started = Date.now()
-  const snapshot = await loadIntegritySnapshot(client, { mode, preservedPaths: preservedAgendaEventPaths })
+  const snapshot = await loadIntegritySnapshot(client, { mode, preservedPaths: preservedAgendaEventPaths, preservedRedirects: preservedAgendaEventRedirects })
   const result = runIntegrityChecks(snapshot, { mode, today: args.today })
   result.durationMs = Date.now() - started
 

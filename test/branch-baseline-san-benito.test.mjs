@@ -86,6 +86,7 @@ test('las ramas nuevas ejecutan únicamente el baseline y las evoluciones de esq
     '20261108140000_event_schedule_changes.sql',
     '20261120160000_cults_without_brotherhood.sql',
     '20261203130000_extraordinary_outings_andalucia.sql',
+    '20261207130000_contributions_categories_payload.sql',
 
   ])
 })

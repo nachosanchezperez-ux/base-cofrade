@@ -1,0 +1,23 @@
+-- Esquema mínimo DE PRUEBAS en una base efímera; jamás ejecutar en producción.
+create table public.entities(id uuid primary key,name text,slug text,status text);
+create table public.municipalities(id uuid primary key,province text);
+create table public.brotherhoods(entity_id uuid,municipality_id uuid,brotherhood_types text[]);
+create table public.brotherhood_images(id uuid primary key,brotherhood_entity_id uuid,image_entity_id uuid,status text,relation_type text,date_to date,notes text,created_at timestamptz default now());
+create table public.brotherhood_steps(id uuid primary key,brotherhood_entity_id uuid,step_entity_id uuid,status text,relation_type text,date_to date,notes text,created_at timestamptz default now());
+create table public.image_steps(id uuid primary key,image_entity_id uuid,step_entity_id uuid,status text,relation_type text,date_to date,notes text,created_at timestamptz default now());
+create table public.image_authorships(id uuid primary key,image_entity_id uuid,agent_entity_id uuid,status text,authorship_type text,date_to date,notes text,created_at timestamptz default now());
+create table public.entity_relations(id uuid primary key,source_entity_id uuid,target_entity_id uuid,status text);
+create table public.sources(id uuid primary key,name text,url text,source_type text,author_or_publisher text);
+create table public.source_links(id uuid primary key default gen_random_uuid(), source_id uuid not null references public.sources(id),entity_id uuid references public.entities(id),brotherhood_image_id uuid references public.brotherhood_images(id),brotherhood_step_id uuid references public.brotherhood_steps(id),image_step_id uuid references public.image_steps(id),image_authorship_id uuid references public.image_authorships(id),entity_relation_id uuid references public.entity_relations(id),scope text,notes text,check(num_nonnulls(entity_id,brotherhood_image_id,brotherhood_step_id,image_step_id,image_authorship_id,entity_relation_id)=1));
+create table public.band_release_sources(source_id uuid);
+create table public.band_premieres(source_id uuid);
+create table public.brotherhood_procession_stats(source_id uuid,members_source_id uuid);
+create table public.concert_programs(source_id uuid);
+create table public.musical_repertoires(source_id uuid);
+create table public.document_imports(source_id uuid);
+create table public.crew_event_steps(step_entity_id uuid,event_entity_id uuid,status text);
+create table public.events(entity_id uuid,event_date date,event_type text,event_status text);
+create table public.panel_users(user_id uuid primary key,display_name text,role text,active boolean);
+create table public.bulk_imports(id uuid primary key,label text,source_name text,source_format text,status text,expected_items integer,staged_items integer,valid_items integer,invalid_items integer,applied_items integer,failed_items integer,metadata jsonb,created_by uuid,completed_at timestamptz);
+create table public.bulk_import_items(id uuid primary key default gen_random_uuid(),import_id uuid references public.bulk_imports(id),position integer,table_name text,operation text,record jsonb,status text,result jsonb,applied_at timestamptz,unique(import_id,position));
+create table public.audit_log(id uuid primary key default gen_random_uuid(),actor_user_id uuid,actor_label text,action_type text,object_type text,object_id uuid,entity_id uuid references public.entities(id),summary text,changed_fields jsonb);

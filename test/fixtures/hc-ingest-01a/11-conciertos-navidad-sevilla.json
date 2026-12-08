@@ -1,0 +1,46 @@
+{
+  "contrato": "hilo-cofrade/ingesta",
+  "version": 1,
+  "origen": "chatgpt",
+  "fuente": {
+    "url": "https://www.hermandades-de-sevilla.org/consejo/el-consejo-y-las-hermandades-de-gloria-celebraran-un-concierto-de-villancicos-en-la-iglesia-del-sagrado-corazon/",
+    "titulo": "El Consejo y las hermandades de gloria celebrarán un concierto de villancicos en la iglesia del Sagrado Corazón",
+    "tipo": "Fuente institucional",
+    "editor": "Consejo General de Hermandades y Cofradías de la Ciudad de Sevilla",
+    "fecha_publicacion": "2026-12-03"
+  },
+  "registros": [
+    {
+      "tipo": "concierto",
+      "titulo": "Concierto de Villancicos del Consejo y las hermandades de gloria",
+      "fecha": "2026-12-11",
+      "hora": "20:00",
+      "lugar": "Iglesia del Sagrado Corazón",
+      "localidad": "Sevilla",
+      "evidencia": "celebrará el próximo viernes 11 de diciembre un Concierto de Villancicos"
+    },
+    {
+      "tipo": "concierto",
+      "titulo": "Concierto de Navidad de la Agrupación Musical Santa Cecilia",
+      "bandas": ["Agrupación Musical Santa Cecilia de Sevilla"],
+      "fecha": "2026-12-04",
+      "hora": "20:30",
+      "lugar": "Plaza del Museo",
+      "localidad": "Sevilla",
+      "fuente_url": "https://onsevilla.com/conciertos-navidad-sevilla-2026",
+      "evidencia": "20:30 horas, concierto de Navidad de la Agrupación Musical Santa Cecilia"
+    },
+    {
+      "tipo": "concierto",
+      "subtipo": "otro_musical",
+      "titulo": "La Casa de la Esperanza · gala solidaria de la Macarena",
+      "hermandad": "La Macarena",
+      "fecha": "2026-12-19",
+      "lugar": "Fibes",
+      "localidad": "Sevilla",
+      "descripcion": "Gala solidaria de la Hermandad de la Macarena con Cantores de Híspalis como anfitriones.",
+      "fuente_url": "https://www.sevillaactualidad.com/sevilla/600961-navidad-en-sevilla-2026-encendido-de-luces-navigalia-conciertos-y-programacion-completa/",
+      "evidencia": "gala solidaria de la Hermandad de la Macarena con Cantores de Híspalis como anfitriones"
+    }
+  ]
+}

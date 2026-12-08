@@ -1,0 +1,16 @@
+ORIGEN: work
+FUENTE: https://www.elpespunte.es/articulo/cofrade/resurreccion-rinconada-cambia-banda-nazareno-algaba-sonara-domingo-resurreccion/20260628195610139501.html
+TITULO: La Resurrección de La Rinconada cambia de banda: el Nazareno de La Algaba sonará el Domingo de Resurrección
+EDITOR: El Pespunte
+FECHA_PUBLICACION: 2026-06-28
+
+TIPO: cambio_musical
+HERMANDAD: Hermandad de la Resurrección de La Rinconada
+LOCALIDAD: La Rinconada
+BANDA: Agrupación Musical Nuestro Padre Jesús Nazareno de La Algaba
+BANDA_ANTERIOR: Agrupación Musical Santa María Magdalena de Arahal
+PASO: Paso del Santísimo Cristo de la Resurrección
+POSICION: Tras el paso del Santísimo Cristo de la Resurrección
+JORNADA: Domingo de Resurrección
+DESDE: 2027
+EVIDENCIA: será la encargada de acompañar musicalmente al paso del titular
