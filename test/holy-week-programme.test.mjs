@@ -162,7 +162,7 @@ test('la página reutiliza «Mis hermandades» y cita al Consejo como fuente', (
   const page = readFileSync(new URL('../app/semana-santa-sevilla-2027/page.js', import.meta.url), 'utf8')
   const shell = readFileSync(new URL('../app/semana-santa-sevilla-2027/ProgrammeShell.js', import.meta.url), 'utf8')
   assert.match(component, /followed-brotherhoods/)
-  assert.match(shell, /consejoOrden2027/)
+  assert.match(shell, /programmeOrderSources\(mode === 'day' \? day : null\)/)
   assert.doesNotMatch(shell + component, /Aprobado por el Consejo/)
   assert.match(page, /canonical: PROGRAMME_PATH/)
 })
