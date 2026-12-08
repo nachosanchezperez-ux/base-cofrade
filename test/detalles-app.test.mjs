@@ -17,6 +17,8 @@ test('fichas y listados muestran su silueta mientras cargan', () => {
   assert.match(skeleton, /role="status"/)
   const css = read('components/PageSkeleton.module.css')
   assert.match(css, /prefers-reduced-motion: no-preference/)
+  // El pie no debe asomar bajo la silueta: al llegar la página saltaría (CLS).
+  assert.match(css, /\.skeleton \{\s*min-height: 100vh;/)
 })
 
 test('«Volver arriba» aparece al bajar, flota sobre la barra y no sale en el Panel', () => {
