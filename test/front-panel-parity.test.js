@@ -57,6 +57,7 @@ test('la ficha de Hermandad usa autorías, historia, Sede e imágenes procesiona
   assert.match(page, /from '@\/lib\/supabase\/brotherhood-page'/)
   assert.match(page, /BrotherhoodOverviewV2/)
   assert.match(overview, /brotherhood\.sedeDetalle/)
-  assert.match(overview, /seat\.horarioApertura/)
+  assert.match(overview, /<TempleVisit seat=\{seat\} \/>/)
+  assert.match(source('components/TempleVisit.js'), /seat\?\.horarioApertura/)
   assert.match(page, /paso\.imagenesDetalle\?\.length/)
 })

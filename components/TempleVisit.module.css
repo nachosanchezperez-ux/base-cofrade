@@ -1,0 +1,466 @@
+/* Bloque «Visita el templo» (HC-TEMPLOS-01). Móvil primero; colores de la Hermandad. */
+
+.visit {
+  --tv-ink: var(--brotherhood-dark, var(--brotherhood-primary, #112339));
+  --tv-accent: var(--brotherhood-secondary, var(--brotherhood-primary, #112339));
+  --tv-line: color-mix(in srgb, var(--brotherhood-primary, #112339) 9%, #e9e9e9);
+  display: grid;
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--brotherhood-primary, #112339) 12%, #e6e6e6);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--brotherhood-primary, #112339) 6%, transparent);
+  scroll-margin-top: 96px;
+}
+
+.visit a {
+  color: var(--tv-ink);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.visit a:hover,
+.visit a:focus-visible {
+  color: var(--tv-accent);
+}
+
+/* Cabecera */
+.hero {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  color: #fff;
+  background: var(--tv-ink);
+  box-shadow: inset 3px 0 var(--tv-accent);
+}
+
+.clock {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: rgba(255, 255, 255, .9);
+}
+
+.clock svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.heroCopy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.heroCopy small {
+  color: rgba(255, 255, 255, .7);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.heroCopy h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 820;
+  line-height: 1.15;
+}
+
+/* Hoy */
+.today {
+  display: grid;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid var(--tv-line);
+}
+
+.todayHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+}
+
+.todayHeader strong {
+  color: var(--tv-ink);
+  font-size: 15px;
+  font-weight: 820;
+  text-transform: none;
+}
+
+.holiday {
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--tv-ink);
+  background: color-mix(in srgb, var(--tv-accent) 14%, #fff);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.status i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status b {
+  font-weight: 850;
+}
+
+.status span {
+  color: #3f454b;
+  font-weight: 600;
+}
+
+.status_open { color: #1b7a43; }
+.status_soon { color: #9a5b00; }
+.status_closed { color: #8a2f3d; }
+
+.todayException {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--tv-accent);
+  border-radius: 4px;
+  color: #2d3338;
+  background: color-mix(in srgb, var(--tv-accent) 8%, #fff);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.todayList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.todayRow {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.todayRow dt {
+  color: var(--tv-ink);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.todayRow dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.slotList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.slot {
+  display: inline-grid;
+  color: #1f2529;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.slot b {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.slot small {
+  color: #6a7076;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.slotPast {
+  color: #9aa0a5;
+}
+
+.slotPast b {
+  font-weight: 600;
+  text-decoration: line-through;
+  text-decoration-color: rgba(0, 0, 0, .25);
+}
+
+.muted {
+  color: #6a7076;
+  font-size: 14px;
+}
+
+.caveat {
+  margin: 0;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--tv-line);
+  color: #7c5b10;
+  background: #fff8e6;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* Horario semanal desplegable */
+.week {
+  border-bottom: 1px solid var(--tv-line);
+}
+
+.week summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 14px;
+  color: var(--tv-ink);
+  font-size: 14px;
+  font-weight: 800;
+  list-style: none;
+  cursor: pointer;
+}
+
+.week summary::-webkit-details-marker {
+  display: none;
+}
+
+.week summary b {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform .18s ease;
+}
+
+.week[open] summary b {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.week summary:focus-visible {
+  outline: 2px solid var(--tv-accent);
+  outline-offset: -2px;
+}
+
+.weekBody {
+  display: grid;
+  gap: 14px;
+  padding: 0 14px 14px;
+}
+
+.season {
+  display: grid;
+  gap: 10px;
+}
+
+.season + .season {
+  padding-top: 12px;
+  border-top: 1px dashed var(--tv-line);
+}
+
+.seasonHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.seasonHeader strong {
+  color: var(--tv-ink);
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.seasonHeader span {
+  color: #5f656b;
+  font-size: 13px;
+}
+
+.seasonHeader em {
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: #1b7a43;
+  background: #e8f5ec;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.kindBlock h4,
+.exceptions h4 {
+  margin: 0 0 6px;
+  padding-left: 8px;
+  border-left: 2px solid var(--tv-accent);
+  color: var(--tv-ink);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.kindBlock dl {
+  display: grid;
+  margin: 0;
+}
+
+.weekRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  padding: 6px 0;
+}
+
+.weekRow + .weekRow {
+  border-top: 1px solid var(--tv-line);
+}
+
+.weekRow dt {
+  color: #4b5157;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.weekRow dd {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+}
+
+.times {
+  color: #1f2529;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.weekRow small {
+  color: #6a7076;
+  font-size: 12px;
+}
+
+.closedText {
+  color: #8a2f3d;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* Excepciones próximas */
+.exceptions {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--tv-line);
+}
+
+.exceptions ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exceptions li {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 10px;
+  color: #2d3338;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.exceptions li small {
+  display: block;
+  color: #6a7076;
+  font-size: 12px;
+}
+
+.exceptionDate {
+  color: var(--tv-ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.exceptionClosed b {
+  color: #8a2f3d;
+}
+
+.notes {
+  margin: 0;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--tv-line);
+  color: #4b5157;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Comprobación y fuente */
+.footer {
+  display: grid;
+  gap: 4px;
+  padding: 10px 14px 12px;
+  color: #5f656b;
+  background: #f7f7f7;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.stale {
+  color: #8a5a00;
+  font-weight: 700;
+}
+
+@media (min-width: 621px) {
+  .hero {
+    grid-template-columns: 34px minmax(0, 1fr);
+    padding: 13px 16px;
+  }
+
+  .today,
+  .weekBody,
+  .exceptions,
+  .notes,
+  .footer {
+    padding-inline: 16px;
+  }
+
+  .week summary {
+    padding-inline: 16px;
+  }
+
+  .weekRow {
+    grid-template-columns: minmax(150px, .7fr) minmax(0, 1.3fr);
+    gap: 12px;
+    align-items: baseline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .week summary b {
+    transition: none;
+  }
+}

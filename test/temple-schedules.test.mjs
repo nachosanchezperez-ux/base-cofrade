@@ -33,9 +33,12 @@ test('los cuatro horarios quedan documentados sin abrir esquema nuevo', async ()
   assert.doesNotMatch(migration, /update\s+public\.entities[\s\S]*?set[\s\S]*?status\s*=/i)
 })
 
-test('la ficha presenta sede y horarios dentro del nuevo De un vistazo', async () => {
-  const [overview, scheduleStyles, overviewStyles, balanceStyles] = await Promise.all([
+test('la ficha presenta sede y «Visita el templo» dentro del nuevo De un vistazo', async () => {
+  const [overview, visit, today, visitStyles, scheduleStyles, overviewStyles, balanceStyles] = await Promise.all([
     source('components/BrotherhoodOverviewV2.js'),
+    source('components/TempleVisit.js'),
+    source('components/TempleVisitToday.js'),
+    source('components/TempleVisit.module.css'),
     source('components/BrotherhoodOverviewSchedule.module.css'),
     source('components/BrotherhoodOverviewV2.module.css'),
     source('components/BrotherhoodOverviewBalance.module.css'),
@@ -43,26 +46,36 @@ test('la ficha presenta sede y horarios dentro del nuevo De un vistazo', async (
 
   assert.match(overview, /De un vistazo/)
   assert.match(overview, /La Hermandad durante el año/)
-  assert.match(overview, /Horarios del templo/)
   assert.match(overview, /Sede canónica/)
   assert.match(overview, /Sede canónica, horarios y visita/)
-  assert.match(overview, /Sede · Horarios del templo/)
-  assert.match(overview, /Planifica tu visita/)
-  assert.match(overview, /Revisado · \{verified\}/)
+  assert.match(overview, /<TempleVisit seat=\{seat\} \/>/)
   assert.match(overview, /Cómo llegar/)
-  assert.match(overview, /seat\.horarioApertura/)
-  assert.match(overview, /scheduleLines\(seat\?\.horarioApertura\)/)
-  assert.match(overview, /scheduleEntries/)
-  assert.match(overview, /scheduleLineParts/)
-  assert.match(overview, /highlightedSchedule/)
-  assert.match(overview, /scheduleStyles\.days/)
-  assert.match(overview, /scheduleStyles\.time/)
   assert.match(overview, /BrotherhoodOverviewBalance\.module\.css/)
   assert.match(overview, /balanceStyles\.balancedGrid/)
   assert.match(overview, /balanceStyles\.seatActionsBalanced/)
-  assert.doesNotMatch(overview, /styles\.timeChip|scheduleStyles\.timeChip/)
-  assert.doesNotMatch(overview, /styles\.closedChip|scheduleStyles\.closedChip/)
   assert.match(overview, /!publicText\(seat\.direccion\) && seat\.localidad/)
+
+  // Bloque «Visita el templo»: estructurado o, si no, el texto publicado.
+  assert.match(visit, /Visita el templo/)
+  assert.match(visit, /Sede · Horario del templo/)
+  assert.match(visit, /seat\?\.horarioApertura/)
+  assert.match(visit, /scheduleLines\(text\)/)
+  assert.match(visit, /scheduleEntries/)
+  assert.match(visit, /scheduleLineParts/)
+  assert.match(visit, /highlightedSchedule/)
+  assert.match(visit, /scheduleStyles\.days/)
+  assert.match(visit, /scheduleStyles\.time/)
+  assert.match(visit, /<details className=\{styles\.week\} open=\{!reliable\}>/)
+  assert.match(visit, /Horario semanal/)
+  assert.match(visit, /Comprobado el /)
+  assert.match(visit, /Fuente: /)
+  assert.doesNotMatch(visit, /styles\.timeChip|scheduleStyles\.timeChip/)
+  assert.match(today, /^'use client'/)
+  assert.match(today, /todayReliability/)
+  assert.match(today, /Abierto ahora/)
+  assert.match(visitStyles, /var\(--brotherhood-dark, var\(--brotherhood-primary/)
+  assert.match(visitStyles, /\.week summary \{[\s\S]*?min-height: 48px/)
+  assert.doesNotMatch(visitStyles, /font-size: (?:[0-9]|10)px/, 'textos legibles: nada por debajo de 11 px')
 
   assert.match(scheduleStyles, /\.hero \{[\s\S]*?background: var\(--brotherhood-dark, var\(--brotherhood-primary/)
   assert.doesNotMatch(scheduleStyles, /\.hero \{[\s\S]*?background: #17324d/)
@@ -90,7 +103,7 @@ test('la ficha presenta sede y horarios dentro del nuevo De un vistazo', async (
 })
 
 test('un rango compacto no se confunde con una etiqueta de días', async () => {
-  const overview = await source('components/BrotherhoodOverviewV2.js')
+  const overview = await source('components/TempleVisit.js')
   const start = overview.indexOf('function scheduleEntries')
   const end = overview.indexOf('\n\nfunction scheduleLineParts', start)
   const scheduleEntries = runInNewContext(`(${overview.slice(start, end)})`)
@@ -107,7 +120,7 @@ test('un rango compacto no se confunde con una etiqueta de días', async () => {
 })
 
 test('misas conserva la temporada dentro del nombre del bloque', async () => {
-  const overview = await source('components/BrotherhoodOverviewV2.js')
+  const overview = await source('components/TempleVisit.js')
   const start = overview.indexOf('function scheduleLineParts')
   const end = overview.indexOf('\n\nfunction scheduleLines', start)
   const scheduleLineParts = runInNewContext(`(${overview.slice(start, end)})`)
@@ -119,7 +132,7 @@ test('misas conserva la temporada dentro del nombre del bloque', async () => {
 })
 
 test('el horario elimina etiquetas repetidas sin perder días ni horas', async () => {
-  const overview = await source('components/BrotherhoodOverviewV2.js')
+  const overview = await source('components/TempleVisit.js')
   const start = overview.indexOf('function scheduleLineParts')
   const end = overview.indexOf('\n\nfunction scheduleLines', start)
   const scheduleLineParts = runInNewContext(`(${overview.slice(start, end)})`)

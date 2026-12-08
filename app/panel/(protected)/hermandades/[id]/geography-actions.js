@@ -216,8 +216,6 @@ export async function createPlaceAction(formData) {
       address: nullable(formData, 'new_place_address'),
       latitude: numericNullable(formData, 'new_place_latitude', { min: -90, max: 90 }),
       longitude: numericNullable(formData, 'new_place_longitude', { min: -180, max: 180 }),
-      opening_hours_text: nullable(formData, 'new_place_opening_hours_text'),
-      opening_hours_verified_at: nullable(formData, 'new_place_opening_hours_verified_at'),
     }
     place = assertMutation(
       await supabase.from('places').insert(payload).select('id, name').single(),
@@ -262,8 +260,6 @@ export async function updatePlaceAction(formData) {
     address: nullable(formData, 'place_address'),
     latitude: numericNullable(formData, 'place_latitude', { min: -90, max: 90 }),
     longitude: numericNullable(formData, 'place_longitude', { min: -180, max: 180 }),
-    opening_hours_text: nullable(formData, 'place_opening_hours_text'),
-    opening_hours_verified_at: nullable(formData, 'place_opening_hours_verified_at'),
   }
   assertMutation(
     await supabase.from('places').update(payload).eq('id', placeId).select('id').single(),
