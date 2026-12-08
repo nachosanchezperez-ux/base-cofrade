@@ -1,7 +1,11 @@
 /* Silueta de carga: bloques grises con un brillo suave (sin brillo si el
    usuario pide menos movimiento). */
+/* Al menos una pantalla entera (08/12/2026): con 70vh, la cabecera fija más la
+   silueta no llenaban la pantalla y el pie se pintaba a la vista; al llegar la
+   página, el pie bajaba de golpe (CLS de 0,15–0,23 en escritorio). Con 100vh el
+   pie siempre empieza bajo el pliegue y el cambio no se ve. */
 .skeleton {
-  min-height: 70vh;
+  min-height: 100vh;
 }
 
 .block {
