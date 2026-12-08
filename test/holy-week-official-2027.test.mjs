@@ -43,5 +43,5 @@ test('el programa etiqueta lo oficial y la Campana', () => {
   // 2027 y 2026 por separado: el horario se decide campo a campo (08/12/2026).
   assert.match(loader, /pickYearOuting\(currentOutings, entity\.id, PROGRAMME_YEAR, entry\)/)
   assert.match(loader, /pickYearOuting\(referenceOutings, entity\.id, REFERENCE_YEAR, entry\)/)
-  assert.match(loader, /programme-v7-tunicas-calle/)
+  assert.match(loader, /programme-v8-habitos-ficha/)
 })
