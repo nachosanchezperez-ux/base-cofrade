@@ -79,6 +79,8 @@ export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGui
         </li> : null}
 
         {steps.map((step, index) => {
+          const number = step.separateProcession ? null : steps.slice(0, index + 1).filter((item) => !item.separateProcession).length
+          const mainCount = steps.filter((item) => !item.separateProcession).length
           const technical = [step.ejecucion, step.sistemaPortadores, step.materiales].filter(Boolean)
           const hasDetails = step.descripcion || technical.length || step.estadoActual
           return <Fragment key={step.id}>
@@ -88,13 +90,13 @@ export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGui
           <li className={`${styles.stop} ${step.media?.path ? styles.withPhoto : ''}`}>
             {step.media?.path ? <figure className={styles.photo}>
               <Image src={step.media.path} alt={step.media.alt || `Fotografía de ${step.nombre}`} fill sizes="(max-width: 899px) calc(100vw - 32px), 460px" style={{ objectPosition: step.framing || photoPosition(step.media) || 'center' }} />
-              {steps.length > 1 ? <span className={styles.photoNumber} aria-hidden="true">{index + 1}</span> : null}
-            </figure> : <span className={styles.marker} aria-hidden="true">{index + 1}</span>}
+              {number && mainCount > 1 ? <span className={styles.photoNumber} aria-hidden="true">{number}</span> : null}
+            </figure> : <span className={styles.marker} aria-hidden="true">{number || '·'}</span>}
             <div className={styles.body}>
               {/* Si el nombre del paso solo repite el de sus imágenes, manda la imagen:
                   el tipo enlaza a la ficha del paso y su nombre completo queda en el título. */}
               {(() => {
-                const kind = [steps.length > 1 ? `${index + 1}` : '', step.tipo].filter(Boolean).join(' · ')
+                const kind = [step.separateProcession ? 'Otra salida' : mainCount > 1 ? String(number) : '', step.tipo].filter(Boolean).join(' · ')
                 const repeats = step.images.length > 0 && step.images.every((image) => normalized(step.nombre).includes(normalized(image.nombre)))
                 if (!repeats) return <>
                   <small className={styles.kind}>{kind}</small>
