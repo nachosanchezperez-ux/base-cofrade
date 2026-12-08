@@ -110,7 +110,7 @@ export default async function EsperanzaRoutePage() {
                         fill
                         loading="eager"
                         fetchPriority={index === 0 ? 'high' : undefined}
-                        sizes={index === 0 ? `(min-width: 1100px) 300px, (min-width: 720px) 26vw, ${mobileTile}` : `(min-width: 1100px) 230px, (min-width: 720px) 20vw, ${mobileTile}`}
+                        sizes={index === 0 || photos.length < 3 ? `(min-width: 1100px) 300px, (min-width: 720px) 26vw, ${mobileTile}` : `(min-width: 1100px) 230px, (min-width: 720px) 20vw, ${mobileTile}`}
                       />
                       {photo.caption ? <span className={hero.caption} aria-hidden="true">{photo.caption}</span> : null}
                     </div>
