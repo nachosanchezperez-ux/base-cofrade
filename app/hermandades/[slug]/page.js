@@ -51,6 +51,8 @@ import BrotherhoodChapterHeritage from '@/components/BrotherhoodChapterHeritage'
 import BrotherhoodThread from '@/components/BrotherhoodThread';
 import BrotherhoodChapterProcession from '@/components/BrotherhoodChapterProcession';
 import BrotherhoodChapterHabit from '@/components/BrotherhoodChapterHabit';
+import FrontPhotoEdit from '@/components/FrontPhotoEdit';
+import FrontPendingHabitEdits from '@/components/FrontPendingHabitEdits';
 import { orderBrotherhoodSteps, isOtherProcessionalStep } from '@/lib/brotherhood-processional-order';
 import { documentedHabits as habitsWithFields, habitsBeforeSteps } from '@/lib/brotherhood-habits';
 import { brotherhoodThread } from '@/lib/brotherhood-thread';
@@ -73,7 +75,6 @@ import {
   accompanimentIdsShownInSteps,
   crossGuideAccompaniments,
   crossGuideDetail,
-  habitFields,
   stepAccompaniments,
 } from '@/lib/brotherhood-ficha-content';
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade';
@@ -741,15 +742,13 @@ export default async function HermandadDetailPage({ params, reading: readingOver
 <BrotherhoodViaCrucisSection items={h.viaCrucisCofradias} />
   </>);
   // Túnica: solo los campos con dato; sin ninguno, la sección no aparece.
-  const documentedHabits = (h.habitos || [])
-    .map((item) => ({ ...item, fields: habitFields(item) }))
-    .filter((item) => item.fields.length > 0);
+  const documentedHabits = habitsWithFields(h.habitos || []);
   const habitSection = chapters ? <BrotherhoodChapterHabit habits={chapterHabits} /> : (<>
 {documentedHabits.length > 0 && <section className="section brotherhood-dark" id="tunica"><div className="shell">
         <SectionTitle eyebrow="Estación de penitencia" title="Túnica" />
         <div className="habit-grid">{documentedHabits.map((item, index) => (
           <article className={`habit-card brotherhood-habit ${index === 0 ? 'habit-red' : 'habit-white'}`} key={item.id}>
-            <div className="habit-visual">
+            <div className="habit-visual" style={{ position: 'relative' }}>
               {item.imagenPath ? (
                 <Image
                   className="habit-image"
@@ -762,6 +761,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
               ) : (
                 <div className="habit-swatch"><span /></div>
               )}
+              <FrontPhotoEdit kind="habit" targetId={item.id} targetName={item.nombre} hasPhoto={Boolean(item.imagenPath)} placement={item.imagenPath ? 'card' : 'empty'} />
             </div>
             <div className="habit-copy"><h3>{item.nombre}</h3><dl>
               {item.fields.map((field) => <div key={field.key}><dt>{field.label}</dt><dd>{field.value}</dd></div>)}
@@ -951,6 +951,8 @@ export default async function HermandadDetailPage({ params, reading: readingOver
           crestAlt: `Escudo de ${h.nombrePopular}`,
         }}
       />
+
+      {tiposHermandad.some((type) => String(type).toLowerCase() === 'penitencia') ? <FrontPendingHabitEdits key={h.id} brotherhoodId={h.id} renderedHabitIds={(chapters ? chapterHabits : documentedHabits).map((habit) => habit.id)} /> : null}
 
       {chapters ? (
         <BrotherhoodChaptersLayout
