@@ -1,5 +1,8 @@
 import HomeFeaturedOuting from '@/components/HomeFeaturedOuting'
 import HomeHero from '@/components/HomeHero'
+import Link from 'next/link'
+import { esperanzaWindow, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
+import seasonalStyles from './HomeInmaculada.module.css'
 import HomeInmaculada from '@/components/HomeInmaculada'
 import HomeAgendaNow from '@/components/HomeAgendaNow'
 import HomeCrewCalls from '@/components/HomeCrewCalls'
@@ -63,6 +66,8 @@ export default function HomePageV2({
     ...editorialHighlights,
   ]
 
+  const dateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date())
+  const esperanzaVisible = esperanzaWindow(dateKey)?.homeVisible
   return (
     <div className={styles.home}>
       <HomeHero pulse={pulse} archive={buildHomeArchiveFigures(exploreStats)} showSeason={false} />
@@ -95,6 +100,22 @@ export default function HomePageV2({
 
       {/* Destacado de la Inmaculada (02/12/2026): del 25 de noviembre al 13 de diciembre. */}
       <HomeInmaculada data={inmaculada} />
+      {esperanzaVisible ? (
+        <section className={seasonalStyles.section} aria-labelledby="esperanza-title">
+          <div className="shell">
+            <div className={seasonalStyles.card}>
+              <div className={seasonalStyles.intro}>
+                <p className={seasonalStyles.eyebrow}>Festividad de la Expectación</p>
+                <div className={seasonalStyles.titleRow}>
+                  <span className={seasonalStyles.feast} aria-hidden="true"><b>18</b>DIC</span>
+                  <div><h2 id="esperanza-title" className={seasonalStyles.title}>Besamanos de la Esperanza</h2><p>Las Esperanzas, La O y el Sol · Horarios y ruta de visitas</p></div>
+                </div>
+                <div className={seasonalStyles.actions}><Link className={seasonalStyles.primary} href={ESPERANZA_ROUTE_PATH}>Ver especial y preparar mi ruta →</Link></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <HomeMusicChanges changes={musicChanges} total={musicChangesTotal} />
 
