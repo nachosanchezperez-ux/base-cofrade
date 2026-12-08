@@ -38,7 +38,8 @@
 .reading :global(#sede-y-horarios) { padding:0; }
 .reading :global(#sede-y-horarios > .shell) { width:100%; padding:0; }
 .reading :global(#sede-y-horarios [class*='__seatCard']) { background:#f6f7f8; border:1px solid #e4e7eb; color:#252b31; box-shadow:none; padding:20px; }
-.reading :global(#sede-y-horarios [class*='__seatCard']) h3, .reading :global(#sede-y-horarios [class*='__seatCard']) p, .reading :global(#sede-y-horarios [class*='__cardTopline']) { color:#252b31; }
+/* Solo el nombre y la dirección de la sede: «Visita el templo» lleva sus propios colores (cabecera clara sobre el color de la Hermandad y estado en verde/rojo). */
+.reading :global(#sede-y-horarios [class*='__seatIdentity']) h3, .reading :global(#sede-y-horarios [class*='__seatIdentity']) p, .reading :global(#sede-y-horarios [class*='__cardTopline']) { color:#252b31; }
 .reading :global(#sede-y-horarios [class*='__hours']) { box-shadow:none; border-radius:8px; }
 .next { padding:24px; border:1px solid #dfe3e7; border-left:3px solid var(--brotherhood-primary); border-radius:4px; background:#f7f8f9; }
 .next time { display:block; margin-top:12px; font-size:22px; font-family:Georgia,serif; font-weight:700; }

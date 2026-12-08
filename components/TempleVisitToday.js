@@ -97,7 +97,7 @@ export default function TempleVisitToday({ hours, holidays, verifiedAt, rendered
                       return (
                         <span key={`${slot.start}-${slot.end || ''}`} className={`${styles.slot} ${past ? styles.slotPast : ''}`}>
                           <b>{formatSlot(slot)}</b>
-                          {slot.note || slot.exception ? <small>{slot.exception || slot.note}</small> : null}
+                          {slot.note ? <small>{slot.note}</small> : null}
                         </span>
                       )
                     })}

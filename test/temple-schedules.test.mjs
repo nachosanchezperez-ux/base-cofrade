@@ -142,3 +142,17 @@ test('el horario elimina etiquetas repetidas sin perder días ni horas', async (
     { label: 'Apertura', value: 'Lunes a viernes, 10:00–13:00' },
   )
 })
+
+test('el modo lectura no pisa los colores de «Visita el templo»', async () => {
+  const reading = await source('components/BrotherhoodReadingLayout.module.css')
+  assert.doesNotMatch(reading, /__seatCard'\]\) h3/)
+  assert.doesNotMatch(reading, /__seatCard'\]\) p\b/)
+  assert.match(reading, /__seatIdentity'\]\) h3/)
+})
+
+test('«Visita el templo» no repite el motivo ni el tipo de horario', async () => {
+  const [visit, today] = await Promise.all([source('components/TempleVisit.js'), source('components/TempleVisitToday.js')])
+  assert.doesNotMatch(today, /slot\.exception \|\| slot\.note/)
+  assert.match(visit, /function exceptionSlotsText/)
+  assert.match(visit, /skipToday=\{reliable\}/)
+})
