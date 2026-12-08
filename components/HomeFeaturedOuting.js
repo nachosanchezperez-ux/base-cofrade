@@ -2,6 +2,7 @@ import { eventScheduleChange } from '@/lib/event-schedule-change'
 import EventScheduleNotice from '@/components/EventScheduleNotice'
 import Image from 'next/image'
 import Link from 'next/link'
+import OutingFrontEdit from '@/components/OutingFrontEdit'
 import { getExtraordinaryLiveState, outingBriefingSchedule } from '@/lib/home-live-status'
 import { getHomeAdaptivePriority } from '@/lib/home-adaptive-priority'
 import { getProcessionLiveState } from '@/lib/procession-live-status'
@@ -95,7 +96,9 @@ export default function HomeFeaturedOuting({ featuredOuting, featuredBriefing, f
         : `Próxima cita · ${agendaTypeLabel}`
 
   return (
-        <article className={`${styles.featuredExtraordinaryCard} ${polishStyles.extraordinaryCard} ${liveStyles.featuredExtraordinaryLive} ${featuredOuting.heroImagePath ? '' : liveStyles.featuredExtraordinaryNoMedia}`}>
+        <article className={`${styles.featuredExtraordinaryCard} ${polishStyles.extraordinaryCard} ${liveStyles.featuredExtraordinaryLive} ${featuredOuting.heroImagePath ? '' : liveStyles.featuredExtraordinaryNoMedia}`} style={{ position: 'relative' }}>
+          {/* Lápiz de foto, solo con sesión del Panel (#salidas-foto-front). */}
+          <OutingFrontEdit outingId={featuredOuting.id} outingName={featuredOuting.title} hasPhoto={Boolean(featuredOuting.heroImagePath)} placement="featured" />
           {featuredOuting.heroImagePath ? (
             <figure className={styles.featuredExtraordinaryMedia}>
               <div className={`${styles.featuredExtraordinaryImageFrame} ${polishStyles.extraordinaryImageFrame}`}>

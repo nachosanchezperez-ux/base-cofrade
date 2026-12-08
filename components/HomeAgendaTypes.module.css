@@ -120,3 +120,13 @@
   .desktopOnly { display: none; }
   .concert .mobileMore { margin-top: 6px; color: #fff; font-weight: 750; }
 }
+
+/* Lápiz de foto con sesión del Panel (#salidas-foto-front): la tarjeta es un
+   enlace, así que el botón va al lado, encima de la foto. Sin foto, se aparta
+   el texto de la esquina para que no se tapen. */
+.editable { position: relative; }
+.editable > button { top: 20px; right: 20px; }
+.editable:has(> button) .outingTop,
+.editable:has(> button) .rosary > small { padding-right: 46px; }
+.editable:has(> button) .photo + .outingTop,
+.editable:has(> button) .photo + small { padding-right: 0; }
