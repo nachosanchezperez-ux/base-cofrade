@@ -6,7 +6,8 @@ import InmaculadaRoute from '@/components/InmaculadaRoute'
 import { absoluteUrl, breadcrumbJsonLd, socialMetadata } from '@/lib/seo'
 import { agendaEventListJsonLd } from '@/lib/agenda-event-jsonld'
 import JsonLd from '@/components/JsonLd'
-import { buildEsperanzaRoute, esperanzaRouteEventItems, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
+import { buildEsperanzaRoute, esperanzaHeroSummary, esperanzaRouteEventItems, esperanzaSeoCopy, esperanzaWindow, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
+import { madridDateKey } from '@/lib/relative-day'
 import { agendaItemSharePath } from '@/lib/share'
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade'
 import styles from '../besamanos-inmaculada/besamanos-inmaculada.module.css'
@@ -17,14 +18,27 @@ import hero from './esperanza-hero.module.css'
 // besamanos del 14 al 21 de diciembre, día a día y por localidad.
 export const revalidate = 300
 
-const TITLE = 'Besamanos de la Esperanza en Sevilla'
-const DESCRIPTION = 'Besamanos de las Esperanzas, La O y el Sol en Sevilla y su provincia, día a día: horarios, templos y tu propia ruta en Google Maps.'
+// Un único H1 descriptivo; el año va en el title y en la cabecera visible.
+const H1 = 'Besamanos de la Esperanza en Sevilla'
 
-export const metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: ESPERANZA_ROUTE_PATH },
-  ...socialMetadata({ title: TITLE, description: DESCRIPTION, path: ESPERANZA_ROUTE_PATH, images: null }),
+export async function generateMetadata() {
+  const { title, description } = esperanzaSeoCopy(esperanzaWindow(madridDateKey())?.year)
+  // La imagen al compartir es opengraph-image.js / twitter-image.js de esta
+  // carpeta: por eso aquí no se pasa ninguna (socialMetadata la omite).
+  return {
+    title,
+    description,
+    alternates: { canonical: ESPERANZA_ROUTE_PATH },
+    ...socialMetadata({ title, description, path: ESPERANZA_ROUTE_PATH, images: null }),
+  }
+}
+
+function plural(count, one, many) {
+  return count === 1 ? one : many
+}
+
+function creditName(credit = '') {
+  return String(credit).replace(/^fotograf[ií]a\s*·\s*/i, '').trim()
 }
 
 export default async function EsperanzaRoutePage() {
@@ -32,10 +46,15 @@ export default async function EsperanzaRoutePage() {
   const agendaData = await getAgendaCofrade()
   const route = buildEsperanzaRoute(agendaData.items, agendaData.today)
   const year = route?.window.year || ''
-  const stops = route?.days.flatMap(day => day.towns.flatMap(town => town.stops)) || []
-  const photos = [...new Map(stops.filter(stop => stop.imagePath).map(stop => [stop.imagePath, stop])).values()].slice(0, 2)
+  const summary = route?.total ? esperanzaHeroSummary(route) : null
+  const photos = summary?.photos || []
+  // Ancho de cada tesela en móvil (una fila con todas las fotos).
+  const mobileTile = `${Math.ceil(100 / Math.max(photos.length, 1))}vw`
+  const placeStat = summary?.municipalities > 1
+    ? { value: summary.municipalities, label: plural(summary.municipalities, 'localidad', 'localidades') }
+    : { value: summary?.temples || 0, label: plural(summary?.temples || 0, 'templo', 'templos') }
   const relatedMusic = agendaData.items.filter(item => item.category === 'concerts' && !item.isCancelled && item.date >= route?.window.start && item.date <= route?.window.end && /candel[aá].*\bla o\b/i.test(item.title || ''))
-  const eventList = agendaEventListJsonLd([...esperanzaRouteEventItems(agendaData.items, agendaData.today), ...relatedMusic], { name: TITLE, url: absoluteUrl(ESPERANZA_ROUTE_PATH), limit: 60 })
+  const eventList = agendaEventListJsonLd([...esperanzaRouteEventItems(agendaData.items, agendaData.today), ...relatedMusic], { name: H1, url: absoluteUrl(ESPERANZA_ROUTE_PATH), limit: 60 })
   const crumbs = [
     { label: 'Inicio', href: '/' },
     { label: 'Agenda cofrade', href: '/agenda-cofrade' },
@@ -52,31 +71,66 @@ export default async function EsperanzaRoutePage() {
       <header className={hero.hero}>
         <div className="shell">
           <SiteBreadcrumb items={crumbs} tone="dark" />
-          <div className={hero.layout}>
+          <div className={`${hero.layout} ${photos.length ? '' : hero.layoutSolo}`}>
             <div className={hero.copy}>
-              <p className={hero.eyebrow}>Especial · 14–21 diciembre {year}</p>
-              <h1 className={hero.title}>Besamanos de la Esperanza</h1>
-              <p className={hero.lead}>Sevilla se viste de Esperanza. Descubre los cultos, visita a las imágenes y diseña tu propia ruta.</p>
-              {route?.total ? (
+              <p className={hero.eyebrow}>Especial · Del 14 al 21 de diciembre{year ? ` de ${year}` : ''}</p>
+              <h1 className={hero.title}>{H1}</h1>
+              <p className={hero.lead}>
+                Las Esperanzas, La O y el Sol en Sevilla y su provincia: horarios y templos día a día y una ruta a tu medida en Google Maps.
+              </p>
+              {summary ? (
                 <>
-                  <div className={hero.stats}>
-                    <span className={hero.stat}><strong>{route.total}</strong> jornadas de besamanos</span>
-                    {route.feastCount ? <span className={hero.stat}><strong>{route.feastCount}</strong> el 18 de diciembre</span> : null}
-                  </div>
-                  <a className={hero.cta} href="#ruta-esperanza">Preparar mi ruta ↓</a>
+                  <dl className={hero.stats}>
+                    <div className={hero.stat}>
+                      <dt>besamanos</dt>
+                      <dd>{summary.besamanos}</dd>
+                    </div>
+                    <div className={hero.stat}>
+                      <dt>{placeStat.label}</dt>
+                      <dd>{placeStat.value}</dd>
+                    </div>
+                    {summary.feastCount ? (
+                      <div className={hero.stat}>
+                        <dt>el 18 de diciembre</dt>
+                        <dd>{summary.feastCount}</dd>
+                      </div>
+                    ) : null}
+                  </dl>
+                  <a className={hero.cta} href="#ruta-esperanza">
+                    Preparar mi ruta <span aria-hidden="true">↓</span>
+                  </a>
                 </>
               ) : null}
             </div>
-            {photos.length ? <div className={hero.photos}>
-              {photos.map(photo => <div className={hero.photo} key={photo.imagePath}>
-                <Image src={photo.imagePath} alt={photo.imageAlt || photo.displayTitle || photo.title} fill sizes="(min-width: 720px) 25vw, 50vw" />
-              </div>)}
-            </div> : null}
+            {photos.length ? (
+              <figure className={hero.gallery} data-count={photos.length}>
+                <div className={hero.photos}>
+                  {photos.map((photo, index) => (
+                    <div className={hero.photo} key={photo.src}>
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        loading="eager"
+                        fetchPriority={index === 0 ? 'high' : undefined}
+                        sizes={index === 0 ? `(min-width: 1100px) 300px, (min-width: 720px) 26vw, ${mobileTile}` : `(min-width: 1100px) 230px, (min-width: 720px) 20vw, ${mobileTile}`}
+                      />
+                      {photo.caption ? <span className={hero.caption} aria-hidden="true">{photo.caption}</span> : null}
+                    </div>
+                  ))}
+                </div>
+                {summary.credits.length ? (
+                  <figcaption className={hero.credit}>
+                    {summary.credits.length === 1 ? 'Fotografía' : 'Fotografías'}: {summary.credits.map(creditName).join(' · ')}
+                  </figcaption>
+                ) : null}
+              </figure>
+            ) : null}
           </div>
         </div>
       </header>
 
-      <div id="ruta-esperanza">
+      <div id="ruta-esperanza" className={hero.anchor}>
       {route?.days.length ? <InmaculadaRoute route={route} today={agendaData.today} routeKey="esperanza" feastLabel="La Esperanza" /> : (
         <section className="shell">
           <p className={styles.empty}>
