@@ -1,5 +1,6 @@
 import { connection } from 'next/server'
 import Link from 'next/link'
+import Image from 'next/image'
 import SiteBreadcrumb from '@/components/SiteBreadcrumb'
 import InmaculadaRoute from '@/components/InmaculadaRoute'
 import { absoluteUrl, breadcrumbJsonLd, socialMetadata } from '@/lib/seo'
@@ -9,6 +10,7 @@ import { buildEsperanzaRoute, esperanzaRouteEventItems, ESPERANZA_ROUTE_PATH } f
 import { agendaItemSharePath } from '@/lib/share'
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade'
 import styles from '../besamanos-inmaculada/besamanos-inmaculada.module.css'
+import hero from './esperanza-hero.module.css'
 
 // Besamanos de la Esperanza (29/11/2026): página anual y permanente.
 // Lee la Agenda ya cacheada (sin consultas nuevas) y se queda con los
@@ -30,6 +32,8 @@ export default async function EsperanzaRoutePage() {
   const agendaData = await getAgendaCofrade()
   const route = buildEsperanzaRoute(agendaData.items, agendaData.today)
   const year = route?.window.year || ''
+  const stops = route?.days.flatMap(day => day.towns.flatMap(town => town.stops)) || []
+  const photos = [...new Map(stops.filter(stop => stop.imagePath).map(stop => [stop.imagePath, stop])).values()].slice(0, 2)
   const relatedMusic = agendaData.items.filter(item => item.category === 'concerts' && !item.isCancelled && item.date >= route?.window.start && item.date <= route?.window.end && /candel[aá].*\bla o\b/i.test(item.title || ''))
   const eventList = agendaEventListJsonLd([...esperanzaRouteEventItems(agendaData.items, agendaData.today), ...relatedMusic], { name: TITLE, url: absoluteUrl(ESPERANZA_ROUTE_PATH), limit: 60 })
   const crumbs = [
@@ -45,19 +49,34 @@ export default async function EsperanzaRoutePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs.map((item) => ({ name: item.label, path: item.href })))) }}
       />
       {eventList ? <JsonLd data={eventList} /> : null}
-      <header className={styles.hero}>
+      <header className={hero.hero}>
         <div className="shell">
           <SiteBreadcrumb items={crumbs} tone="dark" />
-          <p className={styles.eyebrow}>Festividad de la Esperanza {year}</p>
-          <h1 className={styles.title}>Besamanos de la Esperanza</h1>
-          <p className={styles.lead}>
-            {route?.total
-              ? <>Del 14 al 21 de diciembre, <strong>{route.total} besamanos</strong> en Sevilla y su provincia{route.feastCount ? <>, {route.feastCount} el mismo día 18</> : null}. Elige tus paradas y ábrelas en Google Maps.</>
-              : <>Aquí aparecerán los besamanos del 14 al 21 de diciembre en cuanto las hermandades los anuncien.</>}
-          </p>
+          <div className={hero.layout}>
+            <div className={hero.copy}>
+              <p className={hero.eyebrow}>Especial · 14–21 diciembre {year}</p>
+              <h1 className={hero.title}>Besamanos de la Esperanza</h1>
+              <p className={hero.lead}>Sevilla se viste de Esperanza. Descubre los cultos, visita a las imágenes y diseña tu propia ruta.</p>
+              {route?.total ? (
+                <>
+                  <div className={hero.stats}>
+                    <span className={hero.stat}><strong>{route.total}</strong> jornadas de besamanos</span>
+                    {route.feastCount ? <span className={hero.stat}><strong>{route.feastCount}</strong> el 18 de diciembre</span> : null}
+                  </div>
+                  <a className={hero.cta} href="#ruta-esperanza">Preparar mi ruta ↓</a>
+                </>
+              ) : null}
+            </div>
+            {photos.length ? <div className={hero.photos}>
+              {photos.map(photo => <div className={hero.photo} key={photo.imagePath}>
+                <Image src={photo.imagePath} alt={photo.imageAlt || photo.displayTitle || photo.title} fill sizes="(min-width: 720px) 25vw, 50vw" />
+              </div>)}
+            </div> : null}
+          </div>
         </div>
       </header>
 
+      <div id="ruta-esperanza">
       {route?.days.length ? <InmaculadaRoute route={route} today={agendaData.today} routeKey="esperanza" feastLabel="La Esperanza" /> : (
         <section className="shell">
           <p className={styles.empty}>
@@ -66,6 +85,8 @@ export default async function EsperanzaRoutePage() {
           </p>
         </section>
       )}
+
+      </div>
 
       {relatedMusic.length ? (
         <section className="shell" aria-labelledby="esperanza-musica">
