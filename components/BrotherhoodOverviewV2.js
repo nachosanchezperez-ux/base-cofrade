@@ -3,22 +3,10 @@ import CofradeTypeBadges from '@/components/CofradeTypeBadges'
 import BrotherhoodQuickFacts from '@/components/BrotherhoodQuickFacts'
 import BrotherhoodEditorialGuide from '@/components/BrotherhoodEditorialGuide'
 import EntityLastUpdated from '@/components/EntityLastUpdated'
+import TempleVisit from '@/components/TempleVisit'
 import { publicText } from '@/lib/supabase/public-entity-page'
 import styles from './BrotherhoodOverviewV2.module.css'
-import scheduleStyles from './BrotherhoodOverviewSchedule.module.css'
 import balanceStyles from './BrotherhoodOverviewBalance.module.css'
-
-function verifiedLabel(value = '') {
-  if (!value) return ''
-  const date = new Date(`${value}T00:00:00Z`)
-  if (Number.isNaN(date.getTime())) return ''
-
-  return new Intl.DateTimeFormat('es-ES', {
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(date)
-}
 
 function directionsUrl(seat) {
   if (!seat) return ''
@@ -36,103 +24,6 @@ function periodLabel(item) {
   return 'Periodo documentado'
 }
 
-function scheduleKind(value = '') {
-  const line = String(value).toLocaleLowerCase('es')
-  if (/misa|eucarist/.test(line)) return 'mass'
-  if (/despacho|secretar|mayordom|oficina/.test(line)) return 'office'
-  if (/exposici|adoraci|rosario|culto/.test(line)) return 'devotion'
-  if (/apertura|visita/.test(line)) return 'opening'
-  return 'note'
-}
-
-function scheduleEntries(value = '') {
-  return String(value)
-    .split(/\.\s+(?=[A-ZÁÉÍÓÚÑ])/)
-    .map((entry) => entry.trim().replace(/\.$/, ''))
-    .filter(Boolean)
-    .map((entry, index) => {
-      const labelledEntry = entry.match(/^([^:]{1,52}):\s+(.+)$/)
-
-      return {
-        id: `${index}-${entry}`,
-        days: labelledEntry ? labelledEntry[1].trim() : '',
-        detail: labelledEntry ? labelledEntry[2].trim() : entry,
-      }
-    })
-}
-
-function scheduleLineParts(line = '') {
-  const parts = String(line)
-    .split(/\s+·\s+/)
-    .map((part) => part.trim())
-    .filter(Boolean)
-
-  if (parts.length < 2) return { label: '', value: line }
-
-  const hasSeasonAfterMass = /^(misa|misas|eucarist)/i.test(parts[0])
-    && /^(invierno|verano|estival|curso)/i.test(parts[1])
-  const labelLength = hasSeasonAfterMass ? 2 : 1
-  const label = parts.slice(0, labelLength).join(' · ')
-  let value = parts.slice(labelLength).join(' · ')
-  const repeatedSeparator = value.indexOf(':')
-
-  if (repeatedSeparator > 0) {
-    const repeatedLabel = value.slice(0, repeatedSeparator).trim()
-    const labelRoot = label.split(/\s+·\s+/)[0]
-    const matchesFullLabel = repeatedLabel.localeCompare(label, 'es', { sensitivity: 'base' }) === 0
-    const matchesLabelRoot = repeatedLabel.localeCompare(labelRoot, 'es', { sensitivity: 'base' }) === 0
-
-    if (matchesFullLabel || matchesLabelRoot) {
-      value = value.slice(repeatedSeparator + 1).trim()
-    }
-  }
-
-  return { label, value }
-}
-
-function scheduleLines(value = '') {
-  return String(value)
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line, index) => {
-      const parsed = scheduleLineParts(line)
-
-      return {
-        id: `${index}-${line}`,
-        kind: scheduleKind(line),
-        label: parsed.label,
-        value: parsed.value,
-        entries: scheduleEntries(parsed.value),
-      }
-    })
-}
-
-function highlightedSchedule(value = '') {
-  return String(value)
-    .split(/(\b\d{1,2}:\d{2}(?:[–-]\d{1,2}:\d{2})?\b|\bcerrad[oa]s?\b)/gi)
-    .filter(Boolean)
-    .map((part, index) => {
-      if (/^\d{1,2}:\d{2}(?:[–-]\d{1,2}:\d{2})?$/.test(part)) {
-        return <strong className={scheduleStyles.time} key={`${index}-${part}`}>{part}</strong>
-      }
-
-      if (/^cerrad[oa]s?$/i.test(part)) {
-        return <strong className={scheduleStyles.closed} key={`${index}-${part}`}>{part}</strong>
-      }
-
-      return part
-    })
-}
-
-function fallbackScheduleLabel(kind) {
-  if (kind === 'mass') return 'Misas'
-  if (kind === 'office') return 'Despacho'
-  if (kind === 'devotion') return 'Cultos'
-  if (kind === 'opening') return 'Apertura'
-  return 'Horario'
-}
-
 function MapPinIcon({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
@@ -140,33 +31,6 @@ function MapPinIcon({ className = '' }) {
       <circle cx="12" cy="10" r="2.5" />
     </svg>
   )
-}
-
-function ClockIcon({ className = '' }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7.5V12l3 2" />
-    </svg>
-  )
-}
-
-function ScheduleIcon({ kind }) {
-  if (kind === 'mass') {
-    return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16M7.5 9h9" /></svg>
-  }
-
-  if (kind === 'office') {
-    return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2" /><path d="M9 7V5h6v2M4 12h16" /></svg>
-  }
-
-  if (kind === 'devotion') {
-    return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.5" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" /></svg>
-  }
-
-  if (kind === 'opening') return <ClockIcon />
-
-  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8h.01" /></svg>
 }
 
 function ArrowUpRightIcon({ className = '' }) {
@@ -181,8 +45,6 @@ export default function BrotherhoodOverviewV2({ brotherhood, heroFactLabels = []
   const seat = brotherhood.sedeDetalle
   const types = brotherhood.tipos || []
   const mapUrl = directionsUrl(seat)
-  const verified = verifiedLabel(seat?.horarioVerificadoEn)
-  const templeSchedule = scheduleLines(seat?.horarioApertura)
   const historicalSeats = seat?.sedesHistoricas || []
   const hasHistoricalSeats = historicalSeats.length > 0
   const showIdentity = types.length > 1 || hasHistoricalSeats
@@ -244,41 +106,7 @@ export default function BrotherhoodOverviewV2({ brotherhood, heroFactLabels = []
                     </div>
                   </div>
 
-                  {seat.horarioApertura ? (
-                    <div className={scheduleStyles.hours}>
-                      <div className={scheduleStyles.hero}>
-                        <span className={scheduleStyles.clock} aria-hidden="true"><ClockIcon /></span>
-                        <div className={scheduleStyles.heroCopy}>
-                          <small>Sede · Horarios del templo</small>
-                          <strong>Planifica tu visita</strong>
-                        </div>
-                        {verified ? <span className={scheduleStyles.verified}>Revisado · {verified}</span> : null}
-                      </div>
-
-                      <div className={scheduleStyles.list}>
-                        {templeSchedule.map((item) => (
-                          <div className={`${scheduleStyles.row} ${item.kind === 'note' ? scheduleStyles.noteRow : ''}`} key={item.id}>
-                            <b className={`${scheduleStyles.label} ${item.label ? '' : scheduleStyles.labelMuted}`}>
-                              {item.label || fallbackScheduleLabel(item.kind)}
-                            </b>
-                            <div className={scheduleStyles.entries}>
-                              {item.entries.map((entry) => (
-                                <div className={`${scheduleStyles.entry} ${entry.days ? '' : scheduleStyles.entryNoDays}`} key={entry.id}>
-                                  {entry.days ? <span className={scheduleStyles.days}>{entry.days}</span> : null}
-                                  <span className={scheduleStyles.detail}>{highlightedSchedule(entry.detail)}</span>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className={scheduleStyles.footer}>
-                        <span className={scheduleStyles.footerIcon} aria-hidden="true"><ScheduleIcon kind="note" /></span>
-                        <p>Comprueba los cultos extraordinarios antes de desplazarte.</p>
-                      </div>
-                    </div>
-                  ) : null}
+                  <TempleVisit seat={seat} />
 
                   <div className={`${styles.seatActions} ${balanceStyles.seatActionsBalanced}`}>
                     {mapUrl ? <a href={mapUrl} target="_blank" rel="noreferrer">Cómo llegar <ArrowUpRightIcon className={styles.actionIcon} /></a> : null}

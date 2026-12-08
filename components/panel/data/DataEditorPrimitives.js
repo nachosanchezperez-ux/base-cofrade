@@ -25,8 +25,7 @@ export function PlaceFields({ item = null, municipalities }) {
     <label className={styles.fieldWide}><span>Dirección</span><input name="address" defaultValue={item?.address || ''} /></label>
     <label><span>Latitud</span><input name="latitude" type="number" step="any" defaultValue={item?.latitude ?? ''} /></label>
     <label><span>Longitud</span><input name="longitude" type="number" step="any" defaultValue={item?.longitude ?? ''} /></label>
-    <label className={styles.fieldWide}><span>Horario público</span><input name="opening_hours_text" defaultValue={item?.opening_hours_text || ''} /></label>
-    <label><span>Horario verificado</span><input name="opening_hours_verified_at" type="date" defaultValue={item?.opening_hours_verified_at || ''} /></label>
+    {item?.id ? <p className={styles.fieldWide}><a className={styles.secondaryButton} href={`/panel/datos/lugares/${item.id}/horario`}>Horario del templo{item.opening_hours_verified_at ? ` · comprobado ${item.opening_hours_verified_at}` : ''} →</a></p> : null}
     <label className={styles.fieldWide}><span>Notas</span><textarea name="notes" defaultValue={item?.notes || ''} rows="2" /></label>
   </div>
 }

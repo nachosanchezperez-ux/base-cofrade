@@ -157,12 +157,7 @@ export function BrotherhoodGeographyFields({
               <label><span>Dirección</span><input name="new_place_address" placeholder="Calle y número" /></label>
               <label><span>Latitud</span><input name="new_place_latitude" inputMode="decimal" placeholder="37.388" /></label>
               <label><span>Longitud</span><input name="new_place_longitude" inputMode="decimal" placeholder="-5.99" /></label>
-              <label className={styles.fieldWide}>
-                <span>Horario de apertura / visita</span>
-                <textarea name="new_place_opening_hours_text" rows="3" placeholder="Texto documentado del horario habitual de apertura" />
-                <small>Misas, cultos y celebraciones se gestionan por separado en Cultos.</small>
-              </label>
-              <label><span>Fecha de comprobación del horario</span><input name="new_place_opening_hours_verified_at" type="date" /></label>
+              <p className={`${styles.fieldWide} ${styles.emptyText}`}>El horario de visita y misas se añade después, desde la ficha del templo (un único horario para todas sus Hermandades).</p>
             </div>
             <div className={styles.formActions}>
               <button type="button" className={styles.secondaryButton} onClick={() => setNewPlaceName('')}>Cancelar</button>
@@ -201,15 +196,15 @@ export function BrotherhoodGeographyInlineTools({
             <label><span>Dirección</span><input name="place_address" defaultValue={selectedPlace.address || ''} /></label>
             <label><span>Latitud</span><input name="place_latitude" inputMode="decimal" defaultValue={selectedPlace.latitude ?? ''} placeholder="37.388" /></label>
             <label><span>Longitud</span><input name="place_longitude" inputMode="decimal" defaultValue={selectedPlace.longitude ?? ''} placeholder="-5.99" /></label>
-            <label className={styles.fieldWide}>
-              <span>Horario de apertura / visita</span>
-              <textarea name="place_opening_hours_text" rows="3" defaultValue={selectedPlace.opening_hours_text || ''} />
-              <small>Misas, cultos y celebraciones se gestionan por separado en el módulo Cultos.</small>
-            </label>
-            <label><span>Fecha de comprobación del horario</span><input name="place_opening_hours_verified_at" type="date" defaultValue={selectedPlace.opening_hours_verified_at || ''} /></label>
+            <p className={styles.fieldWide}>
+              <a className={styles.secondaryButton} href={`/panel/datos/lugares/${selectedPlace.id}/horario`}>
+                Editar «Visita el templo» →
+              </a>
+              <small className={styles.emptyText}> Horario de visita, misas, festivos y excepciones. Se guarda en el templo y lo ven todas sus Hermandades.</small>
+            </p>
           </div>
           <div className={styles.formActions}>
-            <small>El Lugar es compartido: dirección, coordenadas y horario se reutilizan automáticamente desde otras entidades que usen esta misma Sede.</small>
+            <small>El Lugar es compartido: dirección y coordenadas se reutilizan automáticamente desde otras entidades que usen esta misma Sede.</small>
             <button className={styles.secondaryButton} type="submit">Guardar Lugar</button>
           </div>
         </form>
