@@ -1,5 +1,6 @@
 'use client'
 
+import FramedCrest from '@/components/FramedCrest'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -60,12 +61,9 @@ function CloseIcon() {
   return <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
 }
 
-function Crest({ item, size = 44 }) {
-  if (item.crestPath) {
-    return <span className={styles.crest} style={{ '--crest-size': `${size}px` }}>
-      <Image src={item.crestPath} alt="" width={size} height={size} />
-    </span>
-  }
+function Crest({ item, size = 48 }) {
+  // Todos los escudos a la misma medida, encuadrados por su silueta.
+  if (item.crestPath) return <FramedCrest src={item.crestPath} size={size} fill={1} className={styles.crest} />
   return <span className={styles.crestFallback} style={{ '--crest-size': `${size}px`, '--entity-color': item.color || 'var(--hc-navy, #112339)' }} aria-hidden="true" />
 }
 
@@ -73,8 +71,9 @@ function Crest({ item, size = 44 }) {
 // un srcset completo que, multiplicado por cada banda, encarecía la página.
 function BandBadge({ band, size = 32 }) {
   if (!band.logoPath) return <span className={styles.bandEmpty} aria-hidden="true">♪</span>
+  // El dibujo, a la misma medida en todas, dentro del círculo de la banda.
   return <span className={styles.bandLogo} style={{ background: band.logoBackground || '#fff' }} aria-hidden="true">
-    <Image src={band.logoPath} alt="" width={size} height={size} unoptimized={/\.svg(\?|$)/i.test(band.logoPath)} />
+    <FramedCrest src={band.logoPath} size={Math.round(size * 0.72)} fill={1} />
   </span>
 }
 

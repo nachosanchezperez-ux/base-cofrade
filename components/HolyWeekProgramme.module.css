@@ -301,24 +301,15 @@
 }
 
 .crest {
-  display: grid;
-  place-items: center;
-  width: var(--crest-size, 44px);
-  height: var(--crest-size, 44px);
   flex: none;
-}
-
-.crest img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 .crestFallback {
   display: block;
   flex: none;
-  width: var(--crest-size, 44px);
-  height: var(--crest-size, 44px);
+  /* Algo menor que la caja: un círculo lleno pesa más que un escudo. */
+  width: calc(var(--crest-size, 44px) * .82);
+  height: calc(var(--crest-size, 44px) * .82);
   border-radius: 50%;
   background: var(--entity-color);
   opacity: .9;
@@ -786,18 +777,13 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  padding: 3px;
+  padding: 0;
   overflow: hidden;
   border: 1px solid rgb(17 35 57 / 10%);
   border-radius: 50%;
   box-sizing: border-box;
 }
 
-.bandLogo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
 
 .bandEmpty {
   border-color: transparent;

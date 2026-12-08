@@ -279,3 +279,19 @@ test('la capital sigue igual: Sevilla en la dirección y sin lista de provincia 
 test('PROGRAMME_DAYS: Madrugada y Viernes Santo comparten fecha', () => {
   assert.equal(PROGRAMME_DAYS.filter((entry) => entry.date === '2027-03-26').length, 2)
 })
+
+// 08/12/2026: al fusionar los escudos (#1485) con el modo aplicación, la foto
+// del paso se quedó sin su import y la jornada daba 500. Cada componente JSX
+// usado en el programa tiene que estar importado.
+test('cada componente usado en el programa de mano está importado', () => {
+  for (const file of ['components/HolyWeekProgramme.js', 'app/semana-santa-sevilla-2027/ProgrammeShell.js', 'components/FramedCrest.js']) {
+    const source = read(file)
+    const used = new Set([...source.matchAll(/<([A-Z][A-Za-z0-9]*)[\s/>]/g)].map((match) => match[1]))
+    const declared = new Set([
+      ...[...source.matchAll(/^import\s+([A-Z][A-Za-z0-9]*)/gm)].map((match) => match[1]),
+      ...[...source.matchAll(/^import\s+\{([^}]*)\}/gm)].flatMap((match) => match[1].split(',').map((name) => name.trim().split(/\s+as\s+/).pop())),
+      ...[...source.matchAll(/^(?:export\s+)?(?:default\s+)?function\s+([A-Z][A-Za-z0-9]*)/gm)].map((match) => match[1]),
+    ])
+    for (const name of used) assert.ok(declared.has(name), `${file}: <${name}> sin importar ni declarar`)
+  }
+})
