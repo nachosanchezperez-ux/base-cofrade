@@ -174,8 +174,8 @@ test('schema.org: solo la visita, comprobada y vigente', () => {
   assert.deepEqual(openingHoursSpecification(sample, { verifiedAt: '2025-01-01', isoDate: '2026-12-08' }), [])
 })
 
-test('HC-TEMPLOS-01: la transcripción propuesta valida sin errores (13 templos)', () => {
-  assert.equal(STRUCTURED_TEMPLES.length, 13)
+test('HC-TEMPLOS-01: la transcripción propuesta valida sin errores (7 templos)', () => {
+  assert.equal(STRUCTURED_TEMPLES.length, 7)
   for (const temple of STRUCTURED_TEMPLES) {
     const { value, errors } = normalizeOpeningHours(temple.hours)
     assert.deepEqual(errors, [], temple.slug)
@@ -196,5 +196,21 @@ test('Gran Poder el 8 de diciembre de 2026 (festivo): horario de festivos', () =
   assert.deepEqual(plan.kinds.mass.map((slot) => slot.start), ['09:30', '11:00', '12:30', '13:30', '19:30', '20:30'])
   const thursday = dayPlan(granPoder, { isoDate: '2026-12-10', holiday: { isHoliday: false } })
   assert.equal(thursday.kinds.mass.some((slot) => slot.start === '18:30'), false)
-  assert.equal(thursday.kinds.cult[0].start, '18:30')
+  assert.match(granPoder.notes, /exposición del jueves/)
+  const feria = dayPlan(granPoder, { isoDate: '2027-04-14', holiday: { isHoliday: true } })
+  assert.ok(feria.holidayFallback.includes('mass'))
+  assert.equal(feria.holidayFallback.includes('visit'), false)
+})
+
+test('El culto en el Sagrario y las misas en Coria no abren franjas de visita', () => {
+  for (const slug of ['parroquia-sagrario-catedral-sevilla', 'parroquia-santa-maria-estrella-coria-del-rio']) {
+    const { value } = normalizeOpeningHours(STRUCTURED_TEMPLES.find((item) => item.slug === slug).hours)
+    const holiday = dayPlan(value, { isoDate: '2026-12-08', holiday: { isHoliday: true } })
+    assert.deepEqual(holiday.kinds.visit, [])
+    assert.deepEqual(openingHoursSpecification(value, { verifiedAt: '2026-12-08', isoDate: '2026-12-08' }), [])
+    if (slug.includes('coria')) {
+      assert.deepEqual(holiday.kinds.mass.map(({ start }) => start), ['12:00'])
+      assert.equal(holiday.holidayFallback.includes('mass'), false)
+    }
+  }
 })

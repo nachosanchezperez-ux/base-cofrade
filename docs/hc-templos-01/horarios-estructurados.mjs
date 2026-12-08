@@ -1,16 +1,4 @@
-// HC-TEMPLOS-01 · Transcripción estructurada de los horarios ya publicados.
-//
-// PROPUESTA, SIN APLICAR. Cada entrada traduce `places.opening_hours_text` tal
-// como está hoy en producción (consultado el 08/12/2026). No se añade ningún dato
-// que no esté en ese texto: lo que no cabe en franjas semanales (cultos mensuales,
-// citas previas, «hasta el final de la misa») va a `notes`. El texto original no se
-// toca y la fecha de comprobación (`opening_hours_verified_at`) se conserva.
-//
-// Quedan SOLO CON TEXTO, sin estructurar, los templos cuyo texto es ambiguo:
-// temporadas sin fechas (María Auxiliadora, Concepción Inmaculada, Magdalena),
-// cierre «hasta la finalización de la misa» (Expiración), texto fechado solo para septiembre (Milagrosa) o calendario con días
-// sueltos de agosto y visita cultural por quincenas (Santa Ana). Se estructurarán
-// desde el Panel cuando se compruebe la fuente.
+// HC-TEMPLOS-01 · Horarios contrastados con las fuentes oficiales el 8 de diciembre de 2026.
 
 const LJ = ['mon', 'tue', 'wed', 'thu']
 const LV = ['mon', 'tue', 'wed', 'thu', 'fri']
@@ -18,7 +6,6 @@ const LS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat']
 const ALL = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
 
 const visit = (days, start, end, extra = {}) => ({ kind: 'visit', days, start, end, ...extra })
-const museum = (days, start, end, extra = {}) => ({ kind: 'museum', days, start, end, ...extra })
 const office = (days, start, end, extra = {}) => ({ kind: 'office', days, start, end, ...extra })
 const masses = (days, times, extra = {}) => times.map((start) => ({ kind: 'mass', days, start, ...extra }))
 const cult = (days, start, note, extra = {}) => ({ kind: 'cult', days, start, note, ...extra })
@@ -28,10 +15,16 @@ export const STRUCTURED_TEMPLES = [
     slug: 'basilica-jesus-del-gran-poder',
     name: 'Basílica de Jesús del Gran Poder',
     hours: {
+      source: { label: 'Gran Poder · Basílica y cultos', url: 'https://www.gran-poder.es/cultos/horarios-de-la-basilica-y-de-cultos-diarios/' },
       seasons: [
         { id: 'invierno', label: 'Invierno', from: '10-01', to: '05-31' },
         { id: 'verano', label: 'Verano', from: '06-01', to: '09-30' },
       ],
+      notes: 'Las misas dominicales se celebran también en días de precepto. En invierno, la exposición del jueves sustituye a la misa de las 18:30.',
+      exceptions: [{
+        kind: 'hours', from: '2026-12-08', label: 'Inmaculada Concepción',
+        slots: ['09:30', '11:00', '12:30', '13:30', '19:30', '20:30'].map((start) => ({ kind: 'mass', start })),
+      }],
       slots: [
         visit(LJ, '08:00', '13:30', { season: 'invierno' }),
         visit(LJ, '17:30', '21:00', { season: 'invierno' }),
@@ -40,9 +33,9 @@ export const STRUCTURED_TEMPLES = [
         visit(['sat', 'sun', 'hol'], '17:30', '21:00', { season: 'invierno' }),
         ...masses(LV, ['09:30', '10:30', '12:30', '19:30', '20:30'], { season: 'invierno' }),
         ...masses(['mon', 'tue', 'wed', 'fri'], ['18:30'], { season: 'invierno' }),
-        cult(['thu'], '18:30', 'Exposición del Santísimo (sustituye a la misa de 18:30)', { season: 'invierno' }),
+        // La hoja de cultos y el horario general discrepan sobre el comienzo de la exposición.
         ...masses(['sat'], ['09:30', '10:30', '13:15', '19:30', '20:30'], { season: 'invierno' }),
-        ...masses(['sun', 'hol'], ['09:30', '11:00', '12:30', '13:30', '19:30', '20:30'], { season: 'invierno' }),
+        ...masses(['sun'], ['09:30', '11:00', '12:30', '13:30', '19:30', '20:30'], { season: 'invierno' }),
         visit(LJ, '08:00', '13:00', { season: 'verano' }),
         visit(LJ, '18:00', '21:00', { season: 'verano' }),
         visit(['fri'], '07:30', '14:00', { season: 'verano' }),
@@ -50,40 +43,15 @@ export const STRUCTURED_TEMPLES = [
         visit(['sat', 'sun', 'hol'], '09:00', '13:30', { season: 'verano' }),
         visit(['sat', 'sun', 'hol'], '18:00', '21:00', { season: 'verano' }),
         ...masses(LS, ['09:30', '10:30', '19:30', '20:30'], { season: 'verano' }),
-        ...masses(['sun', 'hol'], ['09:30', '11:00', '12:30', '19:30', '20:30'], { season: 'verano' }),
+        ...masses(['sun'], ['09:30', '11:00', '12:30', '19:30', '20:30'], { season: 'verano' }),
       ],
-    },
-  },
-  {
-    slug: 'basilica-esperanza-macarena',
-    name: 'Basílica de Santa María de la Esperanza Macarena',
-    hours: {
-      validFrom: '2026-09-14',
-      validTo: '2027-05-30',
-      slots: [
-        visit(LS, '08:00', '14:00'),
-        visit(LS, '17:00', '21:00'),
-        visit(['sun', 'hol'], '09:30', '14:00'),
-        visit(['sun', 'hol'], '17:00', '21:00'),
-        ...masses(LV, ['09:00', '11:30', '19:00', '20:00']),
-        ...masses(['sat'], ['09:00']),
-        { kind: 'mass', days: ['sat'], start: '20:00', note: 'Santo Rosario, Salve y Sabatina' },
-        ...masses(['sun', 'hol'], ['10:00', '12:30', '20:00'], { note: 'Domingos y festivos de precepto' }),
-        cult(ALL, '19:40', 'Rosario'),
-        museum(LS, '09:00', '14:00', { note: 'Museo-Tesoro · acceso hasta 30 minutos antes del cierre' }),
-        museum(LS, '17:00', '21:00', { note: 'Museo-Tesoro · acceso hasta 30 minutos antes del cierre' }),
-        museum(['sun', 'hol'], '09:30', '14:00', { note: 'Museo-Tesoro · acceso hasta 30 minutos antes del cierre' }),
-        museum(['sun', 'hol'], '17:00', '21:00', { note: 'Museo-Tesoro · acceso hasta 30 minutos antes del cierre' }),
-        office(['tue', 'wed', 'thu'], '18:30', '19:30', { note: 'Despacho rectoral' }),
-      ],
-      notes: 'Las vísperas de festivo siguen el horario de lunes a sábado. Misa de la Sentencia: primer viernes de mes, 20:00. Confesiones: media hora antes de cada misa.',
-      source: { label: 'Cartel oficial · horarios de invierno 2026-2027' },
     },
   },
   {
     slug: 'capilla-de-la-piedad-sevilla',
     name: 'Capilla de la Piedad',
     hours: {
+      source: { label: 'El Baratillo · Reapertura de la capilla', url: 'https://hermandadelbaratillo.es/apertura-de-la-capilla-de-la-piedad/' },
       slots: [
         visit(LV, '11:00', '13:00'),
         visit(LV, '19:00', '21:00'),
@@ -98,6 +66,8 @@ export const STRUCTURED_TEMPLES = [
     slug: 'capilla-montserrat-sevilla',
     name: 'Capilla de Montserrat',
     hours: {
+      source: { label: 'Montserrat · Cartel del curso 2026/27', url: 'https://www.montserratsevilla.com/horario-capilla-2026-2027/' },
+      notes: 'Horario ordinario del curso 2026/27.',
       slots: [
         visit(LV, '10:00', '13:30'),
         visit(LV, '18:00', '21:00'),
@@ -111,32 +81,15 @@ export const STRUCTURED_TEMPLES = [
     },
   },
   {
-    slug: 'capilla-nuestra-senora-angeles-negritos-sevilla',
-    name: 'Capilla de Nuestra Señora de los Ángeles',
-    hours: {
-      slots: [
-        visit(['mon', 'wed', 'sun'], '10:00', '13:00'),
-        visit(['fri'], '11:00', '13:00'),
-        visit(LV, '18:30', '20:30'),
-        visit(['sat'], '18:45', '20:30'),
-        ...masses(LV, ['19:30']),
-        ...masses(['sat'], ['19:15']),
-        ...masses(['sun'], ['11:00']),
-        office(['wed'], '11:30', '13:00', { note: 'Oficina' }),
-        office(LJ, '19:00', '21:30', { note: 'Oficina' }),
-      ],
-      notes: 'Curso 2026/27. Casa de hermandad: lunes, miércoles, viernes y domingos 10:00–13:00; lunes a viernes 18:00–21:30; sábados 18:30–21:00. Cita previa: 954 41 22 57, secretaria@hermandadlosnegritos.org y mayordomia@hermandadlosnegritos.org.',
-      source: { label: 'Cartel oficial del curso 2026/27' },
-    },
-  },
-  {
     slug: 'capilla-mayor-dolor-molviedro',
     name: 'Capilla de Nuestra Señora del Mayor Dolor',
     hours: {
+      source: { label: 'Jesús Despojado · Horarios', url: 'https://jesusdespojado.org/horarios/' },
       seasons: [
         { id: 'curso', label: 'Septiembre a junio', from: '09-01', to: '06-30' },
         { id: 'julio', label: 'Julio', from: '07-01', to: '07-31' },
       ],
+      exceptions: [{ kind: 'hours', from: '2026-12-08', label: 'Inmaculada Concepción', slots: [{ kind: 'mass', start: '12:00' }] }],
       slots: [
         visit(['mon'], '19:00', '20:30', { season: 'curso' }),
         visit(['tue', 'wed', 'thu'], '12:00', '13:30', { season: 'curso' }),
@@ -144,102 +97,60 @@ export const STRUCTURED_TEMPLES = [
         visit(['sat'], '19:00', '20:30', { season: 'curso' }),
         visit(['sun'], '11:00', '13:00', { season: 'curso' }),
         ...masses(['tue'], ['19:45'], { season: 'curso' }),
-        ...masses(['sun', 'hol'], ['12:00'], { season: 'curso', note: 'Domingos y días de precepto' }),
-        office(['tue', 'thu'], '20:00', '21:30', { season: 'curso', note: 'Secretaría y Mayordomía · días no festivos' }),
+        ...masses(['sun'], ['12:00'], { season: 'curso', note: 'Domingos y días de precepto' }),
+        office(['tue', 'thu'], '20:00', '21:30', { season: 'curso', note: 'C/ Padre Marchena, 22 · días no festivos' }),
         visit(['tue', 'thu'], '19:30', '20:30', { season: 'julio' }),
-        office(['tue', 'thu'], '20:00', '21:30', { season: 'julio', note: 'Secretaría y Mayordomía · días no festivos' }),
+        office(['tue', 'thu'], '20:00', '21:30', { season: 'julio', note: 'C/ Padre Marchena, 22 · días no festivos' }),
       ],
-      notes: 'Agosto: capilla cerrada y sin atención presencial. No se celebran misas en julio ni agosto.',
-      source: { label: 'Jesús Despojado · Horarios', url: 'https://jesusdespojado.org/horarios/' },
-    },
-  },
-  {
-    slug: 'capilla-nuestra-senora-rosario-dos-mayo',
-    name: 'Capilla de Nuestra Señora del Rosario',
-    hours: {
-      slots: [
-        visit(['mon', 'wed', 'fri'], '11:00', '13:00'),
-        visit(LV, '18:30', '20:30'),
-        visit(['sun'], '12:00', '14:00'),
-        ...masses(['fri'], ['20:30']),
-        ...masses(['sun', 'hol'], ['13:00']),
-      ],
-      source: { label: 'Hermandad de Las Aguas · sitio oficial', url: 'https://lasaguas.es/' },
-    },
-  },
-  {
-    slug: 'capilla-virgen-de-la-estrella-sevilla',
-    name: 'Capilla Virgen de la Estrella',
-    hours: {
-      slots: [
-        visit(LS, '10:00', '13:30'),
-        visit(LS, '18:00', '21:00'),
-        visit(['sun'], '10:30', '14:00'),
-        ...masses(LS, ['20:30']),
-        { kind: 'mass', days: ['sun'], start: '13:00', note: 'Misa de Hermandad' },
-        cult(['thu'], '18:00', 'Exposición del Santísimo'),
-        cult(['thu'], '20:00', 'Santo Rosario'),
-      ],
-      notes: 'Durante las misas no se realizan visitas. La tienda abre durante las visitas, salvo durante la Eucaristía y la exposición del Santísimo.',
+      notes: 'Misa a las 12:00 en los días de precepto de septiembre a junio. Agosto: capilla cerrada y sin atención presencial. No se celebran misas en julio ni agosto.',
     },
   },
   {
     slug: 'iglesia-de-san-esteban-sevilla',
     name: 'Iglesia de San Esteban',
     hours: {
+      source: { label: 'Hermandad de San Esteban · Horarios del templo', url: 'https://sanesteban.hermandia.es/horarios' },
+      seasons: [
+        { id: 'curso', label: 'Septiembre a junio', from: '09-01', to: '06-30' },
+        { id: 'verano', label: 'Julio y agosto', from: '07-01', to: '08-31' },
+      ],
       slots: [
         ...masses(LS, ['09:00']),
         { kind: 'mass', days: ['sat'], start: '19:45', note: 'Rosario, misa y sabatina' },
         ...masses(['sun', 'hol'], ['11:00']),
-        cult(['tue'], '20:30', 'Cultos semanales de San Esteban'),
+        cult(['tue'], '20:30', 'Cultos semanales', { season: 'curso' }),
+        cult(['tue'], '21:00', 'Rezo ante los titulares', { season: 'verano' }),
       ],
-      notes: 'Segundo martes de mes, 20:30: misa de Hermandad. Primer domingo de mes, 13:00: misa por sus intenciones. Visitas turísticas (lunes 10:30–13:00; martes y jueves 18:00–21:00) suspendidas según la web oficial.',
-    },
-  },
-  {
-    slug: 'parroquia-san-ignacio-loyola-sevilla',
-    name: 'Parroquia de San Ignacio de Loyola',
-    hours: {
-      slots: [
-        ...masses(['tue', 'wed', 'thu', 'fri', 'sat'], ['20:00']),
-        ...masses(['sun'], ['10:00', '12:30']),
-      ],
-      notes: 'Lunes: cerrado. De martes a sábado abre 30 minutos antes de la misa y cierra al terminar.',
-    },
-  },
-  {
-    slug: 'parroquia-san-jose-san-jose-rinconada',
-    name: 'Parroquia de San José',
-    hours: {
-      slots: [
-        ...masses(['tue', 'wed', 'thu', 'fri', 'sat'], ['20:00']),
-        ...masses(['sun'], ['11:00', '12:00']),
-        office(['tue', 'thu'], '18:00', '19:00', { note: 'Despacho parroquial' }),
-        office(['fri'], '11:30', '13:00', { note: 'Despacho parroquial' }),
-      ],
+      notes: 'Segundo martes de mes, 20:30: misa de Hermandad. Primer domingo de mes, 13:30: misa por sus intenciones. Visitas turísticas (lunes 10:30–13:00; martes y jueves 18:00–21:00) suspendidas según la web oficial.',
     },
   },
   {
     slug: 'parroquia-santa-maria-estrella-coria-del-rio',
     name: 'Parroquia de Santa María de la Estrella',
     hours: {
+      source: { label: 'Parroquia de la Estrella · Horarios y agenda', url: 'https://www.parroquiasantamariadelaestrelladecoria.com/calendario-y-horarios-de-misas' },
       slots: [
-        ...masses(LS, ['21:00']),
-        ...masses(['sun'], ['12:00', '21:00']),
+        ...masses(LS, ['20:00']),
+        ...masses(['sun'], ['11:00'], { note: 'Misa de familia' }),
+        ...masses(['sun'], ['12:00', '20:00']),
+      ],
+      exceptions: [
+        { kind: 'hours', from: '2026-12-07', label: 'Programa de Adviento', slots: [{ kind: 'mass', start: '12:00' }, { kind: 'mass', start: '20:00' }] },
+        { kind: 'hours', from: '2026-12-08', label: 'Inmaculada Concepción', slots: [{ kind: 'mass', start: '12:00' }] },
       ],
       notes: 'Domingos a las 10:00, misa en la Capilla de la Soledad.',
-      source: { label: 'Parroquia Santa María de la Estrella · horarios', url: 'https://www.parroquiasantamariadelaestrelladecoria.com/' },
     },
   },
   {
     slug: 'parroquia-sagrario-catedral-sevilla',
     name: 'Parroquia del Sagrario de la Catedral de Sevilla',
     hours: {
+      source: { label: 'Cabildo Catedral de Sevilla · Culto y horarios', url: 'https://www.catedraldesevilla.es/culto/horarios-de-misa/' },
       validFrom: '2026-09-14',
       validTo: '2027-05-27',
       slots: [
-        visit(ALL, '11:00', '14:00'),
-        visit(ALL, '18:00', '21:00'),
+        { kind: 'cult', days: ALL, start: '11:00', end: '14:00', note: 'Acceso exclusivo para culto' },
+        { kind: 'cult', days: ALL, start: '18:00', end: '21:00', note: 'Acceso exclusivo para culto' },
         ...masses(LS, ['12:30', '20:00']),
         ...masses(['sun'], ['11:30', '12:30', '19:00', '20:00']),
       ],
@@ -249,6 +160,12 @@ export const STRUCTURED_TEMPLES = [
 ]
 
 export const TEXT_ONLY_TEMPLES = [
+  { slug: 'basilica-esperanza-macarena', reason: 'Falta conciliar las vísperas de festivo, los días de precepto y el acceso durante el besamanos.' },
+  { slug: 'capilla-nuestra-senora-angeles-negritos-sevilla', reason: 'El cartel del curso y la página de contacto discrepan en las tardes. Pendiente confirmar cuál rige.' },
+  { slug: 'capilla-nuestra-senora-rosario-dos-mayo', reason: 'La página de contacto y el pie de la web dan tramos distintos, incluido el sábado.' },
+  { slug: 'capilla-virgen-de-la-estrella-sevilla', reason: 'La visita se interrumpe durante la misa sin hora publicada de reapertura. El día 8 se anuncia apertura de 10:30 a 14:00 con misa a las 13:00.' },
+  { slug: 'parroquia-san-ignacio-loyola-sevilla', reason: 'La apertura está vinculada al fin de misa. Falta conciliar el horario parroquial y la guía de 2026.' },
+  { slug: 'parroquia-san-jose-san-jose-rinconada', reason: 'Falta confirmar con fuente parroquial el horario de invierno de misas y despacho.' },
   { slug: 'basilica-maria-auxiliadora-coronada-sevilla', reason: 'Las misas de invierno y verano no indican fechas de temporada.' },
   { slug: 'basilica-del-santisimo-cristo-de-la-expiracion-sevilla', reason: 'La apertura de tarde termina «con la finalización de la misa», sin hora.' },
   { slug: 'parroquia-concepcion-inmaculada-nervion-sevilla', reason: 'Invierno y verano sin fechas de temporada.' },
@@ -285,7 +202,7 @@ export const PUBLIC_HOLIDAYS = {
   },
   sevilla2026: {
     municipalitySlug: 'sevilla',
-    source: 'https://www.elespanol.com/sevilla/20250717/ayuntamiento-aprueba-nuevos-festivos-locales-sevilla-abril-junio/1003743852142_0.html',
+    source: 'https://www.juntadeandalucia.es/boja/2025/197/28',
     sourceLabel: 'Acuerdo del Pleno de Sevilla (17/07/2025), incluido en la Resolución de 6/10/2025 (BOJA núm. 197)',
     items: [['2026-04-22', 'Miércoles de Feria'], ['2026-06-04', 'Corpus Christi']],
   },
