@@ -1,7 +1,7 @@
 /* Cabecera del especial de la Esperanza (HC-ESPERANZA-02).
-   Verde Esperanza y oro; mobile-first. Las fotos tienen la altura reservada
-   desde el primer pintado (sin saltos de contenido). Contrastes: blanco y oro
-   sobre el verde más claro (#1F5A41) superan 4,5:1. */
+   Verde Esperanza y oro; mobile-first. En lugar de fotos, el ancla (símbolo de
+   la Esperanza) en SVG en línea: sin peticiones ni saltos de contenido.
+   Contrastes: blanco y oro sobre el verde más claro (#1F5A41) superan 4,5:1. */
 .hero {
   --esperanza-green-dark: #0f2a21;
   --esperanza-green: #1f5a41;
@@ -12,9 +12,11 @@
     linear-gradient(150deg, var(--esperanza-green-dark), var(--esperanza-green));
   border-bottom: 3px solid var(--esperanza-gold);
   padding: 12px 0 22px;
+  position: relative;
+  overflow: hidden;
 }
 .layout { display: grid; gap: 18px; align-items: center; }
-.copy { min-width: 0; }
+.copy { position: relative; z-index: 1; min-width: 0; }
 .eyebrow {
   margin: 14px 0 8px;
   color: var(--esperanza-gold);
@@ -65,57 +67,31 @@
 .cta:hover { background: #f6e3bb; }
 .cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
-.gallery { margin: 0; min-width: 0; }
-.photos {
-  display: grid;
-  grid-template-columns: repeat(var(--photo-count, 3), minmax(0, 1fr));
-  gap: 4px;
-  height: clamp(170px, 54vw, 240px);
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--esperanza-gold);
-  box-shadow: 0 0 0 1px rgba(239, 213, 160, .55);
-}
-.gallery[data-count='1'] .photos { --photo-count: 1; }
-.gallery[data-count='2'] .photos { --photo-count: 2; }
-.photo { position: relative; min-width: 0; background: #18392e; }
-.photo img { object-fit: cover; object-position: center 36%; }
-/* En móvil los nombres no caben en teselas de un tercio: el texto alternativo
-   ya los nombra. Se muestran desde tableta. */
-.caption { display: none; }
-.credit { margin: 6px 2px 0; color: rgba(255, 255, 255, .72); font-size: 11px; line-height: 1.35; }
+.emblem { display: flex; justify-content: center; align-items: center; }
+.anchor { display: block; line-height: 0; }
+.anchor svg { display: block; width: 100%; height: auto; }
 
-/* El ancla de «Preparar mi ruta» no queda bajo la cabecera fija. */
-.anchor { scroll-margin-top: 84px; }
+/* Móvil: el ancla queda como marca de agua tras el texto, sin ocupar sitio. */
+@media (max-width: 719px) {
+  .emblem { position: absolute; top: 58px; right: -34px; width: 190px; opacity: .13; pointer-events: none; }
+  .anchor { width: 100%; }
+}
+
+/* El destino de «Preparar mi ruta» no queda bajo la cabecera fija. */
+.routeAnchor { scroll-margin-top: 84px; }
 
 @media (min-width: 720px) {
   .hero { padding: 18px 0 34px; }
-  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 36px; }
-  .layoutSolo { grid-template-columns: minmax(0, 1fr); }
+  .layout { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; }
   .lead { font-size: 17px; }
   :global(#hc-app) .stat dd { font-size: 36px; }
-  .photos {
-    grid-template-columns: 1.25fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    height: clamp(280px, 30vw, 360px);
+  .emblem {
+    width: clamp(220px, 24vw, 290px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(239, 213, 160, .5);
+    background: radial-gradient(circle at 50% 45%, rgba(239, 213, 160, .16), rgba(15, 42, 33, .35) 70%);
+    box-shadow: inset 0 0 0 10px rgba(15, 42, 33, .25), 0 0 0 6px rgba(239, 213, 160, .08);
   }
-  .gallery[data-count='3'] .photo:first-child { grid-row: span 2; }
-  .gallery[data-count='2'] .photos,
-  .gallery[data-count='1'] .photos { grid-template-columns: repeat(var(--photo-count), minmax(0, 1fr)); grid-template-rows: 1fr; }
-  .caption {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 26px 10px 8px;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.25;
-    background: linear-gradient(transparent, rgba(8, 26, 19, .86));
-  }
+  .anchor { width: 46%; }
 }

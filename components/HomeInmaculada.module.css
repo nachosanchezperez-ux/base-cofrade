@@ -6,7 +6,8 @@
 .titleRow { display: flex; align-items: center; gap: 14px; }
 .feast { display: grid; justify-items: center; flex: 0 0 auto; min-width: 60px; padding: 7px 8px; border: 1px solid rgba(241, 207, 134, .55); border-radius: 13px; color: #f1cf86; font-size: 12px; font-weight: 800; letter-spacing: .08em; line-height: 1.1; }
 .feast b { color: #fff; font-size: 28px; letter-spacing: 0; }
-:global(#hc-app main) .titleRow :global(#inmaculada-title) { margin: 0; color: #fff; font-family: inherit; font-size: 21px; font-weight: 850; line-height: 1.2; letter-spacing: -.01em; }
+:global(#hc-app main) .titleRow :global(#inmaculada-title),
+:global(#hc-app main) .titleRow :global(#esperanza-title) { margin: 0; color: #fff; font-family: inherit; font-size: 21px; font-weight: 850; line-height: 1.2; letter-spacing: -.01em; }
 .countdown { margin: 4px 0 0; color: #f1cf86; font-size: 14px; font-weight: 800; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .chips a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; color: #fff; font-size: 13px; font-weight: 750; text-decoration: none; }
@@ -30,7 +31,8 @@
 @media (min-width: 900px) {
   .section { padding: 22px 0 8px; }
   .card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; padding: 26px 28px; }
-  :global(#hc-app main) .titleRow :global(#inmaculada-title) { font-size: 26px; }
+  :global(#hc-app main) .titleRow :global(#inmaculada-title),
+:global(#hc-app main) .titleRow :global(#esperanza-title) { font-size: 26px; }
   .lists { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
 }
 
@@ -42,5 +44,19 @@
   .actions { display: grid; grid-template-columns: 1fr 1fr; }
   .primary, .secondary { justify-content: center; padding: 0 10px; font-size: 13px; }
   .lists > div:last-child .rows li:nth-child(n+4) { display: none; }
+}
+/* Esperanza: verde y oro, con el ancla. Si coinciden las dos tarjetas, se
+   separan con aire; el ancla es decorativa y no ocupa sitio en móvil. */
+.card + .card { margin-top: 12px; }
+.esperanza { position: relative; overflow: hidden; background: linear-gradient(150deg, #0f2a21 0%, #1f5a41 100%); box-shadow: 0 12px 30px rgba(15, 42, 33, .2); }
+.esperanza .eyebrow, .esperanza .feast { color: #efd5a0; }
+.esperanza .feast { border-color: rgba(239, 213, 160, .55); }
+.esperanza .intro { position: relative; z-index: 1; }
+.esperanza .primary { background: #efd5a0; color: #13372a; }
+.subtitle { margin: 4px 0 0; color: #e3ebe6; font-size: 14px; line-height: 1.4; }
+.anchor { position: absolute; top: 50%; right: -14px; width: 104px; transform: translateY(-50%); opacity: .16; pointer-events: none; line-height: 0; }
+.anchor svg { display: block; width: 100%; height: auto; }
+@media (min-width: 900px) {
+  .anchor { right: 48px; width: 92px; opacity: 1; }
 }
 .more { display: inline-flex; gap: 6px; margin-top: 8px; color: #f1cf86; font-size: 13px; font-weight: 800; text-decoration: none; }

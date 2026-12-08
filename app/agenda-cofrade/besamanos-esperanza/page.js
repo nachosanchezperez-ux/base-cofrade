@@ -1,6 +1,5 @@
 import { connection } from 'next/server'
 import Link from 'next/link'
-import Image from 'next/image'
 import SiteBreadcrumb from '@/components/SiteBreadcrumb'
 import InmaculadaRoute from '@/components/InmaculadaRoute'
 import { absoluteUrl, breadcrumbJsonLd, socialMetadata } from '@/lib/seo'
@@ -8,6 +7,7 @@ import { agendaEventListJsonLd } from '@/lib/agenda-event-jsonld'
 import JsonLd from '@/components/JsonLd'
 import { buildEsperanzaRoute, esperanzaHeroSummary, esperanzaRouteEventItems, esperanzaSeoCopy, esperanzaWindow, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
 import { madridDateKey } from '@/lib/relative-day'
+import { esperanzaAnchorSvg } from '@/lib/esperanza-anchor'
 import { pluralWord } from '@/lib/plural'
 import { agendaItemSharePath } from '@/lib/share'
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade'
@@ -34,9 +34,8 @@ export async function generateMetadata() {
   }
 }
 
-function creditName(credit = '') {
-  return String(credit).replace(/^fotograf[ií]a\s*·\s*/i, '').trim()
-}
+// El ancla, símbolo de la Esperanza, en lugar de fotografías (08/12/2026).
+const ANCHOR = esperanzaAnchorSvg({ width: 120, height: 160 })
 
 export default async function EsperanzaRoutePage() {
   await connection()
@@ -44,9 +43,6 @@ export default async function EsperanzaRoutePage() {
   const route = buildEsperanzaRoute(agendaData.items, agendaData.today)
   const year = route?.window.year || ''
   const summary = route?.total ? esperanzaHeroSummary(route) : null
-  const photos = summary?.photos || []
-  // Ancho de cada tesela en móvil (una fila con todas las fotos).
-  const mobileTile = `${Math.ceil(100 / Math.max(photos.length, 1))}vw`
   const placeStat = summary?.municipalities > 1
     ? { value: summary.municipalities, label: pluralWord(summary.municipalities, 'localidad', 'localidades') }
     : { value: summary?.temples || 0, label: pluralWord(summary?.temples || 0, 'templo', 'templos') }
@@ -68,7 +64,7 @@ export default async function EsperanzaRoutePage() {
       <header className={hero.hero}>
         <div className="shell">
           <SiteBreadcrumb items={crumbs} tone="dark" />
-          <div className={`${hero.layout} ${photos.length ? '' : hero.layoutSolo}`}>
+          <div className={hero.layout}>
             <div className={hero.copy}>
               <p className={hero.eyebrow}>Especial · 14–21 de diciembre{year ? ` ${year}` : ''}</p>
               <h1 className={hero.title}>{H1}</h1>
@@ -99,35 +95,14 @@ export default async function EsperanzaRoutePage() {
                 </>
               ) : null}
             </div>
-            {photos.length ? (
-              <figure className={hero.gallery} data-count={photos.length}>
-                <div className={hero.photos}>
-                  {photos.map((photo, index) => (
-                    <div className={hero.photo} key={photo.src}>
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        loading="eager"
-                        fetchPriority={index === 0 ? 'high' : undefined}
-                        sizes={index === 0 || photos.length < 3 ? `(min-width: 1100px) 300px, (min-width: 720px) 26vw, ${mobileTile}` : `(min-width: 1100px) 230px, (min-width: 720px) 20vw, ${mobileTile}`}
-                      />
-                      {photo.caption ? <span className={hero.caption} aria-hidden="true">{photo.caption}</span> : null}
-                    </div>
-                  ))}
-                </div>
-                {summary.credits.length ? (
-                  <figcaption className={hero.credit}>
-                    {summary.credits.length === 1 ? 'Fotografía' : 'Fotografías'}: {summary.credits.map(creditName).join(' · ')}
-                  </figcaption>
-                ) : null}
-              </figure>
-            ) : null}
+            <div className={hero.emblem} aria-hidden="true">
+              <span className={hero.anchor} dangerouslySetInnerHTML={{ __html: ANCHOR }} />
+            </div>
           </div>
         </div>
       </header>
 
-      <div id="ruta-esperanza" className={hero.anchor}>
+      <div id="ruta-esperanza" className={hero.routeAnchor}>
       {route?.days.length ? <InmaculadaRoute route={route} today={agendaData.today} routeKey="esperanza" feastLabel="La Esperanza" /> : (
         <section className="shell">
           <p className={styles.empty}>
