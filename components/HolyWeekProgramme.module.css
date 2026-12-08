@@ -823,3 +823,358 @@
   color: inherit;
   text-decoration: none;
 }
+
+/* ─── Modo aplicación (08/12/2026) ─────────────────────────────────────────
+   Municipios, filtros, tarjetas con foto del paso, horario confirmado o de
+   referencia y compartir. Móvil primero. */
+
+/* Tarjeta: escudo · nombre y horario · marcas · foto del paso · flecha */
+.itemSide {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.itemSide:empty {
+  display: none;
+}
+
+.thumb {
+  display: block;
+  flex: none;
+  width: var(--photo-size, 56px);
+  height: var(--photo-size, 56px);
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--soft);
+}
+
+.thumb img,
+.stepPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 359px) {
+  .thumb {
+    display: none;
+  }
+}
+
+/* Horario: macizo si es oficial de 2027; con borde si es la referencia de 2026. */
+.timeChip,
+.itemName .timeChip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  justify-self: start;
+  margin-top: 3px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.itemName .timeChip > span,
+.mine .timeChip > span {
+  color: var(--ink);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.timeChip > span > span[aria-hidden='true'] {
+  color: var(--muted);
+}
+
+.timeChip strong {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeChip em {
+  padding: 1px 7px;
+  border: 1px solid #b7c0cc;
+  border-radius: 99px;
+  color: #4a5568;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.timeChip[data-tone='oficial'] em {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.itemName .timeChip[data-tone='pending'],
+.timeChip[data-tone='pending'] {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-style: italic;
+}
+
+/* Rótulos de los bloques del detalle */
+.references {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.reference[data-tone='oficial'] {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Cortejo con la foto de cada paso */
+.cortejo li > .stepBody {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cortejo li > .stepBody > div {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.stepPhoto {
+  display: block;
+  flex: none;
+  width: var(--photo-size, 72px);
+  height: var(--photo-size, 72px);
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--soft);
+}
+
+/* Municipios: Sevilla, toda la provincia y cada pueblo */
+.places {
+  display: flex;
+  gap: 8px;
+  margin: 0 -14px 10px;
+  padding: 2px 14px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.places button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #cbd2dc;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.places button span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.places button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.places button[aria-pressed='true'] span {
+  color: rgb(255 255 255 / 80%);
+}
+
+/* Filtros y compartir la jornada */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.filter {
+  display: grid;
+  flex: 1 1 140px;
+  gap: 3px;
+  min-width: 0;
+}
+
+.filter > span {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.filter select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #cbd2dc;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+
+.toolbar:empty {
+  display: none;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.dayShare {
+  display: flex;
+  flex: none;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dayShare > span:first-child {
+  margin-right: 2px;
+  font-weight: 600;
+}
+
+a.iconButton {
+  text-decoration: none;
+}
+
+.iconButton[data-tone='whatsapp'] {
+  color: #1a7f45;
+}
+
+.shareState {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.shareState:empty {
+  display: none;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.legend .timeChip {
+  margin: 0;
+}
+
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0 0 8px;
+  color: #4a5568;
+  font-size: 14px;
+}
+
+.count:empty {
+  display: none;
+}
+
+.count button,
+.inlineButton {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b01b32;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.group[hidden],
+.item[hidden] {
+  display: none;
+}
+
+.group:not([hidden]) ~ .group:not([hidden]) {
+  margin-top: 16px;
+}
+
+:global(#hc-app) .programme:not(:global(#hc-panel)) .groupTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+:global(#hc-app) .programme:not(:global(#hc-panel)) .groupTitle span {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .filter {
+    flex: 0 1 300px;
+  }
+
+  .places {
+    flex-wrap: wrap;
+    margin: 0 0 12px;
+    padding: 0;
+    overflow: visible;
+  }
+
+}
+
+/* Foco visible para teclado en todos los controles del programa */
+.programme :is(a, button, select, input):focus-visible {
+  outline: 3px solid #1c4e8a;
+  outline-offset: 2px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
