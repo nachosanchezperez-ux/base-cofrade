@@ -164,6 +164,11 @@ const staticEntries = [
     priority: 0.86,
   },
   {
+    url: absoluteUrl('/agenda-cofrade/besamanos-esperanza'),
+    changeFrequency: 'daily',
+    priority: 0.86,
+  },
+  {
     url: absoluteUrl('/extraordinarias'),
     changeFrequency: 'daily',
     priority: 0.9,

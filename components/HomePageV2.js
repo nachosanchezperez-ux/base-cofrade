@@ -96,6 +96,7 @@ export default function HomePageV2({
       {/* Destacado de la Inmaculada (02/12/2026): del 25 de noviembre al 13 de diciembre. */}
       <HomeInmaculada data={inmaculada} />
 
+
       <HomeMusicChanges changes={musicChanges} total={musicChangesTotal} />
 
       <HomeReleases releases={releases} />
