@@ -23,11 +23,11 @@ const description = 'Próximas igualás, ensayos, mudás y convocatorias de cost
 export async function generateMetadata() {
   const title = calendarTitle()
   return {
-  title,
-  description,
-  alternates: { canonical: '/igualas-y-ensayos' },
-  openGraph: { title: pageTitle(title), description, url: '/igualas-y-ensayos' },
-  twitter: { card: 'summary_large_image', title: pageTitle(title), description },
+    title,
+    description,
+    alternates: { canonical: '/igualas-y-ensayos' },
+    openGraph: { title: pageTitle(title), description, url: '/igualas-y-ensayos' },
+    twitter: { card: 'summary_large_image', title: pageTitle(title), description },
   }
 }
 
