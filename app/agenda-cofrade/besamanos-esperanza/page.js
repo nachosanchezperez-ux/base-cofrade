@@ -70,7 +70,7 @@ export default async function EsperanzaRoutePage() {
           <SiteBreadcrumb items={crumbs} tone="dark" />
           <div className={`${hero.layout} ${photos.length ? '' : hero.layoutSolo}`}>
             <div className={hero.copy}>
-              <p className={hero.eyebrow}>Especial · Del 14 al 21 de diciembre{year ? ` de ${year}` : ''}</p>
+              <p className={hero.eyebrow}>Especial · 14–21 de diciembre{year ? ` ${year}` : ''}</p>
               <h1 className={hero.title}>{H1}</h1>
               <p className={hero.lead}>
                 Las Esperanzas, La O y el Sol en Sevilla y su provincia: horarios y templos día a día y una ruta a tu medida en Google Maps.

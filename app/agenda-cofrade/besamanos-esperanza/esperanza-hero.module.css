@@ -20,7 +20,7 @@
   color: var(--esperanza-gold);
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: .08em;
+  letter-spacing: .07em;
   text-transform: uppercase;
 }
 :global(#hc-app) .title {
@@ -69,7 +69,7 @@
   display: grid;
   grid-template-columns: repeat(var(--photo-count, 3), minmax(0, 1fr));
   gap: 4px;
-  height: clamp(132px, 40vw, 190px);
+  height: clamp(170px, 54vw, 240px);
   border-radius: 14px;
   overflow: hidden;
   background: var(--esperanza-gold);
@@ -78,7 +78,7 @@
 .gallery[data-count='1'] .photos { --photo-count: 1; }
 .gallery[data-count='2'] .photos { --photo-count: 2; }
 .photo { position: relative; min-width: 0; background: #18392e; }
-.photo img { object-fit: cover; object-position: center 28%; }
+.photo img { object-fit: cover; object-position: center 36%; }
 /* En móvil los nombres no caben en teselas de un tercio: el texto alternativo
    ya los nombra. Se muestran desde tableta. */
 .caption { display: none; }
