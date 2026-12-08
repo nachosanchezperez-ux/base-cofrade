@@ -29,7 +29,8 @@
 .title a:hover { color: #ffe2b0; }
 .summary { margin: 0; color: #e7efe9; font-size: 15px; line-height: 1.5; }
 .facts { display: grid; gap: 8px; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid rgba(239, 213, 160, .22); }
-.facts > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.facts > div:has(.bands) { align-items: center; }
 :global(#hc-app) .facts dt { margin: 0; color: #f4b860; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 :global(#hc-app) .facts dd { margin: 0; color: #fff; font-size: 15px; line-height: 1.45; }
 .facts dd a { color: #efd5a0; font-weight: 700; text-decoration: none; }
