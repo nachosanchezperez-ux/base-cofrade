@@ -1,5 +1,6 @@
 import { previousEventStartDate } from '@/lib/event-schedule-change'
 import Link from 'next/link'
+import ContributeToEntity from '@/components/ContributeToEntity'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { cache } from 'react'
 import CrewFrontEdit from '@/components/CrewFrontEdit'
@@ -249,6 +250,15 @@ export default async function CrewEventDetailPage({ params }) {
           </aside>
         </div>
       </div>
+      <ContributeToEntity
+        path={event.brotherhoodHref || ''}
+        name={event.brotherhoodName}
+        lead={<><strong>¿Ha cambiado algo de esta convocatoria?</strong> Hora, lugar, aplazamiento o una foto: lo revisamos antes de publicarlo.</>}
+        actions={[
+          { label: 'Aportar un cambio', category: 'igualas' },
+          { label: 'Enviar foto o cartel', category: 'documentos' },
+        ]}
+      />
     </article>
   )
 }

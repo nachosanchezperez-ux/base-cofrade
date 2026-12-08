@@ -1,6 +1,7 @@
 import { getPendingMusicChangesForYear } from '@/lib/supabase/music-changes'
 import { connection } from 'next/server'
 import Link from 'next/link'
+import ContributeToEntity from '@/components/ContributeToEntity'
 import JsonLd from '@/components/JsonLd'
 import SiteBreadcrumb from '@/components/SiteBreadcrumb'
 import { getPublicMusicChanges2027, getPublicMusicRenewals2027 } from '@/lib/supabase/public-directory-cache'
@@ -523,6 +524,11 @@ export default async function CambiosMusicales2027Page({ searchParams } = {}) {
           <Link href="/crucetas-musicales">Crucetas <span>→</span></Link>
           <Link href="/marchas">Marchas <span>→</span></Link>
         </nav>
+        <ContributeToEntity
+          className=""
+          lead={<><strong>¿Conoces un cambio de banda, una renovación o un estreno?</strong> Cuéntanoslo con la fuente y lo sumamos.</>}
+          actions={[{ label: 'Aportar un dato musical', category: 'musica' }]}
+        />
       </div>
     </div>
   )

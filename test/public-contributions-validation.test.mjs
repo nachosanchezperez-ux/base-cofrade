@@ -105,9 +105,10 @@ test('limita el número y el peso acumulado de los adjuntos', () => {
   assert.throws(() => parseContributionForm(tooMany), /hasta 3 archivos/i)
 
   const tooHeavy = validForm()
-  tooHeavy.append('attachments', new File([Buffer.alloc(6 * 1024 * 1024)], 'uno.pdf', { type: 'application/pdf' }))
-  tooHeavy.append('attachments', new File([Buffer.alloc(5 * 1024 * 1024)], 'dos.pdf', { type: 'application/pdf' }))
-  assert.throws(() => parseContributionForm(tooHeavy), /10 MB en total/i)
+  // Vercel corta las peticiones de más de 4,5 MB: el límite total es 4 MB.
+  tooHeavy.append('attachments', new File([Buffer.alloc(2.5 * 1024 * 1024)], 'uno.pdf', { type: 'application/pdf' }))
+  tooHeavy.append('attachments', new File([Buffer.alloc(2 * 1024 * 1024)], 'dos.pdf', { type: 'application/pdf' }))
+  assert.throws(() => parseContributionForm(tooHeavy), /4 MB en total/i)
 })
 
 test('decodifica y recodifica una imagen antes de mandarla a cuarentena', async () => {

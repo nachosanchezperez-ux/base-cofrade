@@ -3,6 +3,7 @@ import CrewEventDirectory from '@/components/CrewEventDirectory'
 import { compactCrewEventForClient } from '@/lib/crew-event-client'
 import { madridDateKey } from '@/lib/crew-directory-view'
 import AgendaCofradeNav from '@/components/AgendaCofradeNav'
+import ContributeToEntity from '@/components/ContributeToEntity'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbJsonLd, collectionPageJsonLd, pageTitle } from '@/lib/seo'
 import { getCrewEventDirectoryWithPhotos } from '@/lib/supabase/public-directory-cache'
@@ -59,6 +60,11 @@ export default async function CrewEventsPage() {
 
       <div className="shell">
         <CrewEventDirectory events={events.map(compactCrewEventForClient)} today={madridDateKey()} />
+        <ContributeToEntity
+          className=""
+          lead={<><strong>¿Falta una igualá o ha cambiado un ensayo?</strong> Envíanosla con el cartel o el enlace al anuncio y la sumamos al calendario.</>}
+          actions={[{ label: 'Enviar una igualá o ensayo', category: 'igualas' }]}
+        />
 
         <section className={styles.scope} aria-labelledby="que-incluye-calendario-costaleros">
           <span className="eyebrow">Alcance</span>

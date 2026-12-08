@@ -7,6 +7,7 @@ import { requirePanelEditor } from '@/lib/panel/auth'
 import { revalidateAgendaPhotos } from '@/lib/panel/revalidate-agenda'
 import { PANEL_IMAGE_MAX_BYTES, PANEL_IMAGE_TYPES } from '@/lib/panel/signed-image-upload'
 import { parseQuickAct, quickActTitle, quickCultPayloads, quickOutingPayload, slugify } from '@/lib/panel/quick-act-core'
+import { linkContributionToObject } from '@/lib/panel/contribution-links'
 import { createClient } from '@/lib/supabase/server'
 
 const BUCKET = 'hilo-media'
@@ -70,6 +71,7 @@ export async function createQuickActAction(formData) {
   // Sin duplicados: el mismo tipo de acto de la misma Hermandad el mismo día.
   let target = ''
   let uploadedPath = ''
+  let linkedObject = null
   if (act.type.group === 'outing') {
     let duplicateQuery = supabase.from('outings').select('id').eq('outing_date', act.startDate).eq('outing_type', act.type.outingType).neq('status', 'archived')
     duplicateQuery = act.brotherhoodId
@@ -83,6 +85,7 @@ export async function createQuickActAction(formData) {
     const created = await supabase.from('outings').insert(payload).select('id').single()
     if (created.error) return fail(`No se pudo crear la salida: ${created.error.message}`)
     target = created.data.id
+    linkedObject = { type: 'outing', id: target }
     await audit(supabase, user, 'outing', target, `Alta rápida: ${payload.title}`, payload)
 
     if (image) {
@@ -120,6 +123,7 @@ export async function createQuickActAction(formData) {
     const occurrence = await supabase.from('cult_occurrences').insert({ cult_id: cultId, ...payloads.occurrence }).select('id').single()
     if (occurrence.error) return fail(`No se pudo crear la convocatoria del culto: ${occurrence.error.message}`)
     target = occurrence.data.id
+    linkedObject = { type: 'cult', id: cultId }
     const days = await supabase.from('cult_occurrence_days').insert(payloads.days.map((day) => ({ cult_occurrence_id: target, ...day })))
     if (days.error) console.error('[Hilo Cofrade] No se pudieron crear los días del culto', days.error)
     await audit(supabase, user, 'cult_occurrence', target, `Alta rápida: ${payloads.occurrence.title_override}`, { cult_id: cultId, ...payloads.occurrence, days: payloads.days.length })
@@ -142,6 +146,13 @@ export async function createQuickActAction(formData) {
       })
       if (link.error) console.error('[Hilo Cofrade] No se pudo vincular la imagen del culto', link.error)
     }
+  }
+
+  // Si el alta parte de una aportación de Colabora, queda incorporada y vinculada.
+  const contributionId = String(formData.get('contribution_id') || '')
+  if (contributionId && linkedObject) {
+    await linkContributionToObject(supabase, user, contributionId, { ...linkedObject, summary: `Incorporada a la Agenda (${act.type.label}, ${act.startDate}).` })
+    revalidatePath('/panel/aportaciones')
   }
 
   revalidatePath('/panel')

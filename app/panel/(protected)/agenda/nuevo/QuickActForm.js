@@ -11,9 +11,9 @@ export default function QuickActForm({ action, brotherhoods, municipalities, pla
   const [error, setError] = useState('')
   const [pending, setPending] = useState(false)
   const submitting = useRef(false)
-  const [typeKey, setTypeKey] = useState('')
-  const [brotherhoodId, setBrotherhoodId] = useState('')
-  const [municipalityId, setMunicipalityId] = useState('')
+  const [typeKey, setTypeKey] = useState(defaults.typeKey || '')
+  const [brotherhoodId, setBrotherhoodId] = useState(defaults.brotherhoodId || '')
+  const [municipalityId, setMunicipalityId] = useState(defaults.municipalityId || '')
   const [hasImage, setHasImage] = useState(false)
   const type = QUICK_ACT_TYPES.find((item) => item.key === typeKey)
   const isCult = type?.group === 'cult'
@@ -53,6 +53,7 @@ export default function QuickActForm({ action, brotherhoods, municipalities, pla
 
   return (
     <form onSubmit={submit} className={styles.editorForm}>
+      {defaults.contributionId ? <input type="hidden" name="contribution_id" value={defaults.contributionId} /> : null}
       {error ? <div className={styles.readOnlyNotice} role="alert">{error}</div> : null}
       <div className={styles.formGrid}>
         <label>
@@ -80,15 +81,15 @@ export default function QuickActForm({ action, brotherhoods, municipalities, pla
         </label>
         <label>
           <span>{isCult ? 'Primer día' : 'Fecha'}</span>
-          <input type="date" name="start_date" required />
+          <input type="date" name="start_date" required defaultValue={defaults.startDate || ''} />
         </label>
         <label>
           <span>{isCult ? 'Último día' : 'Fecha de regreso'} <small>(si es otro día)</small></span>
-          <input type="date" name="end_date" />
+          <input type="date" name="end_date" defaultValue={defaults.endDate || ''} />
         </label>
         <label>
           <span>{isCult ? 'Hora (cada día)' : 'Hora de salida'}</span>
-          <input type="time" name="start_time" />
+          <input type="time" name="start_time" defaultValue={defaults.time || ''} />
         </label>
         {isCult ? (
           <label>
@@ -112,7 +113,7 @@ export default function QuickActForm({ action, brotherhoods, municipalities, pla
         </label>
         <label className={styles.fieldWide}>
           <span>Lugar en texto <small>(si no está en la lista)</small></span>
-          <input name="place_text" maxLength={160} placeholder="Ej. Capilla de San José" />
+          <input name="place_text" maxLength={160} defaultValue={defaults.placeText || ''} placeholder="Ej. Capilla de San José" />
         </label>
         <label className={styles.fieldWide}>
           <span>Información para el público <small>(opcional)</small></span>

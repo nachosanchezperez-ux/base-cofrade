@@ -53,5 +53,6 @@ test('la acción comprueba duplicados, derechos de la imagen y deja auditoría',
   assert.match(actions, /from\('audit_log'\)\.insert/)
   assert.match(actions, /revalidateAgendaPhotos\(\)/)
   assert.match(read('lib/panel/navigation.js'), /href: '\/panel\/agenda\/nuevo'/)
-  assert.match(read('app/panel/(protected)/aportaciones/page.js'), /\/panel\/agenda\/nuevo\?aportacion=/)
+  // La bandeja propone el alta desde lib/contributions/review.js (acceptanceTarget).
+  assert.match(read('lib/contributions/review.js'), /\/panel\/agenda\/nuevo\?aportacion=/)
 })
