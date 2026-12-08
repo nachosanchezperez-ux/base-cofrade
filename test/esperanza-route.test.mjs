@@ -59,3 +59,19 @@ test('the anchor-and-mariquilla emblem file matches its generator and is reused 
   }
   assert.match(readFileSync(new URL('../lib/esperanza-social-image.js', import.meta.url), 'utf8'), /esperanzaEmblemSvg\(\)/)
 })
+
+test('la Candelá de la O lleva el escudo de su Hermandad, sin hueco si falta, y acciones reutilizadas', async () => {
+  const { readFileSync } = await import('node:fs')
+  const read = (file) => readFileSync(new URL(file, import.meta.url), 'utf8')
+  assert.match(read('../app/agenda-cofrade/besamanos-esperanza/page.js'), /<CandelaCard key=\{item\.id\} item=\{item\} \/>/)
+  const card = read('../app/agenda-cofrade/besamanos-esperanza/CandelaCard.js')
+  assert.match(card, /item\.relatedBrotherhoodCrestPath/)
+  assert.match(card, /\{crest \? \(/)
+  assert.match(card, /alt=\{`Escudo de /)
+  assert.match(card, /<ShareActions /)
+  assert.match(card, /agendaDirectionsHref\(/)
+  assert.match(card, /Hora por confirmar/)
+  // El escudo llega desde la Hermandad del concierto, sin consultas nuevas.
+  assert.match(read('../lib/supabase/concert-events.js'), /brotherhoodCrestPath: brotherhood\?\.crest_path \|\| ''/)
+  assert.match(read('../lib/supabase/agenda-cofrade.js'), /relatedBrotherhoodCrestPath: item\.brotherhoodCrestPath \|\| ''/)
+})
