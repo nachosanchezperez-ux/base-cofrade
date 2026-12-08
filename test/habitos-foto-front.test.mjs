@@ -29,7 +29,7 @@ test('acción del hábito: sin redirecciones, solo editores, ruta propia y anter
   const actions = read('app/panel/(protected)/hermandades/foto-habito-actions.js')
   assert.match(actions, /^'use server'/)
   assert.doesNotMatch(actions, /requirePanel(User|Editor)\(|redirect\(/)
-  assert.equal((actions.match(/const auth = await panelEditor\(\)\n  if \(auth\.error\) return auth/g) || []).length, 2)
+  assert.equal((actions.match(/const auth = await panelEditor\(\)\n  if \(auth\.error\) return auth/g) || []).length, 3)
   assert.match(actions, /habitos\/\$\{habit\.brotherhood_entity_id\}\/\$\{habit\.id\}/)
   assert.match(actions, /assertStoredImageUpload\(/)
   // Como el Panel: se guarda la ruta del almacenamiento, no la URL pública.
