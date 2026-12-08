@@ -25,7 +25,7 @@ export default function BrotherhoodOutingsArchive({ outings = [] }) {
   if (!items.length) return null
 
   return (
-    // Sin id="salidas": esa ancla lleva los estilos oscuros de la ficha clásica.
+    // Sin el ancla «salidas»: arrastra los estilos oscuros de la ficha clásica.
     <ol className={styles.list}>
       {items.map((outing) => {
         const edition = latestEdition(outing)
