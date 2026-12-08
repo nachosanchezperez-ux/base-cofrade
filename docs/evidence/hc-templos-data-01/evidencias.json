@@ -1,0 +1,733 @@
+[
+  {
+    "lugar": "Capilla de Nuestra Señora del Mayor Dolor",
+    "municipio": "Sevilla",
+    "place_id": "57ffd722-b72b-4cc7-bc1e-eeefa0878cd5",
+    "slug": "capilla-mayor-dolor-carreteria-sevilla",
+    "texto": "Apertura · L–V laborables 18:00–20:00. En junio y septiembre, 19:00–21:00. Julio y agosto, cerrada. Puede variar por acondicionamiento.\nMisas · V 20:30, S 20:00, D y festivos 11:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://hermandaddelacarreteria.org/contacto/"
+    ],
+    "fichas_publicadas": [
+      "hermandad-de-la-carreteria"
+    ]
+  },
+  {
+    "lugar": "Capilla de Nuestra Señora del Rosario de Monte-Sión",
+    "municipio": "Sevilla",
+    "place_id": "0c2cdcea-f026-4bd6-95e6-f24d5fbe111e",
+    "slug": "capilla-rosario-monte-sion-sevilla",
+    "texto": "Apertura · L, M, X y V 11:00–13:00 y 19:00–21:00.\nJ 19:00–21:00. S 11:00–13:00. D cerrado.\nMisa de hermandad · J 21:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://hermandaddemontesion.com/contacta"
+    ],
+    "fichas_publicadas": [
+      "hermandad-monte-sion-sevilla"
+    ]
+  },
+  {
+    "lugar": "Capilla de San Andrés",
+    "municipio": "Sevilla",
+    "place_id": "612215be-f565-46b4-965f-1193d08bf428",
+    "slug": "capilla-san-andres-sevilla",
+    "texto": "Apertura · L–V 10:00–13:30 y 17:00–21:00. S 10:00–13:30. D y festivos, cerrada.\nSábado tarde · Consultar antes de acudir.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hdadpanaderos.es/contacto/",
+      "https://www.hdadpanaderos.es/nuevo-horario-capilla-san-andres/"
+    ],
+    "fichas_publicadas": [
+      "hermandad-de-los-panaderos"
+    ]
+  },
+  {
+    "lugar": "Capilla Sacramental de Nuestra Señora del Sol",
+    "municipio": "Sevilla",
+    "place_id": "65e37807-1737-4773-ae58-86972ba6d145",
+    "slug": "capilla-sacramental-nuestra-senora-sol-sevilla",
+    "texto": "Apertura · M y X 19:30–21:00. S 11:30–13:30. D 11:30–13:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://hermandaddelsol.org/contacto/"
+    ],
+    "fichas_publicadas": [
+      "hermandad-del-sol"
+    ]
+  },
+  {
+    "lugar": "Iglesia Colegial del Divino Salvador",
+    "municipio": "Sevilla",
+    "place_id": "cb5dc8bf-87a8-45be-b1e5-0aa2a5c331d3",
+    "slug": "iglesia-colegial-divino-salvador-sevilla",
+    "texto": "Oración en la capilla sacramental · L–S 19:00–21:00. D y festivos 10:00–13:30. Acceso por el Patio de los Naranjos, calle Córdoba.\nMisas · L–S 20:00. D 12:30.\nVisita cultural · L–J 10:15–18:00. V y S 10:15–17:00. D 14:30–19:30. La taquilla cierra 30 min antes.\nFestivos · Sin visita cultural el 25 dic., 1 y 6 ene., Corpus y 15 ago. En Semana Santa, solo visita a los pasos. Horario reducido el 8, 24 y 31 dic., 5 ene. y 1 nov. Consultar hora de cierre.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.catedraldesevilla.es/iglesia-de-el-salvador/horarios-de-culto-iglesia-salvador/",
+      "https://www.catedraldesevilla.es/iglesia-de-el-salvador/visita-cultural-iglesia-de-el-salvador/horarios-y-tarifas-iglesia-de-el-salvador/",
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=36"
+    ],
+    "fichas_publicadas": [
+      "hermandad-del-amor",
+      "hermandad-del-prado",
+      "hermandad-de-pasion-sevilla"
+    ]
+  },
+  {
+    "lugar": "Iglesia de Nuestra Señora de Consolación (vulgo de Los Terceros)",
+    "municipio": "Sevilla",
+    "place_id": "a37dd797-61eb-449c-9904-2a780a745e4c",
+    "slug": "iglesia-nuestra-senora-consolacion-los-terceros",
+    "texto": "Apertura · L cerrado. M–S 10:30–13:30 y 18:00–21:00. D y festivos 11:00–14:00.\nMisas · J y S 20:30. El primer J del mes, exposición 19:30 y misa 20:00. D 12:30.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://lacenadesevilla.es/elementor-827/"
+    ],
+    "fichas_publicadas": [
+      "la-cena"
+    ]
+  },
+  {
+    "lugar": "Iglesia de San Antonio de Padua",
+    "municipio": "Sevilla",
+    "place_id": "2064f691-5d03-4dfc-84ed-d85f9c2e6a2c",
+    "slug": "iglesia-san-antonio-padua-sevilla",
+    "texto": "Apertura · M y V 19:00–21:00. X 18:30–21:30. S 18:00–20:30. D 11:00–14:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=138"
+    ],
+    "fichas_publicadas": [
+      "divina-pastora-san-antonio-sevilla",
+      "hermandad-buen-fin-sevilla"
+    ]
+  },
+  {
+    "lugar": "Iglesia de San Gregorio",
+    "municipio": "Sevilla",
+    "place_id": "12f55ed3-b354-47fb-9a22-6db5c8066078",
+    "slug": "iglesia-san-gregorio-sevilla",
+    "texto": "Apertura · 10:00–13:00 y 19:30–21:00. La guía no desglosa los días.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=95"
+    ],
+    "fichas_publicadas": [
+      "santo-entierro-sevilla"
+    ]
+  },
+  {
+    "lugar": "Iglesia de San Martín",
+    "municipio": "Sevilla",
+    "place_id": "4f151229-319b-4388-a18c-a98ada124e39",
+    "slug": "iglesia-san-martin-sevilla",
+    "texto": "Apertura · Curso 2026/27. L–V 11:00–13:00 y 18:00–21:00. S 10:00–13:00.\nMisa de hermandad · X 20:45.\n8 dic. 2026 · Besamanos de la Virgen de Guía, 10:00–13:30 y 18:00–21:00. Se interrumpe durante la misa.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://lanzada.org/inicio-curso-2026-2027/",
+      "https://lanzada.org/evento/besamanos-nuestra-senora-de-guia-2/"
+    ],
+    "fichas_publicadas": [
+      "hermandad-sagrada-lanzada"
+    ]
+  },
+  {
+    "lugar": "Iglesia de Santa Catalina",
+    "municipio": "Sevilla",
+    "place_id": "1d7c8e53-4a96-42fb-b105-9e63f2d784ca",
+    "slug": "iglesia-santa-catalina-sevilla",
+    "texto": "Apertura · Todos los días 10:00–13:00 y 17:00–21:00.\nMisas · Diarias 10:00 y 20:30. D también 13:30.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=58"
+    ],
+    "fichas_publicadas": [
+      "hermandad-de-la-exaltacion-sevilla",
+      "santa-lucia-sevilla"
+    ]
+  },
+  {
+    "lugar": "Iglesia de Santa María la Blanca",
+    "municipio": "Sevilla",
+    "place_id": "061a22c2-90d2-4ce9-819e-0d44a9c534d0",
+    "slug": "iglesia-santa-maria-la-blanca-sevilla",
+    "texto": "Visita cultural · L–J 11:30–13:00 y 17:00–18:45. Grupos con reserva previa. S y D se reservan al culto.\nTemporada · Visitas culturales suspendidas en julio y agosto. Pueden variar por cultos u obras.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.santamarialablanca.com/"
+    ],
+    "fichas_publicadas": [
+      "hermandad-nieves-sevilla"
+    ]
+  },
+  {
+    "lugar": "Iglesia de Santa Marina y San Juan Bautista de La Salle",
+    "municipio": "Sevilla",
+    "place_id": "0f5d685a-cceb-4dd7-afc4-38fdbde0249a",
+    "slug": "iglesia-santa-marina-san-juan-bautista-la-salle-sevilla",
+    "texto": "Apertura · L–V 11:00–13:00 y 19:00–21:00. S 11:00–13:00. D y preceptos 11:30–13:30.\nMisa · D y preceptos 12:30. El 25 dic. 2026, misa de Navidad a las 12:30.\nVerano · Cierre del 19 jul. al 4 sep., ambos incluidos.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandaddelaresurreccion.com/contacto/"
+    ],
+    "fichas_publicadas": [
+      "la-resurreccion"
+    ]
+  },
+  {
+    "lugar": "Iglesia de Santiago el Mayor",
+    "municipio": "Sevilla",
+    "place_id": "b256efc9-c656-4401-bcd5-baddb6dc68f3",
+    "slug": "iglesia-santiago-el-mayor-sevilla",
+    "texto": "Apertura · L 18:00–21:00. M 10:30–12:00. X, J y S 18:00–20:00.\nV 10:00–13:00 y 18:00–20:00. D 10:30–12:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=77"
+    ],
+    "fichas_publicadas": [
+      "hermandad-de-la-redencion"
+    ]
+  },
+  {
+    "lugar": "Iglesia del Sagrado Corazón de Jesús y Capilla de los Luises",
+    "municipio": "Sevilla",
+    "place_id": "14de2a85-e68d-4d19-bff1-a4297b97b95d",
+    "slug": "iglesia-sagrado-corazon-capilla-luises-sevilla",
+    "texto": "Apertura · M–S 11:00–13:00 y 19:00–21:00. D 10:00–14:00, tarde cerrada.\nMisas · M 20:30 y D 12:30.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://javieres.com/horario-apertura-de-la-iglesia-del-sagrado-corazon/"
+    ],
+    "fichas_publicadas": [
+      "hermandad-los-javieres-sevilla"
+    ]
+  },
+  {
+    "lugar": "Iglesia Parroquial de San Bernardo",
+    "municipio": "Sevilla",
+    "place_id": "b92656bc-1c4b-42aa-bae1-25eb59c4ab37",
+    "slug": "parroquia-san-bernardo-sevilla",
+    "texto": "Apertura desde el 14 sep. 2026 · L–V 08:00–13:00. L 18:30–20:30. M–V 18:30–21:00. D y festivos religiosos 10:30–14:00 y 19:30–21:15.\nMisas · L–V 08:30 y 19:30. S y vísperas 20:00. D y festivos religiosos 11:00, 13:00 y 20:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://parroquiadesanbernardodesevilla.blogspot.com/2025/06/horarios-de-la-parroquia-julio-2025.html"
+    ],
+    "fichas_publicadas": [
+      "hermandad-de-san-bernardo"
+    ]
+  },
+  {
+    "lugar": "Parroquia de Nuestra Señora de la O",
+    "municipio": "Sevilla",
+    "place_id": "7e3c823f-7ebe-456a-9bec-65323f308a74",
+    "slug": "parroquia-nuestra-senora-de-la-o-sevilla",
+    "texto": "Apertura desde el 1 oct. · M–J y S 11:00–13:00 y 18:15–20:15. V 11:00–13:00 y 18:15–21:15. D 11:00–13:00. L cerrado.\nMisas · M–J y S 19:30. V 20:30. D 12:00.\nVisita cultural · Se interrumpe desde 30 min antes del culto hasta su final. Tesoro y sala capitular con cita.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandaddelao.es/parroquia/",
+      "https://www.hermandaddelao.es/visita-cultural-al-templo-y-dependencias/"
+    ],
+    "fichas_publicadas": [
+      "hermandad-de-la-o"
+    ]
+  },
+  {
+    "lugar": "Parroquia de Nuestra Señora de los Dolores",
+    "municipio": "Sevilla",
+    "place_id": "086f0fea-3705-4e5f-a157-9b3fe9cf1d48",
+    "slug": "parroquia-nuestra-senora-dolores-cerro-aguila-sevilla",
+    "texto": "Apertura · Laborables 19:00–20:30. D 11:30–13:00.\nMisas · Diaria 19:30 de octubre a abril y 20:00 de mayo a septiembre. D también 12:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=120"
+    ],
+    "fichas_publicadas": [
+      "hermandad-cerro-del-aguila-sevilla",
+      "rocio-sevilla-cerro-del-aguila"
+    ]
+  },
+  {
+    "lugar": "Parroquia de Nuestra Señora del Juncal",
+    "municipio": "Sevilla",
+    "place_id": "532f2506-0b5d-44fb-8357-e536d50e9a00",
+    "slug": "parroquia-nuestra-senora-juncal-sevilla",
+    "texto": "Apertura · M, J y S 18:30–20:30. V 10:00–13:30. D 10:30–12:00 y 18:30–20:30.\nMisas · M–S 19:30. D 11:00 y 19:30.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=144"
+    ],
+    "fichas_publicadas": [
+      "juncal-sevilla"
+    ]
+  },
+  {
+    "lugar": "Parroquia de San Andrés y San Martín",
+    "municipio": "Sevilla",
+    "place_id": "850cfa4d-9b76-412f-aeca-a38e3e2fa91f",
+    "slug": "parroquia-san-andres-san-martin-sevilla",
+    "texto": "Apertura · Laborables 11:00–13:00 y 18:00–20:00. Los martes, hasta las 21:00. D 10:00–14:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=73"
+    ],
+    "fichas_publicadas": [
+      "hermandad-araceli-sevilla",
+      "santa-marta-sevilla"
+    ]
+  },
+  {
+    "lugar": "Parroquia de San Antonio de Padua",
+    "municipio": "Sevilla",
+    "place_id": "30bd0fcc-ab46-436c-99c0-cf7e19b3a71d",
+    "slug": "parroquia-san-antonio-padua-torreblanca-sevilla",
+    "texto": "Apertura · M–S 18:30–19:30 en invierno y 19:30–20:30 en verano. D 10:30–11:30.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=167"
+    ],
+    "fichas_publicadas": [
+      "torreblanca-jesus-cautivo"
+    ]
+  },
+  {
+    "lugar": "Parroquia de San Antonio María Claret",
+    "municipio": "Sevilla",
+    "place_id": "ac35129c-a19a-4f08-bb50-dc48e0e45c22",
+    "slug": "parroquia-san-antonio-maria-claret-sevilla",
+    "texto": "Apertura · 18:30–21:00. También durante las misas, según la guía del templo.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=163"
+    ],
+    "fichas_publicadas": [
+      "hermandad-de-la-mision-sevilla"
+    ]
+  },
+  {
+    "lugar": "Parroquia de San Benito Abad",
+    "municipio": "Sevilla",
+    "place_id": "5996cf32-7c15-4d70-8019-0e6258228803",
+    "slug": "parroquia-de-san-benito-abad",
+    "texto": "Apertura · Octubre–abril. L–S 18:00–20:00. J también 10:00–12:00. D 09:30–13:00 y 18:30–20:15.\nMayo–septiembre · L–S 19:00–21:00. J también 10:00–12:00. D 09:30–13:00 y 19:30–21:15. En julio, D por la mañana 10:00–12:00. Agosto cerrado.\nNavidad 2026 · Misa de Nochebuena el 24 dic. a las 19:30 y misa de Navidad el 25 dic. a las 12:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://parroquiasanbenito.es/apertura/",
+      "https://parroquiasanbenito.es/events-mes/mes/2026-12/"
+    ],
+    "fichas_publicadas": [
+      "valvanera-sevilla",
+      "san-benito"
+    ]
+  },
+  {
+    "lugar": "Parroquia de San Gonzalo",
+    "municipio": "Sevilla",
+    "place_id": "a7f4724d-4b08-44b1-8974-3e395a058192",
+    "slug": "parroquia-san-gonzalo-sevilla",
+    "texto": "Apertura · Septiembre–mayo. L–S 09:30–12:00 y 18:00–20:30. D 09:30–14:00 y 19:00–20:45.\nJunio–agosto · L–S 09:30–11:00 y 19:00–20:30. D 09:30–13:00 y 19:00–20:45.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://parroquiasangonzalosevilla.es/apertura-del-templo/"
+    ],
+    "fichas_publicadas": [
+      "hermandad-de-san-gonzalo"
+    ]
+  },
+  {
+    "lugar": "Parroquia de San Ildefonso y Santiago",
+    "municipio": "Sevilla",
+    "place_id": "b77203b0-3e5d-4185-9c9c-bb742963df3e",
+    "slug": "parroquia-san-ildefonso-santiago-sevilla",
+    "texto": "Apertura · L, X, J y S desde las 18:00. M desde las 10:30. V desde las 10:30 y desde las 18:00. D desde las 10:00. La guía solo indica la hora de apertura.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=20"
+    ],
+    "fichas_publicadas": [
+      "reyes-sastres-sevilla"
+    ]
+  },
+  {
+    "lugar": "Parroquia de San Isidoro",
+    "municipio": "Sevilla",
+    "place_id": "d3d961bb-2bca-409c-8b91-f30f04c02fc2",
+    "slug": "parroquia-san-isidoro-sevilla",
+    "texto": "Apertura · Laborables 19:00–21:00. D 11:00–13:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=89"
+    ],
+    "fichas_publicadas": [
+      "hermandad-san-isidoro-sevilla"
+    ]
+  },
+  {
+    "lugar": "Parroquia de San Nicolás de Bari",
+    "municipio": "Sevilla",
+    "place_id": "7f94ef03-dcfa-4991-aea8-bfd83cd0c20c",
+    "slug": "parroquia-san-nicolas-bari-sevilla",
+    "texto": "Apertura · L 10:00–13:30 y 17:00–20:00. M 18:30–21:00. X–S 18:30–20:00. D 11:00–13:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=83"
+    ],
+    "fichas_publicadas": [
+      "hermandad-candelaria-sevilla"
+    ]
+  },
+  {
+    "lugar": "Parroquia de San Sebastián",
+    "municipio": "Sevilla",
+    "place_id": "d60d0ca2-858e-4558-9a8d-6c7291beb0bb",
+    "slug": "parroquia-san-sebastian-sevilla",
+    "texto": "Apertura · L–S 08:30–12:00 y 18:30–20:30. D 09:30–14:00 y 18:30–21:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=108"
+    ],
+    "fichas_publicadas": [
+      "hermandad-de-la-paz"
+    ]
+  },
+  {
+    "lugar": "Parroquia de Santa Cruz",
+    "municipio": "Sevilla",
+    "place_id": "e0474a1b-1b1f-4ef8-a93d-0850837ad624",
+    "slug": "parroquia-santa-cruz-sevilla",
+    "texto": "Apertura · L–V 09:30–12:30. S 10:30–13:00. D 09:30–14:00. Todas las tardes 19:00–21:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=80"
+    ],
+    "fichas_publicadas": [
+      "santa-cruz"
+    ]
+  },
+  {
+    "lugar": "Parroquia de Santa Genoveva",
+    "municipio": "Sevilla",
+    "place_id": "ffb97fbf-63a5-4753-aa92-c7fab68c1013",
+    "slug": "parroquia-santa-genoveva-sevilla",
+    "texto": "Apertura · Viernes 11:30–13:30 y 18:00–20:30. Para el horario ordinario, la guía indica apertura de mañana a las 08:30, sin hora de cierre, y de tarde 19:00–20:30, sin desglose de días.\nMisas · L–S 20:00. D 12:30 y 20:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=117",
+      "https://www.parroquiasantagenovevasevilla.com/gestion-parroquial/horario/"
+    ],
+    "fichas_publicadas": [
+      "santa-genoveva"
+    ]
+  },
+  {
+    "lugar": "Parroquia del Buen Pastor y San Juan de la Cruz",
+    "municipio": "Sevilla",
+    "place_id": "36bc86a4-829f-45f9-9f3c-1408b99637c6",
+    "slug": "parroquia-buen-pastor-san-juan-cruz-padre-pio",
+    "texto": "Apertura · L–S 18:00–20:00. D 10:00–13:00.\nMisas · L–S 19:30. D 12:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/01/guia_hermandades_sacramentales_2026.pdf#page=170"
+    ],
+    "fichas_publicadas": [
+      "pastora-padre-pio",
+      "padre-pio-sevilla"
+    ]
+  },
+  {
+    "lugar": "Parroquia Jesús Obrero",
+    "municipio": "Sevilla",
+    "place_id": "41908eac-b250-43fd-af71-5336329cf82c",
+    "slug": "parroquia-jesus-obrero-sevilla",
+    "texto": "Visitas · L–V después de la misa de tarde. D 11:30–12:00. Para otras horas, concertar con la parroquia.\nMisas · L–V 19:30 en invierno y 20:00 en verano. D 12:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://jesusobrero.es/parroquia-jesus-obrero/"
+    ],
+    "fichas_publicadas": [
+      "bendicion-y-esperanza"
+    ]
+  },
+  {
+    "lugar": "Real Parroquia de Omnium Sanctorum",
+    "municipio": "Sevilla",
+    "place_id": "09e04551-50c9-46c6-a5e2-24239bed9791",
+    "slug": "real-parroquia-omnium-sanctorum-sevilla",
+    "texto": "Apertura · Octubre–marzo. M–S 11:00–13:00 y 18:30–20:00. D 10:00–13:00. L cerrado.\nAbril–septiembre · M–S 11:00–13:00 y 19:30–21:00. D 10:00–13:00.\nAgosto · Solo abre para la misa dominical de las 11:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandaddelcarmen.es/"
+    ],
+    "fichas_publicadas": [
+      "carmen-doloroso",
+      "reina-todos-santos-sevilla"
+    ]
+  },
+  {
+    "lugar": "Santuario de Nuestro Padre Jesús de la Salud y María Santísima de las Angustias",
+    "municipio": "Sevilla",
+    "place_id": "2fa34697-c3d0-4f0e-a34b-e8776ba71a37",
+    "slug": "santuario-gitanos-sevilla",
+    "texto": "Apertura · Invierno desde el 26 oct. 2026. Mañanas 10:00–13:00 y tardes 17:30–20:30.\nMisas · L–V 12:00. L–J y D 19:30. V 20:30 y S 20:00. D también 11:00 y 12:30.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.hermandaddelosgitanos.com/horario-de-invierno-de-apertura-del-santuario-5/"
+    ],
+    "fichas_publicadas": [
+      "hermandad-gitanos-sevilla"
+    ]
+  },
+  {
+    "lugar": "Ermita de Santa Ana",
+    "municipio": "Estepa",
+    "place_id": "c0160032-0211-4000-8000-000000000001",
+    "slug": "ermita-santa-ana-estepa",
+    "texto": "Visita cultural · Octubre–mayo. V 11:00–14:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf#page=2"
+    ],
+    "fichas_publicadas": [
+      "angustias-estepa",
+      "hermandad-santa-ana-estepa"
+    ]
+  },
+  {
+    "lugar": "Iglesia Colegiata de Nuestra Señora de la Asunción",
+    "municipio": "Osuna",
+    "place_id": "c0160034-0206-4000-8000-000000000006",
+    "slug": "colegiata-asuncion-osuna",
+    "texto": "Visita guiada · Invierno, del 16 sep. al 15 jun. M–D a las 10:15, 11:15, 12:15 y 13:15. M–S también a las 16:00 y 17:00. L festivos, consultar los pases.\nNavidad 2026 · Cerrada el 24 y 25 dic.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.colegiatadeosuna.es/",
+      "https://turismodeosuna.es/wp-content/uploads/2026/09/01-Horario-invierno-monumentos.pdf#page=1"
+    ],
+    "fichas_publicadas": [
+      "misericordia-osuna"
+    ]
+  },
+  {
+    "lugar": "Iglesia Conventual de San Agustín",
+    "municipio": "Marchena",
+    "place_id": "0f778475-4ef8-4152-984a-761f24c8edb2",
+    "slug": "iglesia-conventual-san-agustin-marchena",
+    "texto": "Visita cultural · V–D 11:15–13:30. Grupos, concertar con Turismo.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://turismodemarchena.org/convenios-firmados/"
+    ],
+    "fichas_publicadas": [
+      "asociacion-parroquial-merced-marchena",
+      "borriquita-marchena"
+    ]
+  },
+  {
+    "lugar": "Iglesia de los Descalzos",
+    "municipio": "Écija",
+    "place_id": "c0160036-0210-4000-8000-000000000010",
+    "slug": "iglesia-descalzos-ecija",
+    "texto": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nM–S 11:00–13:00. L cerrado.\nMisa · D y festivos 09:30.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf#page=1"
+    ],
+    "fichas_publicadas": [
+      "hermandad-mortaja-ecija"
+    ]
+  },
+  {
+    "lugar": "Iglesia de Nuestra Señora de la Asunción",
+    "municipio": "Estepa",
+    "place_id": "c0160032-0212-4000-8000-000000000002",
+    "slug": "iglesia-nuestra-senora-asuncion-estepa",
+    "texto": "Visita cultural · Octubre–diciembre. M–D 11:00–14:00 y 16:30–18:30.\nEnero–mayo · M–D 11:00–13:00. M–V también 19:00–20:00. S y D también 16:30–18:30.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf#page=2"
+    ],
+    "fichas_publicadas": [
+      "asuncion-estepa",
+      "san-pedro-estepa"
+    ]
+  },
+  {
+    "lugar": "Iglesia de Nuestra Señora de los Remedios",
+    "municipio": "Estepa",
+    "place_id": "c0160032-0213-4000-8000-000000000003",
+    "slug": "iglesia-nuestra-senora-remedios-estepa",
+    "texto": "Visita cultural · Octubre–mayo. M 11:30–13:00. X–D 11:00–13:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf#page=2"
+    ],
+    "fichas_publicadas": [
+      "dulce-nombre-estepa",
+      "paz-caridad-estepa",
+      "remedios-estepa"
+    ]
+  },
+  {
+    "lugar": "Iglesia de Nuestra Señora del Carmen",
+    "municipio": "Estepa",
+    "place_id": "c0160032-0214-4000-8000-000000000004",
+    "slug": "iglesia-nuestra-senora-carmen-estepa",
+    "texto": "Visita cultural · Octubre–diciembre. M–D 11:00–14:00 y 16:30–18:30. Confirmar el viernes por la mañana.\nEnero–mayo · M–J, S y D 11:00–13:00. M–V también 19:00–20:00. S y D también 16:30–18:30. Viernes por la mañana, cerrado.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf#page=2"
+    ],
+    "fichas_publicadas": [
+      "carmen-estepa",
+      "calvario-estepa"
+    ]
+  },
+  {
+    "lugar": "Iglesia de Nuestra Señora del Carmen",
+    "municipio": "Écija",
+    "place_id": "c0160036-0201-4000-8000-000000000001",
+    "slug": "iglesia-nuestra-senora-carmen-ecija",
+    "texto": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nL–S 11:00–12:00 y 18:00–20:00. D y festivos 08:00–12:30 y 17:00–18:30.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf#page=1"
+    ],
+    "fichas_publicadas": [
+      "hermandad-soledad-ecija",
+      "agrupacion-parroquial-penas-ecija"
+    ]
+  },
+  {
+    "lugar": "Iglesia de San Gil Abad",
+    "municipio": "Écija",
+    "place_id": "c0160036-0206-4000-8000-000000000006",
+    "slug": "iglesia-san-gil-abad-ecija",
+    "texto": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nL–S 10:30–12:30. V también 17:00–21:00. D y festivos 10:30–12:00.\nMisa · Diaria 11:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf#page=1"
+    ],
+    "fichas_publicadas": [
+      "hermandad-san-gil-ecija"
+    ]
+  },
+  {
+    "lugar": "Iglesia de San Juan Bautista",
+    "municipio": "Écija",
+    "place_id": "c0160036-0208-4000-8000-000000000008",
+    "slug": "iglesia-san-juan-bautista-ecija",
+    "texto": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nM–D y festivos 10:30–13:30. V también 18:00–20:00. L ordinarios, cerrado.\nMisa · D y festivos 13:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf#page=1"
+    ],
+    "fichas_publicadas": [
+      "hermandad-san-juan-ecija"
+    ]
+  },
+  {
+    "lugar": "Iglesia de San Pablo y Santo Domingo",
+    "municipio": "Écija",
+    "place_id": "23ba5622-411f-4e56-a665-f23f69e62357",
+    "slug": "iglesia-san-pablo-santo-domingo-ecija",
+    "texto": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nTodos los días 18:00–19:00.\nMisa · Diaria 19:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf#page=1"
+    ],
+    "fichas_publicadas": [
+      "cofradia-rosario-ecija"
+    ]
+  },
+  {
+    "lugar": "Iglesia de San Sebastián",
+    "municipio": "Estepa",
+    "place_id": "0c9ab35d-171f-4814-af76-e669ace8c295",
+    "slug": "iglesia-san-sebastian-estepa",
+    "texto": "Visita cultural · Octubre–mayo. M–V 11:00–13:00. S, consultar.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf#page=2"
+    ],
+    "fichas_publicadas": [
+      "borriquita-estepa",
+      "estudiantes-estepa",
+      "jesus-nazareno-estepa",
+      "santo-entierro-estepa"
+    ]
+  },
+  {
+    "lugar": "Iglesia de Santiago el Mayor",
+    "municipio": "Écija",
+    "place_id": "c0160036-0205-4000-8000-000000000005",
+    "slug": "iglesia-santiago-mayor-ecija",
+    "texto": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nL y V 09:00–10:30. M–J 09:00–12:30.\nMisas · S 10:30 y 20:00. D y festivos 10:30, 12:00 y 20:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf#page=1"
+    ],
+    "fichas_publicadas": [
+      "hermandad-expiracion-ecija"
+    ]
+  },
+  {
+    "lugar": "Iglesia Parroquial de Santa María Nuestra Señora",
+    "municipio": "Écija",
+    "place_id": "c0160036-0202-4000-8000-000000000002",
+    "slug": "iglesia-santa-maria-nuestra-senora-ecija",
+    "texto": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nL–S 10:00–13:00 y 17:00–20:00. D y festivos 10:00–13:00.\nMisa · D y festivos 11:00.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf#page=1"
+    ],
+    "fichas_publicadas": [
+      "hermandad-cautivo-borriquita-ecija"
+    ]
+  },
+  {
+    "lugar": "Iglesia Parroquial Mayor de Santa Cruz",
+    "municipio": "Écija",
+    "place_id": "ba238706-78ac-4550-91d4-b826508fcb03",
+    "slug": "iglesia-parroquial-mayor-santa-cruz-ecija",
+    "texto": "Visita cultural · 21 sep. 2026–30 jun. 2027.\nL 10:00–13:00. M–S 10:00–13:00 y 17:30–20:00. D y festivos 10:00–13:00 y 18:00–20:30.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://turismoecija.com/wp-content/uploads/2026/09/1790751821714_30.pdf#page=1"
+    ],
+    "fichas_publicadas": [
+      "hermandad-resucitado-ecija",
+      "hermandad-silencio-ecija",
+      "hermandad-sangre-ecija",
+      "virgen-del-valle-ecija"
+    ]
+  },
+  {
+    "lugar": "Parroquia Matriz de San Juan Bautista",
+    "municipio": "Marchena",
+    "place_id": "c0160042-0200-4000-8000-000000000001",
+    "slug": "parroquia-matriz-san-juan-bautista-marchena",
+    "texto": "Visita cultural · X, V y S 10:00–14:00. D y festivos 10:00–12:00. Avisar con antelación. Las visitas se interrumpen durante la liturgia. Grupos con reserva.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://turismodemarchena.org/convenios-firmados/"
+    ],
+    "fichas_publicadas": [
+      "divina-pastora-marchena"
+    ]
+  },
+  {
+    "lugar": "Santuario de Nuestra Señora de Consolación",
+    "municipio": "Utrera",
+    "place_id": "09fb4082-dd92-4fc4-bb25-41fff021d284",
+    "slug": "santuario-nuestra-senora-consolacion-utrera",
+    "texto": "Apertura · Invierno desde el 25 oct. 2026. L–V 08:00–13:00 y 15:30–18:30. S y D 09:00–14:00 y 15:30–18:30.\nMisas · M, X, V y S 10:00. D 10:00 y 12:30.\nJueves eucarísticos · 17:00–18:00 y misa.",
+    "verificado": "2026-12-08",
+    "evidencias": [
+      "https://santuariodeconsolacion.org/"
+    ],
+    "fichas_publicadas": [
+      "consolacion-utrera",
+      "muchachos-de-consolacion-de-utrera-utrera"
+    ]
+  }
+]
