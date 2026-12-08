@@ -356,3 +356,11 @@ test('la túnica en pocas palabras: sin puntos, sin prendas repetidas y corta', 
   assert.deepEqual(result.before, {})
   assert.deepEqual(result.habits.map((habit) => habit.name), ['Con capa', 'Sin capa'])
 })
+
+test('nombres de tramo y antifaz que repite la túnica', async () => {
+  const { habitStreetSummary, programmeHabits } = await import('../lib/holy-week-programme-app.js')
+  assert.equal(habitStreetSummary({ tunica: 'Túnica y antifaz negros de ruán.', antifaz: 'Túnica y antifaz negros de ruán.', cordon: 'Cinturón de esparto.' }), 'Túnica y antifaz negros de ruán · cinturón de esparto')
+  assert.equal(habitStreetSummary({ tunica: 'Túnica blanca de cola.', antifaz: 'Túnica blanca de cola.' }), 'Túnica blanca de cola')
+  const rows = [{ id: 'a', name: 'Hábito de nazareno', tunic_description: 'Crema' }, { id: 'b', name: 'De manigüetero', tunic_description: 'Azul añil' }]
+  assert.deepEqual(programmeHabits({ rows, slug: 's' }).habits.map((habit) => habit.name), ['', 'Manigüetero'])
+})

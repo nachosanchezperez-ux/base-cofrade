@@ -224,7 +224,7 @@ function HabitLink({ habit, named = false }) {
       ? <span className={styles.habitFigure}><Image src={habit.imagenPath} alt="" width={40} height={60} sizes="40px" loading="lazy" /></span>
       : <span className={styles.habitIcon}><CapiroteIcon /></span>}
     <span className={styles.habitText}>
-      <small>{named ? `Nazarenos · ${habit.name}` : 'Sus nazarenos'}</small>
+      <small>{named && habit.name ? `Nazarenos · ${habit.name}` : 'Sus nazarenos'}</small>
       <span>{habit.summary || 'Ver su túnica'}</span>
     </span>
     <span className={styles.habitArrow} aria-hidden="true">→</span>
