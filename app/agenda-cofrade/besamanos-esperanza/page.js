@@ -75,7 +75,8 @@ export default async function EsperanzaRoutePage() {
               <time dateTime={item.date}>{Number(item.date.slice(-2))} de diciembre</time>
               <h3><Link href={agendaItemSharePath(item)}>{item.title}</Link></h3>
               <p>{[item.timeText || 'Hora por confirmar', item.place, item.municipality].filter(Boolean).join(' · ')}</p>
-              {item.description ? <p>{item.description}</p> : null}
+              {item.bands?.length ? <p>{item.bands.map(band => band.name).filter(Boolean).join(' · ')}</p> : null}
+              {item.summary ? <p>{item.summary}</p> : null}
             </article>
           ))}
         </section>
