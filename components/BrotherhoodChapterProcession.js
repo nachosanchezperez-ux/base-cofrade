@@ -15,10 +15,21 @@ function BandLink({ item }) {
     : <span>{item.banda}</span>
 }
 
+// Logo de la banda (como en su ficha y en el programa de mano). Sin logo, la nota.
+function BandLogos({ items = [] }) {
+  const logos = items.filter((item) => item.bandaLogo)
+  if (!logos.length) return <span className={styles.musicIcon} aria-hidden="true">♪</span>
+  return <span className={styles.bandLogos} aria-hidden="true">
+    {logos.map((item) => <span key={item.id || item.banda} className={styles.bandLogo} style={{ background: item.bandaLogoFondo || '#fff' }}>
+      <Image src={item.bandaLogo} alt="" width={32} height={32} sizes="32px" unoptimized={/\.svg(\?|$)/i.test(item.bandaLogo)} />
+    </span>)}
+  </span>
+}
+
 function Music({ items = [], fallback = '', upcoming = '' }) {
   if (!items.length && !fallback) return null
   return <p className={styles.music}>
-    <span className={styles.musicIcon} aria-hidden="true">♪</span>
+    <BandLogos items={items} />
     <span>
       {/* «Lo acompañará desde 2027»: firmado para una temporada que aún no ha empezado. */}
       <small>{upcoming ? `Lo acompañará ${upcoming.toLowerCase()}` : `Lo acompaña${items.length === 1 && /^desde\s+\d{4}$/i.test(String(items[0].periodo || '').trim()) ? ` ${String(items[0].periodo).trim().toLowerCase()}` : ''}`}</small>

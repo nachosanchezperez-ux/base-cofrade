@@ -39,7 +39,7 @@ test('el cargador separa lo futuro en acompanamientoProximo y renueva la clave d
   assert.match(loader, /acompanamientoProximo: upcomingItems/)
   assert.match(loader, /desde: upcomingAccompanimentLabel\(periodById\.get\(item\.id\)\)/)
   assert.match(loader, /acompanamientoProximo: currentMusic\.acompanamientoProximo \|\| \[\]/)
-  assert.match(loader, /brotherhood-detail-v13-proxima-temporada/)
+  assert.match(loader, /brotherhood-detail-v14-logo-banda/)
   // Lo vigente no cambia: lo futuro sigue fuera de acompanamientoActual.
   assert.match(loader, /acompanamientoActual: effectiveItems/)
 })

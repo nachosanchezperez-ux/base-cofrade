@@ -191,6 +191,29 @@
   font-size: 15px;
 }
 
+.bandLogos {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+}
+
+.bandLogo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border: 1px solid rgb(17 35 57 / 10%);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.bandLogo img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
 .credit {
   display: block;
   margin-top: 4px;
