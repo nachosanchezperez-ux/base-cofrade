@@ -743,7 +743,8 @@ export default async function HermandadDetailPage({ params, reading: readingOver
   </>);
   // Túnica: solo los campos con dato; sin ninguno, la sección no aparece.
   const documentedHabits = habitsWithFields(h.habitos || []);
-  const habitSection = chapters ? <BrotherhoodChapterHabit habits={chapterHabits} /> : (<>
+  const pendingHabitEdits = tiposHermandad.some((type) => String(type).toLowerCase() === 'penitencia') ? <FrontPendingHabitEdits key={h.id} brotherhoodId={h.id} renderedHabitIds={(chapters ? chapterHabits : documentedHabits).map((habit) => habit.id)} /> : null;
+  const habitSection = chapters ? <><BrotherhoodChapterHabit habits={chapterHabits} />{pendingHabitEdits}</> : (<>
 {documentedHabits.length > 0 && <section className="section brotherhood-dark" id="tunica"><div className="shell">
         <SectionTitle eyebrow="Estación de penitencia" title="Túnica" />
         <div className="habit-grid">{documentedHabits.map((item, index) => (
@@ -769,6 +770,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
           </article>
         ))}</div>
       </div></section>}
+      {pendingHabitEdits}
   </>);
   const outingsSection = (<>
 <BrotherhoodOutingsSection outings={h.salidas} />
@@ -952,7 +954,6 @@ export default async function HermandadDetailPage({ params, reading: readingOver
         }}
       />
 
-      {tiposHermandad.some((type) => String(type).toLowerCase() === 'penitencia') ? <FrontPendingHabitEdits key={h.id} brotherhoodId={h.id} renderedHabitIds={(chapters ? chapterHabits : documentedHabits).map((habit) => habit.id)} /> : null}
 
       {chapters ? (
         <BrotherhoodChaptersLayout

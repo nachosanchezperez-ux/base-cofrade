@@ -42,3 +42,14 @@ test('la hoja de edición reutiliza el ID del hábito y subida firmada, sin publ
   assert.match(payload, /image_path: storagePath/)
   assert.doesNotMatch(payload, /status\s*:/)
 })
+
+
+test('el editor privado acompaña a la túnica en las tres variantes de ficha', () => {
+  const page = read('app/hermandades/[slug]/page.js')
+  const section = page.slice(page.indexOf('const pendingHabitEdits'), page.indexOf('const outingsSection'))
+  assert.match(section, /<BrotherhoodChapterHabit habits=\{chapterHabits\} \/>\{pendingHabitEdits\}/)
+  assert.match(section, /\{pendingHabitEdits\}\s*<\/>\);/)
+  assert.equal((page.match(/<FrontPendingHabitEdits\b/g) || []).length, 1)
+  assert.match(read('components/BrotherhoodReadingLayout.js'), /!h\.habitos\?\.length \? slots\.habit : null/)
+  assert.match(read('components/BrotherhoodChaptersLayout.js'), /isPenitencia && streetHost === 'historia' \? slots\.habit : null/)
+})

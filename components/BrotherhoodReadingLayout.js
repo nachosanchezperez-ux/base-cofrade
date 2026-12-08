@@ -81,6 +81,7 @@ export default function BrotherhoodReadingLayout({ brotherhood: h, today, agenda
       {h.cartelesFiestas?.length ? <Disclosure title="Carteles" count={h.cartelesFiestas.length}>{slots.posters}</Disclosure> : null}
       {h.habitos?.length ? <Disclosure title="Túnica e indumentaria" count={h.habitos.length}>{slots.habit}</Disclosure> : null}
     </div></section> : null}
+    {!h.habitos?.length ? slots.habit : null}
     {hasAgenda ? <section className={`section ${styles.area}`} id="agenda"><div className="shell">
       <SectionTitle eyebrow="Vida de hermandad" title="Agenda y cultos" />
       {next ? <p className={styles.agendaSummary}>Próxima cita: <ReadingLink href={next.href}>{next.title}</ReadingLink> · <time dateTime={next.date}>{new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',timeZone:'Europe/Madrid'}).format(new Date(`${next.date}T12:00:00Z`))}</time></p> : null}

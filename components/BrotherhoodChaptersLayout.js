@@ -210,6 +210,7 @@ export default function BrotherhoodChaptersLayout({
 
     {render('historia', <>
       {streetHost === 'historia' ? streetStory : null}
+      {isPenitencia && streetHost === 'historia' ? slots.habit : null}
       {slots.history}
       {/* Las curiosidades viven en «En la calle» (sin repetirlas aquí). */}
       {(h.viaCrucisCofradias?.length || h.participacionesConsejo?.length) ? <Supplement>
