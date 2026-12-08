@@ -344,3 +344,15 @@ test('la interfaz enlaza el escudo a la ficha y cada túnica a su cromo', () => 
   const loader = read('lib/supabase/holy-week-programme.js')
   assert.match(loader, /from\('brotherhood_habits'\)[^\n]*\.eq\('status', 'published'\)/)
 })
+
+test('la túnica en pocas palabras: sin puntos, sin prendas repetidas y corta', async () => {
+  const { habitStreetSummary, programmeHabits } = await import('../lib/holy-week-programme-app.js')
+  assert.equal(habitStreetSummary({ tunica: 'Túnica blanca de cola.', antifaz: 'Antifaz blanco.', cordon: 'Cordón y escapulario azules.' }), 'Túnica blanca de cola · antifaz blanco · cordón y escapulario azules')
+  assert.equal(habitStreetSummary({ tunica: 'Túnica morada.', antifaz: 'Morado.', cordon: 'Cíngulo morado.' }), 'Túnica morada · antifaz morado · cíngulo morado')
+  assert.equal(habitStreetSummary({ tunica: 'Morada, de cola larga recogida sobre el brazo contrario al que porta cirio', antifaz: 'Morado; capirote de al menos 90 cm', cordon: 'Cordón franciscano blanco, tres nudos, caído al lado derecho' }), 'Túnica morada · antifaz morado · cordón franciscano blanco')
+  // Variantes del mismo hábito («con capa / sin capa»): juntas arriba, no en el cortejo.
+  const rows = [{ id: 'a', name: 'Hábito de nazareno con capa', tunic_description: 'Túnica de raso morado.' }, { id: 'b', name: 'Hábito de nazareno sin capa', tunic_description: 'Túnica de raso morado.' }]
+  const result = programmeHabits({ rows, slug: 'c', fullSteps: FULL_STEPS, stepKeys: ['misterio', 'palio'] })
+  assert.deepEqual(result.before, {})
+  assert.deepEqual(result.habits.map((habit) => habit.name), ['Con capa', 'Sin capa'])
+})
