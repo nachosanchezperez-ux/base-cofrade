@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
+import { esperanzaWindow, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
 import { plural } from '@/lib/plural'
 import styles from './HomeInmaculada.module.css'
 
@@ -24,7 +24,9 @@ function Row({ entry }) {
   )
 }
 
-export default function HomeInmaculada({ data = null, esperanzaVisible = false }) {
+export default function HomeInmaculada({ data = null }) {
+  const dateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date())
+  const esperanzaVisible = esperanzaWindow(dateKey)?.homeVisible
   if (!data && !esperanzaVisible) return null
   const counts = data?.counts || {}
   const countdown = data?.isFeastToday ? 'Hoy' : data?.daysToFeast > 0 ? `Faltan ${plural(data.daysToFeast, 'día', 'días')}` : 'Octava'
