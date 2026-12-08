@@ -158,6 +158,7 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
       {context ? (
         <div className={styles.sheetBody}>
           {!context.canEdit ? <p className={styles.error} role="status">Tu perfil del Panel es de consulta: puede ver la foto, pero no cambiarla.</p> : null}
+          {kind === 'habit' && context.target?.status !== 'published' ? <p className={styles.current}>Este hábito aún no está publicado. Puedes guardar su imagen sin publicarlo. {context.target?.panelHref ? <a href={context.target.panelHref}>Editar descripción y estado en el panel →</a> : null}</p> : null}
           <div className={styles.sources} hidden={!context.canEdit}>
             <label className={styles.sourceButton}>
               <input type="file" accept={ACCEPTED.join(',')} onChange={handleFile} disabled={pending} />
