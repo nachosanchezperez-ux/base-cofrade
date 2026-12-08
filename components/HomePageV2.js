@@ -1,6 +1,5 @@
 import HomeFeaturedOuting from '@/components/HomeFeaturedOuting'
 import HomeHero from '@/components/HomeHero'
-import { esperanzaWindow } from '@/lib/esperanza-route'
 import HomeInmaculada from '@/components/HomeInmaculada'
 import HomeAgendaNow from '@/components/HomeAgendaNow'
 import HomeCrewCalls from '@/components/HomeCrewCalls'
@@ -64,8 +63,6 @@ export default function HomePageV2({
     ...editorialHighlights,
   ]
 
-  const dateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date())
-  const esperanzaVisible = esperanzaWindow(dateKey)?.homeVisible
   return (
     <div className={styles.home}>
       <HomeHero pulse={pulse} archive={buildHomeArchiveFigures(exploreStats)} showSeason={false} />
@@ -97,7 +94,7 @@ export default function HomePageV2({
       <HomeCrewCalls calls={crewCalls} />
 
       {/* Destacado de la Inmaculada (02/12/2026): del 25 de noviembre al 13 de diciembre. */}
-      <HomeInmaculada data={inmaculada} esperanzaVisible={esperanzaVisible} />
+      <HomeInmaculada data={inmaculada} />
 
 
       <HomeMusicChanges changes={musicChanges} total={musicChangesTotal} />
