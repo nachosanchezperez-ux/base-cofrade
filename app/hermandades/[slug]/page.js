@@ -23,6 +23,7 @@ import BrotherhoodMusicalHeritage from '@/components/BrotherhoodMusicalHeritage'
 import MusicalRepertoiresSection from '@/components/MusicalRepertoiresSection';
 import BrotherhoodOverviewV2 from '@/components/BrotherhoodOverviewV2';
 import BrotherhoodViaCrucisSection from '@/components/BrotherhoodViaCrucisSection';
+import BrotherhoodOutingsArchive from '@/components/BrotherhoodOutingsArchive';
 import BrotherhoodOutingsSection from '@/components/BrotherhoodOutingsSection';
 import BrotherhoodChapterOuting from '@/components/BrotherhoodChapterOuting';
 import { otherBrotherhoodOutings, outingCardTitle, outingTileSummary, outingWeekLabel, brotherhoodFichaFeaturedOuting } from '@/lib/brotherhood-featured-outing';
@@ -995,7 +996,8 @@ export default async function HermandadDetailPage({ params, reading: readingOver
             ownMusic: ownMusicSection, musicalHeritage: musicalHeritageSection, repertoires: repertoiresSection,
             historicalMusic: historicalMusicSection, heritage: heritageSection, simpecados: simpecadosSection,
             posters: postersSection, habit: habitSection, council: councilSection, viaCrucis: viaCrucisSection,
-            outings: featuredOutingDetail ? <BrotherhoodOutingsSection outings={listedOutings} /> : outingsSection, crew: crewSection, cults: cultsSection, curiosities: curiositiesSection,
+            // Modo aplicación (08/12/2026): archivo de salidas compacto y claro.
+            outings: <BrotherhoodOutingsArchive outings={featuredOutingDetail ? listedOutings : h.salidas} />, crew: crewSection, cults: cultsSection, curiosities: curiositiesSection,
             outingFeature: featuredOutingDetail ? <BrotherhoodChapterOuting outing={featuredOutingDetail} names={outingNames} /> : null,
             occasion: outingOccasion ? <div className={`shell ${outingCardStyles.tools} ${outingCardStyles.occasionStandalone} ${outingCardStyles.occasionChapter}`}><OutingOccasion occasion={outingOccasion} names={outingNames} pieceLinks={false} /></div> : null,
             outingsCount: listedOutings.length,
