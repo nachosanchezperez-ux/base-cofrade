@@ -3,7 +3,7 @@ import SiteBreadcrumb from '@/components/SiteBreadcrumb'
 import JsonLd from '@/components/JsonLd'
 import HiloMovementCards from '@/components/HiloMovementCards'
 import { getPublicHiloMovements } from '@/lib/supabase/hilo-movements'
-import { HILO_MOVEMENTS_PATH, HILO_TOPIC_LABELS, featuredFirstHiloMovements, filterHiloMovements } from '@/lib/hilo-movements'
+import { HILO_MOVEMENTS_PATH, HILO_TOPIC_LABELS, buildHiloNewsFront, filterHiloMovements } from '@/lib/hilo-movements'
 import { breadcrumbJsonLd, collectionPageJsonLd, socialMetadata, filteredViewRobots } from '@/lib/seo'
 import styles from '@/components/HiloMovements.module.css'
 
@@ -11,7 +11,6 @@ export const revalidate = 60
 // Tarjetas completas (con foto y botones de compartir); el resto, en filas breves
 // que conservan su ancla (#id) para los enlaces antiguos.
 const HILO_INDEX_CARDS = 12
-const FRONT_PAGE_FEATURES = 4
 const topicOrder = ['hermandad', 'musica', 'patrimonio', 'agenda']
 const TITLE = 'El Hilo se mueve · Novedades de nuestras hermandades'
 const DESCRIPTION = 'La vida de nuestras hermandades, conectada: novedades documentadas, contexto y protagonistas para seguir tirando del hilo.'
@@ -30,22 +29,8 @@ export default async function HiloMovementsPage({ searchParams }) {
   try { items = await getPublicHiloMovements() } catch { unavailable = true }
   // La destacada del Panel abre el índice; el resto sigue por fecha.
   const filtered = filterHiloMovements(items, filters)
-  const selected = featuredFirstHiloMovements(filtered)
   const isFiltered = Boolean(filters.q || filters.municipio || filters.tema)
-  const lead = selected.slice(0, 1)
-  const highlights = selected.slice(1, FRONT_PAGE_FEATURES)
-  const remaining = filtered.filter((item) => !lead.includes(item) && !highlights.includes(item))
-  const latest = remaining.slice(0, 5)
-  const used = new Set([...lead, ...highlights, ...latest].map((item) => item.id))
-  const sections = []
-  const addSection = (id, title, description, predicate, limit) => {
-    const stories = filtered.filter((item) => !used.has(item.id) && predicate(item)).slice(0, limit)
-    if (stories.length) { stories.forEach((item) => used.add(item.id)); sections.push({ id, title, description, stories }) }
-  }
-  addSection('camino-2027', 'Camino a 2027', 'Las novedades de la próxima Semana Santa', (item) => /\b2027\b/.test([item.title, item.summary, item.effectiveLabel, item.eventDate].filter(Boolean).join(' ')), 4)
-  addSection('hilo-musica', 'Música', 'Bandas, marchas y acompañamientos', (item) => item.topic === 'musica', 4)
-  addSection('hilo-patrimonio', 'Patrimonio', 'Arte, estrenos y restauraciones', (item) => item.topic === 'patrimonio', 4)
-  const archive = filtered.filter((item) => !used.has(item.id))
+  const { lead, highlights, latest, sections, archive } = buildHiloNewsFront(filtered)
   const municipalities = [...new Set(items.map((item) => item.municipality))].sort((a, b) => a.localeCompare(b, 'es'))
   const topics = topicOrder.filter((topic) => items.some((item) => item.topic === topic))
   const topicHref = (topic) => {
@@ -73,8 +58,8 @@ export default async function HiloMovementsPage({ searchParams }) {
           <label>Tema<select name="tema" defaultValue={filters.tema}><option value="">Todos los temas</option>{filters.tema && !topics.includes(filters.tema) ? <option value={filters.tema}>{HILO_TOPIC_LABELS[filters.tema] || 'Otro tema'}</option> : null}{topics.map((topic) => <option key={topic} value={topic}>{HILO_TOPIC_LABELS[topic]}</option>)}</select></label>
           <button type="submit">Buscar novedades</button><Link className={styles.more} href={HILO_MOVEMENTS_PATH} prefetch={false}>Quitar filtros</Link>
         </form></details>
-        <p id="novedades" className={styles.results}>{selected.length} {selected.length === 1 ? 'novedad documentada' : 'novedades documentadas'} · Actualidad documentada y archivo.</p>
-        {selected.length ? (isFiltered ? <>
+        <p id="novedades" className={styles.results}>{filtered.length} {filtered.length === 1 ? 'novedad documentada' : 'novedades documentadas'} · Actualidad documentada y archivo.</p>
+        {filtered.length ? (isFiltered ? <>
           <h2 className={styles.srOnly}>Resultados de búsqueda</h2><HiloMovementCards items={filtered.slice(0, HILO_INDEX_CARDS)} headingLevel={3} secondary />
           {filtered.length > HILO_INDEX_CARDS ? <section className={styles.archive} aria-labelledby="el-hilo-archivo"><header className={styles.followHeader}><h2 id="el-hilo-archivo">Más resultados</h2></header><HiloMovementCards items={filtered.slice(HILO_INDEX_CARDS)} headingLevel={3} compact anchors /></section> : null}
         </> : <>
