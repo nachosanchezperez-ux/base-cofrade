@@ -12,7 +12,7 @@ test('túnica: lápiz sobre la imagen y, sin imagen, botón que ocupa el hueco',
   assert.match(read('components/BrotherhoodChapterHabit.module.css'), /\.figure \{\n  position: relative;/)
   const front = read('components/FrontPhotoEdit.js')
   assert.match(front, /EMPTY_LABELS = \{ outing: 'Añadir foto', habit: 'Añadir dibujo o foto' \}/)
-  assert.match(front, /placement === 'empty' \? styles\.empty : styles\.pencil/)
+  assert.match(front, /placement === 'empty' && !showSaved \? styles\.empty : styles\.pencil/)
 })
 
 test('hoja común para salida y túnica, cada una con sus acciones', () => {
@@ -38,4 +38,15 @@ test('acción del hábito: sin redirecciones, solo editores, ruta propia y anter
   assert.match(actions, /previous: \{ image_path: habit\.image_path/)
   assert.match(actions, /source: 'front_habit_photo'/)
   assert.match(actions, /revalidateTag\('public-brotherhood-detail'/)
+})
+
+test('la foto guardada se ve al momento y la página se pide otra vez al regenerarse', () => {
+  const front = read('components/FrontPhotoEdit.js')
+  assert.match(front, /export function swapRenderedImage\(anchor, photo\)/)
+  assert.match(front, /image\.removeAttribute\('srcset'\)/)
+  // Solo se sustituye si la tarjeta tenía foto (si no, podría ser un escudo).
+  assert.match(front, /if \(!\(hasPhoto && swapRenderedImage\(buttonRef\.current, photo\)\)\) setSaved\(photo\)/)
+  assert.match(front, /timer\.current = window\.setTimeout\(\(\) => router\.refresh\(\), SECOND_REFRESH_MS\)/)
+  assert.match(front, /<figure className=\{styles\.savedFigure\}>/)
+  assert.match(read('components/CrewFrontEdit.js'), /onSaved=\{\(\) => \{ router\.refresh\(\); window\.setTimeout\(\(\) => router\.refresh\(\), 6000\) \}\}/)
 })

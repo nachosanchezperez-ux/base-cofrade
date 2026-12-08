@@ -59,8 +59,9 @@ export default function CrewFrontEdit({ kind = 'photo', eventId, eventName, hasP
               eventId={eventId}
               eventName={eventName}
               onClose={() => setOpen(false)}
-              // La acción ya revalidó la página: se pide la versión nueva.
-              onSaved={() => router.refresh()}
+              // La acción ya revalidó la página, pero la cacheada se regenera en
+              // segundo plano: se pide ahora y otra vez pasados unos segundos.
+              onSaved={() => { router.refresh(); window.setTimeout(() => router.refresh(), 6000) }}
             />
           )}
         </Suspense>

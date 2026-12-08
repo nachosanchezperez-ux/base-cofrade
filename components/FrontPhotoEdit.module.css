@@ -40,3 +40,9 @@
   cursor: pointer;
 }
 .empty:focus-visible { outline: 3px solid #b71f37; outline-offset: 2px; }
+
+/* Recién guardada (#foto-front-al-momento): el hueco de la túnica pasa a
+   mostrar la imagen, igual que la figura del cromo, con su lápiz encima. */
+.savedFigure { position: relative; display: flex; justify-content: center; margin: 0; padding: 10px 0 16px; }
+.savedFigure img { display: block; width: auto; max-width: 100%; height: min(380px, 96vw); object-fit: contain; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .16)); }
+.savedNote { position: absolute; top: 16px; left: 16px; z-index: 3; padding: 6px 10px; border-radius: 999px; color: #fff; background: #1d5a35; font-size: 12px; font-weight: 800; }
