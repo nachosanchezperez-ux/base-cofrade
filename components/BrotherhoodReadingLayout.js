@@ -4,6 +4,7 @@ import SectionTitle from './SectionTitle'
 import BrotherhoodQuickFacts from './BrotherhoodQuickFacts'
 import BrotherhoodOverviewV2 from './BrotherhoodOverviewV2'
 import BrotherhoodEditorialGuide from './BrotherhoodEditorialGuide'
+import TempleTodayLine from './TempleTodayLine'
 import { nextBrotherhoodAppointment } from '@/lib/brotherhood-reading'
 import styles from './BrotherhoodReadingLayout.module.css'
 
@@ -51,6 +52,7 @@ export default function BrotherhoodReadingLayout({ brotherhood: h, today, agenda
       <div>
         <SectionTitle eyebrow="De un vistazo" title="La Hermandad en breve" />
         {!h.editorialGuide?.summary && h.resumen ? <p className={styles.intro}>{h.resumen}</p> : null}
+        <TempleTodayLine seat={h.sedeDetalle} renderedAt={new Date().toISOString()} />
         <BrotherhoodQuickFacts brotherhood={h} compact hidePeople heroFactLabels={[...heroFactLabels, 'Pasos']} />
         <Disclosure title="Sede y horarios">
           <BrotherhoodOverviewV2 brotherhood={h} practicalOnly />
