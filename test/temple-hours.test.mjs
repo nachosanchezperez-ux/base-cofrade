@@ -189,6 +189,21 @@ test('HC-TEMPLOS-01: la transcripción propuesta valida sin errores', () => {
   assert.equal(PUBLIC_HOLIDAYS.andalucia2027.items.length, 12)
 })
 
+test('La Milagrosa conserva el horario de septiembre sin anunciar apertura en invierno', () => {
+  const temple = STRUCTURED_TEMPLES.find((item) => item.slug === 'parroquia-de-la-milagrosa-sevilla')
+  const { value: hours } = normalizeOpeningHours(temple.hours)
+  const context = { verifiedAt: '2026-09-01', holiday: { isHoliday: false, known: true } }
+
+  for (const isoDate of ['2026-09-01', '2026-09-30']) {
+    const { plan } = todayReliability(hours, { ...context, isoDate })
+    assert.deepEqual(plan.kinds.visit.map(({ start, end }) => [start, end]), [['19:00', '21:00']])
+  }
+  for (const isoDate of ['2026-10-01', '2026-12-09']) {
+    assert.deepEqual(todayReliability(hours, { ...context, isoDate }), { reliable: false, reason: 'outside_validity' })
+    assert.deepEqual(openingHoursSpecification(hours, { ...context, isoDate }), [])
+  }
+})
+
 test('Gran Poder el 8 de diciembre de 2026 (festivo): horario de festivos', () => {
   const granPoder = normalizeOpeningHours(STRUCTURED_TEMPLES.find((item) => item.slug === 'basilica-jesus-del-gran-poder').hours).value
   const plan = dayPlan(granPoder, { isoDate: '2026-12-08', holiday: { isHoliday: true, known: true } })

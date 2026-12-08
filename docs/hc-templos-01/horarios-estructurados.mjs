@@ -200,6 +200,9 @@ export const STRUCTURED_TEMPLES = [
     slug: 'parroquia-de-la-milagrosa-sevilla',
     name: 'Parroquia de la Milagrosa',
     hours: {
+      validFrom: '2026-09-01',
+      validTo: '2026-09-30',
+      notes: 'Estas franjas corresponden a septiembre de 2026.',
       slots: [
         visit(LS, '19:00', '21:00'),
         visit(['sun'], '10:00', '13:00'),

@@ -50,7 +50,7 @@ update public.places set opening_hours = $hc${"version":1,"seasons":[],"slots":[
 where slug = 'iglesia-de-san-esteban-sevilla' and opening_hours is null and opening_hours_text is not null;
 
 -- Parroquia de la Milagrosa
-update public.places set opening_hours = $hc${"version":1,"seasons":[],"slots":[{"kind":"visit","start":"19:00","end":"21:00","days":["mon","tue","wed","thu","fri","sat"]},{"kind":"visit","start":"10:00","end":"13:00","days":["sun"]},{"kind":"mass","start":"20:00","days":["mon","tue","wed","thu","fri","sat"]},{"kind":"mass","start":"10:00","days":["sun"]},{"kind":"mass","start":"12:00","days":["sun"]},{"kind":"office","start":"19:00","end":"20:00","days":["mon","tue","wed","thu","fri"],"note":"Despacho parroquial"}],"exceptions":[]}$hc$::jsonb
+update public.places set opening_hours = $hc${"version":1,"validFrom":"2026-09-01","validTo":"2026-09-30","seasons":[],"slots":[{"kind":"visit","start":"19:00","end":"21:00","days":["mon","tue","wed","thu","fri","sat"]},{"kind":"visit","start":"10:00","end":"13:00","days":["sun"]},{"kind":"mass","start":"20:00","days":["mon","tue","wed","thu","fri","sat"]},{"kind":"mass","start":"10:00","days":["sun"]},{"kind":"mass","start":"12:00","days":["sun"]},{"kind":"office","start":"19:00","end":"20:00","days":["mon","tue","wed","thu","fri"],"note":"Despacho parroquial"}],"exceptions":[],"notes":"Estas franjas corresponden a septiembre de 2026."}$hc$::jsonb
 where slug = 'parroquia-de-la-milagrosa-sevilla' and opening_hours is null and opening_hours_text is not null;
 
 -- Parroquia de San Ignacio de Loyola
