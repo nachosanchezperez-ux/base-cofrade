@@ -147,6 +147,11 @@ const staticEntries = [
     priority: 0.88,
   },
   {
+    url: absoluteUrl('/agenda-cofrade/cuaresma'),
+    changeFrequency: 'daily',
+    priority: 0.9,
+  },
+  {
     // Páginas por tipo de acto (29/11/2026): padre de las fichas de rosarios.
     url: absoluteUrl('/agenda-cofrade/rosarios'),
     changeFrequency: 'daily',
