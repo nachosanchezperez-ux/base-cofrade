@@ -14,12 +14,13 @@
   border: 1px solid rgba(239, 213, 160, .35);
   box-shadow: 0 12px 30px rgba(11, 29, 22, .22);
 }
+/* Aire entre el escudo y el texto (08/12/2026): el aro dorado sobresale 9 px
+   del medallón, así que el margen inferior lo cubre con holgura. */
 .art {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 168px;
-  padding-top: 16px;
+  padding: 26px 0 32px;
 }
 .medallion {
   display: grid;
@@ -31,7 +32,7 @@
   box-shadow: 0 0 0 3px #efd5a0, 0 0 0 9px rgba(239, 213, 160, .16), 0 0 46px rgba(244, 162, 60, .35);
 }
 .crest { width: 112px; height: 112px; object-fit: contain; }
-.body { display: grid; gap: 10px; padding: 4px 18px 20px; min-width: 0; }
+.body { display: grid; gap: 10px; padding: 0 18px 20px; min-width: 0; }
 .noArt .body { padding-top: 20px; }
 .kicker { margin: 0; color: #f4b860; font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
 :global(#hc-app) .title { margin: 0; color: #fff; font-size: clamp(24px, 6.6vw, 32px); font-weight: 850; line-height: 1.1; letter-spacing: -.02em; }
@@ -54,11 +55,11 @@
 .directions:focus-visible, .band:focus-visible, .title a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 @media (min-width: 720px) {
-  .card { grid-template-columns: 240px minmax(0, 1fr); align-items: stretch; }
+  .card { grid-template-columns: 280px minmax(0, 1fr); align-items: stretch; }
   .card.noArt { grid-template-columns: minmax(0, 1fr); }
-  .art { height: auto; padding: 18px 0; }
+  .art { padding: 24px 0; }
   .medallion { width: 172px; height: 172px; }
   .crest { width: 134px; height: 134px; }
-  .body { padding: 24px 28px 24px 0; }
+  .body { padding: 26px 32px 26px 8px; }
   .noArt .body { padding: 24px 28px; }
 }
