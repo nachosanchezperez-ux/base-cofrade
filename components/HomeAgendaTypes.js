@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import OutingFrontEdit from '@/components/OutingFrontEdit'
+import FrontPhotoEdit from '@/components/FrontPhotoEdit'
 import styles from './HomeAgendaTypes.module.css'
 
 // Agenda de la portada por tipo de acto (portada v2, 29/11/2026). Componente de
@@ -68,7 +68,7 @@ function OutingCard({ day, card }) {
       ) : <span className={styles.outingMeta}>{card.timeText || 'Hora por confirmar'}</span>}
       <Bands bands={card.bands} />
     </Link>
-    <OutingFrontEdit outingId={card.id} outingName={card.title} hasPhoto={Boolean(card.photo)} />
+    <FrontPhotoEdit kind="outing" targetId={card.id} targetName={card.title} hasPhoto={Boolean(card.photo)} />
     </div>
   )
 }
@@ -187,7 +187,7 @@ export default function HomeAgendaTypes({ types }) {
                     <span className={styles.rosaryMeta}>{[card.organizer, card.municipality].filter(Boolean).join(' · ')}</span>
                     <Bands bands={card.bands} />
                   </Link>
-                  <OutingFrontEdit outingId={card.id} outingName={card.title} hasPhoto={Boolean(card.photo)} />
+                  <FrontPhotoEdit kind="outing" targetId={card.id} targetName={card.title} hasPhoto={Boolean(card.photo)} />
                 </li>
               ))}
             </ul>
