@@ -283,6 +283,46 @@
   font-size: 11px;
 }
 
+/* HC-EDITORIAL-INBOX-01: acceso con contador a la Bandeja editorial. */
+.editorialInboxCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid rgb(23 25 29 / 14%);
+  border-radius: 16px;
+  background: #fff;
+  color: #17191d;
+  text-decoration: none;
+}
+
+.editorialInboxCard > strong {
+  min-width: 46px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #f2c14e;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.editorialInboxCard > span:nth-child(2) {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.editorialInboxCard b {
+  font-size: .92rem;
+}
+
+.editorialInboxCard small {
+  color: #6b727b;
+  font-size: .74rem;
+}
+
 .metricGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

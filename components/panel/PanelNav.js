@@ -20,7 +20,7 @@ function isActive(pathname, href) {
   return href === '/panel' ? pathname === '/panel' : pathname.startsWith(href)
 }
 
-function NavLink({ item, pathname, className = '', onClick, mobile = false }) {
+function NavLink({ item, pathname, className = '', onClick, mobile = false, badge = 0 }) {
   const active = isActive(pathname, item.href)
 
   return (
@@ -32,6 +32,7 @@ function NavLink({ item, pathname, className = '', onClick, mobile = false }) {
     >
       <span className={styles.navMark} aria-hidden="true">{item.mark}</span>
       <span className={styles.navLabel}>{mobile ? (item.mobileLabel || item.label) : item.label}</span>
+      {badge > 0 ? <span className={styles.navBadge} aria-label={`${badge} pendientes`}>{badge > 999 ? '999+' : badge}</span> : null}
     </Link>
   )
 }
@@ -45,7 +46,7 @@ function MobileCommand({ mark, label, onClick, disabled = false }) {
   )
 }
 
-export default function PanelNav({ user }) {
+export default function PanelNav({ user, badges = {} }) {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [moduleQuery, setModuleQuery] = useState('')
@@ -98,7 +99,7 @@ export default function PanelNav({ user }) {
           <section className={styles.navGroup} key={group.label}>
             <span className={styles.groupLabel}>{group.label}</span>
             <div className={styles.groupLinks}>
-              {group.items.map((item) => <NavLink key={item.href} item={item} pathname={pathname} />)}
+              {group.items.map((item) => <NavLink key={item.href} item={item} pathname={pathname} badge={badges[item.href] || 0} />)}
             </div>
           </section>
         ))}
@@ -157,7 +158,7 @@ export default function PanelNav({ user }) {
                   <span className={styles.mobileGroupLabel}>{group.label}</span>
                   <div className={styles.mobileGroupLinks}>
                     {group.items.map((item) => (
-                      <NavLink key={item.href} item={item} pathname={pathname} onClick={closeMobileMenu} />
+                      <NavLink key={item.href} item={item} pathname={pathname} onClick={closeMobileMenu} badge={badges[item.href] || 0} />
                     ))}
                   </div>
                 </section>
