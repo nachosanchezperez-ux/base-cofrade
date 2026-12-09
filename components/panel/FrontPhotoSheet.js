@@ -11,6 +11,12 @@ import {
   prepareHabitPhotoUploadAction,
   saveHabitPhotoAction,
 } from '@/app/panel/(protected)/hermandades/foto-habito-actions'
+import {
+  loadCrossGuidePhotoAction,
+  prepareCrossGuidePhotoUploadAction,
+  saveCrossGuideCreditAction,
+  saveCrossGuidePhotoAction,
+} from '@/app/panel/(protected)/hermandades/foto-cruz-guia-actions'
 import { createClient as createBrowserSupabaseClient } from '@/lib/supabase/client'
 import { ACCEPTED, MAX_BYTES, Thumb, prepareFile } from './photo-sheet-helpers'
 import styles from './CrewEventPhotoEditor.module.css'
@@ -18,6 +24,8 @@ import styles from './CrewEventPhotoEditor.module.css'
 // Foto de una ficha cambiada desde la web con la sesión del Panel abierta:
 //   outing → foto o cartel de una salida (#salidas-foto-front)
 //   habit  → dibujo o foto de la túnica de nazareno (#habitos-foto-front)
+//   crossGuide → foto de la Cruz de Guía en el cortejo (HC-CRUZ-GUIA-01);
+//                su crédito también se cambia sin volver a subir la foto.
 // Subir desde la galería del móvil y guardar sin salir de la página. Misma
 // estética que la hoja de las igualás.
 
@@ -51,6 +59,21 @@ const KINDS = {
     aspect: () => '2 / 3',
     empty: 'Sin imagen. La tarjeta muestra solo las prendas.',
     reach: () => 'Se ve entera en la tarjeta de la túnica. Mejor un dibujo con fondo transparente (PNG).',
+  },
+  crossGuide: {
+    label: 'Foto de la Cruz de Guía',
+    uploadLabel: 'Subir foto',
+    changeLabel: 'Cambiar foto',
+    idField: 'brotherhood_id',
+    load: loadCrossGuidePhotoAction,
+    prepare: prepareCrossGuidePhotoUploadAction,
+    save: saveCrossGuidePhotoAction,
+    saveCredit: saveCrossGuideCreditAction,
+    presentations: false,
+    credit: true,
+    aspect: () => '2 / 3',
+    empty: 'Sin foto. El cortejo muestra el símbolo de la cruz sobre el hilo.',
+    reach: () => 'Se ve entera, sin recortar, abriendo el cortejo. Mejor la cruz recortada sobre fondo blanco o PNG transparente.',
   },
 }
 
@@ -86,6 +109,7 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
         }
         setContext(result.context)
         setPresentation(result.context.hero?.fit === 'contain' ? 'contain' : 'cover')
+        if (config.saveCredit) setCredit(result.context.hero?.credit || '')
       })
     return () => { alive = false }
   }, [targetId, config])
@@ -104,6 +128,8 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
     setPhase('')
     if (prepared.file.size > MAX_BYTES) { setError('La foto no puede superar 10 MB.'); return }
     setUpload({ ...prepared, url: URL.createObjectURL(prepared.file) })
+    // Foto nueva, crédito nuevo: no se arrastra el de la foto anterior.
+    if (config.saveCredit) setCredit('')
     // Un cartel suele ser vertical: se propone como cartel, sin imponerlo.
     if (config.presentations && prepared.width && prepared.height) setPresentation(prepared.height > prepared.width * 1.25 ? 'contain' : 'cover')
   }
@@ -118,6 +144,8 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
     formData.set('presentation', presentation)
     formData.set('credit', credit.trim())
     formData.set('alt_text', alt.trim())
+    if (upload.width) formData.set('width', String(upload.width))
+    if (upload.height) formData.set('height', String(upload.height))
     setError('')
     startTransition(async () => {
       try {
@@ -138,6 +166,33 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
       } catch (nextError) {
         setPhase('')
         setError(nextError instanceof Error ? nextError.message : 'No se ha podido guardar la foto.')
+      }
+    })
+  }
+
+  // Solo el crédito de la foto actual (sin subir otra).
+  const currentCredit = context?.hero?.credit || ''
+  const creditOnly = Boolean(config.saveCredit && !upload && context?.hero && context?.creditEditable)
+  const creditChanged = creditOnly && credit.trim() !== currentCredit
+
+  function saveCredit() {
+    if (!creditChanged || pending || !context?.canEdit) return
+    const formData = new FormData()
+    formData.set(config.idField, targetId)
+    formData.set('credit', credit.trim())
+    setError('')
+    startTransition(async () => {
+      try {
+        setPhase('Guardando…')
+        const result = await config.saveCredit(formData)
+        if (result?.error) throw new Error(result.error)
+        setPhase('')
+        setNotice(result.message || 'Crédito guardado.')
+        onSaved?.({ ...context.hero, credit: result.credit ?? credit.trim(), creditOnly: true })
+        window.setTimeout(() => dialogRef.current?.close(), 900)
+      } catch (nextError) {
+        setPhase('')
+        setError(nextError instanceof Error ? nextError.message : 'No se ha podido guardar el crédito.')
       }
     })
   }
@@ -170,7 +225,7 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
             <div className={styles.editorArea}>
               <div className={styles.previews} aria-hidden="true">
                 <figure>
-                  <span className={styles.mobileFrame} style={{ width: kind === 'habit' ? 'min(70%, 240px)' : 'min(100%, 320px)', aspectRatio: config.aspect(fit), background: kind === 'habit' ? '#f4f6f9' : undefined }}>
+                  <span className={styles.mobileFrame} style={{ width: kind === 'habit' || kind === 'crossGuide' ? 'min(70%, 240px)' : 'min(100%, 320px)', aspectRatio: config.aspect(fit), background: kind === 'habit' || kind === 'crossGuide' ? '#f4f6f9' : undefined }}>
                     <Thumb src={previewSrc} width={640} height={480} style={{ objectFit: fit }} />
                   </span>
                   <figcaption>{upload ? 'Nueva' : 'Actual'}</figcaption>
@@ -199,7 +254,13 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
                 <label><span>Texto alternativo</span><input value={alt} onChange={(event) => setAlt(event.target.value)} placeholder="Se rellena solo si lo dejas vacío" disabled={pending} /></label>
               </details>
             </>
+          ) : creditOnly && context.canEdit ? (
+            <details className={styles.more} open>
+              <summary>Crédito</summary>
+              <label><span>Autor de la foto</span><input value={credit} onChange={(event) => setCredit(event.target.value)} placeholder="Nombre del fotógrafo" disabled={pending} /></label>
+            </details>
           ) : context.hero?.credit ? <p className={styles.current}>Fotografía · {context.hero.credit}</p> : null}
+          {kind === 'crossGuide' && context.target?.piece ? <p className={styles.current}>También es la foto de la pieza «{context.target.piece.name}» en Patrimonio.</p> : null}
 
           {error ? <p className={styles.error} role="alert">{error}</p> : null}
           {notice ? <p className={styles.notice} role="status">{notice}</p> : null}
@@ -208,7 +269,7 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
 
       <footer className={styles.sheetFoot}>
         <small aria-live="polite">{phase}</small>
-        <button type="button" className={styles.save} onClick={save} disabled={!upload || pending || !context?.canEdit} hidden={context ? !context.canEdit : false}>{pending ? 'Guardando…' : 'Guardar'}</button>
+        <button type="button" className={styles.save} onClick={creditOnly ? saveCredit : save} disabled={(creditOnly ? !creditChanged : !upload) || pending || !context?.canEdit} hidden={context ? !context.canEdit : false}>{pending ? 'Guardando…' : 'Guardar'}</button>
       </footer>
     </dialog>
   )

@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import FrontPhotoEdit from '@/components/FrontPhotoEdit'
 import { TitularDetails, photoPosition } from './BrotherhoodChapterTitulars'
 import styles from './BrotherhoodChapterProcession.module.css'
 
@@ -71,6 +72,31 @@ function Nazarenes({ habit }) {
   </li>
 }
 
+// Cruz de Guía (HC-CRUZ-GUIA-01): abre el cortejo con el mismo diseño que el
+// tramo de nazarenos: su foto sobre el hilo (o la cruz si aún no hay foto), el
+// crédito debajo y, con la sesión del Panel abierta, el lápiz para subirla,
+// cambiarla o corregir el crédito. La foto es la de su pieza de Patrimonio si
+// existe (lib/brotherhood-cross-guide.js).
+function CrossGuide({ music = [], upcoming = [], photo = null, editId = '', brotherhoodName = '' }) {
+  const credit = String(photo?.credit || '').replace(/^Fotograf[ií]a\s*·\s*/i, '')
+  return <li className={`${styles.stop} ${styles.cross}`}>
+    {photo?.path ? <figure className={styles.crossFigure}>
+      <span className={styles.crossFrame}>
+        <Image src={photo.path} alt={photo.alt || `Cruz de Guía${brotherhoodName ? ` · ${brotherhoodName}` : ''}`} fill sizes="(max-width: 899px) 84px, 110px" style={{ objectPosition: 'center' }} />
+        {editId ? <FrontPhotoEdit kind="crossGuide" targetId={editId} targetName={brotherhoodName} hasPhoto placement="thumb" /> : null}
+      </span>
+      {credit ? <figcaption className={styles.crossCredit}>Foto: {credit}</figcaption> : null}
+    </figure> : <span className={styles.marker} aria-hidden="true">✝</span>}
+    <div className={styles.body}>
+      <small className={styles.kind}>Abre el cortejo</small>
+      <h3>Cruz de Guía</h3>
+      {!photo?.path && editId ? <FrontPhotoEdit kind="crossGuide" targetId={editId} targetName={brotherhoodName} placement="inline" /> : null}
+      <Music items={music} />
+      {upcoming.map((group) => <Music key={group.label} items={group.items} upcoming={group.label} />)}
+    </div>
+  </li>
+}
+
 function normalized(value = '') {
   return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()
 }
@@ -89,21 +115,17 @@ function StepImages({ images }) {
   </ul>
 }
 
-export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGuide = [], crossGuideUpcoming = [], steps = [], showCrossGuide = true, habitsBefore = {} }) {
+export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGuide = [], crossGuideUpcoming = [], steps = [], showCrossGuide = true, habitsBefore = {}, crossGuidePhoto = null, crossGuideAlways = false, crossGuideEditId = '', brotherhoodName = '' }) {
   if (!steps.length && !crossGuide.length && !crossGuideUpcoming.length) return null
+  // Penitencia (crossGuideAlways): la Cruz de Guía abre siempre el cortejo; en
+  // el resto, solo si hay banda o foto documentadas.
+  const crossVisible = showCrossGuide && (crossGuideAlways || crossGuide.length || crossGuideUpcoming.length || crossGuidePhoto?.path)
+  const crossEditable = crossGuideAlways || crossGuidePhoto?.path
   return <section className={`section ${styles.section}`} id="pasos" aria-labelledby="pasos-titulo">
     <div className="shell">
       <h2 className={styles.title} id="pasos-titulo">{title}</h2>
       <ol className={styles.order}>
-        {showCrossGuide && (crossGuide.length || crossGuideUpcoming.length) ? <li className={`${styles.stop} ${styles.cross}`}>
-          <span className={styles.marker} aria-hidden="true">✝</span>
-          <div className={styles.body}>
-            <small className={styles.kind}>Abre el cortejo</small>
-            <h3>Cruz de Guía</h3>
-            <Music items={crossGuide} />
-            {crossGuideUpcoming.map((group) => <Music key={group.label} items={group.items} upcoming={group.label} />)}
-          </div>
-        </li> : null}
+        {crossVisible ? <CrossGuide music={crossGuide} upcoming={crossGuideUpcoming} photo={crossGuidePhoto} editId={crossEditable ? crossGuideEditId : ''} brotherhoodName={brotherhoodName} /> : null}
 
         {steps.map((step, index) => {
           const number = step.separateProcession ? null : steps.slice(0, index + 1).filter((item) => !item.separateProcession).length
