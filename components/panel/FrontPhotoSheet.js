@@ -17,6 +17,12 @@ import {
   saveCrossGuideCreditAction,
   saveCrossGuidePhotoAction,
 } from '@/app/panel/(protected)/hermandades/foto-cruz-guia-actions'
+import {
+  loadEntityCoverPhotoAction,
+  prepareEntityCoverPhotoUploadAction,
+  saveEntityCoverCreditAction,
+  saveEntityCoverPhotoAction,
+} from '@/app/panel/(protected)/hermandades/foto-portada-actions'
 import { createClient as createBrowserSupabaseClient } from '@/lib/supabase/client'
 import { ACCEPTED, MAX_BYTES, Thumb, prepareFile } from './photo-sheet-helpers'
 import styles from './CrewEventPhotoEditor.module.css'
@@ -26,6 +32,8 @@ import styles from './CrewEventPhotoEditor.module.css'
 //   habit  → dibujo o foto de la túnica de nazareno (#habitos-foto-front)
 //   crossGuide → foto de la Cruz de Guía en el cortejo (HC-CRUZ-GUIA-01);
 //                su crédito también se cambia sin volver a subir la foto.
+//   step / piece → portada de un paso o de una insignia en el cortejo
+//                  (HC-CORTEJO-VISUAL-01); la misma que usan su ficha y Patrimonio.
 // Subir desde la galería del móvil y guardar sin salir de la página. Misma
 // estética que la hoja de las igualás.
 
@@ -74,6 +82,36 @@ const KINDS = {
     aspect: () => '2 / 3',
     empty: 'Sin foto. El cortejo muestra el símbolo de la cruz sobre el hilo.',
     reach: () => 'Se ve entera, sin recortar, abriendo el cortejo. Mejor la cruz recortada sobre fondo blanco o PNG transparente.',
+  },
+  step: {
+    label: 'Foto del paso',
+    uploadLabel: 'Subir foto',
+    changeLabel: 'Cambiar foto',
+    idField: 'entity_id',
+    load: loadEntityCoverPhotoAction,
+    prepare: prepareEntityCoverPhotoUploadAction,
+    save: saveEntityCoverPhotoAction,
+    saveCredit: saveEntityCoverCreditAction,
+    presentations: false,
+    credit: true,
+    aspect: () => '4 / 3',
+    empty: 'Sin foto. El cortejo muestra el número del paso sobre el hilo.',
+    reach: () => 'Es la portada del paso: su ficha, el cortejo, el Programa de Mano y las igualás.',
+  },
+  piece: {
+    label: 'Foto de la pieza',
+    uploadLabel: 'Subir foto',
+    changeLabel: 'Cambiar foto',
+    idField: 'entity_id',
+    load: loadEntityCoverPhotoAction,
+    prepare: prepareEntityCoverPhotoUploadAction,
+    save: saveEntityCoverPhotoAction,
+    saveCredit: saveEntityCoverCreditAction,
+    presentations: false,
+    credit: true,
+    aspect: () => '2 / 3',
+    empty: 'Sin foto.',
+    reach: () => 'Se ve entera en el cortejo y en Patrimonio. Mejor recortada sobre fondo blanco o PNG transparente.',
   },
 }
 
@@ -225,7 +263,7 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
             <div className={styles.editorArea}>
               <div className={styles.previews} aria-hidden="true">
                 <figure>
-                  <span className={styles.mobileFrame} style={{ width: kind === 'habit' || kind === 'crossGuide' ? 'min(70%, 240px)' : 'min(100%, 320px)', aspectRatio: config.aspect(fit), background: kind === 'habit' || kind === 'crossGuide' ? '#f4f6f9' : undefined }}>
+                  <span className={styles.mobileFrame} style={{ width: ['habit', 'crossGuide', 'piece'].includes(kind) ? 'min(70%, 240px)' : 'min(100%, 320px)', aspectRatio: config.aspect(fit), background: ['habit', 'crossGuide', 'piece'].includes(kind) ? '#f4f6f9' : undefined }}>
                     <Thumb src={previewSrc} width={640} height={480} style={{ objectFit: fit }} />
                   </span>
                   <figcaption>{upload ? 'Nueva' : 'Actual'}</figcaption>

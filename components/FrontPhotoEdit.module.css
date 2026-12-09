@@ -30,9 +30,9 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 2px dashed color-mix(in srgb, var(--brotherhood-primary, #153b69) 40%, transparent);
+  border: 2px dashed color-mix(in srgb, var(--brotherhood-ink, var(--brotherhood-primary, #153b69)) 40%, transparent);
   border-radius: 18px;
-  color: var(--brotherhood-primary, #153b69);
+  color: var(--brotherhood-ink, var(--brotherhood-primary, #153b69));
   background: rgba(255, 255, 255, .6);
   font: inherit;
   font-size: 15px;
@@ -57,9 +57,9 @@
   padding: 0 14px;
   align-items: center;
   gap: 8px;
-  border: 2px dashed color-mix(in srgb, var(--brotherhood-primary, #153b69) 40%, transparent);
+  border: 2px dashed color-mix(in srgb, var(--brotherhood-ink, var(--brotherhood-primary, #153b69)) 40%, transparent);
   border-radius: 999px;
-  color: var(--brotherhood-primary, #153b69);
+  color: var(--brotherhood-ink, var(--brotherhood-primary, #153b69));
   background: #fff;
   font: inherit;
   font-size: 14px;
@@ -78,9 +78,9 @@
   padding: 0 12px;
   align-items: center;
   gap: 6px;
-  border: 1px solid color-mix(in srgb, var(--brotherhood-primary, #153b69) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brotherhood-ink, var(--brotherhood-primary, #153b69)) 35%, transparent);
   border-radius: 999px;
-  color: var(--brotherhood-primary, #153b69);
+  color: var(--brotherhood-ink, var(--brotherhood-primary, #153b69));
   background: #fff;
   font: inherit;
   font-size: 13px;
