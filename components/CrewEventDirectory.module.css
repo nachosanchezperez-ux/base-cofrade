@@ -259,3 +259,6 @@ button.twoWeeksDay:focus-visible{outline:3px solid #123a6733;outline-offset:2px}
 .filteredEmpty .moreButton{margin-top:10px}
 @media(max-width:900px){.quickFilters{grid-template-columns:1fr 1fr}.quickFilters>.selectFilter{grid-column:1/-1}.moreFilters>.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.quickFilters{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.quickFilters>.selectFilter{grid-column:auto}.chips{margin:0 -12px;padding:0 12px}.moreFilters{margin-top:-14px}.moreFilters>.filters{grid-template-columns:1fr}}
+/* Un enlace a una convocatoria la deja a la vista, no bajo la cabecera fija. */
+.card,.featured{scroll-margin-top:96px}
+@media(max-width:720px){.card,.featured{scroll-margin-top:190px}}

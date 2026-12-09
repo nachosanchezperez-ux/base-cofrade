@@ -304,10 +304,17 @@ export default function CrewEventDirectory({ events: initialEvents, summary = nu
   const [scrollTarget, setScrollTarget] = useState('')
   const urlReady = useRef(false)
   const [pendingPlace, setPendingPlace] = useState('')
+  const [hashTick, setHashTick] = useState(0)
   useEffect(() => {
-    let anchor = ''
-    try { anchor = decodeURIComponent(window.location.hash.slice(1)) } catch {}
-    pendingAnchor.current = anchor.startsWith('convocatoria-') ? anchor : null
+    const readHash = () => {
+      let anchor = ''
+      try { anchor = decodeURIComponent(window.location.hash.slice(1)) } catch {}
+      pendingAnchor.current = anchor.startsWith('convocatoria-') ? anchor : null
+    }
+    readHash()
+    // También un enlace dentro de la propia página (#convocatoria-…).
+    const onHashChange = () => { readHash(); setHashTick((value) => value + 1) }
+    window.addEventListener('hashchange', onHashChange)
     // Filtros rápidos desde la URL (?tipo, ?cuando, ?localidad, ?dia, ?fase).
     const fromUrl = crewFiltersFromSearch(window.location.search)
     if (fromUrl.quickType !== 'all') setQuickType(fromUrl.quickType)
@@ -316,6 +323,7 @@ export default function CrewEventDirectory({ events: initialEvents, summary = nu
     if (fromUrl.phase === 'archive') setPhase('archive')
     if (fromUrl.place) setPendingPlace(fromUrl.place)
     urlReady.current = true
+    return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
   useEffect(() => {
     if (!pendingPlace) return
@@ -336,7 +344,7 @@ export default function CrewEventDirectory({ events: initialEvents, summary = nu
     if (!target.isUpcoming) setPhase('archive')
     setExpanded((current) => new Set([...current, target.monthKey]))
     setScrollTarget(anchor)
-  }, [events, complete, loadAll])
+  }, [events, complete, loadAll, hashTick])
   const scrollTries = useRef(0)
   useEffect(() => {
     if (!scrollTarget) return
