@@ -11,7 +11,11 @@ import styles from './FrontPhotoEdit.module.css'
 // al tocar el lápiz y el servidor vuelve a comprobar el perfil.
 //   kind="outing" → salidas y rosarios de la portada (#salidas-foto-front)
 //   kind="habit"  → túnica de nazareno en la ficha (#habitos-foto-front)
-// placement="empty" pinta un botón «Añadir…» que ocupa el hueco sin imagen.
+//   kind="crossGuide" → Cruz de Guía del cortejo; targetId es la Hermandad
+//                        (HC-CRUZ-GUIA-01)
+// placement="empty" pinta un botón «Añadir…» que ocupa el hueco sin imagen;
+// placement="inline", un botón «Añadir foto» pequeño dentro del texto;
+// placement="thumb", el lápiz más pequeño, sobre una miniatura.
 //
 // Al guardar, la foto se ve al momento (#foto-front-al-momento): la página
 // cacheada se regenera en segundo plano y la primera recarga aún trae la
@@ -20,7 +24,8 @@ import styles from './FrontPhotoEdit.module.css'
 
 const FrontPhotoSheet = lazy(() => import('@/components/panel/FrontPhotoSheet'))
 
-const EMPTY_LABELS = { outing: 'Añadir foto', habit: 'Añadir dibujo o foto' }
+const EMPTY_LABELS = { outing: 'Añadir foto', habit: 'Añadir dibujo o foto', crossGuide: 'Añadir foto' }
+const TARGET_LABELS = { outing: 'foto', habit: 'imagen de la túnica', crossGuide: 'foto de la Cruz de Guía' }
 const SECOND_REFRESH_MS = 6000
 
 // Sustituye la imagen ya pintada por el servidor (next/image: src y srcset).
@@ -61,7 +66,8 @@ export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName =
   if (!visible || !targetId) return null
 
   function handleSaved(photo) {
-    if (photo?.path) {
+    // Solo cambió el crédito: la foto sigue en su sitio; basta con recargar.
+    if (photo?.path && !photo.creditOnly) {
       // Con imagen previa se cambia en su sitio; sin ella, este bloque la pinta.
       if (!(hasPhoto && swapRenderedImage(buttonRef.current, photo))) setSaved(photo)
     }
@@ -72,20 +78,22 @@ export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName =
 
   // Hueco sin imagen ya rellenado: se pinta la nueva con su lápiz encima.
   const showSaved = Boolean(saved?.path) && placement === 'empty'
-  const label = `${hasPhoto || saved ? 'Cambiar' : 'Añadir'} ${kind === 'habit' ? 'imagen de la túnica' : 'foto'}: ${targetName}`
+  const label = `${hasPhoto || saved ? 'Cambiar' : 'Añadir'} ${TARGET_LABELS[kind] || 'foto'}: ${targetName}`
+  const addButton = (placement === 'empty' && !showSaved) || (placement === 'inline' && !saved)
+  const buttonClass = placement === 'inline' && !saved ? styles.inline : addButton ? styles.empty : styles.pencil
 
   const button = (
     <button
       ref={buttonRef}
       type="button"
-      className={placement === 'empty' && !showSaved ? styles.empty : styles.pencil}
+      className={buttonClass}
       data-placement={showSaved ? 'saved' : placement}
       onClick={(event) => { event.preventDefault(); event.stopPropagation(); setOpen(true) }}
       aria-label={label}
       data-analytics-skip-entity="true"
     >
       <PencilIcon />
-      {placement === 'empty' && !showSaved ? <span>{EMPTY_LABELS[kind] || 'Añadir foto'}</span> : null}
+      {addButton ? <span>{EMPTY_LABELS[kind] || 'Añadir foto'}</span> : null}
     </button>
   )
   const sheet = open ? (
@@ -106,7 +114,7 @@ export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName =
         </figure>
       ) : button}
       {/* Tarjeta que no tenía foto: aviso hasta que llegue la página nueva. */}
-      {saved?.path && !showSaved ? <span className={styles.savedNote} role="status">Foto guardada</span> : null}
+      {saved?.path && !showSaved ? <span className={placement === 'inline' ? styles.savedInline : styles.savedNote} role="status">Foto guardada</span> : null}
       {sheet}
     </>
   )

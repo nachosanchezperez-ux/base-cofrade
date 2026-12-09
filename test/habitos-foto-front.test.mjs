@@ -11,8 +11,10 @@ test('túnica: lápiz sobre la imagen y, sin imagen, botón que ocupa el hueco',
   assert.doesNotMatch(habit, /FrontPhotoSheet|'use client'/)
   assert.match(read('components/BrotherhoodChapterHabit.module.css'), /\.figure \{\n  position: relative;/)
   const front = read('components/FrontPhotoEdit.js')
-  assert.match(front, /EMPTY_LABELS = \{ outing: 'Añadir foto', habit: 'Añadir dibujo o foto' \}/)
-  assert.match(front, /placement === 'empty' && !showSaved \? styles\.empty : styles\.pencil/)
+  assert.match(front, /EMPTY_LABELS = \{ outing: 'Añadir foto', habit: 'Añadir dibujo o foto', crossGuide: 'Añadir foto' \}/)
+  // Sin imagen (placement="empty"), el botón ocupa el hueco; con ella, el lápiz.
+  assert.match(front, /const addButton = \(placement === 'empty' && !showSaved\) \|\| \(placement === 'inline' && !saved\)/)
+  assert.match(front, /: addButton \? styles\.empty : styles\.pencil/)
 })
 
 test('hoja común para salida y túnica, cada una con sus acciones', () => {

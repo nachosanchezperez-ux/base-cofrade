@@ -82,6 +82,7 @@ import { getHermandadPageBySlug } from '@/lib/supabase/brotherhood-page';
 import {
   getCachedBrotherhoodCoverMedia,
   getCachedBrotherhoodCrestPath,
+  getCachedBrotherhoodCrossGuidePhoto,
   getCachedBrotherhoodCrewEvents,
   getCachedBrotherhoodMusicalHeritage,
   getCachedBrotherhoodRepertoires,
@@ -220,7 +221,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
     ...h.pasos.map((paso) => [paso.id, 'step']),
     ...(h.participacionesConsejo || []).map((participacion) => [participacion.id, 'event']),
   ]);
-  const [entityCoverMedia, musicalHeritage, authoritativeCrestPath, musicalRepertoires, crewEvents, agendaData, indexableBrotherhoods, chapterMovements, chapterConceptualTitulars] = await Promise.all([
+  const [entityCoverMedia, musicalHeritage, authoritativeCrestPath, musicalRepertoires, crewEvents, agendaData, indexableBrotherhoods, chapterMovements, chapterConceptualTitulars, chapterCrossGuide] = await Promise.all([
     getCachedBrotherhoodCoverMedia(
       [...coverEntityTypes.keys()],
       Object.fromEntries(coverEntityTypes)
@@ -246,6 +247,8 @@ export default async function HermandadDetailPage({ params, reading: readingOver
     // (decisión del 24/10/2026): la ficha por capítulos no la repite en Inicio.
     [],
     chapters ? getBrotherhoodConceptualTitulars(h.id) : [],
+    // Foto de la Cruz de Guía que abre el cortejo (HC-CRUZ-GUIA-01).
+    chapters && h.pasos?.length ? getCachedBrotherhoodCrossGuidePhoto(h.id) : { photo: null, piece: null },
   ]);
   // Miga y cabecera: «Sevilla» lleva a las hermandades de la localidad; si no hay
   // listado, a su guía cofrade (que también se enlaza desde ese listado).
@@ -607,6 +610,10 @@ export default async function HermandadDetailPage({ params, reading: readingOver
       title={isPenitencia ? 'Orden del cortejo' : 'La procesión'}
       crossGuide={crossGuideMusic}
       crossGuideUpcoming={crossGuideUpcoming}
+      crossGuidePhoto={chapterCrossGuide?.photo || null}
+      crossGuideAlways={isPenitencia && steps.some((paso) => !isOtherProcessionalStep(paso))}
+      crossGuideEditId={h.id}
+      brotherhoodName={h.nombrePopular || h.nombreOficial || ''}
       habitsBefore={habitsBeforeSteps(chapterHabits, steps)}
       steps={steps.map((paso) => {
         const stepImages = paso.imagenesDetalle?.length

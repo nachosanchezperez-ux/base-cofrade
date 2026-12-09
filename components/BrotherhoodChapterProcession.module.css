@@ -318,8 +318,46 @@
   font-weight: 800;
 }
 
+/* Cruz de Guía con foto (HC-CRUZ-GUIA-01): como la figura de los nazarenos,
+   la cruz entera (recorte sobre blanco o PNG transparente, 2:3), sin recortar,
+   sobre el hilo y con el crédito debajo. */
+.crossFigure {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  display: grid;
+  gap: 4px;
+  width: 84px;
+  margin: 0;
+  padding: 4px 0;
+  background: #fff;
+}
+
+.crossFrame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+}
+
+.crossFrame img {
+  object-fit: contain;
+}
+
+.crossCredit {
+  color: #6b747d;
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 @media (min-width: 900px) {
   .habitFigure {
+    width: 110px;
+  }
+
+  .crossFigure {
     width: 110px;
   }
 
