@@ -67,3 +67,34 @@ test('Prendas sin redundancia y título del cromo', () => {
   assert.deepEqual(habitTitle('Cortejo del paso de Cristo'), { kicker: 'Cortejo del paso de', name: 'Cristo' });
   assert.deepEqual(habitTitle('Hábito de nazareno'), { kicker: '', name: 'Hábito de nazareno' });
 });
+
+test('El Amor: blancos antes de la Borriquita, negros antes del Cristo', () => {
+  const habits = documentedHabits([
+    { id: 'blanco', nombre: 'Cortejo de la Borriquita', tunica: 'Blanca de cola' },
+    { id: 'negro', nombre: 'Cortejo del Cristo del Amor', tunica: 'Negra de cola' },
+  ])
+  const procession = [
+    { id: 'entrada', tipo: 'Entrada en Jerusalén', nombre: 'Paso de la Sagrada Entrada en Jerusalén' },
+    { id: 'cristo', tipo: 'Cristo', nombre: 'Paso del Santísimo Cristo del Amor' },
+    { id: 'palio', tipo: 'Palio', nombre: 'Paso de palio de Nuestra Señora del Socorro' },
+  ]
+  const placed = habitsBeforeSteps(habits, procession)
+  assert.deepEqual(placed.entrada.map(h => h.id), ['blanco'])
+  assert.deepEqual(placed.cristo.map(h => h.id), ['negro'])
+  assert.equal(placed.palio, undefined)
+})
+
+test('Las túnicas de Señor y Virgen se vinculan al misterio y palio, no a la Gloria', () => {
+  const habits = documentedHabits([
+    { id: 'senor', nombre: 'Cortejo del Señor', tunica: 'Blanca' },
+    { id: 'virgen', nombre: 'Cortejo de la Virgen', tunica: 'Blanca' },
+  ])
+  const placed = habitsBeforeSteps(habits, [
+    { id: 'cristo', tipo: 'Misterio', nombre: 'Paso de Nuestro Padre Jesús de la Sentencia' },
+    { id: 'palio', tipo: 'Palio', nombre: 'Paso de Nuestra Señora de la Esperanza' },
+    { id: 'gloria', tipo: 'Paso de Gloria', nombre: 'Paso de Nuestra Señora del Rosario' },
+  ])
+  assert.deepEqual(placed.cristo.map(h => h.id), ['senor'])
+  assert.deepEqual(placed.palio.map(h => h.id), ['virgen'])
+  assert.equal(placed.gloria, undefined)
+})

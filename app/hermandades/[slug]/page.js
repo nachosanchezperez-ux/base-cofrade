@@ -52,6 +52,9 @@ import BrotherhoodChapterHeritage from '@/components/BrotherhoodChapterHeritage'
 import BrotherhoodThread from '@/components/BrotherhoodThread';
 import BrotherhoodChapterProcession from '@/components/BrotherhoodChapterProcession';
 import BrotherhoodChapterHabit from '@/components/BrotherhoodChapterHabit';
+import FrontPhotoEdit from '@/components/FrontPhotoEdit';
+import FrontPendingHabitEdits from '@/components/FrontPendingHabitEdits';
+import { orderBrotherhoodSteps, isOtherProcessionalStep } from '@/lib/brotherhood-processional-order';
 import { documentedHabits as habitsWithFields, habitsBeforeSteps } from '@/lib/brotherhood-habits';
 import { brotherhoodThread } from '@/lib/brotherhood-thread';
 import EntitySectionNav from '@/components/EntitySectionNav';
@@ -73,7 +76,6 @@ import {
   accompanimentIdsShownInSteps,
   crossGuideAccompaniments,
   crossGuideDetail,
-  habitFields,
   stepAccompaniments,
 } from '@/lib/brotherhood-ficha-content';
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade';
@@ -81,6 +83,7 @@ import { getHermandadPageBySlug } from '@/lib/supabase/brotherhood-page';
 import {
   getCachedBrotherhoodCoverMedia,
   getCachedBrotherhoodCrestPath,
+  getCachedBrotherhoodCrossGuidePhoto,
   getCachedBrotherhoodCrewEvents,
   getCachedBrotherhoodMusicalHeritage,
   getCachedBrotherhoodRepertoires,
@@ -219,7 +222,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
     ...h.pasos.map((paso) => [paso.id, 'step']),
     ...(h.participacionesConsejo || []).map((participacion) => [participacion.id, 'event']),
   ]);
-  const [entityCoverMedia, musicalHeritage, authoritativeCrestPath, musicalRepertoires, crewEvents, agendaData, indexableBrotherhoods, chapterMovements, chapterConceptualTitulars] = await Promise.all([
+  const [entityCoverMedia, musicalHeritage, authoritativeCrestPath, musicalRepertoires, crewEvents, agendaData, indexableBrotherhoods, chapterMovements, chapterConceptualTitulars, chapterCrossGuide] = await Promise.all([
     getCachedBrotherhoodCoverMedia(
       [...coverEntityTypes.keys()],
       Object.fromEntries(coverEntityTypes)
@@ -245,6 +248,8 @@ export default async function HermandadDetailPage({ params, reading: readingOver
     // (decisión del 24/10/2026): la ficha por capítulos no la repite en Inicio.
     [],
     chapters ? getBrotherhoodConceptualTitulars(h.id) : [],
+    // Foto de la Cruz de Guía que abre el cortejo (HC-CRUZ-GUIA-01).
+    chapters && h.pasos?.length ? getCachedBrotherhoodCrossGuidePhoto(h.id) : { photo: null, piece: null },
   ]);
   // Miga y cabecera: «Sevilla» lleva a las hermandades de la localidad; si no hay
   // listado, a su guía cofrade (que también se enlaza desde ese listado).
@@ -304,7 +309,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
   const outingOccasion = featuredOutingDetail?.occasion || null;
   const occasionTitle = outingOccasion ? outingCardTitle(outingOccasion.name, { names: outingNames, fallback: outingOccasion.type || outingOccasion.name }) : '';
   const brotherhoodTypeLabel = brotherhoodPublicTypeLabel(h);
-  const steps = h.pasos || [];
+  const steps = orderBrotherhoodSteps(h.pasos || []);
   // Música actual: la de cada paso y la Cruz de Guía se muestran en «Pasos
   // procesionales»; «Acompañamiento musical» solo recoge el resto.
   const currentMusicItems = h.acompanamientoActual || [];
@@ -606,6 +611,10 @@ export default async function HermandadDetailPage({ params, reading: readingOver
       title={isPenitencia ? 'Orden del cortejo' : 'La procesión'}
       crossGuide={crossGuideMusic}
       crossGuideUpcoming={crossGuideUpcoming}
+      crossGuidePhoto={chapterCrossGuide?.photo || null}
+      crossGuideAlways={isPenitencia && steps.some((paso) => !isOtherProcessionalStep(paso))}
+      crossGuideEditId={h.id}
+      brotherhoodName={h.nombrePopular || h.nombreOficial || ''}
       habitsBefore={habitsBeforeSteps(chapterHabits, steps)}
       steps={steps.map((paso) => {
         const stepImages = paso.imagenesDetalle?.length
@@ -614,6 +623,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
         const music = stepAccompaniments(currentMusicItems, paso.id);
         return {
           ...paso,
+          separateProcession: isPenitencia && isOtherProcessionalStep(paso),
           media: entityCoverMedia.get(paso.id) || null,
           framing: getStepPhotoFraming(paso.slug).card,
           // La ficha del titular completa (descripción, técnica, iconografía) y,
@@ -647,7 +657,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
             ))}</div>
           </div>
         ) : null}
-        <div className="processional-grid">{h.pasos.map((paso) => {
+        <div className="processional-grid">{steps.map((paso) => {
           const media = entityCoverMedia.get(paso.id);
           const music = stepAccompaniments(currentMusicItems, paso.id);
           // Sin periodos publicados con banda se conserva el texto libre del paso.
@@ -740,15 +750,14 @@ export default async function HermandadDetailPage({ params, reading: readingOver
 <BrotherhoodViaCrucisSection items={h.viaCrucisCofradias} />
   </>);
   // Túnica: solo los campos con dato; sin ninguno, la sección no aparece.
-  const documentedHabits = (h.habitos || [])
-    .map((item) => ({ ...item, fields: habitFields(item) }))
-    .filter((item) => item.fields.length > 0);
-  const habitSection = chapters ? <BrotherhoodChapterHabit habits={chapterHabits} /> : (<>
+  const documentedHabits = habitsWithFields(h.habitos || []);
+  const pendingHabitEdits = tiposHermandad.some((type) => String(type).toLowerCase() === 'penitencia') ? <FrontPendingHabitEdits key={h.id} brotherhoodId={h.id} renderedHabitIds={(chapters ? chapterHabits : documentedHabits).map((habit) => habit.id)} /> : null;
+  const habitSection = chapters ? <><BrotherhoodChapterHabit habits={chapterHabits} />{pendingHabitEdits}</> : (<>
 {documentedHabits.length > 0 && <section className="section brotherhood-dark" id="tunica"><div className="shell">
         <SectionTitle eyebrow="Estación de penitencia" title="Túnica" />
         <div className="habit-grid">{documentedHabits.map((item, index) => (
           <article className={`habit-card brotherhood-habit ${index === 0 ? 'habit-red' : 'habit-white'}`} key={item.id}>
-            <div className="habit-visual">
+            <div className="habit-visual" style={{ position: 'relative' }}>
               {item.imagenPath ? (
                 <Image
                   className="habit-image"
@@ -761,6 +770,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
               ) : (
                 <div className="habit-swatch"><span /></div>
               )}
+              <FrontPhotoEdit kind="habit" targetId={item.id} targetName={item.nombre} hasPhoto={Boolean(item.imagenPath)} placement={item.imagenPath ? 'card' : 'empty'} />
             </div>
             <div className="habit-copy"><h3>{item.nombre}</h3><dl>
               {item.fields.map((field) => <div key={field.key}><dt>{field.label}</dt><dd>{field.value}</dd></div>)}
@@ -768,6 +778,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
           </article>
         ))}</div>
       </div></section>}
+      {pendingHabitEdits}
   </>);
   const outingsSection = (<>
 <BrotherhoodOutingsSection outings={h.salidas} />
@@ -950,6 +961,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
           crestAlt: `Escudo de ${h.nombrePopular}`,
         }}
       />
+
 
       {chapters ? (
         <BrotherhoodChaptersLayout

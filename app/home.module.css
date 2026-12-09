@@ -295,3 +295,26 @@
     grid-column: 1 / -1;
   }
 }
+
+/*
+ * Ritmo común entre bloques de la portada en móvil (08/12/2026).
+ * Cada bloque traía su propio relleno (de 6 a 30 px) y solo algunos una línea
+ * superior: la separación visible iba de 33 a 81 px y había bloques blancos
+ * pegados sin divisoria. Aquí se iguala desde el contenedor, sin tocar el
+ * interior de ningún bloque: mismo aire arriba y abajo y la misma línea fina.
+ * La cabecera (primer bloque) conserva su relleno; el bloque que la sigue no
+ * lleva línea, porque ya contrasta con el azul de la cabecera.
+ */
+@media (max-width: 899px) {
+  .home > * + * {
+    padding-top: 28px !important;
+  }
+
+  .home > * + *:not(:last-child) {
+    padding-bottom: 28px !important;
+  }
+
+  .home > * + * + * {
+    border-top: 1px solid var(--home-line, #e3e9ef) !important;
+  }
+}

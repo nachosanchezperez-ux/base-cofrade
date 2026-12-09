@@ -106,7 +106,7 @@ test('la meta description puede aprovechar el resumen editorial sin romper el fa
 
 test('la cache de ficha renueva las instantáneas tras HC09, las figuras, los acontecimientos y la próxima temporada (v13)', () => {
   const aggregator = read('lib/supabase/brotherhood-page.js')
-  assert.match(aggregator, /hilo-cofrade-public-brotherhood-detail-v13-proxima-temporada/)
+  assert.match(aggregator, /hilo-cofrade-public-brotherhood-detail-v14-logo-banda/)
   assert.doesNotMatch(aggregator, /'hilo-cofrade-public-brotherhood-detail-v12-acontecimientos'/)
   assert.doesNotMatch(aggregator, /hilo-cofrade-public-brotherhood-detail-v11-figuras/)
   assert.doesNotMatch(aggregator, /hilo-cofrade-public-brotherhood-detail-v10-hc09/)

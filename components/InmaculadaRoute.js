@@ -10,13 +10,13 @@ import styles from './InmaculadaRoute.module.css'
 // localidad y selección propia que se abre en Google Maps (a pie). La
 // selección se recuerda en este navegador; si el almacenamiento falla, se
 // queda en memoria.
-function storageKey(year) {
-  return `hc-ruta-inmaculada-${year}`
+function storageKey(year, routeKey = 'inmaculada') {
+  return `hc-ruta-${routeKey}-${year}`
 }
 
-function readSaved(year) {
+function readSaved(year, routeKey) {
   try {
-    const value = JSON.parse(window.localStorage.getItem(storageKey(year)) || '[]')
+    const value = JSON.parse(window.localStorage.getItem(storageKey(year, routeKey)) || '[]')
     return Array.isArray(value) ? value : []
   } catch {
     return []
@@ -56,7 +56,7 @@ function StopCard({ stop, selected, onToggle }) {
   )
 }
 
-export default function InmaculadaRoute({ route, today = '' }) {
+export default function InmaculadaRoute({ route, today = '', routeKey = 'inmaculada', feastLabel = 'La Inmaculada' }) {
   const { days, window: range } = route
   const initialDay = days.find((day) => day.date === today)?.date
     || days.find((day) => day.date >= today)?.date
@@ -65,10 +65,10 @@ export default function InmaculadaRoute({ route, today = '' }) {
   const [activeDay, setActiveDay] = useState(initialDay)
   const [selected, setSelected] = useState([])
 
-  useEffect(() => { setSelected(readSaved(range.year)) }, [range.year])
+  useEffect(() => { setSelected(readSaved(range.year, routeKey)) }, [range.year, routeKey])
   useEffect(() => {
-    try { window.localStorage.setItem(storageKey(range.year), JSON.stringify(selected)) } catch { /* sin almacenamiento */ }
-  }, [selected, range.year])
+    try { window.localStorage.setItem(storageKey(range.year, routeKey), JSON.stringify(selected)) } catch { /* sin almacenamiento */ }
+  }, [selected, range.year, routeKey])
 
   const stopsById = useMemo(() => new Map(days.flatMap((day) => day.towns.flatMap((town) => town.stops)).map((stop) => [stop.id, stop])), [days])
   const chosen = selected.map((id) => stopsById.get(id)).filter(Boolean)
@@ -99,7 +99,7 @@ export default function InmaculadaRoute({ route, today = '' }) {
 
       <section className="shell" aria-labelledby={`ruta-dia-${day.date}`}>
         <h2 id={`ruta-dia-${day.date}`} className={styles.dayTitle}>
-          {day.info.weekdayLabel}{day.isFeast ? <span className={styles.feast}> · La Inmaculada</span> : null}
+          {day.info.weekdayLabel}{day.isFeast ? <span className={styles.feast}> · {feastLabel}</span> : null}
         </h2>
         {day.processions?.map((procession) => (
           <Link key={procession.id} className={styles.procession} href={procession.href || '#'}>

@@ -4,6 +4,7 @@ import SectionTitle from './SectionTitle'
 import BrotherhoodQuickFacts from './BrotherhoodQuickFacts'
 import BrotherhoodOverviewV2 from './BrotherhoodOverviewV2'
 import BrotherhoodEditorialGuide from './BrotherhoodEditorialGuide'
+import TempleTodayLine from './TempleTodayLine'
 import { nextBrotherhoodAppointment } from '@/lib/brotherhood-reading'
 import styles from './BrotherhoodReadingLayout.module.css'
 
@@ -51,6 +52,7 @@ export default function BrotherhoodReadingLayout({ brotherhood: h, today, agenda
       <div>
         <SectionTitle eyebrow="De un vistazo" title="La Hermandad en breve" />
         {!h.editorialGuide?.summary && h.resumen ? <p className={styles.intro}>{h.resumen}</p> : null}
+        <TempleTodayLine seat={h.sedeDetalle} renderedAt={new Date().toISOString()} />
         <BrotherhoodQuickFacts brotherhood={h} compact hidePeople heroFactLabels={[...heroFactLabels, 'Pasos']} />
         <Disclosure title="Sede y horarios">
           <BrotherhoodOverviewV2 brotherhood={h} practicalOnly />
@@ -79,6 +81,7 @@ export default function BrotherhoodReadingLayout({ brotherhood: h, today, agenda
       {h.cartelesFiestas?.length ? <Disclosure title="Carteles" count={h.cartelesFiestas.length}>{slots.posters}</Disclosure> : null}
       {h.habitos?.length ? <Disclosure title="Túnica e indumentaria" count={h.habitos.length}>{slots.habit}</Disclosure> : null}
     </div></section> : null}
+    {!h.habitos?.length ? slots.habit : null}
     {hasAgenda ? <section className={`section ${styles.area}`} id="agenda"><div className="shell">
       <SectionTitle eyebrow="Vida de hermandad" title="Agenda y cultos" />
       {next ? <p className={styles.agendaSummary}>Próxima cita: <ReadingLink href={next.href}>{next.title}</ReadingLink> · <time dateTime={next.date}>{new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',timeZone:'Europe/Madrid'}).format(new Date(`${next.date}T12:00:00Z`))}</time></p> : null}

@@ -6,6 +6,7 @@ import HiloMovementCards from './HiloMovementCards'
 import BandCrestBadge from './BandCrestBadge'
 import { plural } from '@/lib/plural'
 import BrotherhoodStreetStory from './BrotherhoodStreetStory'
+import TempleTodayLine from './TempleTodayLine'
 import { heritageFoldCount } from '@/lib/heritage-fold-count'
 import styles from './BrotherhoodChaptersLayout.module.css'
 import readingStyles from './BrotherhoodReadingLayout.module.css'
@@ -79,6 +80,7 @@ export default function BrotherhoodChaptersLayout({
   }
   const [leadStory, ...otherStories] = movements
   const intro = h.resumen?.trim() || ''
+  const renderedAt = new Date().toISOString()
   const destinations = chapters.filter((chapter) => chapter.id !== 'inicio')
   const isPenitencia = profile === 'penitencia'
   const hasHeritageExtras = h.simpecados?.length || h.cartelesFiestas?.length
@@ -142,6 +144,8 @@ export default function BrotherhoodChaptersLayout({
 
     {render('inicio', <>
       {intro ? <div className="shell"><p className={styles.lead}>{intro}</p></div> : null}
+      {/* «Hoy en el templo»: solo si el horario es fiable; lleva a «Visita el templo». */}
+      <div className="shell"><TempleTodayLine seat={h.sedeDetalle} renderedAt={renderedAt} /></div>
       {destinations.length ? tiles : null}
       <div className={`shell ${styles.homeGrid}`}>
         <div className={styles.homeSide}>
@@ -206,6 +210,7 @@ export default function BrotherhoodChaptersLayout({
 
     {render('historia', <>
       {streetHost === 'historia' ? streetStory : null}
+      {isPenitencia && streetHost === 'historia' ? slots.habit : null}
       {slots.history}
       {/* Las curiosidades viven en «En la calle» (sin repetirlas aquí). */}
       {(h.viaCrucisCofradias?.length || h.participacionesConsejo?.length) ? <Supplement>

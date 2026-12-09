@@ -13,7 +13,7 @@ import {
   toggleFollowed,
   writeFollowed,
 } from '@/lib/followed-brotherhoods'
-import { dayPath, daySeo, normalizeSearch } from '@/lib/holy-week-programme'
+import { dayPath, daySeo, normalizeSearch, programmeCountLabel } from '@/lib/holy-week-programme'
 import {
   ALL_PROVINCE,
   CAPITAL_MUNICIPALITY,
@@ -207,6 +207,17 @@ function itemMeta(item) {
   ].filter(Boolean).join(' · ')
 }
 
+// Hábito de nazareno tal como está subido a la ficha: su imagen, que lleva a
+// su cromo (#tunica-<id>). Con varios, cada uno con su nombre debajo.
+function HabitFigure({ habit, named = false }) {
+  return <Link href={habit.href} className={styles.habit} aria-label={habit.name ? `Hábito de nazareno: ${habit.name}` : 'Hábito de nazareno'}>
+    <span className={styles.habitFigure}>
+      <Image src={habit.imagenPath} alt={habit.imagenAlt} width={64} height={96} sizes="64px" loading="lazy" />
+    </span>
+    {named && habit.name ? <span className={styles.habitName}>{habit.name}</span> : null}
+  </Link>
+}
+
 function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, hidden = false }) {
   const panelId = `panel-${day.id}--${item.key}`
   const accent = item.color || 'var(--hc-navy, #112339)'
@@ -235,6 +246,17 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
 
     <div id={panelId} className={styles.panel} hidden={!open}>
       {open ? <>
+      {/* Cómo reconocerla en la calle: el escudo (lleva a su ficha) y los
+          hábitos de sus nazarenos tal como están subidos a la ficha. */}
+      {item.habits?.length ? <div className={styles.identity}>
+        <Link href={item.href} className={styles.identityCrest} aria-label={`Escudo de ${item.name}: ver su ficha`}>
+          <Crest item={item} size={56} />
+        </Link>
+        <div className={styles.identityHabits}>
+          {item.habits.map((habit) => <HabitFigure key={habit.id} habit={habit} named={item.habits.length > 1} />)}
+        </div>
+      </div> : null}
+
       {hasTimes ? <div className={styles.block}>
         <div className={styles.blockHead}>
           <h4>Horario</h4>
@@ -590,7 +612,7 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
             </>}
           {/* En la página de la jornada, la fecha y el número ya van en la
               cabecera y el rótulo del orden es el propio H2: sin repetirlos. */}
-          {mode === 'day' ? null : <p className={styles.dayMeta}>{dateLabels[day.id]?.long} · {day.items.length} {day.items.length === 1 ? 'hermandad' : 'hermandades'}</p>}
+          {mode === 'day' ? null : <p className={styles.dayMeta}>{dateLabels[day.id]?.long} · {programmeCountLabel(day.items)}</p>}
           {(badge && mode !== 'day') || day.note ? <p className={styles.dayNote}>
             {badge && mode !== 'day' ? <span data-tone={badge.tone}>{badge.label}</span> : null}
             {day.note ? <span>{day.note}</span> : null}
@@ -646,9 +668,9 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
 
         <p className={styles.count} aria-live="polite">
           {filtering
-            ? <>{visible.length} de {baseItems.length} {baseItems.length === 1 ? 'hermandad' : 'hermandades'}{municipality !== CAPITAL_MUNICIPALITY.slug ? ` en ${selectedName}` : ''}</>
+            ? <>{visible.length} de {baseItems.length} {baseItems.length === 1 ? 'salida' : 'salidas'}{municipality !== CAPITAL_MUNICIPALITY.slug ? ` en ${selectedName}` : ''}</>
             : municipality !== CAPITAL_MUNICIPALITY.slug && baseItems.length
-              ? <>{baseItems.length} {baseItems.length === 1 ? 'hermandad' : 'hermandades'} en {selectedName}, por hora de salida</>
+              ? <>{baseItems.length} {baseItems.length === 1 ? 'salida' : 'salidas'} en {selectedName}, por hora de salida</>
               : null}
           {filtering ? <button type="button" onClick={() => { setNeighborhood(''); setBand('') }}>Quitar filtros</button> : null}
         </p>

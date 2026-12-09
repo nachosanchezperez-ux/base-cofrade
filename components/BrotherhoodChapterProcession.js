@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import FrontPhotoEdit from '@/components/FrontPhotoEdit'
 import { TitularDetails, photoPosition } from './BrotherhoodChapterTitulars'
 import styles from './BrotherhoodChapterProcession.module.css'
 
@@ -15,13 +16,40 @@ function BandLink({ item }) {
     : <span>{item.banda}</span>
 }
 
+// Logo de la banda (como en su ficha y en el programa de mano). Sin logo, la nota.
+function BandLogo({ item }) {
+  if (!item.bandaLogo) return <span className={styles.musicIcon} aria-hidden="true">♪</span>
+  return <span className={styles.bandLogo} style={{ background: item.bandaLogoFondo || '#fff' }} aria-hidden="true">
+    <Image src={item.bandaLogo} alt="" width={32} height={32} sizes="32px" unoptimized={/\.svg(\?|$)/i.test(item.bandaLogo)} />
+  </span>
+}
+
+function musicLabel(items, upcoming) {
+  if (upcoming) return `Lo acompañará ${upcoming.toLowerCase()}`
+  const period = items.length === 1 && /^desde\s+\d{4}$/i.test(String(items[0].periodo || '').trim()) ? ` ${String(items[0].periodo).trim().toLowerCase()}` : ''
+  return `Lo acompaña${period}`
+}
+
+// Con logo: cada banda en su línea, con su logo delante. Sin ningún logo (o
+// solo texto heredado), como siempre: la nota y los nombres seguidos.
 function Music({ items = [], fallback = '', upcoming = '' }) {
   if (!items.length && !fallback) return null
+  if (items.some((item) => item.bandaLogo)) {
+    return <div className={styles.music}>
+      <div className={styles.musicBands}>
+        {/* «Lo acompañará desde 2027»: firmado para una temporada que aún no ha empezado. */}
+        <small>{musicLabel(items, upcoming)}</small>
+        {items.map((item) => <p key={item.id || item.banda} className={styles.bandRow}>
+          <BandLogo item={item} />
+          <BandLink item={item} />
+        </p>)}
+      </div>
+    </div>
+  }
   return <p className={styles.music}>
     <span className={styles.musicIcon} aria-hidden="true">♪</span>
     <span>
-      {/* «Lo acompañará desde 2027»: firmado para una temporada que aún no ha empezado. */}
-      <small>{upcoming ? `Lo acompañará ${upcoming.toLowerCase()}` : `Lo acompaña${items.length === 1 && /^desde\s+\d{4}$/i.test(String(items[0].periodo || '').trim()) ? ` ${String(items[0].periodo).trim().toLowerCase()}` : ''}`}</small>
+      <small>{musicLabel(items, upcoming)}</small>
       {items.length
         ? items.map((item, index) => <span key={item.id || item.banda}>{index ? ' · ' : ''}<BandLink item={item} /></span>)
         : <span>{fallback}</span>}
@@ -44,6 +72,31 @@ function Nazarenes({ habit }) {
   </li>
 }
 
+// Cruz de Guía (HC-CRUZ-GUIA-01): abre el cortejo con el mismo diseño que el
+// tramo de nazarenos: su foto sobre el hilo (o la cruz si aún no hay foto), el
+// crédito debajo y, con la sesión del Panel abierta, el lápiz para subirla,
+// cambiarla o corregir el crédito. La foto es la de su pieza de Patrimonio si
+// existe (lib/brotherhood-cross-guide.js).
+function CrossGuide({ music = [], upcoming = [], photo = null, editId = '', brotherhoodName = '' }) {
+  const credit = String(photo?.credit || '').replace(/^Fotograf[ií]a\s*·\s*/i, '')
+  return <li className={`${styles.stop} ${styles.cross}`}>
+    {photo?.path ? <figure className={styles.crossFigure}>
+      <span className={styles.crossFrame}>
+        <Image src={photo.path} alt={photo.alt || `Cruz de Guía${brotherhoodName ? ` · ${brotherhoodName}` : ''}`} fill sizes="(max-width: 899px) 84px, 110px" style={{ objectPosition: 'center' }} />
+        {editId ? <FrontPhotoEdit kind="crossGuide" targetId={editId} targetName={brotherhoodName} hasPhoto placement="thumb" /> : null}
+      </span>
+      {credit ? <figcaption className={styles.crossCredit}>Foto: {credit}</figcaption> : null}
+    </figure> : <span className={styles.marker} aria-hidden="true">✝</span>}
+    <div className={styles.body}>
+      <small className={styles.kind}>Abre el cortejo</small>
+      <h3>Cruz de Guía</h3>
+      {!photo?.path && editId ? <FrontPhotoEdit kind="crossGuide" targetId={editId} targetName={brotherhoodName} placement="inline" /> : null}
+      <Music items={music} />
+      {upcoming.map((group) => <Music key={group.label} items={group.items} upcoming={group.label} />)}
+    </div>
+  </li>
+}
+
 function normalized(value = '') {
   return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()
 }
@@ -62,23 +115,21 @@ function StepImages({ images }) {
   </ul>
 }
 
-export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGuide = [], crossGuideUpcoming = [], steps = [], showCrossGuide = true, habitsBefore = {} }) {
+export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGuide = [], crossGuideUpcoming = [], steps = [], showCrossGuide = true, habitsBefore = {}, crossGuidePhoto = null, crossGuideAlways = false, crossGuideEditId = '', brotherhoodName = '' }) {
   if (!steps.length && !crossGuide.length && !crossGuideUpcoming.length) return null
+  // Penitencia (crossGuideAlways): la Cruz de Guía abre siempre el cortejo; en
+  // el resto, solo si hay banda o foto documentadas.
+  const crossVisible = showCrossGuide && (crossGuideAlways || crossGuide.length || crossGuideUpcoming.length || crossGuidePhoto?.path)
+  const crossEditable = crossGuideAlways || crossGuidePhoto?.path
   return <section className={`section ${styles.section}`} id="pasos" aria-labelledby="pasos-titulo">
     <div className="shell">
       <h2 className={styles.title} id="pasos-titulo">{title}</h2>
       <ol className={styles.order}>
-        {showCrossGuide && (crossGuide.length || crossGuideUpcoming.length) ? <li className={`${styles.stop} ${styles.cross}`}>
-          <span className={styles.marker} aria-hidden="true">✝</span>
-          <div className={styles.body}>
-            <small className={styles.kind}>Abre el cortejo</small>
-            <h3>Cruz de Guía</h3>
-            <Music items={crossGuide} />
-            {crossGuideUpcoming.map((group) => <Music key={group.label} items={group.items} upcoming={group.label} />)}
-          </div>
-        </li> : null}
+        {crossVisible ? <CrossGuide music={crossGuide} upcoming={crossGuideUpcoming} photo={crossGuidePhoto} editId={crossEditable ? crossGuideEditId : ''} brotherhoodName={brotherhoodName} /> : null}
 
         {steps.map((step, index) => {
+          const number = step.separateProcession ? null : steps.slice(0, index + 1).filter((item) => !item.separateProcession).length
+          const mainCount = steps.filter((item) => !item.separateProcession).length
           const technical = [step.ejecucion, step.sistemaPortadores, step.materiales].filter(Boolean)
           const hasDetails = step.descripcion || technical.length || step.estadoActual
           return <Fragment key={step.id}>
@@ -88,13 +139,13 @@ export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGui
           <li className={`${styles.stop} ${step.media?.path ? styles.withPhoto : ''}`}>
             {step.media?.path ? <figure className={styles.photo}>
               <Image src={step.media.path} alt={step.media.alt || `Fotografía de ${step.nombre}`} fill sizes="(max-width: 899px) calc(100vw - 32px), 460px" style={{ objectPosition: step.framing || photoPosition(step.media) || 'center' }} />
-              {steps.length > 1 ? <span className={styles.photoNumber} aria-hidden="true">{index + 1}</span> : null}
-            </figure> : <span className={styles.marker} aria-hidden="true">{index + 1}</span>}
+              {number && mainCount > 1 ? <span className={styles.photoNumber} aria-hidden="true">{number}</span> : null}
+            </figure> : <span className={styles.marker} aria-hidden="true">{number || '·'}</span>}
             <div className={styles.body}>
               {/* Si el nombre del paso solo repite el de sus imágenes, manda la imagen:
                   el tipo enlaza a la ficha del paso y su nombre completo queda en el título. */}
               {(() => {
-                const kind = [steps.length > 1 ? `${index + 1}` : '', step.tipo].filter(Boolean).join(' · ')
+                const kind = [step.separateProcession ? 'Otra salida' : mainCount > 1 ? String(number) : '', step.tipo].filter(Boolean).join(' · ')
                 const repeats = step.images.length > 0 && step.images.every((image) => normalized(step.nombre).includes(normalized(image.nombre)))
                 if (!repeats) return <>
                   <small className={styles.kind}>{kind}</small>

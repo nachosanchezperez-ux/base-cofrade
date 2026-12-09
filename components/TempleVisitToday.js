@@ -59,12 +59,7 @@ export default function TempleVisitToday({ hours, holidays, verifiedAt, rendered
   })
 
   return (
-    <div className={styles.today} aria-live="polite">
-      <div className={styles.todayHeader}>
-        <strong>Hoy · {formatIsoDate(now.isoDate, 'weekday')}</strong>
-        {holiday.isHoliday ? <span className={styles.holiday}>Festivo · {holiday.name}</span> : null}
-      </div>
-
+    <div className={styles.today}>
       {status ? (
         <p className={`${styles.status} ${styles[`status_${status.tone}`]}`}>
           <i aria-hidden="true" />
@@ -72,6 +67,11 @@ export default function TempleVisitToday({ hours, holidays, verifiedAt, rendered
           {status.detail ? <span>{status.detail}</span> : null}
         </p>
       ) : null}
+
+      <div className={styles.todayHeader}>
+        <strong>Hoy · {formatIsoDate(now.isoDate, 'weekday')}</strong>
+        {holiday.isHoliday ? <span className={styles.holiday}>Festivo · {holiday.name}</span> : null}
+      </div>
 
       {plan.exceptions.map((exception) => (
         <p className={styles.todayException} key={`${exception.from}-${exception.label}`}>
@@ -97,7 +97,7 @@ export default function TempleVisitToday({ hours, holidays, verifiedAt, rendered
                       return (
                         <span key={`${slot.start}-${slot.end || ''}`} className={`${styles.slot} ${past ? styles.slotPast : ''}`}>
                           <b>{formatSlot(slot)}</b>
-                          {slot.note || slot.exception ? <small>{slot.exception || slot.note}</small> : null}
+                          {slot.note ? <small>{slot.note}</small> : null}
                         </span>
                       )
                     })}

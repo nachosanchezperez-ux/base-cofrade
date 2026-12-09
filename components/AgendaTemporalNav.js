@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import styles from './AgendaTemporalNav.module.css'
+import { esperanzaWindow, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
 import { adventSeason } from '@/lib/advent-season'
 
 const baseLinks = [
@@ -16,7 +17,9 @@ function madridToday() {
 
 export default function AgendaTemporalNav({ active = '' }) {
   // El acceso a Adviento aparece del 1 de noviembre al 6 de enero.
-  const links = adventSeason(madridToday())?.visible || active === 'advent' ? [...baseLinks, adventLink] : baseLinks
+  const today = madridToday()
+  const links = adventSeason(today)?.visible || active === 'advent' ? [...baseLinks, adventLink] : [...baseLinks]
+  if (esperanzaWindow(today)?.homeVisible) links.push({ key: 'esperanza', href: ESPERANZA_ROUTE_PATH, label: 'La Esperanza', copy: 'Besamanos · 18 de diciembre' })
   return (
     <nav className={styles.nav} aria-label="Agenda Cofrade por fecha">
       <div className="shell">

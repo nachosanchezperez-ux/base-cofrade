@@ -277,6 +277,7 @@ export default function AgendaTemporalEventList({ landing }) {
                         </p>
                       ) : null}
                       {item.summary ? <p className={styles.summary}>{item.summary}</p> : null}
+                      {(item.music || []).filter((band) => band.name && !band.href).length ? <p className={styles.summary}>♪ {(item.music || []).filter((band) => band.name && !band.href).map((band) => band.name).join(' · ')}</p> : null}
                       {media?.variant === 'thumb' && media.credit ? <p className={styles.photoCredit}>{item.photo?.name ? `Fotografía de ${item.photo.name}` : 'Fotografía'} · {media.credit.replace(/^Fotografía · /, '')}</p> : null}
                       <AgendaEventThread item={item} compact className={styles.thread} />
                     </div>

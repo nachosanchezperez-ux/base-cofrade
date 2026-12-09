@@ -1,11 +1,18 @@
 import Link from 'next/link'
+import { esperanzaWindow, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
 import { plural } from '@/lib/plural'
+import { ESPERANZA_EMBLEM_PATH, ESPERANZA_EMBLEM_SIZE } from '@/lib/esperanza-emblem'
 import styles from './HomeInmaculada.module.css'
 
 // Destacado de la Inmaculada (02/12/2026): del 25 de noviembre al 13 de
 // diciembre, todo lo de la Inmaculada en Sevilla y su provincia en un bloque
 // propio: salidas (procesiones y rosarios) y besamanos, sin misas ni cultos.
 // Componente de servidor, sin JS.
+//
+// La tarjeta de la Esperanza va en verde y oro, con el emblema del ancla y la
+// mariquilla, igual que la cabecera de su especial (08/12/2026): en móvil,
+// junto al título; en escritorio, a la derecha de la tarjeta.
+const ESPERANZA_EMBLEM = { src: ESPERANZA_EMBLEM_PATH, alt: '', width: ESPERANZA_EMBLEM_SIZE.width, height: ESPERANZA_EMBLEM_SIZE.height, decoding: 'async' }
 function Row({ entry }) {
   return (
     <li>
@@ -24,9 +31,11 @@ function Row({ entry }) {
 }
 
 export default function HomeInmaculada({ data = null }) {
-  if (!data) return null
-  const { counts } = data
-  const countdown = data.isFeastToday ? 'Hoy' : data.daysToFeast > 0 ? `Faltan ${plural(data.daysToFeast, 'día', 'días')}` : 'Octava'
+  const dateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date())
+  const esperanzaVisible = esperanzaWindow(dateKey)?.homeVisible
+  if (!data && !esperanzaVisible) return null
+  const counts = data?.counts || {}
+  const countdown = data?.isFeastToday ? 'Hoy' : data?.daysToFeast > 0 ? `Faltan ${plural(data.daysToFeast, 'día', 'días')}` : 'Octava'
   const chips = [
     counts.processions ? { label: plural(counts.processions, 'procesión', 'procesiones'), href: '#inmaculada-salidas' } : null,
     counts.rosaries ? { label: plural(counts.rosaries, 'rosario de la aurora', 'rosarios de la aurora'), href: '/agenda-cofrade/rosarios' } : null,
@@ -34,9 +43,9 @@ export default function HomeInmaculada({ data = null }) {
   ].filter(Boolean)
 
   return (
-    <section className={styles.section} id="inmaculada" aria-labelledby="inmaculada-title">
+    <section className={styles.section} id="inmaculada" aria-labelledby={data ? "inmaculada-title" : "esperanza-title"}>
       <div className="shell">
-        <div className={styles.card}>
+        {data ? <div className={styles.card}>
           <div className={styles.intro}>
             <p className={styles.eyebrow}>Puente de la Inmaculada · del 4 al 13 de diciembre</p>
             <div className={styles.titleRow}>
@@ -72,7 +81,21 @@ export default function HomeInmaculada({ data = null }) {
               </div>
             ) : null}
           </div>
-        </div>
+        </div> : null}
+        {esperanzaVisible ? (
+          <div className={`${styles.card} ${styles.esperanza}`}>
+            <div className={styles.intro}>
+              <p className={styles.eyebrow}>Festividad de la Expectación</p>
+              <div className={styles.titleRow}>
+                <span className={styles.feast} aria-hidden="true"><b>18</b>DIC</span>
+                <div><h2 id="esperanza-title" className={styles.title}>Besamanos de la Esperanza</h2><p className={styles.subtitle}>Las Esperanzas, La O y el Sol · Horarios y ruta de visitas</p></div>
+                <img className={styles.jewelInline} {...ESPERANZA_EMBLEM} />
+              </div>
+              <div className={styles.actions}><Link className={styles.primary} href={ESPERANZA_ROUTE_PATH}>Ver especial y preparar mi ruta <span aria-hidden="true">→</span></Link></div>
+            </div>
+            <img className={styles.jewel} {...ESPERANZA_EMBLEM} />
+          </div>
+        ) : null}
       </div>
     </section>
   )

@@ -41,7 +41,7 @@ test('el programa etiqueta lo oficial y la Campana', () => {
   assert.match(component, /Campana <strong>\{item\.campana\}<\/strong>/)
   const loader = read('lib/supabase/holy-week-programme.js')
   // 2027 y 2026 por separado: el horario se decide campo a campo (08/12/2026).
-  assert.match(loader, /pickYearOuting\(currentOutings, entity\.id, PROGRAMME_YEAR\)/)
-  assert.match(loader, /pickYearOuting\(referenceOutings, entity\.id, REFERENCE_YEAR\)/)
-  assert.match(loader, /programme-v4-app-provincia/)
+  assert.match(loader, /pickYearOuting\(currentOutings, entity\.id, PROGRAMME_YEAR, entry\)/)
+  assert.match(loader, /pickYearOuting\(referenceOutings, entity\.id, REFERENCE_YEAR, entry\)/)
+  assert.match(loader, /programme-v8-habitos-ficha/)
 })

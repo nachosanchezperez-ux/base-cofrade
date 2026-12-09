@@ -1,0 +1,70 @@
+/* Lápiz de foto en la web con sesión del Panel (#salidas-foto-front,
+   #habitos-foto-front). Va encima de la tarjeta (nunca dentro de un enlace),
+   arriba a la derecha. */
+.pencil {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  background: #112339;
+  box-shadow: 0 3px 10px rgba(17, 35, 57, .3);
+  cursor: pointer;
+}
+.pencil:focus-visible { outline: 3px solid #b71f37; outline-offset: 2px; }
+.pencil[data-placement="featured"] { top: 14px; right: 14px; }
+
+/* Hueco sin imagen (túnica): botón que ocupa el espacio de la figura. */
+.empty {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 150px;
+  margin: 10px 16px 16px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px dashed color-mix(in srgb, var(--brotherhood-primary, #153b69) 40%, transparent);
+  border-radius: 18px;
+  color: var(--brotherhood-primary, #153b69);
+  background: rgba(255, 255, 255, .6);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.empty:focus-visible { outline: 3px solid #b71f37; outline-offset: 2px; }
+
+/* Recién guardada (#foto-front-al-momento): el hueco de la túnica pasa a
+   mostrar la imagen, igual que la figura del cromo, con su lápiz encima. */
+.savedFigure { position: relative; display: flex; justify-content: center; margin: 0; padding: 10px 0 16px; }
+.savedFigure img { display: block; width: auto; max-width: 100%; height: min(380px, 96vw); object-fit: contain; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .16)); }
+.savedNote { position: absolute; top: 16px; left: 16px; z-index: 3; padding: 6px 10px; border-radius: 999px; color: #fff; background: #1d5a35; font-size: 12px; font-weight: 800; }
+
+/* Cruz de Guía (HC-CRUZ-GUIA-01): lápiz pequeño sobre la miniatura del
+   cortejo y botón «Añadir foto» dentro del texto cuando aún no hay foto. */
+.pencil[data-placement="thumb"] { top: auto; right: -2px; bottom: 6px; width: 32px; height: 32px; }
+.inline {
+  display: inline-flex;
+  min-height: 40px;
+  margin: 6px 0 2px;
+  padding: 0 14px;
+  align-items: center;
+  gap: 8px;
+  border: 2px dashed color-mix(in srgb, var(--brotherhood-primary, #153b69) 40%, transparent);
+  border-radius: 999px;
+  color: var(--brotherhood-primary, #153b69);
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.inline:focus-visible { outline: 3px solid #b71f37; outline-offset: 2px; }
+.savedInline { display: inline-block; margin: 6px 0 2px; padding: 6px 10px; border-radius: 999px; color: #fff; background: #1d5a35; font-size: 12px; font-weight: 800; }

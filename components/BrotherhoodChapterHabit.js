@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import FrontPhotoEdit from '@/components/FrontPhotoEdit'
 import { habitComparison, habitFieldDisplay, habitTitle } from '@/lib/brotherhood-habits'
 import styles from './BrotherhoodChapterHabit.module.css'
 
@@ -10,6 +11,8 @@ import styles from './BrotherhoodChapterHabit.module.css'
 //   deslizando; cada franja lleva solo lo que cambia y lo común va una vez debajo.
 // Nada se repite: la prenda no se repite en su descripción. Todo es HTML del
 // servidor (scroll-snap, sin JavaScript). Conserva #tunica y #tunica-<id>.
+// Única isla de navegador: el lápiz de la imagen, solo con la sesión del
+// Panel abierta (#habitos-foto-front); sin imagen ocupa el hueco de la figura.
 
 function Pieces({ fields }) {
   return <dl className={styles.pieces}>
@@ -32,7 +35,8 @@ function Cromo({ habit, fields, index, total }) {
     </header> : null}
     {habit.imagenPath ? <figure className={styles.figure}>
       <Image src={habit.imagenPath} alt={habit.imagenAlt || `Túnica de nazareno: ${habit.nombre}`} width={1024} height={1536} sizes="(max-width: 899px) 60vw, 240px" />
-    </figure> : null}
+      <FrontPhotoEdit kind="habit" targetId={habit.id} targetName={habit.nombre} hasPhoto />
+    </figure> : <FrontPhotoEdit kind="habit" targetId={habit.id} targetName={habit.nombre} placement="empty" />}
     {fields.length ? <div className={styles.band}><Pieces fields={fields} /></div> : null}
   </article>
 }

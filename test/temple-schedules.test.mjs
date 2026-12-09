@@ -142,3 +142,34 @@ test('el horario elimina etiquetas repetidas sin perder días ni horas', async (
     { label: 'Apertura', value: 'Lunes a viernes, 10:00–13:00' },
   )
 })
+
+test('el modo lectura no pisa los colores de «Visita el templo»', async () => {
+  const reading = await source('components/BrotherhoodReadingLayout.module.css')
+  assert.doesNotMatch(reading, /__seatCard'\]\) h3/)
+  assert.doesNotMatch(reading, /__seatCard'\]\) p\b/)
+  assert.match(reading, /__seatIdentity'\]\) h3/)
+})
+
+test('«Visita el templo» no repite el motivo ni el tipo de horario', async () => {
+  const [visit, today] = await Promise.all([source('components/TempleVisit.js'), source('components/TempleVisitToday.js')])
+  assert.doesNotMatch(today, /slot\.exception \|\| slot\.note/)
+  assert.match(visit, /function exceptionSlotsText/)
+  assert.match(visit, /skipToday=\{reliable\}/)
+})
+
+test('«Hoy en el templo» va bajo la portada en las dos fichas y despliega el bloque', async () => {
+  const [chapters, reading, line, today] = await Promise.all([
+    source('components/BrotherhoodChaptersLayout.js'),
+    source('components/BrotherhoodReadingLayout.js'),
+    source('components/TempleTodayLine.js'),
+    source('components/TempleVisitToday.js'),
+  ])
+  assert.match(chapters, /<p className=\{styles\.lead\}>\{intro\}<\/p><\/div> : null\}\n[\s\S]{0,140}<TempleTodayLine seat=\{h\.sedeDetalle\}/)
+  assert.match(reading, /<TempleTodayLine seat=\{h\.sedeDetalle\}/)
+  assert.match(line, /^'use client'/)
+  assert.match(line, /if \(!summary\) return null/)
+  assert.match(line, /node\.tagName === 'DETAILS'\) node\.open = true/)
+  assert.match(line, /href="#visita-el-templo"/)
+  // Dentro del bloque, el estado va antes que la fecha.
+  assert.ok(today.indexOf('styles.status}') < today.indexOf('styles.todayHeader'))
+})

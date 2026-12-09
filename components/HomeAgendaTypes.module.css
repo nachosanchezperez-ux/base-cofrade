@@ -11,6 +11,8 @@
 .links a[data-kind='concerts'] i { background: var(--home-red); }
 
 .block { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+/* Móvil: el último apartado no suma su margen al aire común entre bloques (08/12/2026). */
+@media (max-width: 899px) { .column:last-child > .block:last-child { margin-bottom: 0; } }
 .blockHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .blockHead h3 { margin: 0; color: var(--home-muted); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .blockHead a { color: var(--home-red); font-size: 14px; font-weight: 750; min-height: 44px; display: inline-flex; align-items: center; }
@@ -118,3 +120,19 @@
   .desktopOnly { display: none; }
   .concert .mobileMore { margin-top: 6px; color: #fff; font-weight: 750; }
 }
+
+/* Lápiz de foto con sesión del Panel (#salidas-foto-front): la tarjeta es un
+   enlace, así que el botón va al lado, encima de la foto. Sin foto, se aparta
+   el texto de la esquina para que no se tapen. */
+.editable { position: relative; }
+.editable > button { top: 20px; right: 20px; }
+.editable:has(> button) .outingTop,
+.editable:has(> button) .rosary > small { padding-right: 46px; }
+.editable:has(> button) .photo + .outingTop,
+.editable:has(> button) .photo + small { padding-right: 0; }
+
+/* HC-MOBILE-AGENDA-01 · En el carrusel de rosarios y traslados, cada tarjeta
+   mide lo que su contenido: una con foto ya no estira a las demás (en móvil
+   quedaban ~450 px de azul vacío y las igualás bajaban media pantalla). */
+.rail { align-items: flex-start; }
+.rail .rosary { height: auto; min-height: 168px; }

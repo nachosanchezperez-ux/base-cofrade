@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
-import CrewEventPhotoSheet, { PencilIcon, SOURCE_LABELS, Thumb } from './CrewEventPhotoSheet'
+import CrewEventPhotoSheet from './CrewEventPhotoSheet'
+import { PencilIcon, SOURCE_LABELS, Thumb } from './photo-sheet-helpers'
 import styles from './CrewEventPhotoEditor.module.css'
 
 // Lápiz sobre la foto de cada convocatoria del listado del Panel

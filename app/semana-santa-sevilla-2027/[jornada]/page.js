@@ -9,6 +9,7 @@ import {
   dayPath,
   daySeo,
   programmeDay,
+  programmeCountLabel,
 } from '@/lib/holy-week-programme'
 import { programmeDayJsonLd } from '@/lib/holy-week-programme-jsonld'
 import { breadcrumbJsonLd, socialMetadata } from '@/lib/seo'
@@ -72,7 +73,7 @@ export default async function HolyWeekDayPage({ params }) {
       ]}
       eyebrow={`Semana Santa de Sevilla ${PROGRAMME_YEAR} · Programa de mano`}
       heading={day.name}
-      lead={`${when} · ${day.items.length} ${day.items.length === 1 ? 'hermandad' : 'hermandades'}${provinceCount ? ` en Sevilla y ${provinceCount} en la provincia` : ''}`}
+      lead={`${when} · ${programmeCountLabel(day.items)}${provinceCount ? ` en Sevilla y ${provinceCount} salidas en la provincia` : ''}`}
     />
   </>
 }

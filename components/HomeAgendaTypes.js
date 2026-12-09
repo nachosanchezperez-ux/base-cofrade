@@ -1,10 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import FrontPhotoEdit from '@/components/FrontPhotoEdit'
 import styles from './HomeAgendaTypes.module.css'
 
 // Agenda de la portada por tipo de acto (portada v2, 29/11/2026). Componente de
 // servidor, sin JavaScript en el navegador: todo es HTML enlazado que Google lee.
 // Modelo: lib/home-agenda-types.js.
+// Única isla de navegador: el lápiz de foto de cada salida, que solo aparece
+// con la sesión del Panel abierta (#salidas-foto-front) y va fuera del enlace.
 
 // Portada dinámica (07/12/2026): en el móvil, «Próximos actos» pesa menos que
 // «Hoy». Las salidas del día, los besamanos y el programa de un concierto conjunto muestran sus
@@ -48,6 +51,7 @@ function Photo({ photo }) {
 
 function OutingCard({ day, card }) {
   return (
+    <div className={styles.editable}>
     <Link href={card.href} className={styles.outing} style={tone(card)}>
       <Photo photo={card.photo} />
       <span className={styles.outingTop}>
@@ -64,6 +68,8 @@ function OutingCard({ day, card }) {
       ) : <span className={styles.outingMeta}>{card.timeText || 'Hora por confirmar'}</span>}
       <Bands bands={card.bands} />
     </Link>
+    <FrontPhotoEdit kind="outing" targetId={card.id} targetName={card.title} hasPhoto={Boolean(card.photo)} />
+    </div>
   )
 }
 
@@ -151,7 +157,7 @@ export default function HomeAgendaTypes({ types }) {
   return (
     <section className={styles.section} aria-labelledby="agenda-tipos-title">
       <div className="shell">
-        <h2 id="agenda-tipos-title" className={styles.title}>Salidas, besamanos y rosarios</h2>
+        <h2 id="agenda-tipos-title" className={styles.title}>Salidas, besamanos, rosarios y traslados</h2>
         <nav className={styles.links} aria-label="Agenda por tipo de acto">
           {links.map((link) => <Link key={link.key} href={link.href} data-kind={link.key}><i aria-hidden="true" />{link.label}</Link>)}
         </nav>
@@ -169,18 +175,19 @@ export default function HomeAgendaTypes({ types }) {
 
         {rosaries.length ? (
           <div className={styles.block}>
-            <div className={styles.blockHead}><h3>Rosarios</h3><Link href="/agenda-cofrade/rosarios">Todos →</Link></div>
+            <div className={styles.blockHead}><h3>Rosarios y traslados</h3><Link href="/agenda-cofrade/rosarios">Todos →</Link></div>
             <ul className={styles.rail}>
               {rosaries.map((card) => (
-                <li key={card.key}>
+                <li key={card.key} className={styles.editable}>
                   <Link href={card.href} className={styles.rosary} data-mood={card.mood} style={card.mood === 'evening' ? tone(card) : undefined}>
                     <Photo photo={card.photo} />
                     <small>{card.moodLabel} · {card.dateLabel}</small>
-                    <strong className={styles.bigTime}>{card.start || 'Hora por confirmar'}{card.end ? <span> → {card.end}</span> : null}</strong>
+                    <strong className={styles.bigTime}>{card.start || card.timeText || 'Hora por confirmar'}{card.end ? <span> → {card.end}</span> : null}</strong>
                     <span className={styles.rosaryTitle}>{card.title}</span>
                     <span className={styles.rosaryMeta}>{[card.organizer, card.municipality].filter(Boolean).join(' · ')}</span>
                     <Bands bands={card.bands} />
                   </Link>
+                  <FrontPhotoEdit kind="outing" targetId={card.id} targetName={card.title} hasPhoto={Boolean(card.photo)} />
                 </li>
               ))}
             </ul>

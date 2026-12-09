@@ -1,0 +1,138 @@
+import { connection } from 'next/server'
+import Link from 'next/link'
+import SiteBreadcrumb from '@/components/SiteBreadcrumb'
+import InmaculadaRoute from '@/components/InmaculadaRoute'
+import { absoluteUrl, breadcrumbJsonLd, socialMetadata } from '@/lib/seo'
+import { agendaEventListJsonLd } from '@/lib/agenda-event-jsonld'
+import JsonLd from '@/components/JsonLd'
+import { buildEsperanzaRoute, esperanzaHeroSummary, esperanzaRouteEventItems, esperanzaSeoCopy, esperanzaWindow, ESPERANZA_ROUTE_PATH } from '@/lib/esperanza-route'
+import { madridDateKey } from '@/lib/relative-day'
+import { ESPERANZA_EMBLEM_PATH, ESPERANZA_EMBLEM_SIZE } from '@/lib/esperanza-emblem'
+import CandelaCard from './CandelaCard'
+import { pluralWord } from '@/lib/plural'
+import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade'
+import styles from '../besamanos-inmaculada/besamanos-inmaculada.module.css'
+import hero from './esperanza-hero.module.css'
+
+// Besamanos de la Esperanza (29/11/2026): página anual y permanente.
+// Lee la Agenda ya cacheada (sin consultas nuevas) y se queda con los
+// besamanos del 14 al 21 de diciembre, día a día y por localidad.
+export const revalidate = 300
+
+// Un único H1 descriptivo; el año va en el title y en la cabecera visible.
+const H1 = 'Besamanos de la Esperanza en Sevilla'
+
+export async function generateMetadata() {
+  const { title, description } = esperanzaSeoCopy(esperanzaWindow(madridDateKey())?.year)
+  // La imagen al compartir es opengraph-image.js / twitter-image.js de esta
+  // carpeta: por eso aquí no se pasa ninguna (socialMetadata la omite).
+  return {
+    title,
+    description,
+    alternates: { canonical: ESPERANZA_ROUTE_PATH },
+    ...socialMetadata({ title, description, path: ESPERANZA_ROUTE_PATH, images: null }),
+  }
+}
+
+// En lugar de fotografías: el emblema del ancla con la mariquilla. En móvil va
+// junto al título y en escritorio en su círculo (08/12/2026). Es el mismo
+// archivo (4,6 KB comprimido), así que se descarga una vez y sin esperar.
+const EMBLEM = { src: ESPERANZA_EMBLEM_PATH, alt: '', width: ESPERANZA_EMBLEM_SIZE.width, height: ESPERANZA_EMBLEM_SIZE.height, decoding: 'async' }
+
+export default async function EsperanzaRoutePage() {
+  await connection()
+  const agendaData = await getAgendaCofrade()
+  const route = buildEsperanzaRoute(agendaData.items, agendaData.today)
+  const year = route?.window.year || ''
+  const summary = route?.total ? esperanzaHeroSummary(route) : null
+  const placeStat = summary?.municipalities > 1
+    ? { value: summary.municipalities, label: pluralWord(summary.municipalities, 'localidad', 'localidades') }
+    : { value: summary?.temples || 0, label: pluralWord(summary?.temples || 0, 'templo', 'templos') }
+  const relatedMusic = agendaData.items.filter(item => item.category === 'concerts' && !item.isCancelled && item.date >= route?.window.start && item.date <= route?.window.end && /candel[aá].*\bla o\b/i.test(item.title || ''))
+  const eventList = agendaEventListJsonLd([...esperanzaRouteEventItems(agendaData.items, agendaData.today), ...relatedMusic], { name: H1, url: absoluteUrl(ESPERANZA_ROUTE_PATH), limit: 60 })
+  const crumbs = [
+    { label: 'Inicio', href: '/' },
+    { label: 'Agenda cofrade', href: '/agenda-cofrade' },
+    { label: 'Besamanos de la Esperanza', href: ESPERANZA_ROUTE_PATH },
+  ]
+
+  return (
+    <div className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs.map((item) => ({ name: item.label, path: item.href })))) }}
+      />
+      {eventList ? <JsonLd data={eventList} /> : null}
+      <header className={hero.hero}>
+        <div className="shell">
+          <SiteBreadcrumb items={crumbs} tone="dark" />
+          <div className={hero.layout}>
+            <div className={hero.copy}>
+              <p className={hero.eyebrow}>Especial · 14–21 de diciembre{year ? ` ${year}` : ''}</p>
+              <div className={hero.titleRow}>
+                <h1 className={hero.title}>{H1}</h1>
+                <img className={hero.jewelInline} {...EMBLEM} />
+              </div>
+              <p className={hero.lead}>
+                Las Esperanzas, La O y el Sol en Sevilla y su provincia: horarios y templos día a día y una ruta a tu medida en Google Maps.
+              </p>
+              {summary ? (
+                <>
+                  <dl className={hero.stats}>
+                    <div className={hero.stat}>
+                      <dt>besamanos</dt>
+                      <dd>{summary.besamanos}</dd>
+                    </div>
+                    <div className={hero.stat}>
+                      <dt>{placeStat.label}</dt>
+                      <dd>{placeStat.value}</dd>
+                    </div>
+                    {summary.feastCount ? (
+                      <div className={hero.stat}>
+                        <dt>el 18 de diciembre</dt>
+                        <dd>{summary.feastCount}</dd>
+                      </div>
+                    ) : null}
+                  </dl>
+                  <a className={hero.cta} href="#ruta-esperanza">
+                    Preparar mi ruta <span aria-hidden="true">↓</span>
+                  </a>
+                </>
+              ) : null}
+            </div>
+            <div className={hero.emblem} aria-hidden="true">
+              <img className={hero.jewel} {...EMBLEM} />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div id="ruta-esperanza" className={hero.routeAnchor}>
+      {route?.days.length ? <InmaculadaRoute route={route} today={agendaData.today} routeKey="esperanza" feastLabel="La Esperanza" /> : (
+        <section className="shell">
+          <p className={styles.empty}>
+            Todavía no hay besamanos anunciados para estos días. Mientras, consulta la{' '}
+            <Link href="/agenda-cofrade/adviento">agenda de Adviento y Navidad</Link>.
+          </p>
+        </section>
+      )}
+
+      </div>
+
+      {relatedMusic.length ? (
+        <section className="shell" aria-labelledby="esperanza-musica">
+          <h2 id="esperanza-musica">Música y tradición</h2>
+          {relatedMusic.map(item => <CandelaCard key={item.id} item={item} />)}
+        </section>
+      ) : null}
+
+      <section className="shell">
+        <p className={styles.note}>
+          Horarios según lo anunciado por cada Hermandad; los besamanos suelen interrumpirse durante las misas.
+          Donde pone «Horario por confirmar», la Hermandad aún no lo ha publicado. ¿Falta alguno o ha cambiado? Escríbenos desde{' '}
+          <Link href="/colabora">Colabora</Link>.
+        </p>
+      </section>
+    </div>
+  )
+}

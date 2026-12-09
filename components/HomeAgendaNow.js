@@ -19,7 +19,9 @@ function AgendaRow({ card, variant }) {
   const time = card.time || {}
   return (
     <li className={styles.row} data-live={card.isLive ? 'true' : undefined} data-variant={variant}>
-      <Link href={card.href} className={styles.rowLink}>
+      {/* Acceso directo al propio acto (HC-MOBILE-AGENDA-01), no a la ficha
+          genérica de la hermandad ni a la portada de la Agenda. */}
+      <Link href={card.eventHref || card.href} className={styles.rowLink}>
         <time className={styles.leaf} dateTime={card.date} aria-label={card.dateLabel}>
           <span className={styles.leafWeekday}>{weekday}</span>
           <strong className={styles.leafDay}>{day || '—'}</strong>

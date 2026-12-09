@@ -3,7 +3,7 @@ import Link from 'next/link'
 import HolyWeekProgramme from '@/components/HolyWeekProgramme'
 import ProgrammeOfflineSave from '@/components/ProgrammeOfflineSave'
 import SiteBreadcrumb from '@/components/SiteBreadcrumb'
-import { PROGRAMME_DAYS, PROGRAMME_PATH, PROGRAMME_SOURCES, dateLabel } from '@/lib/holy-week-programme'
+import { PROGRAMME_DAYS, PROGRAMME_PATH, PROGRAMME_SOURCES, programmeOrderSources, dateLabel } from '@/lib/holy-week-programme'
 import { clientProgrammeDays } from '@/lib/holy-week-programme-app'
 import styles from './page.module.css'
 
@@ -56,6 +56,7 @@ function DayBands({ day }) {
 
 export default function ProgrammeShell({ days, activeDayId, mode, breadcrumb, eyebrow, heading, lead }) {
   const day = days.find((item) => item.id === activeDayId)
+  const orderSources = programmeOrderSources(mode === 'day' ? day : null)
   return <div className={styles.page}>
     <header className={styles.hero}>
       <div className={`shell ${styles.heroInner}`}>
@@ -81,12 +82,12 @@ export default function ProgrammeShell({ days, activeDayId, mode, breadcrumb, ey
 
       <footer className={styles.sources}>
         <p>
-          Orden de paso: <a href={PROGRAMME_SOURCES.consejoOrden2027.url} rel="noopener noreferrer" target="_blank">Consejo General de Hermandades y Cofradías de Sevilla</a> (<a href={PROGRAMME_SOURCES.consejoLunes2027.url} rel="noopener noreferrer" target="_blank">Lunes Santo</a>).
+          {mode === 'day' && day?.status !== 'approved' ? 'Orden de paso de referencia 2026: ' : 'Fuentes del orden de paso: '}{orderSources.map((source, index) => <span key={source.url}>{index ? ' · ' : ''}<a href={source.url} rel="noopener noreferrer" target="_blank">{source.label}</a></span>)}.
           Horarios de vísperas: <a href={PROGRAMME_SOURCES.consejoPrevias2026.url} rel="noopener noreferrer" target="_blank">nómina de 2026 del Consejo</a>.
           Cortejo, bandas, horarios y recorridos de referencia: Hilo Cofrade.
           Provincia: la salida de Semana Santa de cada Hermandad en Hilo Cofrade.
         </p>
-        <p>Los horarios e itinerarios de 2027 se publican antes de la Cuaresma. Cuando una Hermandad publica los suyos, aparecen marcados como «Oficial 2027»; mientras tanto se muestran los de 2026 como referencia.</p>
+        <p>El Consejo ha convocado el <a href={PROGRAMME_SOURCES.consejoTomaHoras2027.url} rel="noopener noreferrer" target="_blank">Cabildo de Toma de Horas para el 7 de marzo de 2027</a> (08:30, Capilla Real). Cuando una Hermandad publica sus horarios o itinerarios de 2027, aparecen marcados como «Oficial 2027»; mientras tanto se muestran los de 2026 como referencia.</p>
       </footer>
     </div>
   </div>

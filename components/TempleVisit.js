@@ -173,8 +173,20 @@ function WeeklySchedule({ hours, isoDate }) {
   )
 }
 
-function UpcomingExceptions({ hours, isoDate }) {
-  const items = upcomingExceptions(hours, isoDate)
+function exceptionSlotsText(slots = []) {
+  // «Misas 09:30 · 11:00 · Visita 10:00–12:00»: el tipo se dice una vez.
+  const groups = []
+  for (const slot of slots) {
+    const group = groups.find((item) => item.kind === slot.kind)
+    if (group) group.slots.push(slot)
+    else groups.push({ kind: slot.kind, slots: [slot] })
+  }
+  return groups.map((group) => `${HOUR_KIND_LABELS[group.kind]} ${group.slots.map(formatSlot).join(' · ')}`).join(' · ')
+}
+
+function UpcomingExceptions({ hours, isoDate, skipToday = false }) {
+  // Si «Hoy» ya muestra la excepción del día, aquí solo van las siguientes.
+  const items = upcomingExceptions(hours, isoDate).filter((item) => !(skipToday && item.to === isoDate))
   if (!items.length) return null
   return (
     <div className={styles.exceptions}>
@@ -188,7 +200,7 @@ function UpcomingExceptions({ hours, isoDate }) {
               {' · '}
               {item.kind === 'closed'
                 ? `${EXCEPTION_LABELS.closed}${item.appliesTo?.length ? ` (${item.appliesTo.map((kind) => HOUR_KIND_LABELS[kind].toLowerCase()).join(', ')})` : ''}`
-                : (item.slots || []).map((slot) => `${HOUR_KIND_LABELS[slot.kind]} ${formatSlot(slot)}`).join(' · ')}
+                : exceptionSlotsText(item.slots)}
               {item.note ? <small>{item.note}</small> : null}
             </span>
           </li>
@@ -249,7 +261,7 @@ export default function TempleVisit({ seat }) {
             </summary>
             <WeeklySchedule hours={hours} isoDate={isoDate} />
           </details>
-          <UpcomingExceptions hours={hours} isoDate={isoDate} />
+          <UpcomingExceptions hours={hours} isoDate={isoDate} skipToday={reliable} />
           {hours.notes ? <p className={styles.notes}>{hours.notes}</p> : null}
         </>
       ) : (
