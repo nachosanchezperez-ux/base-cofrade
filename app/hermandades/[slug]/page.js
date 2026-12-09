@@ -24,6 +24,7 @@ import MusicalRepertoiresSection from '@/components/MusicalRepertoiresSection';
 import BrotherhoodOverviewV2 from '@/components/BrotherhoodOverviewV2';
 import BrotherhoodViaCrucisSection from '@/components/BrotherhoodViaCrucisSection';
 import BrotherhoodOutingsArchive from '@/components/BrotherhoodOutingsArchive';
+import { groupBrotherhoodOutingArchive } from '@/lib/brotherhood-outing-archive';
 import BrotherhoodOutingsSection from '@/components/BrotherhoodOutingsSection';
 import BrotherhoodChapterOuting from '@/components/BrotherhoodChapterOuting';
 import { otherBrotherhoodOutings, outingCardTitle, outingTileSummary, outingWeekLabel, brotherhoodFichaFeaturedOuting } from '@/lib/brotherhood-featured-outing';
@@ -1012,7 +1013,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
             outings: <BrotherhoodOutingsArchive outings={featuredOutingDetail ? listedOutings : h.salidas} />, crew: crewSection, cults: cultsSection, curiosities: curiositiesSection,
             outingFeature: featuredOutingDetail ? <BrotherhoodChapterOuting outing={featuredOutingDetail} names={outingNames} /> : null,
             occasion: outingOccasion ? <div className={`shell ${outingCardStyles.tools} ${outingCardStyles.occasionStandalone} ${outingCardStyles.occasionChapter}`}><OutingOccasion occasion={outingOccasion} names={outingNames} pieceLinks={false} /></div> : null,
-            outingsCount: listedOutings.length,
+            outingsCount: groupBrotherhoodOutingArchive(listedOutings).length,
             thread: <BrotherhoodThread nodes={threadMedia} />,
             discovery: <BrotherhoodReadingDiscovery brotherhoodId={h.id} />,
             officialLinks: h.enlacesOficiales?.length ? <OfficialLinks links={h.enlacesOficiales} compact /> : null }}

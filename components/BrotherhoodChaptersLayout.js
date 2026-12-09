@@ -117,7 +117,7 @@ export default function BrotherhoodChaptersLayout({
   // Vida de hermandad: se llega desde Inicio; el detalle sigue en el HTML.
   const lifeLinks = [
     h.cultos?.length ? { title: 'Cultos', count: plural(h.cultos.length, 'culto', 'cultos'), body: slots.cults } : null,
-    isPenitencia && h.salidas?.length ? { title: 'Salidas · ediciones y archivo', count: plural(h.salidas.length, 'salida', 'salidas'), body: slots.outings, id: 'archivo-salidas' } : null,
+    isPenitencia && h.salidas?.length ? { title: 'Salidas · ediciones y archivo', count: plural(slots.outingsCount ?? h.salidas.length, 'salida', 'salidas'), body: slots.outings, id: 'archivo-salidas' } : null,
     hasCrew ? { title: 'Igualás y ensayos', body: slots.crew } : null,
   ].filter(Boolean)
 
@@ -185,7 +185,7 @@ export default function BrotherhoodChaptersLayout({
       {!isPenitencia && (slots.outingFeature ? slots.outingsCount : h.salidas?.length) ? <Supplement>
         <Disclosure
           title={slots.outingFeature ? 'Otras salidas' : 'La salida · horario y recorrido'}
-          count={plural(slots.outingFeature ? slots.outingsCount : h.salidas.length, 'salida', 'salidas')}
+          count={plural(slots.outingsCount ?? h.salidas.length, 'salida', 'salidas')}
           id="archivo-salidas"
         >{slots.outings}</Disclosure>
       </Supplement> : null}

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { isExtraordinaryEvent } from '@/lib/brotherhood-extraordinary-events'
+import { groupBrotherhoodOutingArchive } from '@/lib/brotherhood-outing-archive'
 import { characterLabel, guideHref, outingCategory } from './BrotherhoodOutingsSection'
 import styles from './BrotherhoodOutingsArchive.module.css'
 
@@ -20,14 +20,7 @@ function yearOf(outing, edition) {
   return String(`${outing?.momento || ''} ${outing?.nombre || ''}`).match(/\b(?:19|20)\d{2}\b/)?.[0] || ''
 }
 
-export default function BrotherhoodOutingsArchive({ outings = [] }) {
-  const items = (Array.isArray(outings) ? outings : []).filter((item) => !isExtraordinaryEvent(item))
-  if (!items.length) return null
-
-  return (
-    // Sin el ancla «salidas»: arrastra los estilos oscuros de la ficha clásica.
-    <ol className={styles.list}>
-      {items.map((outing) => {
+function ArchiveEdition({ outing, grouped = false }) {
         const edition = latestEdition(outing)
         const year = yearOf(outing, edition)
         const href = guideHref(outing)
@@ -38,12 +31,12 @@ export default function BrotherhoodOutingsArchive({ outings = [] }) {
         const kind = penitence ? character : [outing.tipo, character].filter(Boolean).join(' · ')
         const photo = outing.imagen?.src ? outing.imagen : null
         return (
-          <li key={outing.id} className={styles.item}>
+          <div className={grouped ? undefined : styles.item}>
             <div className={styles.head}>
               {year ? <span className={styles.year}>{year}</span> : null}
               <div className={styles.text}>
-                {kind ? <span className={styles.kind}>{kind}</span> : null}
-                <h4 className={styles.title}>{title}</h4>
+                {!grouped && kind ? <span className={styles.kind}>{kind}</span> : null}
+                {!grouped ? <h4 className={styles.title}>{title}</h4> : null}
                 {outing.momento ? <span className={styles.when}>{outing.momento}</span> : null}
                 {outing.titulares ? <span className={styles.when}>{outing.titulares}</span> : null}
               </div>
@@ -77,9 +70,24 @@ export default function BrotherhoodOutingsArchive({ outings = [] }) {
                 {outing.video?.url ? <a href={outing.video.url} target="_blank" rel="noreferrer">Vídeo ↗</a> : null}
               </p>
             ) : null}
-          </li>
+          </div>
         )
-      })}
-    </ol>
-  )
+}
+
+export default function BrotherhoodOutingsArchive({ outings = [] }) {
+  const groups = groupBrotherhoodOutingArchive(outings)
+  if (!groups.length) return null
+  return <ol className={styles.list}>
+    {groups.map((group) => {
+      const [current, ...history] = group.entries
+      return <li key={current.id} className={group.penitence ? styles.item : undefined}>
+        {group.penitence ? <>
+          <h4 className={styles.title}>Estación de Penitencia{group.day ? ` · ${group.day}` : ''}</h4>
+          <ArchiveEdition outing={current} grouped />
+          {!latestEdition(current)?.salida && history.some(outing => latestEdition(outing)?.salida || outing.momento) ? <p className={styles.when}>Consulta las ediciones anteriores como referencia. No son horarios confirmados de la próxima salida.</p> : null}
+          {history.length ? <details className={styles.route}><summary>Ediciones anteriores ({history.length})</summary>{history.map(outing => <div key={outing.id} className={styles.item}><ArchiveEdition outing={outing} grouped /></div>)}</details> : null}
+        </> : <ArchiveEdition outing={current} />}
+      </li>
+    })}
+  </ol>
 }
