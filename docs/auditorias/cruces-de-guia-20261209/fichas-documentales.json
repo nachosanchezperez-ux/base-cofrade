@@ -1,0 +1,1312 @@
+[
+  {
+    "clave": "Macarena",
+    "slug": "hermandad-de-la-macarena",
+    "fuentes": [
+      "https://cofradiasweb.wordpress.com/cortejo-de-la-macarena/",
+      "https://repositorio.iaph.es/handle/11532/399401"
+    ],
+    "fecha": "1955",
+    "material": "Plata",
+    "tecnica": "Repujado y cincelado",
+    "descripcion": "Manuel Seco Velasco ejecutó la pieza según el diseño de Manuel Romero Roldán.",
+    "historia": "El diseño toma como antecedente una cruz de Juan Manuel Rodríguez Ojeda.",
+    "procedencia": "",
+    "nota": "Cofradías Web identifica las funciones. El IAPH fecha la pieza y acredita a Emilio Sáenz Suárez como fotógrafo de su propio registro. El PNG de Hilo tiene crédito vacío.",
+    "hermandad_id": "9da8a301-5014-4783-b143-88261934f22b",
+    "pieza_id": "b3db0b38-3fe1-42fd-8caf-b4ec6de3a504",
+    "municipio": "Sevilla",
+    "jornada": "Madrugada",
+    "vigencia": "actual",
+    "identidad": "Canónica",
+    "intervenciones": [
+      {
+        "agente": "Manuel Seco Velasco",
+        "funcion": "Ejecución",
+        "elemento": "Orfebrería",
+        "fecha": "1955",
+        "fuente": "https://cofradiasweb.wordpress.com/cortejo-de-la-macarena/",
+        "agent_id": "60f1fb0e-89d6-47cf-aa87-c09a918e3128",
+        "intervention_id": "488fad8a-6bf8-5389-8976-85f337f671b8",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Manuel Romero Roldán",
+        "funcion": "Diseño",
+        "elemento": "Diseño de la cruz",
+        "fecha": "1955",
+        "fuente": "https://cofradiasweb.wordpress.com/cortejo-de-la-macarena/",
+        "agent_id": "a51287a3-d543-5c3c-872b-287f35f9c3bd",
+        "intervention_id": "79c7a802-a3a1-561f-a970-53e9e1e0b67c",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "La O",
+    "slug": "hermandad-de-la-o",
+    "fuentes": [
+      "https://www.hermandaddelao.es/patrimonio-insignias-cruz-de-guia/"
+    ],
+    "fecha": "1903 (estreno en 1904)",
+    "material": "Cedro, palo de rosa, ébano y metal plateado",
+    "tecnica": "Chapado, cincelado y repujado",
+    "descripcion": "El escudo ocupa la cartela del crucero. Los casquetes y las ráfagas pertenecen al trabajo de orfebrería.",
+    "historia": "La orfebrería combinaba originalmente superficies doradas y plateadas.",
+    "procedencia": "Donación de José María de Rojas y Ezpeleta, marqués de Alventos.",
+    "hermandad_id": "75667214-b7e2-4997-8ee5-0b68bb7dfbc7",
+    "pieza_id": "58bd4bc9-f17d-5084-b294-e6e7d7a809e0",
+    "municipio": "Sevilla",
+    "jornada": "Viernes Santo",
+    "vigencia": "actual",
+    "identidad": "Nueva propuesta",
+    "intervenciones": [
+      {
+        "agente": "Joaquín Ferreira",
+        "funcion": "Ejecución",
+        "elemento": "Madera",
+        "fecha": "1903",
+        "fuente": "https://www.hermandaddelao.es/patrimonio-insignias-cruz-de-guia/",
+        "agent_id": "28cb6bde-abaf-5d75-a780-f1c882bda4be",
+        "intervention_id": "689123f4-f8be-505d-96ab-c18b980c1372",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Manuel Seco Imberg",
+        "funcion": "Ejecución",
+        "elemento": "Orfebrería",
+        "fecha": "1903",
+        "fuente": "https://www.hermandaddelao.es/patrimonio-insignias-cruz-de-guia/",
+        "agent_id": "9c2c355b-f732-5ea5-b093-d5a075179479",
+        "intervention_id": "8321ccda-1076-5d34-9a14-f1c074705db0",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "Jesús Despojado",
+    "slug": "hermandad-jesus-despojado-sevilla",
+    "fuentes": [
+      "https://jesusdespojado.org/insignias/",
+      "https://www.artesacro.org/Noticia/Ver/154773/asi-es-nueva-cruz-guia-hermandad-ntro-padre-jesus-despojado"
+    ],
+    "fecha": "Bendecida en 2024",
+    "material": "Cedro de Brasil, oro fino y pintura al óleo",
+    "tecnica": "Talla, pintura al óleo, dorado y orfebrería",
+    "descripcion": "Las cartelas representan instrumentos de la Pasión y los dolores de María.",
+    "historia": "La insignia anterior, procedente de Santa Genoveva, se conserva en las dependencias de la hermandad.",
+    "procedencia": "",
+    "blessing_date": "2024-02-20",
+    "hermandad_id": "0978bcd8-f990-4e5a-b3db-32e60f50466d",
+    "pieza_id": "61cecd36-4482-4ac2-b9e0-96fb1d2cc037",
+    "municipio": "Sevilla",
+    "jornada": "Domingo de Ramos",
+    "vigencia": "actual",
+    "identidad": "Canónica",
+    "intervenciones": [
+      {
+        "agente": "Francisco Verdugo",
+        "funcion": "Diseño y ejecución",
+        "elemento": "Diseño y talla",
+        "fecha": "2024",
+        "fuente": "https://www.artesacro.org/Noticia/Ver/154773/asi-es-nueva-cruz-guia-hermandad-ntro-padre-jesus-despojado",
+        "agent_id": "47209727-3e34-4d0f-91a9-9005388b2420",
+        "intervention_id": "04393cfc-3119-5178-990f-b67887876753",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Manuel Mazuecos",
+        "funcion": "Ejecución",
+        "elemento": "Pintura de cartelas",
+        "fecha": "2024",
+        "fuente": "https://jesusdespojado.org/insignias/",
+        "agent_id": "7520e2c5-93b7-41c3-a396-615a2e99653e",
+        "intervention_id": "0158c773-3466-56f3-95a6-d4924f08d6fa",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Hermanos González",
+        "funcion": "Ejecución",
+        "elemento": "Dorado",
+        "fecha": "2024",
+        "fuente": "https://jesusdespojado.org/insignias/",
+        "agent_id": "44015bc5-ae06-4010-a2df-e4ba5d1b5d32",
+        "intervention_id": "dae5afe8-c3e2-5f6e-9f47-917176e010b7",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Alejandro Marmolejo",
+        "funcion": "Ejecución",
+        "elemento": "Orfebrería",
+        "fecha": "2024",
+        "fuente": "https://jesusdespojado.org/insignias/",
+        "agent_id": "9c7c9ef6-1ced-45ff-b87c-1f461a091904",
+        "intervention_id": "a7e3e1ef-1871-5ed4-a6c0-ab3ce6b16db7",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "La Sed",
+    "slug": "hermandad-de-la-sed",
+    "fuentes": [
+      "https://hermandaddelased.org/insignias-de-la-hermandad-2/"
+    ],
+    "fecha": "1981–1983",
+    "material": "Madera pintada de negro y metal plateado",
+    "tecnica": "Repujado y plateado del metal",
+    "descripcion": "Las ráfagas se estrenaron en 1981. La ornamentación metálica se completó en 1983. Lleva el escudo en el centro y pináculos en los extremos.",
+    "historia": "",
+    "procedencia": "",
+    "hermandad_id": "7a576010-348d-4ec1-a253-00ec9849dcd8",
+    "pieza_id": "4f928676-80b1-4fc6-bbd1-76c0f12f06fa",
+    "municipio": "Sevilla",
+    "jornada": "Miércoles Santo",
+    "vigencia": "actual",
+    "identidad": "Canónica",
+    "intervenciones": [
+      {
+        "agente": "Manuel de los Ríos Navarro",
+        "funcion": "Ejecución",
+        "elemento": "Orfebrería",
+        "fecha": "1981–1983",
+        "fuente": "https://hermandaddelased.org/insignias-de-la-hermandad-2/",
+        "agent_id": "dddf8860-e7cd-42d2-9e3b-ddb34abcb71b",
+        "intervention_id": "f8ef4d16-d179-4eec-b039-0bbd28021eca",
+        "estado": "Reutilizar"
+      }
+    ]
+  },
+  {
+    "clave": "Amargura",
+    "slug": "hermandad-de-la-amargura",
+    "fuentes": [
+      "https://www.amargura.org/cruz-de-guia-2/"
+    ],
+    "fecha": "1941",
+    "material": "Madera teñida de negro y plata",
+    "tecnica": "Orfebrería sobre madera y cincelado",
+    "descripcion": "Los medallones de las cantoneras reúnen signos de la Pasión. La cruz de Malta del centro procede del senatus.",
+    "historia": "Sustituyó a una obra semejante del mismo artífice, perdida en 1936.",
+    "procedencia": "",
+    "dimensions_text": "280 × 148 cm",
+    "nota": "La hermandad fecha la pieza en 1941. El Consejo menciona un diseño de 1951. Se conserva la datación de la ficha monográfica. Jaime Rodríguez firma las fotografías de esa página.",
+    "hermandad_id": "aae6486d-3c23-4ffe-a7b3-17d737233155",
+    "pieza_id": "deeb191a-3e3a-508b-9dad-a075f06830bf",
+    "municipio": "Sevilla",
+    "jornada": "Domingo de Ramos",
+    "vigencia": "actual",
+    "identidad": "Nueva propuesta",
+    "intervenciones": [
+      {
+        "agente": "Cayetano González Gómez",
+        "funcion": "Ejecución",
+        "elemento": "Cruz",
+        "fecha": "1941",
+        "fuente": "https://www.amargura.org/cruz-de-guia-2/",
+        "agent_id": "3a000000-0000-0000-0000-000000000006",
+        "intervention_id": "72134481-3723-54b7-8ab1-5e0303140905",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Manuel Calvo Camacho",
+        "funcion": "Restauración",
+        "elemento": "Madera",
+        "fecha": "1980",
+        "fuente": "https://www.amargura.org/cruz-de-guia-2/",
+        "agent_id": "1418a8f7-f57e-492e-90dc-76ec93e4d502",
+        "intervention_id": "0658d011-43b1-5762-994b-b2dd28f28b01",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Antonio Cruz Huerta",
+        "funcion": "Restauración",
+        "elemento": "Plata",
+        "fecha": "",
+        "fuente": "https://www.amargura.org/cruz-de-guia-2/",
+        "agent_id": "cc37c7a2-93c2-5827-a36e-49f9dda273e5",
+        "intervention_id": "4402a6d9-f532-53b8-af8d-37b4538487e9",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Manuel Frías",
+        "funcion": "Restauración",
+        "elemento": "Plata",
+        "fecha": "",
+        "fuente": "https://www.amargura.org/cruz-de-guia-2/",
+        "agent_id": "300d8a67-17b1-51b3-b1aa-72bd868e6b18",
+        "intervention_id": "30cd051a-6694-509a-a3eb-99ddcd123326",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "Gran Poder",
+    "slug": "hermandad-del-gran-poder-sevilla",
+    "fuentes": [
+      "https://www.hermandades-de-sevilla.org/semanasanta/madrug_el_gran_poder.html",
+      "https://repositorio.iaph.es/handle/11532/330487",
+      "https://repositorio.iaph.es/handle/11532/330498"
+    ],
+    "fecha": "Finales del siglo XVII",
+    "material": "Madera policromada",
+    "tecnica": "Talla y policromía",
+    "descripcion": "Cruz barroca con los atributos de la Pasión. El expediente del IAPH incluye el diagnóstico y la memoria final de la intervención de 2012.",
+    "historia": "La memoria del IAPH cita una referencia en 1715 y el inventario conservado de 1716.",
+    "procedencia": "",
+    "hermandad_id": "60fbff45-0869-4811-b196-7323b95e53ce",
+    "pieza_id": "15bef793-7c8e-528c-9a5f-9a994bf5d1cc",
+    "municipio": "Sevilla",
+    "jornada": "Madrugada del Viernes Santo",
+    "vigencia": "actual",
+    "identidad": "Nueva propuesta",
+    "intervenciones": [
+      {
+        "agente": "Francisco Antonio Ruiz Gijón",
+        "funcion": "Ejecución",
+        "elemento": "Talla",
+        "fecha": "Finales del siglo XVII",
+        "fuente": "https://www.hermandades-de-sevilla.org/semanasanta/madrug_el_gran_poder.html",
+        "agent_id": "c42e47a0-8609-4923-a215-67ae51ac3107",
+        "intervention_id": "cf22e233-a2ae-5014-a35c-b3647f0d1b72",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Instituto Andaluz del Patrimonio Histórico",
+        "funcion": "Restauración",
+        "elemento": "Intervención documentada en memoria final",
+        "fecha": "2012",
+        "fuente": "https://repositorio.iaph.es/handle/11532/330487",
+        "agent_id": "451a6ad7-80eb-4c79-9ffd-db3f8f932f71",
+        "intervention_id": "a14be4dd-a041-540d-96ca-1f35513e2199",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "Esperanza de Triana",
+    "slug": "hermandad-esperanza-de-triana-sevilla",
+    "fuentes": [
+      "https://esperanzadetriana.es/insignias-de-la-cofradia/"
+    ],
+    "fecha": "1954",
+    "material": "Plata y plata sobredorada",
+    "tecnica": "Repujado por ambas caras y calado",
+    "descripcion": "Lleva el escudo en el cruce de los brazos. Las figuras de los extremos y las asas acompañan la cartela calada del INRI.",
+    "historia": "",
+    "procedencia": "",
+    "hermandad_id": "f3f06e37-23cd-4ab4-8129-21c9f8acadd3",
+    "pieza_id": "f470b0e7-d0b2-569b-95fb-dfb01757f960",
+    "municipio": "Sevilla",
+    "jornada": "Madrugada",
+    "vigencia": "actual",
+    "identidad": "Nueva propuesta",
+    "intervenciones": [
+      {
+        "agente": "Jesús Domínguez Vázquez",
+        "funcion": "Ejecución",
+        "elemento": "Orfebrería",
+        "fecha": "1954",
+        "fuente": "https://esperanzadetriana.es/insignias-de-la-cofradia/",
+        "agent_id": "63061429-f344-46ef-9c2a-f649496c671d",
+        "intervention_id": "b54d677c-3949-5dd1-b270-52b45dca23d9",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "La Paz",
+    "slug": "hermandad-de-la-paz",
+    "fuentes": [
+      "https://www.hermandaddelapaz.org/wp-content/uploads/2026/02/BOLETIN-PAZ-2026-2.pdf",
+      "https://www.hermandaddelapaz.org/insignias/"
+    ],
+    "fecha": "Hacia 1940",
+    "material": "Madera, latón y plata",
+    "tecnica": "Talla, ensamblaje, repujado, cincelado y fundición",
+    "descripcion": "El taller de Joaquín Antúnez trabajó la decoración metálica. El escudo se incorporó al enriquecerse la pieza en 1981.",
+    "historia": "El cabildo acordó el encargo de la cruz primitiva el 2 de marzo de 1940.",
+    "procedencia": "",
+    "prior": "d337c8e3-abe8-5099-9d4c-ce74880ebfa3",
+    "nota": "Boletín de 2026, pp. 52–53. Misma pieza propuesta en HC-PATRIMONIO-01.",
+    "hermandad_id": "a4220000-0000-0000-0000-000000000003",
+    "pieza_id": "d337c8e3-abe8-5099-9d4c-ce74880ebfa3",
+    "municipio": "Sevilla",
+    "jornada": "Domingo de Ramos",
+    "vigencia": "actual",
+    "identidad": "Propuesta anterior",
+    "intervenciones": [
+      {
+        "agente": "Talleres de Joaquín Antúnez",
+        "funcion": "Ejecución",
+        "elemento": "Decoración metálica",
+        "fecha": "Hacia 1940",
+        "fuente": "https://www.hermandaddelapaz.org/wp-content/uploads/2026/02/BOLETIN-PAZ-2026-2.pdf",
+        "agent_id": "35844114-ca6f-5880-aeb7-9b35135fef13",
+        "intervention_id": "eb2d0fbd-2e46-51fd-81f9-73d38063af2d",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Talleres Metalop",
+        "funcion": "Restauración",
+        "elemento": "Cruz",
+        "fecha": "1958",
+        "fuente": "https://www.hermandaddelapaz.org/wp-content/uploads/2026/02/BOLETIN-PAZ-2026-2.pdf",
+        "agent_id": "b967b977-8c89-587d-89fb-47ac71773a5f",
+        "intervention_id": "84e5d0db-2ed7-5a39-83e1-1be3d95164f4",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Orfebrería Triana",
+        "funcion": "Enriquecimiento",
+        "elemento": "Escudo y otros elementos",
+        "fecha": "1981",
+        "fuente": "https://www.hermandaddelapaz.org/wp-content/uploads/2026/02/BOLETIN-PAZ-2026-2.pdf",
+        "agent_id": "a6b5855c-5fc7-47d7-8e60-9a2d8e7f3e9e",
+        "intervention_id": "3e1af412-d888-5f43-b5bc-982fecf23ba5",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Orfebrería Santa María",
+        "funcion": "Renovación",
+        "elemento": "Estructura",
+        "fecha": "2018",
+        "fuente": "https://www.hermandaddelapaz.org/wp-content/uploads/2026/02/BOLETIN-PAZ-2026-2.pdf",
+        "agent_id": "d1c48105-f70c-567e-9548-d2263df6046a",
+        "intervention_id": "f39d87ff-50b6-531d-a465-e4c99ce4618d",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "Exaltación",
+    "slug": "hermandad-de-la-exaltacion-sevilla",
+    "fuentes": [
+      "https://www.laexaltacion.org/insignias-de-la-cofradia/"
+    ],
+    "fecha": "Anterior a 1702",
+    "material": "Madera y oro fino",
+    "tecnica": "Talla, dorado y estofado",
+    "descripcion": "Cruz anónima con atributos de la Pasión. El interior fue liso hasta que Miguel García Camacho lo talló en la década de 1950.",
+    "historia": "La cruz dejó de procesionar por su estado antes de la restauración de 1973.",
+    "procedencia": "",
+    "hermandad_id": "76eebd4c-3364-4744-9b12-2f4f37331e83",
+    "pieza_id": "8d520783-366d-5f23-8b4d-ee60f5ab76db",
+    "municipio": "Sevilla",
+    "jornada": "Jueves Santo",
+    "vigencia": "actual",
+    "identidad": "Nueva propuesta",
+    "intervenciones": [
+      {
+        "agente": "Miguel García Camacho",
+        "funcion": "Reforma",
+        "elemento": "Talla interior",
+        "fecha": "Década de 1950",
+        "fuente": "https://www.laexaltacion.org/insignias-de-la-cofradia/",
+        "agent_id": "c9652777-ebf4-528d-9970-05ddbe5de18b",
+        "intervention_id": "3f7b93ee-b8da-5e0b-a5b0-c7a217f09a2d",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Manuel Guzmán Bejarano",
+        "funcion": "Restauración",
+        "elemento": "Cruz completa",
+        "fecha": "1973",
+        "fuente": "https://www.laexaltacion.org/insignias-de-la-cofradia/",
+        "agent_id": "ac38cae6-a014-4a34-a5f4-492f4e2b32cb",
+        "intervention_id": "4ec309af-a779-5a7e-bc97-cf33448a200b",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "Resurrección",
+    "slug": "la-resurreccion",
+    "fuentes": [
+      "https://www.hermandaddelaresurreccion.com/wp-content/uploads/2022/01/Catalogo-Luz-de-Luz-Resurreccion.pdf",
+      "https://www.hermandades-de-sevilla.org/semanasanta/dr_resucitado.html"
+    ],
+    "fecha": "",
+    "material": "Apliques de plata de ley",
+    "tecnica": "Dorado y orfebrería",
+    "descripcion": "La decoración vegetal enmarca dos medallones con el escudo y el monograma JHS.",
+    "historia": "El catálogo de la hermandad sitúa la hechura en 1973 y el Consejo en 1977. Artesanía Arosa la doró en 1982 y restauró en 1999.",
+    "procedencia": "Donación de José Martínez, autor de la pieza.",
+    "nota": "El catálogo Luz de Luz fecha la ejecución en 1973. El Consejo indica 1977. Se suspende el campo de datación hasta conciliar ambas fuentes.",
+    "hermandad_id": "4994d166-adcc-4a52-84ec-61473540ed82",
+    "pieza_id": "468d021d-351a-5217-b24f-6795f68eee84",
+    "municipio": "Sevilla",
+    "jornada": "Domingo de Resurrección",
+    "vigencia": "actual",
+    "identidad": "Nueva propuesta",
+    "intervenciones": [
+      {
+        "agente": "José Martínez Martínez",
+        "funcion": "Ejecución",
+        "elemento": "Cruz",
+        "fecha": "",
+        "fuente": "https://www.hermandaddelaresurreccion.com/wp-content/uploads/2022/01/Catalogo-Luz-de-Luz-Resurreccion.pdf",
+        "agent_id": "ff7ca65f-e2a4-52de-9ec7-cf3d12eddbd0",
+        "intervention_id": "00dac105-4e57-5aad-8be8-5c73c7fe9b95",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Artesanía Arosa",
+        "funcion": "Dorado",
+        "elemento": "Dorado posterior",
+        "fecha": "1982",
+        "fuente": "https://www.hermandaddelaresurreccion.com/wp-content/uploads/2022/01/Catalogo-Luz-de-Luz-Resurreccion.pdf",
+        "agent_id": "9d649ffb-899d-5b44-a128-eb3fc76e712b",
+        "intervention_id": "c29ca78b-4b87-5d4f-93aa-a312378eb96c",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Jesús Domínguez Vázquez",
+        "funcion": "Ejecución",
+        "elemento": "Apliques de plata",
+        "fecha": "",
+        "fuente": "https://www.hermandaddelaresurreccion.com/wp-content/uploads/2022/01/Catalogo-Luz-de-Luz-Resurreccion.pdf",
+        "agent_id": "63061429-f344-46ef-9c2a-f649496c671d",
+        "intervention_id": "d768af49-9698-55ea-8567-6d6b1ddd0c69",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Artesanía Arosa",
+        "funcion": "Restauración",
+        "elemento": "Cruz",
+        "fecha": "1999",
+        "fuente": "https://www.hermandaddelaresurreccion.com/wp-content/uploads/2022/01/Catalogo-Luz-de-Luz-Resurreccion.pdf",
+        "agent_id": "9d649ffb-899d-5b44-a128-eb3fc76e712b",
+        "intervention_id": "91766776-b114-57cd-ab03-b38e90c57f9e",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "Hiniesta",
+    "slug": "hermandad-hiniesta-sevilla",
+    "fuentes": [
+      "https://www.hermandades-de-sevilla.org/semanasanta/dramos_la_hiniesta.html"
+    ],
+    "fecha": "1963",
+    "material": "Caobilla y metal plateado",
+    "tecnica": "Aplicación de ornamentos metálicos",
+    "descripcion": "Una hornacina contiene una representación de la Hiniesta Gloriosa.",
+    "historia": "",
+    "procedencia": "",
+    "hermandad_id": "c6100000-0000-4000-8000-000000000008",
+    "pieza_id": "959d0b76-a32a-4c27-8930-56670f7ff7c6",
+    "municipio": "Sevilla",
+    "jornada": "Domingo de Ramos",
+    "vigencia": "actual",
+    "identidad": "Canónica",
+    "intervenciones": [
+      {
+        "agente": "Antonio Izquierdo",
+        "funcion": "Ejecución",
+        "elemento": "Cruz",
+        "fecha": "1963",
+        "fuente": "https://www.hermandades-de-sevilla.org/semanasanta/dramos_la_hiniesta.html",
+        "estado": "Revisión de identidad",
+        "motivo": "La fuente no da segundo apellido. Confirmar la identidad con Antonio Izquierdo Benegas."
+      }
+    ]
+  },
+  {
+    "clave": "Siete Palabras",
+    "slug": "siete-palabras-sevilla",
+    "fuentes": [
+      "https://siete-palabras.com/enseres/"
+    ],
+    "fecha": "1873",
+    "material": "Madera dorada",
+    "tecnica": "Dorado",
+    "descripcion": "Cruz atribuida a Manuel Gutiérrez Reyes-Cano. Ángel de la Feria la amplió y doró en 1991.",
+    "historia": "",
+    "procedencia": "",
+    "nota": "Atribución conservada como tal en la descripción. No se convierte en autoría cierta.",
+    "hermandad_id": "5aa62413-8a21-4aa0-ac94-a281435ef306",
+    "pieza_id": "ab27122c-a4c6-4f3f-bfbd-1055356f8a7e",
+    "municipio": "Sevilla",
+    "jornada": "Miércoles Santo",
+    "vigencia": "actual",
+    "identidad": "Canónica",
+    "intervenciones": [
+      {
+        "agente": "Ángel de la Feria",
+        "funcion": "Ampliación y dorado",
+        "elemento": "Cruz",
+        "fecha": "1991",
+        "fuente": "https://siete-palabras.com/enseres/",
+        "agent_id": "b88f7bf7-74de-5de9-bcd8-4fc90b8cf2fd",
+        "intervention_id": "28d6d3e4-facf-5746-9690-f79d2ff9e4b8",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "Carretería",
+    "slug": "hermandad-de-la-carreteria",
+    "fuentes": [
+      "https://hermandaddelacarreteria.org/insignias/"
+    ],
+    "fecha": "Estreno en 1700",
+    "material": "Caoba y plata",
+    "tecnica": "Grabado",
+    "descripcion": "El escudo grabado ocupa la cruceta y las placas de plata se combinan con ornamentación vegetal.",
+    "historia": "",
+    "procedencia": "",
+    "hermandad_id": "c1000000-0000-0000-0000-000000000007",
+    "pieza_id": "4ba5e53d-4251-4f12-b5ed-1631a5ad4997",
+    "municipio": "Sevilla",
+    "jornada": "Viernes Santo",
+    "vigencia": "actual",
+    "identidad": "Canónica",
+    "intervenciones": []
+  },
+  {
+    "clave": "Trinidad",
+    "slug": "hermandad-de-la-trinidad-sevilla",
+    "fuentes": [
+      "https://hermandaddelatrinidad.es/cortejo-del-sagrado-decreto/"
+    ],
+    "fecha": "Década de 1950",
+    "material": "Madera y plata de ley",
+    "tecnica": "Marquetería e incrustación",
+    "descripcion": "La cruz de Enrique Cortés Miura recibió en 1992 un fileteado de plata en Orfebrería Triana.",
+    "historia": "",
+    "procedencia": "",
+    "hermandad_id": "c1000000-0000-0000-0000-000000000008",
+    "pieza_id": "b1581405-02f6-4680-81ac-c7c1c9272d6b",
+    "municipio": "Sevilla",
+    "jornada": "Sábado Santo",
+    "vigencia": "actual",
+    "identidad": "Canónica",
+    "intervenciones": [
+      {
+        "agente": "Enrique Cortés Miura",
+        "funcion": "Ejecución",
+        "elemento": "Cruz",
+        "fecha": "Década de 1950",
+        "fuente": "https://hermandaddelatrinidad.es/cortejo-del-sagrado-decreto/",
+        "agent_id": "fa412ae9-07e9-4ea6-9c21-69a6f86957ba",
+        "intervention_id": "96763c98-6648-46f5-8866-43767660f1b5",
+        "estado": "Reutilizar"
+      },
+      {
+        "agente": "Orfebrería Triana",
+        "funcion": "Enriquecimiento",
+        "elemento": "Fileteado de plata",
+        "fecha": "1992",
+        "fuente": "https://hermandaddelatrinidad.es/cortejo-del-sagrado-decreto/",
+        "agent_id": "a6b5855c-5fc7-47d7-8e60-9a2d8e7f3e9e",
+        "intervention_id": "9b1428f4-13c5-407e-b987-f0711098ffde",
+        "estado": "Reutilizar"
+      }
+    ]
+  },
+  {
+    "clave": "Soledad de San Buenaventura",
+    "slug": "soledad-san-buenaventura-sevilla",
+    "fuentes": [
+      "https://www.hermandades-de-sevilla.org/semanasanta/vs_la_soledad.html"
+    ],
+    "fecha": "En uso desde 1947",
+    "material": "Sándalo y plata",
+    "tecnica": "Repujado y cincelado",
+    "descripcion": "La cruz procesional reproduce la fundacional. La hermandad conserva la original para el culto.",
+    "historia": "",
+    "procedencia": "",
+    "hermandad_id": "09d2a6f8-d498-4881-a549-468c5e0793fe",
+    "pieza_id": "7ef7b631-014d-4cac-8952-368558edac1a",
+    "municipio": "Sevilla",
+    "jornada": "Viernes Santo",
+    "vigencia": "actual",
+    "identidad": "Canónica",
+    "intervenciones": []
+  },
+  {
+    "clave": "Las Aguas",
+    "slug": "las-aguas-sevilla",
+    "fuentes": [
+      "https://lasaguas.es/cortejo/"
+    ],
+    "fecha": "1891",
+    "material": "Madera oscura y plata",
+    "tecnica": "Repujado",
+    "descripcion": "La cruz lleva el escudo en el crucero. El taller de García Armenta añadió la plata en 1965. Los faroles se hicieron en 1966.",
+    "historia": "",
+    "procedencia": "",
+    "hermandad_id": "dc7f2757-ed02-4cd6-a0e0-ef112d5b6515",
+    "pieza_id": "98349fb9-1d8c-46de-88ff-a0a284747fc2",
+    "municipio": "Sevilla",
+    "jornada": "Lunes Santo",
+    "vigencia": "actual",
+    "identidad": "Canónica",
+    "intervenciones": [
+      {
+        "agente": "Emilio García Armenta",
+        "funcion": "Enriquecimiento",
+        "elemento": "Plata repujada del taller",
+        "fecha": "1965",
+        "fuente": "https://lasaguas.es/cortejo/",
+        "agent_id": "37232fa5-07f8-4481-949c-78056afd6948",
+        "intervention_id": "0d888a60-b3f5-40bd-96db-aa7c852aa5f3",
+        "estado": "Reutilizar"
+      }
+    ]
+  },
+  {
+    "clave": "Las Penas",
+    "slug": "las-penas-de-san-vicente",
+    "fuentes": [
+      "https://www.hermandaddelaspenas.es/insignias/"
+    ],
+    "fecha": "1966",
+    "material": "Madera de pino y metal dorado",
+    "tecnica": "Ebanistería, talla, dorado y orfebrería",
+    "descripcion": "Los óvalos del anverso representan evangelistas y atributos de la Pasión. Los del reverso recogen motivos de la letanía lauretana.",
+    "historia": "",
+    "procedencia": "",
+    "dimensions_text": "2,71 × 1,58 m. Altura con INRI de 2,93 m.",
+    "hermandad_id": "fa4d9209-21e4-4a75-ad30-57892de21dfa",
+    "pieza_id": "1ae1b9c5-6db6-4106-a3dd-31c2a343335b",
+    "municipio": "Sevilla",
+    "jornada": "Lunes Santo",
+    "vigencia": "actual",
+    "identidad": "Canónica",
+    "intervenciones": [
+      {
+        "agente": "Juan Carrero Rodríguez",
+        "funcion": "Diseño",
+        "elemento": "Cruz",
+        "fecha": "1966",
+        "fuente": "https://www.hermandaddelaspenas.es/insignias/",
+        "agent_id": "b41448a2-cef9-5741-978e-35175c24e247",
+        "intervention_id": "d5b20be6-d9fd-5a84-a0c6-1818e4bb19fa",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Antonio Vega Sánchez",
+        "funcion": "Ejecución",
+        "elemento": "Talla",
+        "fecha": "1966",
+        "fuente": "https://www.hermandaddelaspenas.es/insignias/",
+        "agent_id": "ed1aa039-ee22-53b2-8454-bf71bd7f5a11",
+        "intervention_id": "61889b54-8459-52f5-adc6-ef6a48a7faf1",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "José Lunar Martínez",
+        "funcion": "Ejecución",
+        "elemento": "Ebanistería",
+        "fecha": "1966",
+        "fuente": "https://www.hermandaddelaspenas.es/insignias/",
+        "agent_id": "055d3ab5-c543-56ef-9b73-bad8d40a16f6",
+        "intervention_id": "351fdd92-607a-5530-9cdf-0da86bb8fe54",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Luis Sánchez Jiménez",
+        "funcion": "Ejecución",
+        "elemento": "Dorado",
+        "fecha": "1966",
+        "fuente": "https://www.hermandaddelaspenas.es/insignias/",
+        "agent_id": "44ad7fd3-dc0b-4f71-ad65-67c42b37c07c",
+        "intervention_id": "caeaf510-3e3a-5e57-9e23-6a278f801d62",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Jesús Domínguez Vázquez",
+        "funcion": "Ejecución",
+        "elemento": "Orfebrería",
+        "fecha": "1966",
+        "fuente": "https://www.hermandaddelaspenas.es/insignias/",
+        "agent_id": "63061429-f344-46ef-9c2a-f649496c671d",
+        "intervention_id": "558d00b4-332f-55cf-9f9a-b63879e82e53",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Manolo y Antonio Doradores",
+        "funcion": "Restauración",
+        "elemento": "Cruz",
+        "fecha": "2018",
+        "fuente": "https://www.hermandaddelaspenas.es/insignias/",
+        "agent_id": "3d52172b-4433-44ea-8621-fc2eca05e90f",
+        "intervention_id": "451c2e29-7958-5a79-82fc-651ed3a4a662",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Jesús Domínguez",
+        "funcion": "Restauración",
+        "elemento": "Cruz",
+        "fecha": "2018",
+        "fuente": "https://www.hermandaddelaspenas.es/insignias/",
+        "estado": "Revisión de identidad",
+        "motivo": "La restauración de 2018 no permite identificar al orfebre solo por sus apellidos."
+      }
+    ]
+  },
+  {
+    "clave": "San Esteban",
+    "slug": "san-esteban",
+    "fuentes": [
+      "https://www.hermandadsanesteban.org/patrimonio-artistico/"
+    ],
+    "fecha": "1929",
+    "material": "",
+    "tecnica": "Carpintería y orfebrería",
+    "descripcion": "La insignia se conserva desde la primera salida de la hermandad. Manuel Rivero Carrera ejecutó la cruz y Manuel Seco Velasco realizó la orfebrería.",
+    "historia": "",
+    "procedencia": "",
+    "hermandad_id": "36b4d5c1-f7bb-4025-a09a-948e0d5d188f",
+    "pieza_id": "cccc5f4d-a960-49e2-a94b-7c878c661244",
+    "municipio": "Sevilla",
+    "jornada": "Martes Santo",
+    "vigencia": "actual",
+    "identidad": "Canónica",
+    "intervenciones": [
+      {
+        "agente": "Manuel Rivero Carrera",
+        "funcion": "Ejecución",
+        "elemento": "Cruz",
+        "fecha": "1929",
+        "fuente": "https://www.hermandadsanesteban.org/patrimonio-artistico/",
+        "agent_id": "ac13cd4a-13c5-4f93-89b1-7446b3a61350",
+        "intervention_id": "2f181790-5943-40af-bef2-e9581c710e2f",
+        "estado": "Reutilizar"
+      },
+      {
+        "agente": "Manuel Seco Velasco",
+        "funcion": "Ejecución",
+        "elemento": "Orfebrería",
+        "fecha": "1929",
+        "fuente": "https://www.hermandadsanesteban.org/patrimonio-artistico/",
+        "agent_id": "60f1fb0e-89d6-47cf-aa87-c09a918e3128",
+        "intervention_id": "fa901fa7-596d-492f-a498-53633bd5fbf7",
+        "estado": "Reutilizar"
+      }
+    ]
+  },
+  {
+    "clave": "San Gonzalo",
+    "slug": "hermandad-de-san-gonzalo",
+    "fuentes": [
+      "https://www.hermandades-de-sevilla.org/semanasanta/ls_san_gonzalo.html"
+    ],
+    "fecha": "1946 (madera), 2008 (orfebrería)",
+    "material": "Madera y metal",
+    "tecnica": "Orfebrería sobre madera",
+    "descripcion": "La obra de Orfebrería Triana incorpora la madera que Manuel Casana realizó para la cruz anterior.",
+    "historia": "",
+    "procedencia": "",
+    "hermandad_id": "c1000000-0000-0000-0000-000000000003",
+    "pieza_id": "c0160800-8000-4000-8000-000000000010",
+    "municipio": "Sevilla",
+    "jornada": "Lunes Santo",
+    "vigencia": "actual",
+    "identidad": "Canónica",
+    "intervenciones": [
+      {
+        "agente": "Manuel Casana",
+        "funcion": "Ejecución",
+        "elemento": "Madera reutilizada",
+        "fecha": "1946",
+        "fuente": "https://www.hermandades-de-sevilla.org/semanasanta/ls_san_gonzalo.html",
+        "agent_id": "6fd8cdf0-6fa3-5b0f-a131-a711060e20c7",
+        "intervention_id": "335ae3c0-9356-5e73-b2ab-e653b3aadef7",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Orfebrería Triana",
+        "funcion": "Ejecución",
+        "elemento": "Orfebrería",
+        "fecha": "2008",
+        "fuente": "https://www.hermandades-de-sevilla.org/semanasanta/ls_san_gonzalo.html",
+        "agent_id": "a6b5855c-5fc7-47d7-8e60-9a2d8e7f3e9e",
+        "intervention_id": "702ddad9-42fc-50d5-ba80-5abe97bcae42",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "Buen Fin",
+    "slug": "hermandad-buen-fin-sevilla",
+    "fuentes": [
+      "https://hermandadbuenfin.es/cortejo/"
+    ],
+    "fecha": "1968 (apliques)",
+    "material": "Caoba maciza y plata de ley",
+    "tecnica": "Aplicación de orfebrería sobre madera",
+    "descripcion": "Los apliques de plata son de Seco Velasco. El crucero lleva la insignia corporativa.",
+    "historia": "",
+    "procedencia": "",
+    "hermandad_id": "4e4034ab-f8f6-46dd-a458-26314edfd510",
+    "pieza_id": "985fce33-efbf-4943-88f8-cf8196ec5cc0",
+    "municipio": "Sevilla",
+    "jornada": "Miércoles Santo",
+    "vigencia": "actual",
+    "identidad": "Canónica",
+    "intervenciones": [
+      {
+        "agente": "Manuel Seco Velasco",
+        "funcion": "Ejecución",
+        "elemento": "Apliques de plata",
+        "fecha": "1968",
+        "fuente": "https://hermandadbuenfin.es/cortejo/",
+        "agent_id": "60f1fb0e-89d6-47cf-aa87-c09a918e3128",
+        "intervention_id": "bf817668-5b79-5f8f-9292-7906331515d6",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "San Benito",
+    "slug": "san-benito",
+    "fuentes": [
+      "https://hermandaddesanbenito.net/cruz-de-guia/"
+    ],
+    "fecha": "Estreno en 1962",
+    "material": "Cedro",
+    "tecnica": "Talla, policromía y dorado",
+    "descripcion": "Los acantos rodean el escudo sostenido por dos querubines. El reverso lleva el monograma de Jesús.",
+    "historia": "Reemplazó a la cruz utilizada desde 1928.",
+    "procedencia": "",
+    "hermandad_id": "206cf962-fd63-4fae-ad0d-9454554283d8",
+    "pieza_id": "889b211b-e3c7-5932-a207-8a07e6b4d7f6",
+    "municipio": "Sevilla",
+    "jornada": "Martes Santo",
+    "vigencia": "actual",
+    "identidad": "Nueva propuesta",
+    "intervenciones": [
+      {
+        "agente": "Antonio Martín Fernández",
+        "funcion": "Ejecución",
+        "elemento": "Talla",
+        "fecha": "",
+        "fuente": "https://hermandaddesanbenito.net/cruz-de-guia/",
+        "agent_id": "067f795c-8edb-493d-a794-70a86ece8fd4",
+        "intervention_id": "40aa6856-d5d3-53c4-9b9c-59b9ac2e2efa",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Rafael Barbero Medina",
+        "funcion": "Ejecución",
+        "elemento": "Querubines",
+        "fecha": "",
+        "fuente": "https://hermandaddesanbenito.net/cruz-de-guia/",
+        "estado": "Revisión de identidad",
+        "motivo": "Dos identidades canónicas para el escultor. Conciliar antes de vincular los querubines."
+      },
+      {
+        "agente": "Manolo y Antonio Doradores",
+        "funcion": "Dorado",
+        "elemento": "Dorado actual",
+        "fecha": "2018",
+        "fuente": "https://hermandaddesanbenito.net/cruz-de-guia/",
+        "agent_id": "3d52172b-4433-44ea-8621-fc2eca05e90f",
+        "intervention_id": "62c4f167-891d-533c-b563-f75ceb336b57",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "San José Obrero",
+    "slug": "san-jose-obrero-sevilla",
+    "fuentes": [
+      "https://hermandadsanjoseobrero.es/insignias/"
+    ],
+    "fecha": "Estreno en 2010",
+    "material": "Ébano y guarniciones metálicas",
+    "tecnica": "Orfebrería calada",
+    "descripcion": "El taller Pasión Cofrade hizo las guarniciones del cuerpo de ébano y el INRI calado.",
+    "historia": "",
+    "procedencia": "",
+    "hermandad_id": "c0b5681b-152b-47c2-89c5-a2bb96bb36f4",
+    "pieza_id": "a03407b5-e7d0-5f5d-95f3-43f8222186af",
+    "municipio": "Sevilla",
+    "jornada": "Sábado de Pasión",
+    "vigencia": "actual",
+    "identidad": "Nueva propuesta",
+    "intervenciones": [
+      {
+        "agente": "Pasión Cofrade",
+        "funcion": "Ejecución",
+        "elemento": "Orfebrería",
+        "fecha": "2010",
+        "fuente": "https://hermandadsanjoseobrero.es/insignias/",
+        "agent_id": "ba7de89e-2e31-436a-9dbf-060d76bf0877",
+        "intervention_id": "f24231fa-a43d-5639-80dd-d4177fa60e43",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "El Silencio",
+    "slug": "el-silencio-sevilla",
+    "fuentes": [
+      "https://www.parroquiamairenadelalcor.org/SEMANA_SANTA_2019/VIACRUCIS_Sevilla_2013.pdf"
+    ],
+    "fecha": "Estreno en 1804",
+    "material": "Madera barnizada y plata",
+    "tecnica": "Barnizado y orfebrería",
+    "descripcion": "La Santa Cruz en Jerusalén, titular de la archicofradía, abre la estación. Cuatro pequeñas cruces de plata ocupan los ángulos del crucero.",
+    "historia": "",
+    "procedencia": "",
+    "nota": "Documento del Vía Crucis, p. 103. Reutilizar la entidad Santa Cruz en Jerusalén con su nombre y su función de titular. El tipo canónico «Cruz de Guía» permite reconocerla en el cortejo.",
+    "hermandad_id": "f94f1ab8-b8e9-4a94-ace4-a0b6c6c1c4e5",
+    "pieza_id": "5e17de35-b32a-429a-a348-850a6794cb93",
+    "municipio": "Sevilla",
+    "jornada": "Madrugada",
+    "vigencia": "actual",
+    "identidad": "Canónica",
+    "intervenciones": []
+  },
+  {
+    "clave": "Vera Cruz",
+    "slug": "vera-cruz-sevilla",
+    "fuentes": [
+      "https://veracruzsevilla.org/hermandad/reglas/titulo-iii-de-los-cultos-y-la-espiritualidad/",
+      "https://veracruzsevilla.org/cofradia/cortejo/"
+    ],
+    "fecha": "",
+    "material": "Madera negra",
+    "tecnica": "",
+    "descripcion": "En el centro de la cruz se venera una reliquia del Lignum Crucis. La inscripción invita a tomar la cruz y seguir a Cristo.",
+    "historia": "",
+    "procedencia": "",
+    "hermandad_id": "05c7d9b0-06e0-46fb-94ec-1b2aaebb86cc",
+    "pieza_id": "cbd5456b-31eb-5f0f-876f-d4570da6882f",
+    "municipio": "Sevilla",
+    "jornada": "Lunes Santo",
+    "vigencia": "actual",
+    "identidad": "Nueva propuesta",
+    "intervenciones": []
+  },
+  {
+    "clave": "Pino Montano",
+    "slug": "hermandad-de-pino-montano",
+    "fuentes": [
+      "https://hermandadpinomontano.es/reglas/REGLAMENTO-REGIMEN-INTERNO-DEFINITIVO.pdf"
+    ],
+    "fecha": "",
+    "material": "",
+    "tecnica": "",
+    "descripcion": "La insignia abre el cortejo acompañada por dos faroles, según las ordenanzas de gobierno.",
+    "historia": "",
+    "procedencia": "",
+    "nota": "La fuente acredita la función. Autoría, materiales y fecha pendientes.",
+    "hermandad_id": "a4220000-0000-0000-0000-000000000001",
+    "pieza_id": "f7f9d983-1017-5803-a77f-00f2d3b72176",
+    "municipio": "Sevilla",
+    "jornada": "Viernes de Dolores",
+    "vigencia": "actual",
+    "identidad": "Nueva propuesta",
+    "intervenciones": []
+  },
+  {
+    "clave": "El Cachorro",
+    "slug": "hermandad-del-cachorro",
+    "fuentes": [
+      "https://hermandaddelcachorro.org/enseres/"
+    ],
+    "fecha": "1917",
+    "material": "Carey, plata de ley y metal plateado",
+    "tecnica": "Incrustación y aplicación de metal",
+    "descripcion": "La ficha de enseres atribuye a Rafael Román la cruz de carey con labores de plata.",
+    "historia": "",
+    "procedencia": "",
+    "prior": "25da6d06-127e-599c-8b3f-53950e25f212",
+    "hermandad_id": "fca6ffda-bf99-436d-9a04-6de87d764670",
+    "pieza_id": "25da6d06-127e-599c-8b3f-53950e25f212",
+    "municipio": "Sevilla",
+    "jornada": "Viernes Santo",
+    "vigencia": "actual",
+    "identidad": "Propuesta anterior",
+    "intervenciones": [
+      {
+        "agente": "Rafael Román",
+        "funcion": "Ejecución",
+        "elemento": "Cruz",
+        "fecha": "1917",
+        "fuente": "https://hermandaddelcachorro.org/enseres/",
+        "agent_id": "f815f38e-cefb-5e4f-8bdf-2cc073bdde1b",
+        "intervention_id": "05bbfe63-fede-5032-93cf-500cf298311b",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "Monte-Sión",
+    "slug": "hermandad-monte-sion-sevilla",
+    "fuentes": [
+      "https://hermandaddemontesion.com/insignias"
+    ],
+    "fecha": "Década de 1960 (donación), 1973 (orfebrería)",
+    "material": "Maderas nobles, plata y plata sobredorada",
+    "tecnica": "Talla, barnizado, repujado y cincelado",
+    "descripcion": "La madera oscura contrasta con los cantos de plata y el escudo del crucero.",
+    "historia": "El cortejo sustituyó la manguilla por una cruz en 1814.",
+    "procedencia": "Donación de Francisco Fagundo Ginés.",
+    "hermandad_id": "947590f0-b8f5-4056-8914-90c833819d18",
+    "pieza_id": "63396946-2157-548b-95f5-df23aa01cac2",
+    "municipio": "Sevilla",
+    "jornada": "Jueves Santo",
+    "vigencia": "actual",
+    "identidad": "Nueva propuesta",
+    "intervenciones": [
+      {
+        "agente": "Jesús Domínguez Vázquez",
+        "funcion": "Enriquecimiento",
+        "elemento": "Orfebrería",
+        "fecha": "1973",
+        "fuente": "https://hermandaddemontesion.com/insignias",
+        "agent_id": "63061429-f344-46ef-9c2a-f649496c671d",
+        "intervention_id": "d229c131-52a3-591f-83c9-c2ff319d7c68",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "Las Cigarreras",
+    "slug": "hermandad-de-las-cigarreras",
+    "fuentes": [
+      "https://www.hermandades-de-sevilla.org/semanasanta/js_columna_y_azotes.html"
+    ],
+    "fecha": "",
+    "material": "Plata",
+    "tecnica": "Dorado",
+    "descripcion": "El Consejo describe una cruz dorada con piezas de plata realizada por el Taller de Cruz.",
+    "historia": "",
+    "procedencia": "",
+    "hermandad_id": "b2000000-0000-0000-0000-000000000001",
+    "pieza_id": "64a2b1e3-ae0e-5ea3-9987-4c7baa995747",
+    "municipio": "Sevilla",
+    "jornada": "Jueves Santo",
+    "vigencia": "actual",
+    "identidad": "Nueva propuesta",
+    "intervenciones": [
+      {
+        "agente": "Taller de Cruz",
+        "funcion": "Ejecución",
+        "elemento": "Cruz",
+        "fecha": "",
+        "fuente": "https://www.hermandades-de-sevilla.org/semanasanta/js_columna_y_azotes.html",
+        "estado": "Revisión de identidad",
+        "motivo": "Denominación de taller insuficiente para resolver la identidad."
+      }
+    ]
+  },
+  {
+    "clave": "La O · histórica",
+    "slug": "hermandad-de-la-o",
+    "fuentes": [
+      "https://www.hermandaddelao.es/patrimonio-insignias-cruz-de-guia/"
+    ],
+    "fecha": "Siglo XIX",
+    "material": "Madera",
+    "tecnica": "Talla, calado y dorado",
+    "descripcion": "Obra anónima con roleos vegetales y cabezas de ángeles alrededor del escudo.",
+    "historia": "La datación en 1846 es una hipótesis de la hermandad. Recibió tratamientos de conservación en la Facultad de Bellas Artes de Sevilla.",
+    "procedencia": "",
+    "historica": true,
+    "hermandad_id": "75667214-b7e2-4997-8ee5-0b68bb7dfbc7",
+    "pieza_id": "4d8f35e1-e070-502b-9674-dd1b7d33cdd4",
+    "municipio": "Sevilla",
+    "jornada": "Viernes Santo",
+    "vigencia": "histórica",
+    "identidad": "Nueva propuesta",
+    "intervenciones": []
+  },
+  {
+    "clave": "Jesús Despojado · histórica",
+    "slug": "hermandad-jesus-despojado-sevilla",
+    "fuentes": [
+      "https://jesusdespojado.org/insignias/"
+    ],
+    "fecha": "1958",
+    "material": "",
+    "tecnica": "Talla",
+    "descripcion": "Antonio Martín Fernández hizo la cruz. Juan Antonio Camacho Vega ejecutó la parte posterior.",
+    "historia": "La usó Jesús Despojado después de su reorganización de los años setenta. Actualmente se expone en sus dependencias.",
+    "procedencia": "Perteneció a Santa Genoveva.",
+    "historica": true,
+    "hermandad_id": "0978bcd8-f990-4e5a-b3db-32e60f50466d",
+    "pieza_id": "df5b279f-8b9a-53b8-bc69-26cd5adbc001",
+    "municipio": "Sevilla",
+    "jornada": "Domingo de Ramos",
+    "vigencia": "histórica",
+    "identidad": "Nueva propuesta",
+    "intervenciones": [
+      {
+        "agente": "Antonio Martín Fernández",
+        "funcion": "Ejecución",
+        "elemento": "Cruz",
+        "fecha": "1958",
+        "fuente": "https://jesusdespojado.org/insignias/",
+        "agent_id": "067f795c-8edb-493d-a794-70a86ece8fd4",
+        "intervention_id": "7fd4fe9a-669c-5cb1-9e62-6d73f4b228f0",
+        "estado": "Propuesta"
+      },
+      {
+        "agente": "Juan Antonio Camacho Vega",
+        "funcion": "Ejecución",
+        "elemento": "Parte posterior",
+        "fecha": "",
+        "fuente": "https://jesusdespojado.org/insignias/",
+        "agent_id": "7af00074-1dd9-58b8-a7ac-348e4ee5ab9c",
+        "intervention_id": "8e84a26a-aa5c-52c6-857e-3ed503adaa3e",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "Amargura · histórica",
+    "slug": "hermandad-de-la-amargura",
+    "fuentes": [
+      "https://www.amargura.org/cruz-de-guia-2/"
+    ],
+    "fecha": "Anterior a 1936",
+    "material": "",
+    "tecnica": "",
+    "descripcion": "Cruz del mismo autor y características semejantes a la que la sustituyó en 1941. Desapareció en 1936.",
+    "historia": "",
+    "procedencia": "",
+    "historica": true,
+    "hermandad_id": "aae6486d-3c23-4ffe-a7b3-17d737233155",
+    "pieza_id": "8d204aab-0901-5300-b3e1-928a712dbf6a",
+    "municipio": "Sevilla",
+    "jornada": "Domingo de Ramos",
+    "vigencia": "histórica",
+    "identidad": "Nueva propuesta",
+    "intervenciones": [
+      {
+        "agente": "Cayetano González Gómez",
+        "funcion": "Ejecución",
+        "elemento": "Cruz",
+        "fecha": "",
+        "fuente": "https://www.amargura.org/cruz-de-guia-2/",
+        "agent_id": "3a000000-0000-0000-0000-000000000006",
+        "intervention_id": "b56b85cc-f65f-5872-ba55-c87cd8e9ece9",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "San Benito · histórica",
+    "slug": "san-benito",
+    "fuentes": [
+      "https://hermandaddesanbenito.net/cruz-de-guia/"
+    ],
+    "fecha": "En uso desde 1928",
+    "material": "",
+    "tecnica": "",
+    "descripcion": "Cruz de composición más sencilla que la estrenada en 1962. Se conserva en la casa de hermandad.",
+    "historia": "",
+    "procedencia": "",
+    "historica": true,
+    "hermandad_id": "206cf962-fd63-4fae-ad0d-9454554283d8",
+    "pieza_id": "25cc48ce-b147-5037-b5e1-d61158933582",
+    "municipio": "Sevilla",
+    "jornada": "Martes Santo",
+    "vigencia": "histórica",
+    "identidad": "Nueva propuesta",
+    "intervenciones": []
+  },
+  {
+    "clave": "Vera-Cruz de Alcalá del Río",
+    "slug": "vera-cruz-alcala-del-rio",
+    "fuentes": [
+      "https://web.vera-cruz.org/sites/default/files/anuario2018_baja_0.pdf",
+      "https://web.vera-cruz.org/museo"
+    ],
+    "fecha": "1968",
+    "material": "Madera y plata de ley",
+    "tecnica": "Cincelado y bajorrelieve",
+    "descripcion": "La plata recubre dos travesaños de madera. La decoración incluye flores, querubines y una cartela con el INRI a doble cara.",
+    "historia": "Obtuvo en 1968 el primer premio de orfebrería sevillana. La anterior, de madera sobredorada, quedó para los traslados del quinario.",
+    "procedencia": "",
+    "provincia": true,
+    "hermandad_id": "00dc20d4-b0f2-4ceb-a16f-b8d0d37d2fb6",
+    "pieza_id": "e28538c3-7df4-5a8e-91b5-81998bbed319",
+    "municipio": "Alcalá del Río",
+    "jornada": "Jueves Santo",
+    "vigencia": "actual",
+    "identidad": "Nueva propuesta",
+    "intervenciones": [
+      {
+        "agente": "Orfebrería Villarreal",
+        "funcion": "Ejecución",
+        "elemento": "Orfebrería",
+        "fecha": "1968",
+        "fuente": "https://web.vera-cruz.org/sites/default/files/anuario2018_baja_0.pdf",
+        "agent_id": "2d3a4242-c44f-4ec3-a239-aa01bd7af3c4",
+        "intervention_id": "3c5ed9f7-d665-5782-97bf-66e29289f7af",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "Amargura de Alcalá de Guadaíra",
+    "slug": "amargura-alcala-guadaira",
+    "fuentes": [
+      "https://www.amoryamargura.org/insignias/"
+    ],
+    "fecha": "Hacia 1920 (datación propuesta)",
+    "material": "",
+    "tecnica": "Ebanistería y orfebrería",
+    "descripcion": "Seco Velasco añadió la orfebrería a la cruz del ebanista Medina.",
+    "historia": "",
+    "procedencia": "Medina la donó en 1941. Procedía de la extinguida prohermandad local de la Oración en el Huerto.",
+    "provincia": true,
+    "hermandad_id": "2a7c6722-f973-4a29-8201-d82ca2d62ebd",
+    "pieza_id": "57510ca4-ff28-5010-af23-b17048b0d108",
+    "municipio": "Alcalá de Guadaíra",
+    "jornada": "Jueves Santo",
+    "vigencia": "actual",
+    "identidad": "Nueva propuesta",
+    "intervenciones": [
+      {
+        "agente": "Medina",
+        "funcion": "Ejecución",
+        "elemento": "Ebanistería",
+        "fecha": "",
+        "fuente": "https://www.amoryamargura.org/insignias/",
+        "estado": "Revisión de identidad",
+        "motivo": "Solo consta el apellido del ebanista."
+      },
+      {
+        "agente": "Manuel Seco Velasco",
+        "funcion": "Enriquecimiento",
+        "elemento": "Cantoneras, rayos y escudo",
+        "fecha": "",
+        "fuente": "https://www.amoryamargura.org/insignias/",
+        "agent_id": "60f1fb0e-89d6-47cf-aa87-c09a918e3128",
+        "intervention_id": "f635f924-3672-50ca-aef3-e3fb18b5ef07",
+        "estado": "Propuesta"
+      }
+    ]
+  },
+  {
+    "clave": "Vera-Cruz de Alcalá del Río · traslados",
+    "slug": "vera-cruz-alcala-del-rio",
+    "fuentes": [
+      "https://web.vera-cruz.org/sites/default/files/anuario2018_baja_0.pdf"
+    ],
+    "fecha": "Anterior a 1968",
+    "material": "Madera, pan de oro y plata",
+    "tecnica": "Dorado",
+    "descripcion": "Cruz que abría la estación de penitencia antes de 1968. Tras el estreno de la cruz de plata quedó destinada a los traslados del quinario.",
+    "historia": "El anuario documenta además otra cruz verde de principios del siglo XIX, decorada con símbolos de la Pasión.",
+    "procedencia": "",
+    "historica": true,
+    "provincia": true,
+    "hermandad_id": "00dc20d4-b0f2-4ceb-a16f-b8d0d37d2fb6",
+    "pieza_id": "c15e7a5d-b15e-54a9-815c-140d01e5145a",
+    "municipio": "Alcalá del Río",
+    "jornada": "Jueves Santo",
+    "vigencia": "histórica",
+    "identidad": "Nueva propuesta",
+    "intervenciones": []
+  }
+]

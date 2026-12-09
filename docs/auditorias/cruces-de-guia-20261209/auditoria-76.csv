@@ -1,0 +1,77 @@
+hermandad,slug,id,jornada,bienes_registrados,cruz_canonica,estado,actual_lote,historicas_lote,media_asset_id,credito_fotografico,posiciones_de_salida_existentes,periodos_existentes,salidas_del_lote_musical
+Hermandad de San Roque de Sevilla,hermandad-san-roque-sevilla,c6100000-0000-4000-8000-000000000002,Domingo de Ramos,2,,Pendiente de documentación de la pieza,,,,,1,1,1
+Hermandad de la Amargura,hermandad-de-la-amargura,aae6486d-3c23-4ffe-a7b3-17d737233155,Domingo de Ramos,2,,En lote,deeb191a-3e3a-508b-9dad-a075f06830bf,8d204aab-0901-5300-b3e1-928a712dbf6a,,,0,0,0
+Hermandad de la Estrella,hermandad-de-la-estrella,b5c5c238-bf95-4270-a1f0-c73ffd54ea4c,Domingo de Ramos,2,,Pendiente de documentación de la pieza,,,,,1,1,0
+Hermandad de la Hiniesta,hermandad-hiniesta-sevilla,c6100000-0000-4000-8000-000000000008,Domingo de Ramos,2,959d0b76-a32a-4c27-8930-56670f7ff7c6,En lote,959d0b76-a32a-4c27-8930-56670f7ff7c6,,,,1,2,0
+Hermandad de la Paz,hermandad-de-la-paz,a4220000-0000-0000-0000-000000000003,Domingo de Ramos,3,,En lote,d337c8e3-abe8-5099-9d4c-ce74880ebfa3,,,,0,1,1
+Hermandad del Amor,hermandad-del-amor,165e5e9a-b28b-44dc-97e6-b7a8f39c97e4,Domingo de Ramos,2,,Pendiente de documentación de la pieza,,,,,0,0,0
+Jesús Despojado,hermandad-jesus-despojado-sevilla,0978bcd8-f990-4e5a-b3db-32e60f50466d,Domingo de Ramos,4,61cecd36-4482-4ac2-b9e0-96fb1d2cc037,En lote,61cecd36-4482-4ac2-b9e0-96fb1d2cc037,df5b279f-8b9a-53b8-bc69-26cd5adbc001,,,0,0,1
+La Cena,la-cena,c1000000-0000-0000-0000-000000000002,Domingo de Ramos,2,,Pendiente de documentación de la pieza,,,,,0,0,0
+La Resurrección,la-resurreccion,4994d166-adcc-4a52-84ec-61473540ed82,Domingo de Resurrección,0,,En lote,468d021d-351a-5217-b24f-6795f68eee84,,,,1,1,1
+El Valle,el-valle,59c05600-c350-4ea7-a419-4c5952208cc5,Jueves Santo,1,,Pendiente de documentación de la pieza,,,,,0,0,0
+Hermandad de Las Cigarreras,hermandad-de-las-cigarreras,b2000000-0000-0000-0000-000000000001,Jueves Santo,2,,En lote,64a2b1e3-ae0e-5ea3-9987-4c7baa995747,,,,0,0,1
+Hermandad de Monte-Sión,hermandad-monte-sion-sevilla,947590f0-b8f5-4056-8914-90c833819d18,Jueves Santo,2,,En lote,63396946-2157-548b-95f5-df23aa01cac2,,,,0,0,0
+Hermandad de los Negritos,hermandad-de-los-negritos,18463c72-89ef-46f2-a889-b5192656ba2a,Jueves Santo,2,,Pendiente de documentación de la pieza,,,,,0,0,0
+La Exaltación,hermandad-de-la-exaltacion-sevilla,76eebd4c-3364-4744-9b12-2f4f37331e83,Jueves Santo,2,,En lote,8d520783-366d-5f23-8b4d-ee60f5ab76db,,,,0,0,0
+La Quinta Angustia,quinta-angustia-sevilla,f627ce61-52f2-441d-8c7f-2fd086109709,Jueves Santo,2,,Pendiente de documentación de la pieza,,,,,0,0,0
+Pasión,hermandad-de-pasion-sevilla,e9391be0-b38a-4667-bd58-92c5368c8666,Jueves Santo,2,,Pendiente de documentación de la pieza,,,,,0,0,0
+El Museo,el-museo,0e696cc9-450d-4208-b3b2-7cfe19aeb3ef,Lunes Santo,6,,Pendiente de documentación de la pieza,,,,,0,0,0
+Hermandad de San Gonzalo,hermandad-de-san-gonzalo,c1000000-0000-0000-0000-000000000003,Lunes Santo,3,c0160800-8000-4000-8000-000000000010,En lote,c0160800-8000-4000-8000-000000000010,,,,0,1,1
+Hermandad de San Pablo,hermandad-de-san-pablo,6327f47e-e6f7-4978-9a89-ad9bbf782e62,Lunes Santo,2,,Pendiente de documentación de la pieza,,,,,1,0,0
+Hermandad de Santa Genoveva,santa-genoveva,0e4d1e8e-54ed-4a3f-a3b3-951be6d43505,Lunes Santo,2,,Pendiente de documentación de la pieza,,,,,0,0,1
+Hermandad de Santa Marta,santa-marta-sevilla,655ccb4b-7878-4f76-a574-6e57e1266303,Lunes Santo,1,,Pendiente de documentación de la pieza,,,,,0,0,0
+Hermandad de la Redención,hermandad-de-la-redencion,9a4f75e5-16c4-414c-ad4f-6d4afeca5103,Lunes Santo,1,,Pendiente de documentación de la pieza,,,,,0,0,1
+Hermandad de la Vera+Cruz,vera-cruz-sevilla,05c7d9b0-06e0-46fb-94ec-1b2aaebb86cc,Lunes Santo,2,,En lote,cbd5456b-31eb-5f0f-876f-d4570da6882f,,,,0,0,0
+Las Aguas,las-aguas-sevilla,dc7f2757-ed02-4cd6-a0e0-ef112d5b6515,Lunes Santo,13,98349fb9-1d8c-46de-88ff-a0a284747fc2,En lote,98349fb9-1d8c-46de-88ff-a0a284747fc2,,,,0,2,1
+Las Penas de San Vicente,las-penas-de-san-vicente,fa4d9209-21e4-4a75-ad30-57892de21dfa,Lunes Santo,2,1ae1b9c5-6db6-4106-a3dd-31c2a343335b,En lote,1ae1b9c5-6db6-4106-a3dd-31c2a343335b,,,,0,0,0
+El Calvario,el-calvario-sevilla,6c50dc05-e054-4316-a046-900451467952,Madrugada,0,,Lote previo en staging (HC-AUTO-03),,,,,0,0,0
+El Silencio,el-silencio-sevilla,f94f1ab8-b8e9-4a94-ace4-a0b6c6c1c4e5,Madrugada,1,5e17de35-b32a-429a-a348-850a6794cb93,En lote,5e17de35-b32a-429a-a348-850a6794cb93,,,,0,0,0
+Esperanza de Triana,hermandad-esperanza-de-triana-sevilla,f3f06e37-23cd-4ab4-8129-21c9f8acadd3,Madrugada,0,,En lote,f470b0e7-d0b2-569b-95fb-dfb01757f960,,,,0,0,1
+La Macarena,hermandad-de-la-macarena,9da8a301-5014-4783-b143-88261934f22b,Madrugada,4,b3db0b38-3fe1-42fd-8caf-b4ec6de3a504,En lote,b3db0b38-3fe1-42fd-8caf-b4ec6de3a504,,1cff76f1-cedd-4675-93d1-569c91d3dc38,,0,1,1
+Los Gitanos,hermandad-gitanos-sevilla,c6100000-0000-4000-8000-000000000015,Madrugada,0,,Pendiente de documentación de la pieza,,,,,0,0,1
+Hermandad del Gran Poder,hermandad-del-gran-poder-sevilla,60fbff45-0869-4811-b196-7323b95e53ce,Madrugada del Viernes Santo,4,,En lote,15bef793-7c8e-528c-9a5f-9a994bf5d1cc,,,,0,0,0
+Dulce Nombre,hermandad-del-dulce-nombre-sevilla,c1000000-0000-0000-0000-000000000004,Martes Santo,0,,Pendiente de documentación de la pieza,,,,,0,0,0
+Hermandad de San Benito,san-benito,206cf962-fd63-4fae-ad0d-9454554283d8,Martes Santo,9,,En lote,889b211b-e3c7-5932-a207-8a07e6b4d7f6,25cc48ce-b147-5037-b5e1-d61158933582,,,1,2,1
+Hermandad de San Esteban,san-esteban,36b4d5c1-f7bb-4025-a09a-948e0d5d188f,Martes Santo,11,cccc5f4d-a960-49e2-a94b-7c878c661244,En lote,cccc5f4d-a960-49e2-a94b-7c878c661244,,,,0,0,0
+Hermandad de la Candelaria de Sevilla,hermandad-candelaria-sevilla,c6100000-0000-4000-8000-000000000003,Martes Santo,2,,Pendiente de documentación de la pieza,,,,,0,1,1
+Hermandad de los Estudiantes,hermandad-de-los-estudiantes-sevilla,52c9fcc7-46fd-49e0-9395-f76653ac783e,Martes Santo,2,,Pendiente de documentación de la pieza,,,,,0,0,0
+Hermandad de los Javieres,hermandad-los-javieres-sevilla,fe21b491-a72f-4312-a2a1-45f0446f1ac8,Martes Santo,2,,Pendiente de documentación de la pieza,,,,,0,0,0
+Hermandad del Cerro del Águila,hermandad-cerro-del-aguila-sevilla,f4fc742b-3ec0-4ec0-8fdf-4e8e9353ad8f,Martes Santo,1,,Pendiente de documentación de la pieza,,,,,2,1,0
+Santa Cruz,santa-cruz,f85070f1-3f73-4dad-81d5-ed03f1a162cf,Martes Santo,0,,Pendiente de documentación de la pieza,,,,,0,0,0
+Cristo de Burgos,cristo-de-burgos,608d90ed-e6f3-4bae-83de-9db1a55d5e01,Miércoles Santo,4,,Pendiente de documentación de la pieza,,,,,0,0,0
+El Baratillo,el-baratillo,10000000-0000-0000-0000-000000000001,Miércoles Santo,1,,Pendiente de documentación de la pieza,,,,,0,1,1
+El Carmen,carmen-doloroso,eed0dc91-db66-4bb1-a194-c13a0a5900fc,Miércoles Santo,0,,Pendiente de documentación de la pieza,,,,,1,1,0
+Hermandad de San Bernardo,hermandad-de-san-bernardo,e1000000-0000-0000-0000-000000000001,Miércoles Santo,7,,Pendiente de documentación de la pieza,,,,,1,1,0
+Hermandad de la Sagrada Lanzada,hermandad-sagrada-lanzada,48ee9020-71ed-473e-8693-34809f2d083c,Miércoles Santo,0,,Pendiente de documentación de la pieza,,,,,0,0,1
+Hermandad de la Sed,hermandad-de-la-sed,7a576010-348d-4ec1-a253-00ec9849dcd8,Miércoles Santo,4,4f928676-80b1-4fc6-bbd1-76c0f12f06fa,En lote,4f928676-80b1-4fc6-bbd1-76c0f12f06fa,,,,0,0,1
+Hermandad de los Panaderos,hermandad-de-los-panaderos,c1000000-0000-0000-0000-000000000005,Miércoles Santo,0,,Pendiente de documentación de la pieza,,,,,0,0,0
+Hermandad del Buen Fin,hermandad-buen-fin-sevilla,4e4034ab-f8f6-46dd-a458-26314edfd510,Miércoles Santo,5,985fce33-efbf-4943-88f8-cf8196ec5cc0,En lote,985fce33-efbf-4943-88f8-cf8196ec5cc0,,,,0,1,1
+Las Siete Palabras,siete-palabras-sevilla,5aa62413-8a21-4aa0-ac94-a281435ef306,Miércoles Santo,40,ab27122c-a4c6-4f3f-bfbd-1055356f8a7e,En lote,ab27122c-a4c6-4f3f-bfbd-1055356f8a7e,,,,1,0,0
+El Santo Entierro,santo-entierro-sevilla,f69e5728-af3d-4f3a-963a-81068b417a85,Sábado Santo,0,,Pendiente de documentación de la pieza,,,,,0,0,0
+Hermandad de la Trinidad,hermandad-de-la-trinidad-sevilla,c1000000-0000-0000-0000-000000000008,Sábado Santo,3,b1581405-02f6-4680-81ac-c7c1c9272d6b,En lote,b1581405-02f6-4680-81ac-c7c1c9272d6b,,,,2,3,1
+Hermandad del Sol,hermandad-del-sol,417a2bc3-0396-435f-af3f-44e2cb711c86,Sábado Santo,1,,Pendiente de documentación de la pieza,,,,,0,1,0
+La Soledad de San Lorenzo,la-soledad-de-san-lorenzo,1e85ab84-d074-49be-803c-b26201b20561,Sábado Santo,1,,Pendiente de documentación de la pieza,,,,,0,0,0
+Los Servitas,servitas-sevilla,6ea89bcc-5f18-4218-85b1-119bf44ec641,Sábado Santo,0,,Pendiente de documentación de la pieza,,,,,0,0,0
+Desamparados del Santo Ángel,agrupacion-cristo-desamparados-santo-angel,ced91e3c-e022-441f-af0f-5384a0e97acd,Sábado de Pasión,0,,Pendiente de documentación de la pieza,,,,,0,0,0
+Divino Perdón,hermandad-del-divino-perdon,a4220000-0000-0000-0000-000000000002,Sábado de Pasión,0,,Pendiente de documentación de la pieza,,,,,0,0,0
+La Espiga,la-espiga-sevilla,fb073ae8-1673-4b3c-8024-0e10ed22db6b,Sábado de Pasión,0,,Pendiente de documentación de la pieza,,,,,0,0,0
+La Milagrosa,la-milagrosa-sevilla,eb4f4232-4fd4-4f30-a1da-0ad3188cfd07,Sábado de Pasión,1,,Pendiente de documentación de la pieza,,,,,0,0,1
+Las Maravillas de San Diego,maravillas-san-diego,95cbe0f8-3d86-4487-9d6a-cb592cc0f09c,Sábado de Pasión,0,,Pendiente de documentación de la pieza,,,,,0,0,0
+Padre Pío,padre-pio-sevilla,b0d76cda-d872-4f0f-b1a7-6cb6867b6735,Sábado de Pasión,1,,Pendiente de documentación de la pieza,,,,,0,0,0
+San Jerónimo,san-jeronimo-sevilla,25e310c0-c39a-4af1-86ad-e1f781fb6b98,Sábado de Pasión,0,,Pendiente de documentación de la pieza,,,,,0,0,0
+San José Obrero,san-jose-obrero-sevilla,c0b5681b-152b-47c2-89c5-a2bb96bb36f4,Sábado de Pasión,0,,En lote,a03407b5-e7d0-5f5d-95f3-43f8222186af,,,,0,0,0
+Torreblanca,torreblanca-jesus-cautivo,ce7dd915-3992-43d9-af72-d555b17c2c88,Sábado de Pasión,0,,Pendiente de documentación de la pieza,,,,,0,0,1
+Hermandad de La O,hermandad-de-la-o,75667214-b7e2-4997-8ee5-0b68bb7dfbc7,Viernes Santo,2,,En lote,58bd4bc9-f17d-5084-b294-e6e7d7a809e0,4d8f35e1-e070-502b-9674-dd1b7d33cdd4,,,0,0,0
+Hermandad de San Isidoro,hermandad-san-isidoro-sevilla,33cb7482-167e-40ac-a25f-018751b979ac,Viernes Santo,2,,Pendiente de documentación de la pieza,,,,,0,0,0
+Hermandad del Cachorro,hermandad-del-cachorro,fca6ffda-bf99-436d-9a04-6de87d764670,Viernes Santo,6,,En lote,25da6d06-127e-599c-8b3f-53950e25f212,,,,0,0,0
+La Carretería,hermandad-de-la-carreteria,c1000000-0000-0000-0000-000000000007,Viernes Santo,4,4ba5e53d-4251-4f12-b5ed-1631a5ad4997,En lote,4ba5e53d-4251-4f12-b5ed-1631a5ad4997,,,,0,0,0
+La Sagrada Mortaja,sagrada-mortaja,967703f5-16dd-472f-9098-f12c5ce18dbc,Viernes Santo,5,,Pendiente de documentación de la pieza,,,,,0,0,0
+Montserrat,montserrat,b3897b5a-2a0c-4e59-930f-044d7aa26574,Viernes Santo,2,,Pendiente de documentación de la pieza,,,,,0,0,0
+Soledad de San Buenaventura,soledad-san-buenaventura-sevilla,09d2a6f8-d498-4881-a549-468c5e0793fe,Viernes Santo,2,7ef7b631-014d-4cac-8952-368558edac1a,En lote,7ef7b631-014d-4cac-8952-368558edac1a,,,,0,0,0
+Dulce Nombre de Bellavista,dulce-nombre-bellavista,650dcdd9-f4c7-425a-929a-07ff6b9cd0da,Viernes de Dolores,1,,Pendiente de documentación de la pieza,,,,,0,0,0
+Hermandad de Bendición y Esperanza,bendicion-y-esperanza,c79f16ad-8b87-4a1e-9785-4252309cd05f,Viernes de Dolores,0,,Pendiente de documentación de la pieza,,,,,0,0,0
+Hermandad de Pasión y Muerte,pasion-y-muerte,a1be680a-4f41-46e7-9a3d-03418fe9bb42,Viernes de Dolores,0,,Pendiente de documentación de la pieza,,,,,0,0,0
+Hermandad de Pino Montano,hermandad-de-pino-montano,a4220000-0000-0000-0000-000000000001,Viernes de Dolores,6,,En lote,f7f9d983-1017-5803-a77f-00f2d3b72176,,,,1,1,1
+Hermandad de la Misión,hermandad-de-la-mision-sevilla,c1000000-0000-0000-0000-000000000001,Viernes de Dolores,0,,Pendiente de documentación de la pieza,,,,,1,1,0
+Hermandad del Santísimo Cristo de la Corona,cristo-de-la-corona,9fc64fc8-858a-411e-8773-1e994dd95f11,Viernes de Dolores,0,,Pendiente de documentación de la pieza,,,,,0,0,0
+Paz y Misericordia,paz-y-misericordia-sevilla,aa6c2258-7544-451b-b573-cc5d649fbe25,Viernes de Dolores,0,,Pendiente de documentación de la pieza,,,,,0,0,0
