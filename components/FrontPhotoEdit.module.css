@@ -49,7 +49,7 @@
 
 /* Cruz de Guía (HC-CRUZ-GUIA-01): lápiz pequeño sobre la miniatura del
    cortejo y botón «Añadir foto» dentro del texto cuando aún no hay foto. */
-.pencil[data-placement="thumb"] { top: 6px; right: 6px; width: 32px; height: 32px; }
+.pencil[data-placement="thumb"] { top: auto; right: -2px; bottom: 6px; width: 32px; height: 32px; }
 .inline {
   display: inline-flex;
   min-height: 40px;
