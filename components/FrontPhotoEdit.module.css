@@ -68,3 +68,23 @@
 }
 .inline:focus-visible { outline: 3px solid #b71f37; outline-offset: 2px; }
 .savedInline { display: inline-block; margin: 6px 0 2px; padding: 6px 10px; border-radius: 999px; color: #fff; background: #1d5a35; font-size: 12px; font-weight: 800; }
+
+/* «Editar datos» de la Cruz de Guía (HC-CRUZ-GUIA-02): pastilla discreta en
+   el texto de la tarjeta, en el color de la Hermandad. */
+.dataEdit {
+  display: inline-flex;
+  min-height: 36px;
+  margin: 8px 0 0;
+  padding: 0 12px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid color-mix(in srgb, var(--brotherhood-primary, #153b69) 35%, transparent);
+  border-radius: 999px;
+  color: var(--brotherhood-primary, #153b69);
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.dataEdit:focus-visible { outline: 3px solid #b71f37; outline-offset: 2px; }
