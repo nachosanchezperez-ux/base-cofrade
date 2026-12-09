@@ -89,7 +89,7 @@ import {
   getCachedBrotherhoodRepertoires,
 } from '@/lib/supabase/brotherhood-page-cached';
 import { crossGuideCardData } from '@/lib/brotherhood-cross-guide';
-import { insigniaCard, placeInsignias, splitCortejos } from '@/lib/processional-cortejo';
+import { cortejoInkColor, insigniaCard, placeInsignias, splitCortejos } from '@/lib/processional-cortejo';
 import {
   meetsPublicEditorialMinimum,
   publicEditorialRobots,
@@ -931,7 +931,9 @@ export default async function HermandadDetailPage({ params, reading: readingOver
       '--brotherhood-secondary': h.colores?.secundario || '#A71930',
       '--brotherhood-light': h.colores?.claro || '#FFFFFF',
       '--brotherhood-dark': h.colores?.oscuro || '#0D2949',
-      '--brotherhood-on-secondary': h.colores?.sobreSecundario || '#FFFFFF'
+      '--brotherhood-on-secondary': h.colores?.sobreSecundario || '#FFFFFF',
+      // Texto legible del cortejo (HC-CORTEJO-VISUAL-01).
+      '--brotherhood-ink': cortejoInkColor(h.colores?.primario || '#153B69', h.colores?.oscuro || '#0D2949')
     }}>
       <JsonLd data={breadcrumbJsonLd([
         { name: 'Inicio', path: '/' },

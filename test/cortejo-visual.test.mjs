@@ -149,3 +149,12 @@ test('foto de portada de paso e insignia: solo editores, sin redirecciones, nada
   assert.match(sheet, /step: \{[\s\S]*?idField: 'entity_id',/)
   assert.match(sheet, /piece: \{[\s\S]*?idField: 'entity_id',/)
 })
+
+test('contraste: con un color principal claro (La Macarena) el cortejo usa su tono oscuro', async () => {
+  const { cortejoInkColor } = await import('../lib/processional-cortejo.js')
+  assert.equal(cortejoInkColor('#D8C8A8', '#706857'), '#706857')
+  assert.equal(cortejoInkColor('#153B69', '#0D2949'), '#153B69')
+  assert.equal(cortejoInkColor('', '#0D2949'), '#0D2949')
+  assert.match(read('app/hermandades/[slug]/page.js'), /'--brotherhood-ink': cortejoInkColor\(/)
+  assert.match(read('components/BrotherhoodChapterProcession.module.css'), /\.music a \{\n  color: var\(--brotherhood-ink, var\(--brotherhood-primary, #153b69\)\);/)
+})

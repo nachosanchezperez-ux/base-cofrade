@@ -63,14 +63,14 @@
   border: 2px solid var(--brotherhood-primary, #153b69);
   border-radius: 50%;
   background: #fff;
-  color: var(--brotherhood-primary, #153b69);
+  color: var(--brotherhood-ink, var(--brotherhood-primary, #153b69));
   font-size: 18px;
   font-weight: 800;
   box-shadow: 0 0 0 4px #fff;
 }
 
 .cross .marker {
-  background: var(--brotherhood-primary, #153b69);
+  background: var(--brotherhood-ink, var(--brotherhood-primary, #153b69));
   color: var(--brotherhood-light, #fff);
 }
 
@@ -96,7 +96,7 @@
 .body h3 a,
 .figures a,
 .music a {
-  color: var(--brotherhood-primary, #153b69);
+  color: var(--brotherhood-ink, var(--brotherhood-primary, #153b69));
   text-decoration: none;
 }
 
@@ -132,7 +132,7 @@
 }
 
 .imageName a {
-  color: var(--brotherhood-primary, #153b69);
+  color: var(--brotherhood-ink, var(--brotherhood-primary, #153b69));
   text-decoration: none;
 }
 
@@ -186,7 +186,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--brotherhood-primary, #153b69);
+  background: var(--brotherhood-ink, var(--brotherhood-primary, #153b69));
   color: var(--brotherhood-light, #fff);
   font-size: 15px;
 }
@@ -385,7 +385,7 @@
 }
 
 .habitLink {
-  color: var(--brotherhood-primary, #153b69);
+  color: var(--brotherhood-ink, var(--brotherhood-primary, #153b69));
   font-size: 14px;
   font-weight: 800;
 }
@@ -477,7 +477,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--brotherhood-primary, #153b69);
+  background: var(--brotherhood-ink, var(--brotherhood-primary, #153b69));
   color: var(--brotherhood-light, #fff);
   font-size: 17px;
   font-weight: 800;
