@@ -88,6 +88,7 @@ import {
   getCachedBrotherhoodMusicalHeritage,
   getCachedBrotherhoodRepertoires,
 } from '@/lib/supabase/brotherhood-page-cached';
+import { crossGuideCardData } from '@/lib/brotherhood-cross-guide';
 import {
   meetsPublicEditorialMinimum,
   publicEditorialRobots,
@@ -612,6 +613,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
       crossGuide={crossGuideMusic}
       crossGuideUpcoming={crossGuideUpcoming}
       crossGuidePhoto={chapterCrossGuide?.photo || null}
+      crossGuidePiece={crossGuideCardData((h.patrimonio || []).find((pieza) => pieza.id === chapterCrossGuide?.piece?.id), h.estrenos || [])}
       crossGuideAlways={isPenitencia && steps.some((paso) => !isOtherProcessionalStep(paso))}
       crossGuideEditId={h.id}
       brotherhoodName={h.nombrePopular || h.nombreOficial || ''}

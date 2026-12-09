@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import CrossGuideDataEdit from '@/components/CrossGuideDataEdit'
 import FrontPhotoEdit from '@/components/FrontPhotoEdit'
 import { TitularDetails, photoPosition } from './BrotherhoodChapterTitulars'
 import styles from './BrotherhoodChapterProcession.module.css'
@@ -77,7 +78,50 @@ function Nazarenes({ habit }) {
 // crédito debajo y, con la sesión del Panel abierta, el lápiz para subirla,
 // cambiarla o corregir el crédito. La foto es la de su pieza de Patrimonio si
 // existe (lib/brotherhood-cross-guide.js).
-function CrossGuide({ music = [], upcoming = [], photo = null, editId = '', brotherhoodName = '' }) {
+//
+// HC-CRUZ-GUIA-02: junto a la foto, autor, datación y música; plegados, la
+// descripción, materiales, medidas y restauraciones de la misma pieza de
+// Patrimonio (lib/brotherhood-cross-guide.js · crossGuideCardData). Con la
+// sesión del Panel, «Editar datos» abre la hoja de la pieza.
+function PieceFacts({ piece }) {
+  if (!piece || piece.empty) return null
+  const makers = piece.authors.filter((author) => author.role !== 'design')
+  const designers = piece.authors.filter((author) => author.role === 'design')
+  const lead = [
+    makers.map((author) => (author.role === 'design_execution' ? `${author.name} (diseño y ejecución)` : author.name)).join(', '),
+    piece.date,
+  ].filter(Boolean).join(' · ')
+  return <>
+    {lead ? <p className={styles.crossLead}>{lead}</p> : null}
+    {designers.length ? <p className={styles.crossDesign}>Diseño: {designers.map((author) => author.name).join(', ')}</p> : null}
+  </>
+}
+
+function PieceMore({ piece }) {
+  if (!piece || piece.empty) return null
+  const facts = [
+    piece.materials ? ['Materiales', piece.materials] : null,
+    piece.technique ? ['Técnica', piece.technique] : null,
+    piece.dimensions ? ['Medidas', piece.dimensions] : null,
+  ].filter(Boolean)
+  if (!piece.description && !facts.length && !piece.restorations.length) return null
+  return <details className={styles.more}>
+    <summary>Sobre la pieza <b aria-hidden="true">+</b></summary>
+    {piece.description ? <p>{piece.description}</p> : null}
+    {facts.length ? <dl className={styles.crossFacts}>
+      {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl> : null}
+    {piece.restorations.length ? <div className={styles.crossRestorations}>
+      <strong>Restauraciones</strong>
+      <ul>{piece.restorations.map((item) => <li key={item.key}>
+        {item.year ? <b>{item.year}</b> : null}
+        <span>{[item.who, item.text].filter(Boolean).join(' · ') || 'Restauración documentada'}</span>
+      </li>)}</ul>
+    </div> : null}
+  </details>
+}
+
+function CrossGuide({ music = [], upcoming = [], photo = null, editId = '', brotherhoodName = '', piece = null }) {
   const credit = String(photo?.credit || '').replace(/^Fotograf[ií]a\s*·\s*/i, '')
   return <li className={`${styles.stop} ${styles.cross}`}>
     {photo?.path ? <figure className={styles.crossFigure}>
@@ -90,9 +134,12 @@ function CrossGuide({ music = [], upcoming = [], photo = null, editId = '', brot
     <div className={styles.body}>
       <small className={styles.kind}>Abre el cortejo</small>
       <h3>Cruz de Guía</h3>
+      <PieceFacts piece={piece} />
       {!photo?.path && editId ? <FrontPhotoEdit kind="crossGuide" targetId={editId} targetName={brotherhoodName} placement="inline" /> : null}
       <Music items={music} />
       {upcoming.map((group) => <Music key={group.label} items={group.items} upcoming={group.label} />)}
+      <PieceMore piece={piece} />
+      {editId ? <CrossGuideDataEdit brotherhoodId={editId} brotherhoodName={brotherhoodName} /> : null}
     </div>
   </li>
 }
@@ -115,17 +162,17 @@ function StepImages({ images }) {
   </ul>
 }
 
-export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGuide = [], crossGuideUpcoming = [], steps = [], showCrossGuide = true, habitsBefore = {}, crossGuidePhoto = null, crossGuideAlways = false, crossGuideEditId = '', brotherhoodName = '' }) {
+export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGuide = [], crossGuideUpcoming = [], steps = [], showCrossGuide = true, habitsBefore = {}, crossGuidePhoto = null, crossGuideAlways = false, crossGuideEditId = '', brotherhoodName = '', crossGuidePiece = null }) {
   if (!steps.length && !crossGuide.length && !crossGuideUpcoming.length) return null
   // Penitencia (crossGuideAlways): la Cruz de Guía abre siempre el cortejo; en
   // el resto, solo si hay banda o foto documentadas.
-  const crossVisible = showCrossGuide && (crossGuideAlways || crossGuide.length || crossGuideUpcoming.length || crossGuidePhoto?.path)
+  const crossVisible = showCrossGuide && (crossGuideAlways || crossGuide.length || crossGuideUpcoming.length || crossGuidePhoto?.path || (crossGuidePiece && !crossGuidePiece.empty))
   const crossEditable = crossGuideAlways || crossGuidePhoto?.path
   return <section className={`section ${styles.section}`} id="pasos" aria-labelledby="pasos-titulo">
     <div className="shell">
       <h2 className={styles.title} id="pasos-titulo">{title}</h2>
       <ol className={styles.order}>
-        {crossVisible ? <CrossGuide music={crossGuide} upcoming={crossGuideUpcoming} photo={crossGuidePhoto} editId={crossEditable ? crossGuideEditId : ''} brotherhoodName={brotherhoodName} /> : null}
+        {crossVisible ? <CrossGuide music={crossGuide} upcoming={crossGuideUpcoming} photo={crossGuidePhoto} editId={crossEditable ? crossGuideEditId : ''} brotherhoodName={brotherhoodName} piece={crossGuidePiece} /> : null}
 
         {steps.map((step, index) => {
           const number = step.separateProcession ? null : steps.slice(0, index + 1).filter((item) => !item.separateProcession).length
