@@ -230,3 +230,32 @@ button.twoWeeksDay:focus-visible{outline:3px solid #123a6733;outline-offset:2px}
 @media(max-width:900px){.featured[data-photo]{grid-template-columns:170px minmax(0,1fr) minmax(200px,.75fr)}.featured[data-photo] .featuredCopy{padding-right:24px}}
 @media(max-width:640px){.featured[data-photo]{grid-template-columns:1fr}.featuredPhoto{order:-1;min-height:0;aspect-ratio:3/2}.featuredPhoto img{object-position:var(--photo-position-mobile,var(--photo-position,50% 40%))}}
 @media(min-width:1100px){.featured[data-photo]{grid-template-columns:150px minmax(0,1fr) minmax(220px,.7fr)}.featured[data-photo] .featuredCopy{padding-right:28px}}
+
+/* HC-MOBILE-AGENDA-01 · filtros rápidos a un toque (fecha, tipo, localidad) y
+   el resto plegado; tipo de cita distinguible (igualá / ensayo / otras). */
+.quickFilters{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(180px,.8fr);gap:12px 16px;align-items:end;padding:14px;border:1px solid #dce5ec;border-radius:18px;background:#f7fafc}
+.chipGroup{display:grid;gap:6px;min-width:0}
+.chipLabel{padding-left:2px;color:#6e7f8f;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:40px;padding:0 14px;border:1px solid #d4dfe7;border-radius:999px;background:#fff;color:#284057;font:inherit;font-size:14px;font-weight:750;white-space:nowrap;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:#123a67;background:#123a67;color:#fff}
+.chip:focus-visible,.moreFilters>summary:focus-visible{outline:3px solid rgba(18,58,103,.22);outline-offset:2px}
+.moreFilters{margin-top:-20px}
+.moreFilters>summary{display:flex;align-items:center;gap:8px;width:max-content;min-height:40px;padding:0 4px;color:#123a67;font-size:14px;font-weight:800;list-style:none;cursor:pointer}
+.moreFilters>summary::-webkit-details-marker{display:none}
+.moreFilters>summary>b{display:grid;min-width:22px;height:22px;place-items:center;border-radius:999px;background:#123a67;color:#fff;font-size:12px}
+.moreFilters>summary>span{font-size:18px;line-height:1;transition:transform .15s ease}
+.moreFilters[open]>summary>span{transform:rotate(45deg)}
+.moreFilters[open]>.filters{margin-top:6px}
+.moreFilters>.filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cardTopline>span.typeTag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:#eef2f6;color:#3c5064;font-weight:800}
+.cardTopline>span.typeTag[data-type="iguala"]{background:#123a67;color:#fff}
+.cardTopline>span.typeTag[data-type="ensayo"]{background:#fff;color:#123a67;box-shadow:inset 0 0 0 1.5px #123a67}
+.loadingList{display:grid;gap:12px}
+.loadingList span{display:block;height:148px;border-radius:18px;background:linear-gradient(90deg,#eef3f7 0%,#f6f9fb 50%,#eef3f7 100%);background-size:200% 100%;animation:crewLoading 1.2s ease-in-out infinite}
+@keyframes crewLoading{from{background-position:100% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.loadingList span{animation:none}}
+.filteredEmpty .moreButton{margin-top:10px}
+@media(max-width:900px){.quickFilters{grid-template-columns:1fr 1fr}.quickFilters>.selectFilter{grid-column:1/-1}.moreFilters>.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.quickFilters{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.quickFilters>.selectFilter{grid-column:auto}.chips{margin:0 -12px;padding:0 12px}.moreFilters{margin-top:-14px}.moreFilters>.filters{grid-template-columns:1fr}}

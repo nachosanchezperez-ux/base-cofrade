@@ -40,5 +40,5 @@ test('la página usa calendario, «ver más», nombres cortos y no repite la des
   assert.match(source, /<TwoWeekCalendar/)
   assert.match(source, /filtered\.filter\(\(item\) => item\.id !== featured\.id\)/)
   assert.match(source, /shortCrewStepName\(entry\.name\)/)
-  assert.match(readFileSync(new URL('../app/igualas-y-ensayos/page.js', import.meta.url), 'utf8'), /today=\{madridDateKey\(\)\}/)
+  assert.match(readFileSync(new URL('../app/igualas-y-ensayos/page.js', import.meta.url), 'utf8'), /const today = madridDateKey\(\)[\s\S]*today=\{today\}/)
 })

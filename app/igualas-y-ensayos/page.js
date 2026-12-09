@@ -1,7 +1,7 @@
 import { connection } from 'next/server'
 import CrewEventDirectory from '@/components/CrewEventDirectory'
 import { compactCrewEventForClient } from '@/lib/crew-event-client'
-import { madridDateKey } from '@/lib/crew-directory-view'
+import { crewDirectoryInitialView, madridDateKey } from '@/lib/crew-directory-view'
 import AgendaCofradeNav from '@/components/AgendaCofradeNav'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbJsonLd, collectionPageJsonLd, pageTitle } from '@/lib/seo'
@@ -27,6 +27,8 @@ export default async function CrewEventsPage() {
   await connection()
   const events = await getCrewEventDirectoryWithPhotos()
   const upcoming = events.filter((item) => item.isUpcoming)
+  const today = madridDateKey()
+  const initialView = crewDirectoryInitialView(events.map(compactCrewEventForClient), { today })
   const brotherhoodCount = new Set(events.map((item) => item.brotherhoodId)).size
   const stepCount = new Set(events.flatMap((item) => item.steps.map((step) => step.id))).size
   const directoryJsonLd = collectionPageJsonLd({
@@ -58,7 +60,9 @@ export default async function CrewEventsPage() {
       <AgendaCofradeNav activeSection="crew" />
 
       <div className="shell">
-        <CrewEventDirectory events={events.map(compactCrewEventForClient)} today={madridDateKey()} />
+        {/* Carga progresiva (HC-MOBILE-AGENDA-01): solo lo que se ve al abrir y
+            un resumen; el resto lo pide el navegador al filtrar o abrir un mes. */}
+        <CrewEventDirectory events={initialView.events} summary={initialView.summary} dataUrl="/api/igualas-y-ensayos" today={today} />
 
         <section className={styles.scope} aria-labelledby="que-incluye-calendario-costaleros">
           <span className="eyebrow">Alcance</span>

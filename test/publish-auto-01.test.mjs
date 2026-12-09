@@ -224,7 +224,7 @@ test('certificador: la familia «propagación» y concert_event_bands forman par
   assert.match(CERTIFIER_TABLES.events, /place_id/)
 })
 
-test('publish.invisible: igualá fuera de Sevilla o sin localidad y concierto sin Banda publicada', () => {
+test('publish.invisible: igualá fuera de Sevilla o sin localidad; un concierto sin Banda publicada sí se ve', () => {
   const result = run({
     entities: [
       entity('hdad-cadiz', 'brotherhood', 'Hermandad de Cádiz'), entity('hdad-sevilla', 'brotherhood', 'Hermandad de Sevilla'),
@@ -243,9 +243,9 @@ test('publish.invisible: igualá fuera de Sevilla o sin localidad y concierto si
     concert_event_bands: [{ id: 'cb1', event_entity_id: 'conc', band_entity_id: 'banda-borrador', is_primary: true, status: 'published', created_at: NEW }],
   })
   const found = issuesOf(result, 'publish.invisible')
-  assert.deepEqual(found.map((issue) => issue.entityId).sort(), ['conc', 'ig-cadiz', 'ig-sin'])
+  // HC-MOBILE-AGENDA-01: la Agenda publica los conciertos sin Banda (coros, villancicos).
+  assert.deepEqual(found.map((issue) => issue.entityId).sort(), ['ig-cadiz', 'ig-sin'])
   assert.match(found.find((issue) => issue.entityId === 'ig-cadiz').evidence, /provincia de Cádiz/)
-  assert.match(found.find((issue) => issue.entityId === 'conc').evidence, /ninguna Banda publicada/)
   assert.match(found.find((issue) => issue.entityId === 'ig-sin').evidence, /Portada.*Igualás/)
 })
 

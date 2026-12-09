@@ -130,3 +130,9 @@
 .editable:has(> button) .rosary > small { padding-right: 46px; }
 .editable:has(> button) .photo + .outingTop,
 .editable:has(> button) .photo + small { padding-right: 0; }
+
+/* HC-MOBILE-AGENDA-01 · En el carrusel de rosarios y traslados, cada tarjeta
+   mide lo que su contenido: una con foto ya no estira a las demás (en móvil
+   quedaban ~450 px de azul vacío y las igualás bajaban media pantalla). */
+.rail { align-items: flex-start; }
+.rail .rosary { height: auto; min-height: 168px; }

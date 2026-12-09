@@ -5,6 +5,7 @@ import EventScheduleNotice from '@/components/EventScheduleNotice'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { agendaRelativeDayLabel, readSavedAgendaFilter, sameAgendaFilter, savedAgendaFilterLabel, writeSavedAgendaFilter } from '@/lib/agenda-saved-filter'
 import { agendaLocationMatches, agendaMunicipalityOptions } from '@/lib/agenda-cofrade-location'
 import { getProcessionLiveState } from '@/lib/procession-live-status'
 import { isAgendaItemOver } from '@/lib/agenda-clock'
@@ -454,6 +455,19 @@ export default function AgendaCofradeDirectoryV4({
     try { if (new URLSearchParams(window.location.search).get('mis') === '1') setMineOnly(true) } catch {}
   }, [])
 
+  // Último lugar y tipo elegidos (HC-MOBILE-AGENDA-01): se guardan en este
+  // navegador y se ofrecen con un toque al volver; no se aplican solos.
+  const [savedFilter, setSavedFilter] = useState(null)
+  useEffect(() => {
+    try { setSavedFilter(readSavedAgendaFilter(window.localStorage)) } catch {}
+  }, [])
+  useEffect(() => {
+    try {
+      const saved = writeSavedAgendaFilter(window.localStorage, { category, territory, municipality })
+      if (saved) setSavedFilter(saved)
+    } catch {}
+  }, [category, territory, municipality])
+
   // La URL refleja la selección pública (#1264): Atrás, Adelante, la recarga y un
   // enlace compartido la conservan. Sin entradas nuevas en el historial.
   const keepHashOnce = useRef(false)
@@ -845,6 +859,13 @@ export default function AgendaCofradeDirectoryV4({
     ? 'Todos los tipos'
     : categoryOptions.find(([value]) => value === category)?.[1]
   const selectedMunicipalityLabel = municipalityOptions.find((option) => option.slug === municipality)?.label || ''
+  const savedFilterLabel = savedAgendaFilterLabel(savedFilter, {
+    categoryLabel: (value) => categoryOptions.find(([key]) => key === value)?.[1] || '',
+    municipalityLabel: (value) => municipalityOptions.find((option) => option.slug === value)?.label || '',
+  })
+  const filtersActive = category !== 'all' || territory !== 'all'
+  const offerSavedFilter = Boolean(savedFilterLabel) && !filtersActive && !mineOnly
+    && !sameAgendaFilter(savedFilter, { category, territory, municipality })
   const territoryLabel = territory === 'all'
     ? 'Sevilla y provincia'
     : territory === 'capital'
@@ -855,6 +876,13 @@ export default function AgendaCofradeDirectoryV4({
   const shortDate = (value) => new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', timeZone: 'Europe/Madrid' }).format(new Date(`${value}T12:00:00Z`))
   const periodDates = { today: shortDate(today), tomorrow: shortDate(addDays(today, 1)), weekend: weekendStart.slice(0, 7) === weekendEnd.slice(0, 7) ? `${Number(weekendStart.slice(8))}–${shortDate(weekendEnd)}` : `${shortDate(weekendStart)} – ${shortDate(weekendEnd)}`, upcoming: 'Todas las fechas' }
   const clearFilters = () => { setCategory('all'); setTerritory('all'); setMunicipality(''); setMineOnly(false) }
+  const restoreSavedFilter = () => {
+    if (!savedFilter) return
+    setCategory(savedFilter.category)
+    setTerritory(savedFilter.territory)
+    setMunicipality(savedFilter.municipality)
+    trackEvent('agenda_filter', { filter_type: 'filtro_guardado', filter_value: savedFilterLabel || 'recuperado', agenda_type: AGENDA_TYPE })
+  }
   const mineCount = upcomingItems.filter((item) => belongsToPeriod(item, period, today) && isMine(item)).length
   const toggleMine = () => {
     const next = !mineOnly
@@ -941,7 +969,8 @@ export default function AgendaCofradeDirectoryV4({
         </div>
 
       <details className={mobileStyles.filters}>
-        <summary><span>Filtrar por lugar y tipo</span><small>{category !== 'all' || territory !== 'all' ? 'Activos' : ''} <b aria-hidden="true">+</b></small></summary>
+        {/* Con filtros, el resumen dice cuáles («Utrera · Besamanos»), sin abrirlo. */}
+        <summary><span>Filtrar por lugar y tipo</span><small>{filtersActive ? [territory !== 'all' ? territoryLabel : '', category !== 'all' ? selectedCategoryLabel : ''].filter(Boolean).join(' · ') : ''} <b aria-hidden="true">+</b></small></summary>
         <div className={mobileStyles.filterContent}>
         <div className={styles.controlBlock}>
           <span className={styles.controlLabel}>Dónde</span>
@@ -1054,6 +1083,12 @@ export default function AgendaCofradeDirectoryV4({
         <div>
           <strong>{filtered.length} {filtered.length === 1 ? 'acto' : 'actos'}</strong>
           <span>{selectedCategoryLabel} · {territoryLabel}</span>
+          {/* En la misma línea (sin empujar la lista al aparecer tras cargar). */}
+          {offerSavedFilter ? (
+            <button type="button" className={mobileStyles.savedFilter} onClick={restoreSavedFilter} aria-label={`Volver a tu último filtro: ${savedFilterLabel}`} title="Tu último filtro">
+              <span aria-hidden="true">↺</span>{savedFilterLabel}
+            </button>
+          ) : null}
         </div>
         {category !== 'all' || territory !== 'all' || mineOnly ? (
           <div className={styles.summaryActions}>
@@ -1104,6 +1139,7 @@ export default function AgendaCofradeDirectoryV4({
                   {groupAgendaDays(group.visibleItems).map((day) => (
                     <div className={mobileStyles.dayGroup} key={day.key}>
                       <p className={mobileStyles.dayHeading}>
+                        {agendaRelativeDayLabel(day.date, today) ? <b className={mobileStyles.dayRelative}>{agendaRelativeDayLabel(day.date, today)}</b> : null}
                         <time dateTime={day.date || undefined}>{day.label}</time>
                         <span>{day.count} {day.count === 1 ? 'acto' : 'actos'}</span>
                       </p>
