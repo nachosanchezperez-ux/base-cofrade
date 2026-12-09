@@ -29,6 +29,13 @@ function cleanText(value, maxLength = 180) {
   return String(value || '').trim().slice(0, maxLength)
 }
 
+function hasEditorialDecisions(batch) {
+  const metadata = batch?.metadata
+  if (!metadata || typeof metadata !== 'object' || metadata.editorial_origin_import_id) return false
+  const decisions = metadata.editorial?.decisions
+  return Boolean(decisions && typeof decisions === 'object' && Object.keys(decisions).length)
+}
+
 function batchCounts(batch) {
   return {
     staged_items: batch.staged_items || 0,
@@ -293,6 +300,11 @@ export async function applyBulkImportChunkAction(importIdInput) {
     return { id: importId, status: batch.status, done: true, counts: batchCounts(batch), processed: 0 }
   }
   if (!['ready', 'processing'].includes(batch.status)) throw new Error('El lote debe estar preparado antes de aplicarlo.')
+  // HC-EDITORIAL-INBOX-01: si el lote ya se está decidiendo en la Bandeja
+  // editorial, se publica desde allí (solo las aprobadas), no entero desde aquí.
+  if (batch.status === 'ready' && hasEditorialDecisions(batch)) {
+    throw new Error('EDITORIAL_REVIEW: este lote se está revisando en la Bandeja editorial. Publica desde allí las propuestas aprobadas.')
+  }
 
   if (batch.status === 'ready') {
     const { preflight } = await runStoredBatchPreflight(supabase, batch)
