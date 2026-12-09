@@ -13,6 +13,8 @@ import styles from './FrontPhotoEdit.module.css'
 //   kind="habit"  → túnica de nazareno en la ficha (#habitos-foto-front)
 //   kind="crossGuide" → Cruz de Guía del cortejo; targetId es la Hermandad
 //                        (HC-CRUZ-GUIA-01)
+//   kind="step" / "piece" → portada de un paso o de una insignia del cortejo
+//                        (HC-CORTEJO-VISUAL-01); targetId es su entidad
 // placement="empty" pinta un botón «Añadir…» que ocupa el hueco sin imagen;
 // placement="inline", un botón «Añadir foto» pequeño dentro del texto;
 // placement="thumb", el lápiz más pequeño, sobre una miniatura.
@@ -24,8 +26,8 @@ import styles from './FrontPhotoEdit.module.css'
 
 const FrontPhotoSheet = lazy(() => import('@/components/panel/FrontPhotoSheet'))
 
-const EMPTY_LABELS = { outing: 'Añadir foto', habit: 'Añadir dibujo o foto', crossGuide: 'Añadir foto' }
-const TARGET_LABELS = { outing: 'foto', habit: 'imagen de la túnica', crossGuide: 'foto de la Cruz de Guía' }
+const EMPTY_LABELS = { outing: 'Añadir foto', habit: 'Añadir dibujo o foto', crossGuide: 'Añadir foto', step: 'Añadir foto', piece: 'Añadir foto' }
+const TARGET_LABELS = { outing: 'foto', habit: 'imagen de la túnica', crossGuide: 'foto de la Cruz de Guía', step: 'foto del paso', piece: 'foto de la pieza' }
 const SECOND_REFRESH_MS = 6000
 
 // Sustituye la imagen ya pintada por el servidor (next/image: src y srcset).

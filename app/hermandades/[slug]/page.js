@@ -89,6 +89,7 @@ import {
   getCachedBrotherhoodRepertoires,
 } from '@/lib/supabase/brotherhood-page-cached';
 import { crossGuideCardData } from '@/lib/brotherhood-cross-guide';
+import { cortejoInkColor, insigniaCard, placeInsignias, splitCortejos } from '@/lib/processional-cortejo';
 import {
   meetsPublicEditorialMinimum,
   publicEditorialRobots,
@@ -607,6 +608,43 @@ export default async function HermandadDetailPage({ params, reading: readingOver
   // Ficha por capítulos: la túnica, a la vista (solo Penitencia).
   const chapterHabits = chapters && isPenitencia ? habitsWithFields(h.habitos || []) : [];
   // Ficha por capítulos: el cortejo en orden, de la Cruz de Guía al último paso.
+  const chapterSteps = chapters ? steps.map((paso) => {
+    const stepImages = paso.imagenesDetalle?.length
+      ? paso.imagenesDetalle
+      : (paso.imagenes || []).map((id) => imagenMap.get(id)).filter(Boolean);
+    const music = stepAccompaniments(currentMusicItems, paso.id);
+    return {
+      ...paso,
+      separateProcession: isPenitencia && isOtherProcessionalStep(paso),
+      media: entityCoverMedia.get(paso.id) || null,
+      framing: getStepPhotoFraming(paso.slug).card,
+      // La ficha del titular completa (descripción, técnica, iconografía) y,
+      // encima, solo los datos del paso que existan: nada vacío la pisa.
+      images: stepImages.filter((imagen) => imagen.rol !== 'secundaria').map((imagen) => ({
+        ...imagenMap.get(imagen.id),
+        ...Object.fromEntries(Object.entries(imagen).filter(([, value]) => value !== '' && value !== null && value !== undefined)),
+      })),
+      figures: stepImages.filter((imagen) => imagen.rol === 'secundaria'),
+      capataz: publicText(paso.capatazActual),
+      music,
+      musicFallback: music.length ? '' : publicText(paso.acompanamientoActual),
+      upcomingMusic: groupUpcomingAccompaniments(stepAccompaniments(upcomingMusicItems, paso.id)),
+      descripcion: publicText(paso.descripcion),
+    };
+  }) : [];
+  // HC-CORTEJO-VISUAL-01: cortejos propios cuando la Hermandad saca dos
+  // cofradías el mismo día (El Amor) e insignias documentadas en Patrimonio.
+  const chapterCortejos = chapters && isPenitencia
+    ? splitCortejos({ steps: chapterSteps, outings: h.salidas || [], brotherhoodName: h.nombrePopular || h.nombreOficial || '' })
+      .map(({ steps: cortejoSteps, ...cortejo }) => ({ ...cortejo, stepIds: cortejoSteps.map((paso) => paso.id) }))
+    : null;
+  const chapterInsignias = chapters && isPenitencia ? (() => {
+    const placed = placeInsignias(h.patrimonio || [], chapterSteps.filter((paso) => !paso.separateProcession));
+    return {
+      byStep: Object.fromEntries(Object.entries(placed.byStep).map(([stepId, pieces]) => [stepId, pieces.map(insigniaCard)])),
+      unplaced: placed.unplaced.map(insigniaCard),
+    };
+  })() : null;
   const chapterStepsSection = chapters ? (
     <BrotherhoodChapterProcession
       title={isPenitencia ? 'Orden del cortejo' : 'La procesión'}
@@ -618,30 +656,10 @@ export default async function HermandadDetailPage({ params, reading: readingOver
       crossGuideEditId={h.id}
       brotherhoodName={h.nombrePopular || h.nombreOficial || ''}
       habitsBefore={habitsBeforeSteps(chapterHabits, steps)}
-      steps={steps.map((paso) => {
-        const stepImages = paso.imagenesDetalle?.length
-          ? paso.imagenesDetalle
-          : (paso.imagenes || []).map((id) => imagenMap.get(id)).filter(Boolean);
-        const music = stepAccompaniments(currentMusicItems, paso.id);
-        return {
-          ...paso,
-          separateProcession: isPenitencia && isOtherProcessionalStep(paso),
-          media: entityCoverMedia.get(paso.id) || null,
-          framing: getStepPhotoFraming(paso.slug).card,
-          // La ficha del titular completa (descripción, técnica, iconografía) y,
-          // encima, solo los datos del paso que existan: nada vacío la pisa.
-          images: stepImages.filter((imagen) => imagen.rol !== 'secundaria').map((imagen) => ({
-            ...imagenMap.get(imagen.id),
-            ...Object.fromEntries(Object.entries(imagen).filter(([, value]) => value !== '' && value !== null && value !== undefined)),
-          })),
-          figures: stepImages.filter((imagen) => imagen.rol === 'secundaria'),
-          capataz: publicText(paso.capatazActual),
-          music,
-          musicFallback: music.length ? '' : publicText(paso.acompanamientoActual),
-          upcomingMusic: groupUpcomingAccompaniments(stepAccompaniments(upcomingMusicItems, paso.id)),
-          descripcion: publicText(paso.descripcion),
-        };
-      })}
+      steps={chapterSteps}
+      cortejos={chapterCortejos}
+      insignias={chapterInsignias}
+      editable
     />
   ) : null;
   const stepsSection = chapterStepsSection || (<>
@@ -913,7 +931,9 @@ export default async function HermandadDetailPage({ params, reading: readingOver
       '--brotherhood-secondary': h.colores?.secundario || '#A71930',
       '--brotherhood-light': h.colores?.claro || '#FFFFFF',
       '--brotherhood-dark': h.colores?.oscuro || '#0D2949',
-      '--brotherhood-on-secondary': h.colores?.sobreSecundario || '#FFFFFF'
+      '--brotherhood-on-secondary': h.colores?.sobreSecundario || '#FFFFFF',
+      // Texto legible del cortejo (HC-CORTEJO-VISUAL-01).
+      '--brotherhood-ink': cortejoInkColor(h.colores?.primario || '#153B69', h.colores?.oscuro || '#0D2949')
     }}>
       <JsonLd data={breadcrumbJsonLd([
         { name: 'Inicio', path: '/' },

@@ -81,7 +81,8 @@ function BandBadge({ band, size = 32 }) {
 // portada que su ficha. Sin foto no se pinta hueco.
 function StepPhoto({ photo, size = 64, className }) {
   if (!photo?.src) return null
-  return <span className={className} style={{ '--photo-size': `${size}px` }}>
+  // La Cruz de Guía se ve entera, sin recortar (como en la ficha).
+  return <span className={className} data-contain={photo.contain ? 'true' : undefined} style={{ '--photo-size': `${size}px` }}>
     <Image src={photo.src} alt="" width={size} height={size} sizes={`${size}px`} loading="lazy" style={{ objectPosition: photo.focus || '50% 50%' }} />
   </span>
 }
@@ -277,6 +278,11 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
             <div className={styles.stepBody}>
               <div>
                 {step.href ? <Link href={step.href} className={styles.stepTitle}>{step.title}</Link> : <span className={styles.stepTitle}>{step.title}</span>}
+                {/* HC-CORTEJO-VISUAL-01: la pieza de la Cruz de Guía (autor de la
+                    pieza) y las insignias documentadas, como en la ficha. */}
+                {step.meta ? <span className={styles.stepMeta}>{step.meta}</span> : null}
+                {step.kind === 'insignias' ? <span className={styles.stepMeta}>{step.names.join(' · ')}</span> : null}
+                {step.note ? <span className={styles.silent}>{step.note}</span> : null}
                 {step.silent && !step.bands.length ? <span className={styles.silent}>Sin acompañamiento musical</span> : null}
                 {step.bands.length ? <div className={styles.bands}>
                   {step.bands.map((band) => <button key={band.slug} type="button" className={styles.band} onClick={() => onPull(band.name)}>
@@ -288,7 +294,10 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
                   </button>)}
                 </div> : null}
               </div>
-              <StepPhoto photo={step.photo} size={72} className={styles.stepPhoto} />
+              <span className={styles.stepAside}>
+                <StepPhoto photo={step.photo} size={72} className={styles.stepPhoto} />
+                {step.credit && step.photo ? <small className={styles.stepCredit}>Foto: {step.credit}</small> : null}
+              </span>
             </div>
           </li>)}
         </ol>

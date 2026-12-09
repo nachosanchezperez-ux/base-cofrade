@@ -11,5 +11,6 @@ test('programa: la imagen del hábito se resuelve a URL pública', () => {
   assert.match(loader, /push\(\{ \.\.\.row, image_path: publicMediaPath\(supabase, row\.image_path\) \}\)/)
   assert.match(loader, /if \(!value \|\| value\.startsWith\('\/'\) \|\| \/\^https\?:\\\/\\\/\/i\.test\(value\)\) return value/)
   assert.match(loader, /getPublicUrl\(value\)\.data\.publicUrl/)
-  assert.match(loader, /programme-v8b-habitos-url/)
+  // La clave de caché sube con cada cambio de forma (v8b → v9 con el cortejo visual).
+  assert.match(loader, /programme-v(8b-habitos-url|9-cortejo-visual)/)
 })
