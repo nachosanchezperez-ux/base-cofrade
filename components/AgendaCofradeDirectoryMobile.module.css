@@ -207,10 +207,12 @@
    filtro recordado, en la misma línea del recuento (no desplaza la lista). */
 .dayHeading .dayRelative { flex: 0 0 auto; margin-right: -2px; padding: 2px 8px; border-radius: 999px; background: #123a67; color: #fff; font-size: 12px; font-weight: 850; letter-spacing: .02em; }
 .dayHeading .dayRelative + time { margin-right: auto; }
-.savedFilter { flex: 0 1 auto; display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 55%; height: 26px; margin-left: auto; padding: 0 10px; border: 1px solid #c9d3dd; border-radius: 999px; background: #fff; color: #123a67; font: inherit; font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.savedFilter { flex: 0 1 auto; display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 170px; height: 26px; margin-left: auto; padding: 0 10px; border: 1px solid #c9d3dd; border-radius: 999px; background: #fff; color: #123a67; font: inherit; font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .savedFilter > span { flex: 0 0 auto; font-size: 14px; line-height: 1; }
 .savedFilter:focus-visible { outline: 3px solid rgba(18, 58, 103, .25); outline-offset: 2px; }
 /* La línea del recuento reserva la altura del botón: aparece sin mover nada. */
 .directory .resultSummary > div:first-child { min-height: 26px; align-items: center; }
-.directory .resultSummary > div:first-child:has(> .savedFilter) { flex-wrap: nowrap; }
+.directory .resultSummary { min-width: 0; }
+.directory .resultSummary > div:first-child:has(> .savedFilter) { flex-wrap: nowrap; min-width: 0; }
+.directory .resultSummary > div:first-child:has(> .savedFilter) > strong { flex: 0 0 auto; white-space: nowrap; }
 .directory .resultSummary > div:first-child:has(> .savedFilter) > span:not(:first-child) { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
