@@ -1226,3 +1226,36 @@ a.iconButton {
   line-height: 1.2;
   text-align: center;
 }
+
+/* HC-CORTEJO-VISUAL-01: Cruz de Guía (pieza de Patrimonio) e insignias. */
+.stepMeta {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.stepAside {
+  display: grid;
+  flex: none;
+  justify-items: center;
+  gap: 2px;
+}
+
+.stepCredit {
+  max-width: 76px;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.stepPhoto[data-contain="true"] {
+  background: #fff;
+}
+
+.stepPhoto[data-contain="true"] img {
+  object-fit: contain;
+}

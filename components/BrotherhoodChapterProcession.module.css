@@ -490,3 +490,112 @@
     max-height: 560px;
   }
 }
+
+/* HC-CORTEJO-VISUAL-01 ------------------------------------------------------ */
+
+/* Tarjeta de túnica + lápiz «Añadir…» debajo, sin descolocar la tarjeta. */
+.habitStack {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+
+/* Dos cofradías el mismo día (El Amor): cabecera de cada cortejo, sobre el hilo. */
+.cortejoHead {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  margin: 8px 0 4px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--brotherhood-primary, #153b69);
+  border-radius: 0 10px 10px 0;
+  background: #fff;
+}
+
+.cortejoHead:not(:first-child) {
+  margin-top: 28px;
+}
+
+.cortejoHead h3 {
+  margin: 0;
+  color: #1f2830;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.cortejoHead small {
+  color: #59636e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Insignias documentadas: lista compacta, foto entera si la hay. */
+.insignias .marker {
+  font-size: 15px;
+}
+
+.insigniaNote {
+  margin: 2px 0 6px;
+  color: #6b747d;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.insigniaList {
+  display: grid;
+  gap: 10px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.insigniaList > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.insigniaThumb {
+  position: relative;
+  flex: none;
+  width: 48px;
+  aspect-ratio: 2 / 3;
+  border-radius: 8px;
+  background: #f4f6f9;
+}
+
+.insigniaThumb img {
+  object-fit: contain;
+}
+
+.insigniaThumb[data-empty="true"] {
+  border: 1px dashed #c9d0d6;
+}
+
+.insigniaText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.insigniaText a {
+  color: #1f2830;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.insigniaText small {
+  color: #59636e;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.insigniaCredit {
+  font-size: 12px !important;
+}

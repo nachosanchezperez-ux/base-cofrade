@@ -10,6 +10,13 @@ import styles from './BrotherhoodChapterProcession.module.css'
 // último paso, en orden, cada uno con su foto, sus imágenes, su capataz y la
 // banda que lo acompaña. Los datos técnicos van plegados. Conserva el ancla
 // #pasos de la ficha. Solo se muestran datos documentados.
+//
+// HC-CORTEJO-VISUAL-01: orden natural de la calle (lib/processional-cortejo.js)
+//   Cruz de Guía (con su banda) → nazarenos → insignias documentadas → paso.
+// Con dos cofradías el mismo día (El Amor) cada una es un cortejo propio.
+// Cada elemento lleva su propio lápiz (solo con la sesión del Panel; nunca en
+// la cabecera): la Cruz de Guía, la túnica, cada insignia y cada paso. Las
+// fotos son las mismas de su ficha y de Patrimonio.
 
 function BandLink({ item }) {
   return item.bandaSlug
@@ -60,16 +67,71 @@ function Music({ items = [], fallback = '', upcoming = '' }) {
 
 // Tramo de nazarenos: la figura sobre el hilo del cortejo y el acceso a su
 // túnica. Las prendas están completas en el cromo (#tunica); aquí no se repiten.
-function Nazarenes({ habit }) {
+function Nazarenes({ habit, editable = false }) {
+  const name = habit.label || habit.nombre || 'Nazarenos'
   return <li className={`${styles.stop} ${styles.nazarenes}`}>
     {habit.imagenPath
-      ? <figure className={styles.habitFigure}><Image src={habit.imagenPath} alt="" width={1024} height={1536} sizes="110px" /></figure>
+      ? <figure className={styles.habitFigure}>
+        <Image src={habit.imagenPath} alt="" width={1024} height={1536} sizes="110px" />
+        {editable ? <FrontPhotoEdit kind="habit" targetId={habit.id} targetName={name} hasPhoto placement="thumb" /> : null}
+      </figure>
       : <span className={styles.marker} aria-hidden="true">N</span>}
-    <a href={habit.anchor || '#tunica'} className={styles.habitCard}>
-      <small className={styles.kind}>Nazarenos</small>
-      {habit.label ? <span className={styles.habitLine}>{habit.label}</span> : null}
-      <span className={styles.habitLink}>Ver la túnica <span aria-hidden="true">›</span></span>
-    </a>
+    <div className={styles.habitStack}>
+      <a href={habit.anchor || '#tunica'} className={styles.habitCard}>
+        <small className={styles.kind}>Nazarenos</small>
+        {habit.label ? <span className={styles.habitLine}>{habit.label}</span> : null}
+        <span className={styles.habitLink}>Ver la túnica <span aria-hidden="true">›</span></span>
+      </a>
+      {editable && !habit.imagenPath ? <FrontPhotoEdit kind="habit" targetId={habit.id} targetName={name} placement="inline" /> : null}
+    </div>
+  </li>
+}
+
+// Insignias documentadas en Patrimonio (lib/processional-cortejo.js): delante
+// de su paso cuando su ficha dice en qué cortejo salen; si no, juntas y con el
+// aviso de que su puesto exacto no está documentado. La pieza vive en
+// Patrimonio (#pieza-…): aquí solo nombre, foto, autor y año.
+function Insignias({ items = [], unplaced = false, editable = false }) {
+  if (!items.length) return null
+  return <li className={`${styles.stop} ${styles.insignias}`}>
+    <span className={styles.marker} aria-hidden="true">✦</span>
+    <div className={styles.body}>
+      <small className={styles.kind}>{items.length > 1 ? 'Insignias' : 'Insignia'}</small>
+      {unplaced ? <p className={styles.insigniaNote}>En el cortejo · su puesto exacto no está documentado</p> : null}
+      <ul className={styles.insigniaList}>
+        {items.map((item) => <li key={item.id}>
+          {item.photo?.path || editable ? <span className={styles.insigniaThumb} data-empty={item.photo?.path ? undefined : 'true'}>
+            {item.photo?.path ? <Image src={item.photo.path} alt={item.photo.alt || item.name} fill sizes="56px" /> : null}
+            {editable ? <FrontPhotoEdit kind="piece" targetId={item.id} targetName={item.name} hasPhoto={Boolean(item.photo?.path)} placement="thumb" /> : null}
+          </span> : null}
+          <span className={styles.insigniaText}>
+            <a href={item.anchor}>{item.name}</a>
+            {item.meta ? <small>{item.meta}</small> : null}
+            {item.photo?.credit ? <small className={styles.insigniaCredit}>Foto: {item.photo.credit}</small> : null}
+          </span>
+        </li>)}
+      </ul>
+    </div>
+  </li>
+}
+
+// Segunda cofradía del mismo día (El Amor): su Cruz de Guía abre su cortejo.
+// La pieza, su foto y su banda documentadas están en el cortejo principal.
+function CrossMarker() {
+  return <li className={`${styles.stop} ${styles.cross}`}>
+    <span className={styles.marker} aria-hidden="true">✝</span>
+    <div className={styles.body}>
+      <small className={styles.kind}>Abre el cortejo</small>
+      <h3>Cruz de Guía</h3>
+    </div>
+  </li>
+}
+
+// Cabecera de cada cortejo cuando la Hermandad saca dos el mismo día.
+function CortejoHead({ cortejo }) {
+  return <li className={styles.cortejoHead}>
+    <h3>{cortejo.title || 'Cortejo'}</h3>
+    {cortejo.time ? <small>Salida{cortejo.year ? ` en ${cortejo.year}` : ''}: {cortejo.time}</small> : null}
   </li>
 }
 
@@ -87,21 +149,22 @@ function PieceFacts({ piece }) {
   if (!piece || piece.empty) return null
   const makers = piece.authors.filter((author) => author.role !== 'design')
   const designers = piece.authors.filter((author) => author.role === 'design')
-  const lead = [
-    makers.map((author) => (author.role === 'design_execution' ? `${author.name} (diseño y ejecución)` : author.name)).join(', '),
-    piece.date,
-  ].filter(Boolean).join(' · ')
+  // Autor de la PIEZA (orfebre, tallista…), distinto del autor de la FOTO
+  // (crédito bajo la imagen).
+  const names = makers.map((author) => (author.role === 'design_execution' ? `${author.name} (diseño y ejecución)` : author.name)).join(', ')
+  const lead = [names ? `${makers.length > 1 ? 'Autores' : 'Autor'}: ${names}` : '', piece.date].filter(Boolean).join(' · ')
+  const matter = [piece.materials, piece.technique ? piece.technique.charAt(0).toLowerCase() + piece.technique.slice(1) : ''].filter(Boolean).join(' · ')
   return <>
     {lead ? <p className={styles.crossLead}>{lead}</p> : null}
     {designers.length ? <p className={styles.crossDesign}>Diseño: {designers.map((author) => author.name).join(', ')}</p> : null}
+    {matter ? <p className={styles.crossDesign}>{matter}</p> : null}
   </>
 }
 
 function PieceMore({ piece }) {
   if (!piece || piece.empty) return null
+  // Materiales y técnica ya se ven junto a la foto: aquí no se repiten.
   const facts = [
-    piece.materials ? ['Materiales', piece.materials] : null,
-    piece.technique ? ['Técnica', piece.technique] : null,
     piece.dimensions ? ['Medidas', piece.dimensions] : null,
   ].filter(Boolean)
   if (!piece.description && !facts.length && !piece.restorations.length) return null
@@ -162,60 +225,82 @@ function StepImages({ images }) {
   </ul>
 }
 
-export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGuide = [], crossGuideUpcoming = [], steps = [], showCrossGuide = true, habitsBefore = {}, crossGuidePhoto = null, crossGuideAlways = false, crossGuideEditId = '', brotherhoodName = '', crossGuidePiece = null }) {
+function Step({ step, number, mainCount, editable = false }) {
+  const technical = [step.ejecucion, step.sistemaPortadores, step.materiales].filter(Boolean)
+  const hasDetails = step.descripcion || technical.length || step.estadoActual
+  const kind = [step.separateProcession ? 'Otra salida' : mainCount > 1 ? String(number) : '', step.tipo].filter(Boolean).join(' · ')
+  // Si el nombre del paso solo repite el de sus imágenes, manda la imagen:
+  // el tipo enlaza a la ficha del paso y su nombre completo queda en el título.
+  const repeats = step.images.length > 0 && step.images.every((image) => normalized(step.nombre).includes(normalized(image.nombre)))
+  return <li className={`${styles.stop} ${step.media?.path ? styles.withPhoto : ''}`}>
+    {/* Ficha visual (6/12/2026): con foto, el paso abre a todo el ancho con su
+        número encima; sin foto, el número sobre el hilo del cortejo. */}
+    {step.media?.path ? <figure className={styles.photo}>
+      <Image src={step.media.path} alt={step.media.alt || `Fotografía de ${step.nombre}`} fill sizes="(max-width: 899px) calc(100vw - 32px), 460px" style={{ objectPosition: step.framing || photoPosition(step.media) || 'center' }} />
+      {number && mainCount > 1 ? <span className={styles.photoNumber} aria-hidden="true">{number}</span> : null}
+      {editable ? <FrontPhotoEdit kind="step" targetId={step.id} targetName={step.nombre} hasPhoto /> : null}
+    </figure> : <span className={styles.marker} aria-hidden="true">{number || '·'}</span>}
+    <div className={styles.body}>
+      {!repeats ? <>
+        <small className={styles.kind}>{kind}</small>
+        <h3>{step.fichaDisponible ? <Link href={`/pasos/${step.slug}`} prefetch={false}>{step.nombre}</Link> : step.nombre}</h3>
+      </> : <small className={styles.kind} title={step.nombre}>
+        {step.fichaDisponible ? <Link href={`/pasos/${step.slug}`} prefetch={false} aria-label={`${kind}: ${step.nombre}`}>{kind} <span aria-hidden="true">›</span></Link> : kind}
+      </small>}
+      {step.images.length ? <StepImages images={step.images} /> : null}
+      {step.figures.length ? <p className={styles.figures}>Figuras: {step.figures.map((image, i) => <span key={image.id}>{i ? ', ' : ''}{image.fichaDisponible && image.slug ? <Link href={`/imagenes/${image.slug}`} prefetch={false}>{image.nombre}</Link> : image.nombre}</span>)}</p> : null}
+      {step.capataz ? <p className={styles.people}>Capataz: <strong>{step.capataz}</strong></p> : null}
+      <Music items={step.music} fallback={step.musicFallback} />
+      {(step.upcomingMusic || []).map((group) => <Music key={group.label} items={group.items} upcoming={group.label} />)}
+      {step.media?.credit ? <small className={styles.credit}>Foto: {step.media.credit.replace(/^Fotograf[ií]a\s*·\s*/i, '')}</small> : null}
+      {editable && !step.media?.path ? <FrontPhotoEdit kind="step" targetId={step.id} targetName={step.nombre} placement="inline" /> : null}
+      {hasDetails ? <details className={styles.more}>
+        <summary>Diseño y datos técnicos <b aria-hidden="true">+</b></summary>
+        {step.descripcion ? <p>{step.descripcion}</p> : null}
+        {technical.length ? <p className={styles.technical}>{technical.join(' · ')}</p> : null}
+        {step.estadoActual ? <p>{step.estadoActual}</p> : null}
+      </details> : null}
+    </div>
+  </li>
+}
+
+// cortejos: [{ key, title, time, year, main, stepIds }] (lib/processional-cortejo.js
+// · splitCortejos). Sin cortejos, uno solo con todos los pasos.
+// insignias: { byStep: { [stepId]: [card] }, unplaced: [card] } (insigniaCard).
+// editable: con la sesión del Panel aparecen los lápices (penitencia).
+export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGuide = [], crossGuideUpcoming = [], steps = [], showCrossGuide = true, habitsBefore = {}, crossGuidePhoto = null, crossGuideAlways = false, crossGuideEditId = '', brotherhoodName = '', crossGuidePiece = null, cortejos = null, insignias = null, editable = false }) {
   if (!steps.length && !crossGuide.length && !crossGuideUpcoming.length) return null
   // Penitencia (crossGuideAlways): la Cruz de Guía abre siempre el cortejo; en
   // el resto, solo si hay banda o foto documentadas.
   const crossVisible = showCrossGuide && (crossGuideAlways || crossGuide.length || crossGuideUpcoming.length || crossGuidePhoto?.path || (crossGuidePiece && !crossGuidePiece.empty))
   const crossEditable = crossGuideAlways || crossGuidePhoto?.path
+  const byId = new Map(steps.map((step) => [step.id, step]))
+  const groups = cortejos?.length > 1
+    ? cortejos.map((cortejo) => ({ ...cortejo, steps: (cortejo.stepIds || []).map((id) => byId.get(id)).filter(Boolean) }))
+    : [{ key: 'cortejo', title: '', main: true, steps }]
+  const many = groups.length > 1
+  const placed = insignias?.byStep || {}
+  const unplaced = insignias?.unplaced || []
   return <section className={`section ${styles.section}`} id="pasos" aria-labelledby="pasos-titulo">
     <div className="shell">
       <h2 className={styles.title} id="pasos-titulo">{title}</h2>
       <ol className={styles.order}>
-        {crossVisible ? <CrossGuide music={crossGuide} upcoming={crossGuideUpcoming} photo={crossGuidePhoto} editId={crossEditable ? crossGuideEditId : ''} brotherhoodName={brotherhoodName} piece={crossGuidePiece} /> : null}
-
-        {steps.map((step, index) => {
-          const number = step.separateProcession ? null : steps.slice(0, index + 1).filter((item) => !item.separateProcession).length
-          const mainCount = steps.filter((item) => !item.separateProcession).length
-          const technical = [step.ejecucion, step.sistemaPortadores, step.materiales].filter(Boolean)
-          const hasDetails = step.descripcion || technical.length || step.estadoActual
-          return <Fragment key={step.id}>
-          {(habitsBefore[step.id] || []).map((habit) => <Nazarenes key={habit.id} habit={habit} />)}
-          {/* Ficha visual (6/12/2026): con foto, el paso abre a todo el ancho con su
-              número encima; sin foto, el número sobre el hilo del cortejo. */}
-          <li className={`${styles.stop} ${step.media?.path ? styles.withPhoto : ''}`}>
-            {step.media?.path ? <figure className={styles.photo}>
-              <Image src={step.media.path} alt={step.media.alt || `Fotografía de ${step.nombre}`} fill sizes="(max-width: 899px) calc(100vw - 32px), 460px" style={{ objectPosition: step.framing || photoPosition(step.media) || 'center' }} />
-              {number && mainCount > 1 ? <span className={styles.photoNumber} aria-hidden="true">{number}</span> : null}
-            </figure> : <span className={styles.marker} aria-hidden="true">{number || '·'}</span>}
-            <div className={styles.body}>
-              {/* Si el nombre del paso solo repite el de sus imágenes, manda la imagen:
-                  el tipo enlaza a la ficha del paso y su nombre completo queda en el título. */}
-              {(() => {
-                const kind = [step.separateProcession ? 'Otra salida' : mainCount > 1 ? String(number) : '', step.tipo].filter(Boolean).join(' · ')
-                const repeats = step.images.length > 0 && step.images.every((image) => normalized(step.nombre).includes(normalized(image.nombre)))
-                if (!repeats) return <>
-                  <small className={styles.kind}>{kind}</small>
-                  <h3>{step.fichaDisponible ? <Link href={`/pasos/${step.slug}`} prefetch={false}>{step.nombre}</Link> : step.nombre}</h3>
-                </>
-                return <small className={styles.kind} title={step.nombre}>
-                  {step.fichaDisponible ? <Link href={`/pasos/${step.slug}`} prefetch={false} aria-label={`${kind}: ${step.nombre}`}>{kind} <span aria-hidden="true">›</span></Link> : kind}
-                </small>
-              })()}
-              {step.images.length ? <StepImages images={step.images} /> : null}
-              {step.figures.length ? <p className={styles.figures}>Figuras: {step.figures.map((image, i) => <span key={image.id}>{i ? ', ' : ''}{image.fichaDisponible && image.slug ? <Link href={`/imagenes/${image.slug}`} prefetch={false}>{image.nombre}</Link> : image.nombre}</span>)}</p> : null}
-              {step.capataz ? <p className={styles.people}>Capataz: <strong>{step.capataz}</strong></p> : null}
-              <Music items={step.music} fallback={step.musicFallback} />
-              {(step.upcomingMusic || []).map((group) => <Music key={group.label} items={group.items} upcoming={group.label} />)}
-              {step.media?.credit ? <small className={styles.credit}>Foto: {step.media.credit.replace(/^Fotograf[ií]a\s*·\s*/i, '')}</small> : null}
-              {hasDetails ? <details className={styles.more}>
-                <summary>Diseño y datos técnicos <b aria-hidden="true">+</b></summary>
-                {step.descripcion ? <p>{step.descripcion}</p> : null}
-                {technical.length ? <p className={styles.technical}>{technical.join(' · ')}</p> : null}
-                {step.estadoActual ? <p>{step.estadoActual}</p> : null}
-              </details> : null}
-            </div>
-          </li>
+        {groups.map((group) => {
+          const mainCount = group.steps.filter((item) => !item.separateProcession).length
+          return <Fragment key={group.key}>
+            {many ? <CortejoHead cortejo={group} /> : null}
+            {crossVisible ? (group.main
+              ? <CrossGuide music={crossGuide} upcoming={crossGuideUpcoming} photo={crossGuidePhoto} editId={crossEditable ? crossGuideEditId : ''} brotherhoodName={brotherhoodName} piece={crossGuidePiece} />
+              : crossGuideAlways ? <CrossMarker /> : null) : null}
+            {group.main ? <Insignias items={unplaced} unplaced editable={editable} /> : null}
+            {group.steps.map((step, index) => {
+              const number = step.separateProcession ? null : group.steps.slice(0, index + 1).filter((item) => !item.separateProcession).length
+              return <Fragment key={step.id}>
+                {(habitsBefore[step.id] || []).map((habit) => <Nazarenes key={habit.id} habit={habit} editable={editable} />)}
+                <Insignias items={placed[step.id] || []} editable={editable} />
+                <Step step={step} number={number} mainCount={mainCount} editable={editable} />
+              </Fragment>
+            })}
           </Fragment>
         })}
       </ol>
