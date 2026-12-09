@@ -79,6 +79,9 @@ test('igualás: el directorio pide el resto al filtrar, abrir un mes, ir al hist
   assert.match(source, /if \(!complete\) loadAll\(\)/)
   assert.match(source, /function openMonth\(key\) \{\s*setExpanded[\s\S]*?loadAll\(\)/)
   assert.match(source, /Reintentar/)
+  // El resto llega en segundo plano tras pintar, salvo con «ahorro de datos».
+  assert.match(source, /navigator\.connection\?\.saveData/)
+  assert.match(source, /requestIdleCallback/)
   // La tarjeta distingue igualá de ensayo.
   assert.match(source, /className=\{styles\.typeTag\} data-type=\{event\.eventType\}/)
   const route = read('app/api/igualas-y-ensayos/route.js')

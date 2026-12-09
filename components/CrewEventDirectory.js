@@ -253,6 +253,22 @@ export default function CrewEventDirectory({ events: initialEvents, summary = nu
       })
   }, [dataUrl])
 
+  // Con la página ya pintada y el navegador libre, se trae el resto en segundo
+  // plano (salvo «ahorro de datos»): al tocar un filtro ya está aquí. No
+  // compite con la primera carga, que es lo que pesaba (HC-MOBILE-AGENDA-01).
+  useEffect(() => {
+    if (!partial) return undefined
+    try { if (navigator.connection?.saveData) return undefined } catch {}
+    const idle = window.requestIdleCallback || ((callback) => window.setTimeout(callback, 1))
+    const cancelIdle = window.cancelIdleCallback || window.clearTimeout
+    let handle = null
+    const timer = window.setTimeout(() => { handle = idle(() => loadAll(), { timeout: 4000 }) }, 2500)
+    return () => {
+      window.clearTimeout(timer)
+      if (handle !== null) cancelIdle(handle)
+    }
+  }, [partial, loadAll])
+
   // Foto recién guardada desde la web (#igualas-foto-front): se ve al momento
   // en su tarjeta y en la destacada, sin esperar a que se regenere la página.
   const [savedPhotos, setSavedPhotos] = useState({})
@@ -423,6 +439,8 @@ export default function CrewEventDirectory({ events: initialEvents, summary = nu
     )
   }
 
+  // Sin filtros y con solo la primera parte cargada, el total viene del resumen.
+  const resultCount = complete || needsAll ? filtered.length : (phase === 'upcoming' ? upcomingCount : archivedCount)
   const resultLabel = day
     ? `el ${Number(day.slice(8, 10))} de ${MONTH_NAME.format(new Date(`${day}T12:00:00Z`))}`
     : phase === 'upcoming' ? 'por celebrar' : 'en el histórico'
@@ -534,7 +552,7 @@ export default function CrewEventDirectory({ events: initialEvents, summary = nu
         </details>
 
         <div className={styles.resultHead} aria-live="polite">
-          <div><strong>{waiting ? 'Cargando convocatorias…' : `${filtered.length} convocatoria${filtered.length === 1 ? '' : 's'}`}</strong>{waiting ? null : <span>{resultLabel}</span>}</div>
+          <div><strong>{waiting ? 'Cargando convocatorias…' : `${resultCount} convocatoria${resultCount === 1 ? '' : 's'}`}</strong>{waiting ? null : <span>{resultLabel}</span>}</div>
           {hasFilters ? <button type="button" onClick={clearFilters}>Limpiar filtros</button> : null}
         </div>
 
