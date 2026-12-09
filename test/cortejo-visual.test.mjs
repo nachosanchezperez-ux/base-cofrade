@@ -106,6 +106,9 @@ test('ficha: orden natural, un lápiz por elemento y nunca en la cabecera', () =
   assert.ok(positions.every((position) => position > 0), positions.join(','))
   assert.deepEqual([...positions].sort((a, b) => a - b), positions)
   for (const kind of ['crossGuide', 'habit', 'piece', 'step']) assert.match(component, new RegExp(`<FrontPhotoEdit kind="${kind}"`))
+  // Al público, sin foto, ningún hueco vacío: el «Añadir foto» solo existe con sesión (FrontPhotoEdit).
+  assert.match(component, /\{item\.photo\?\.path \? <span className=\{styles\.insigniaThumb\}>/)
+  assert.doesNotMatch(component, /data-empty=/)
   // La cabecera de cada cortejo no lleva lápiz.
   const head = component.slice(component.indexOf('function CortejoHead'), component.indexOf('function CortejoHead') + 400)
   assert.doesNotMatch(head, /FrontPhotoEdit|CrossGuideDataEdit/)

@@ -100,14 +100,16 @@ function Insignias({ items = [], unplaced = false, editable = false }) {
       {unplaced ? <p className={styles.insigniaNote}>En el cortejo · su puesto exacto no está documentado</p> : null}
       <ul className={styles.insigniaList}>
         {items.map((item) => <li key={item.id}>
-          {item.photo?.path || editable ? <span className={styles.insigniaThumb} data-empty={item.photo?.path ? undefined : 'true'}>
-            {item.photo?.path ? <Image src={item.photo.path} alt={item.photo.alt || item.name} fill sizes="56px" /> : null}
-            {editable ? <FrontPhotoEdit kind="piece" targetId={item.id} targetName={item.name} hasPhoto={Boolean(item.photo?.path)} placement="thumb" /> : null}
+          {/* Sin foto no se pinta ningún hueco: el lápiz (solo con sesión) va en el texto. */}
+          {item.photo?.path ? <span className={styles.insigniaThumb}>
+            <Image src={item.photo.path} alt={item.photo.alt || item.name} fill sizes="56px" />
+            {editable ? <FrontPhotoEdit kind="piece" targetId={item.id} targetName={item.name} hasPhoto placement="thumb" /> : null}
           </span> : null}
           <span className={styles.insigniaText}>
             <a href={item.anchor}>{item.name}</a>
             {item.meta ? <small>{item.meta}</small> : null}
             {item.photo?.credit ? <small className={styles.insigniaCredit}>Foto: {item.photo.credit}</small> : null}
+            {editable && !item.photo?.path ? <FrontPhotoEdit kind="piece" targetId={item.id} targetName={item.name} placement="inline" /> : null}
           </span>
         </li>)}
       </ul>

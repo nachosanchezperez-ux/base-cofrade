@@ -570,10 +570,6 @@
   object-fit: contain;
 }
 
-.insigniaThumb[data-empty="true"] {
-  border: 1px dashed #c9d0d6;
-}
-
 .insigniaText {
   display: grid;
   gap: 2px;
