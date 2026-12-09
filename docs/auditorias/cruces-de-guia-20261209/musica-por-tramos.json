@@ -1,0 +1,46 @@
+[
+  {
+    "hermandad": "La Hiniesta",
+    "salida": "dee3a1c9-3da8-402a-bc74-d5e954818324",
+    "fecha": "2026-03-29",
+    "puesto": "520872df-00b9-364e-0d15-f8f5b97090f1",
+    "ida": {
+      "asignacion": "685df6b8-d961-12f3-b819-137b17717449",
+      "nombre": "Agrupación Musical Juvenil Santa María Magdalena de Arahal",
+      "id": "9f3636a3-6b3e-4a63-9cd2-2f08383158f3",
+      "estado_entidad": "draft"
+    },
+    "vuelta": {
+      "asignacion": "91dc6353-58e6-53e6-9e3a-2f5598d6c73b",
+      "nombre": "Los Gitanos Juvenil",
+      "id": "218bf3a6-9e00-4691-8306-bd86627a5d19"
+    },
+    "fuentes": [
+      "https://files.qualifio.com/library/prisa_noticias/emails/emisoras%202026/radio%20sevilla_%20cruz%20de%20guia%202026.pdf",
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ],
+    "condicion": "Publicación o conciliación editorial de la ficha juvenil de Arahal antes de modificar la relación pública."
+  },
+  {
+    "hermandad": "San Pablo",
+    "salida": "1a5445d1-6c6e-4aa7-b785-52dcd25219d7",
+    "fecha": "2026-03-30",
+    "puesto": "456ad724-cff0-4339-8c6f-2d5a514fd348",
+    "ida": {
+      "asignacion": "81d25750-4f5f-4924-bdf0-bbbb3e33df51",
+      "nombre": "Agrupación Musical Juvenil Santa María Magdalena de Arahal",
+      "id": "9f3636a3-6b3e-4a63-9cd2-2f08383158f3",
+      "estado_entidad": "draft"
+    },
+    "vuelta": {
+      "asignacion": "f410cc9c-ddfa-4be0-8990-305de49022c8",
+      "nombre": "Agrupación Musical Juvenil Virgen de los Reyes",
+      "id": "c4d5e8c5-0613-44c0-ae2b-776c5cd69cf9"
+    },
+    "fuentes": [
+      "https://www.cope.es/uploads/files/2026/03/31/COPE_2026.pdf",
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ],
+    "condicion": "Publicación o conciliación editorial de la ficha juvenil de Arahal antes de modificar la relación pública."
+  }
+]

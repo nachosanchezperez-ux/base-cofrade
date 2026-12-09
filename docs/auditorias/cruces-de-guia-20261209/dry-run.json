@@ -1,0 +1,2454 @@
+{
+  "01-capital.json": {
+    "validas": 239,
+    "invalidas": 0,
+    "operaciones": {
+      "insert": 224,
+      "update": 15,
+      "reuse": 0
+    },
+    "filas": [
+      {
+        "fila": 1,
+        "tabla": "heritage_assets",
+        "id": "b3db0b38-3fe1-42fd-8caf-b4ec6de3a504",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 2,
+        "tabla": "heritage_interventions",
+        "id": "488fad8a-6bf8-5389-8976-85f337f671b8",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 3,
+        "tabla": "source_links",
+        "id": "14d6d2f0-4c99-53de-b32e-42aaf30ffe0f",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 4,
+        "tabla": "entities",
+        "id": "a51287a3-d543-5c3c-872b-287f35f9c3bd",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 5,
+        "tabla": "agents",
+        "id": "a51287a3-d543-5c3c-872b-287f35f9c3bd",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 6,
+        "tabla": "source_links",
+        "id": "6495341e-9dc0-5319-86c5-331ad0db8392",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 7,
+        "tabla": "heritage_interventions",
+        "id": "79c7a802-a3a1-561f-a970-53e9e1e0b67c",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 8,
+        "tabla": "source_links",
+        "id": "ea622aa6-f527-5283-9a00-91819b86decc",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 9,
+        "tabla": "entities",
+        "id": "58bd4bc9-f17d-5084-b294-e6e7d7a809e0",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 10,
+        "tabla": "heritage_assets",
+        "id": "58bd4bc9-f17d-5084-b294-e6e7d7a809e0",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 11,
+        "tabla": "sources",
+        "id": "1764ecda-1a51-51c8-9164-0552b657879b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 12,
+        "tabla": "source_links",
+        "id": "21256c28-72b6-571d-ab22-263e4715dffd",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 13,
+        "tabla": "entities",
+        "id": "28cb6bde-abaf-5d75-a780-f1c882bda4be",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 14,
+        "tabla": "agents",
+        "id": "28cb6bde-abaf-5d75-a780-f1c882bda4be",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 15,
+        "tabla": "source_links",
+        "id": "84baf2a6-86d2-5889-85c4-7ee3db9764ec",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 16,
+        "tabla": "heritage_interventions",
+        "id": "689123f4-f8be-505d-96ab-c18b980c1372",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 17,
+        "tabla": "source_links",
+        "id": "9f4e584b-2ba9-517c-980f-bf8ffe7c24e6",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 18,
+        "tabla": "entities",
+        "id": "9c2c355b-f732-5ea5-b093-d5a075179479",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 19,
+        "tabla": "agents",
+        "id": "9c2c355b-f732-5ea5-b093-d5a075179479",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 20,
+        "tabla": "source_links",
+        "id": "07f3b755-7905-50de-b7da-d82f027f39f3",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 21,
+        "tabla": "heritage_interventions",
+        "id": "8321ccda-1076-5d34-9a14-f1c074705db0",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 22,
+        "tabla": "source_links",
+        "id": "bf9d89c7-5bf9-59e8-baf0-71b8f31026f8",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 23,
+        "tabla": "heritage_assets",
+        "id": "61cecd36-4482-4ac2-b9e0-96fb1d2cc037",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 24,
+        "tabla": "sources",
+        "id": "e2ab6f79-3cc3-5c61-9d0b-c32a802289b7",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 25,
+        "tabla": "source_links",
+        "id": "a8771805-c2aa-59a3-9a6d-a6ffe29266a2",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 26,
+        "tabla": "sources",
+        "id": "3fdb7ee6-4a2e-552c-a88b-7cc5261c7bec",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 27,
+        "tabla": "source_links",
+        "id": "63b05c75-8481-56f5-bf34-eaa0273321cd",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 28,
+        "tabla": "heritage_interventions",
+        "id": "04393cfc-3119-5178-990f-b67887876753",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 29,
+        "tabla": "source_links",
+        "id": "82d93615-b1ea-593e-9920-c59755502590",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 30,
+        "tabla": "heritage_interventions",
+        "id": "0158c773-3466-56f3-95a6-d4924f08d6fa",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 31,
+        "tabla": "source_links",
+        "id": "7d55e55c-ef72-5dbc-b0a8-0726861fd2bd",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 32,
+        "tabla": "heritage_interventions",
+        "id": "dae5afe8-c3e2-5f6e-9f47-917176e010b7",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 33,
+        "tabla": "source_links",
+        "id": "5047c00e-8666-5bee-9d20-f7bde0582c4f",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 34,
+        "tabla": "heritage_interventions",
+        "id": "a7e3e1ef-1871-5ed4-a6c0-ab3ce6b16db7",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 35,
+        "tabla": "source_links",
+        "id": "1f0a155f-17ed-5190-a581-be651150f7cb",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 36,
+        "tabla": "heritage_assets",
+        "id": "4f928676-80b1-4fc6-bbd1-76c0f12f06fa",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 37,
+        "tabla": "entities",
+        "id": "deeb191a-3e3a-508b-9dad-a075f06830bf",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 38,
+        "tabla": "heritage_assets",
+        "id": "deeb191a-3e3a-508b-9dad-a075f06830bf",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 39,
+        "tabla": "sources",
+        "id": "e3a1321b-6a3a-5027-a4db-02596c58a2b6",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 40,
+        "tabla": "source_links",
+        "id": "3725302c-0fae-56c3-916b-3b19d05513b4",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 41,
+        "tabla": "heritage_interventions",
+        "id": "72134481-3723-54b7-8ab1-5e0303140905",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 42,
+        "tabla": "source_links",
+        "id": "204a590c-9b1a-5a79-b858-7d0d602c1010",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 43,
+        "tabla": "heritage_interventions",
+        "id": "0658d011-43b1-5762-994b-b2dd28f28b01",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 44,
+        "tabla": "source_links",
+        "id": "3cc9afb2-4c57-5c91-a1bc-7e8dfaade3b2",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 45,
+        "tabla": "entities",
+        "id": "cc37c7a2-93c2-5827-a36e-49f9dda273e5",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 46,
+        "tabla": "agents",
+        "id": "cc37c7a2-93c2-5827-a36e-49f9dda273e5",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 47,
+        "tabla": "source_links",
+        "id": "2f60809b-d7b4-5906-a7e8-3ea51c4b1743",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 48,
+        "tabla": "heritage_interventions",
+        "id": "4402a6d9-f532-53b8-af8d-37b4538487e9",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 49,
+        "tabla": "source_links",
+        "id": "9641f498-23c5-50ff-a95a-74a13d9bad18",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 50,
+        "tabla": "entities",
+        "id": "300d8a67-17b1-51b3-b1aa-72bd868e6b18",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 51,
+        "tabla": "agents",
+        "id": "300d8a67-17b1-51b3-b1aa-72bd868e6b18",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 52,
+        "tabla": "source_links",
+        "id": "526db08f-db93-5d07-b986-55b848bd3e3d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 53,
+        "tabla": "heritage_interventions",
+        "id": "30cd051a-6694-509a-a3eb-99ddcd123326",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 54,
+        "tabla": "source_links",
+        "id": "39634e5a-d7bd-52fb-9c6a-61a0b775b462",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 55,
+        "tabla": "entities",
+        "id": "15bef793-7c8e-528c-9a5f-9a994bf5d1cc",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 56,
+        "tabla": "heritage_assets",
+        "id": "15bef793-7c8e-528c-9a5f-9a994bf5d1cc",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 57,
+        "tabla": "sources",
+        "id": "96c667fb-8947-5efd-8d30-c31aebcbaf4f",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 58,
+        "tabla": "source_links",
+        "id": "f4f6b561-c3c8-558e-8e63-25e077d2ec61",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 59,
+        "tabla": "sources",
+        "id": "5286188a-0565-56c6-898d-e9986c132eeb",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 60,
+        "tabla": "source_links",
+        "id": "101ef4f7-6848-5fbb-aac8-00215e5bc903",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 61,
+        "tabla": "sources",
+        "id": "901d7fd0-4f7b-5705-ab21-ab51df7d1fe6",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 62,
+        "tabla": "source_links",
+        "id": "6b232489-8233-58f9-89fe-906dcb020627",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 63,
+        "tabla": "heritage_interventions",
+        "id": "cf22e233-a2ae-5014-a35c-b3647f0d1b72",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 64,
+        "tabla": "source_links",
+        "id": "94a47c03-9e19-51e0-bd10-3a743b9ee524",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 65,
+        "tabla": "heritage_interventions",
+        "id": "a14be4dd-a041-540d-96ca-1f35513e2199",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 66,
+        "tabla": "source_links",
+        "id": "dd872d47-6f99-5b93-ad02-a0b605422b23",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 67,
+        "tabla": "entities",
+        "id": "f470b0e7-d0b2-569b-95fb-dfb01757f960",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 68,
+        "tabla": "heritage_assets",
+        "id": "f470b0e7-d0b2-569b-95fb-dfb01757f960",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 69,
+        "tabla": "sources",
+        "id": "320ccae9-df2d-5bee-a92f-dee86b6b1edb",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 70,
+        "tabla": "source_links",
+        "id": "12d5345a-99a9-5ff1-8871-9e275ad23b45",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 71,
+        "tabla": "heritage_interventions",
+        "id": "b54d677c-3949-5dd1-b270-52b45dca23d9",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 72,
+        "tabla": "source_links",
+        "id": "1f12d2ca-05d9-545c-a8ad-b979fa843bf3",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 73,
+        "tabla": "entities",
+        "id": "d337c8e3-abe8-5099-9d4c-ce74880ebfa3",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 74,
+        "tabla": "heritage_assets",
+        "id": "d337c8e3-abe8-5099-9d4c-ce74880ebfa3",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 75,
+        "tabla": "sources",
+        "id": "4fa2c36a-a81a-55f3-8741-11d73bac892e",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 76,
+        "tabla": "source_links",
+        "id": "8bc6a789-6e60-54e8-b989-4e4f5776ffb1",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 77,
+        "tabla": "sources",
+        "id": "d3ed6f25-3849-52be-b2b8-09b52e6362be",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 78,
+        "tabla": "source_links",
+        "id": "78f695d2-c033-595d-8dfb-bc12f304fa0c",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 79,
+        "tabla": "entities",
+        "id": "35844114-ca6f-5880-aeb7-9b35135fef13",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 80,
+        "tabla": "agents",
+        "id": "35844114-ca6f-5880-aeb7-9b35135fef13",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 81,
+        "tabla": "source_links",
+        "id": "ae25a3f1-7e51-5898-9a56-66b288515f0d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 82,
+        "tabla": "heritage_interventions",
+        "id": "eb2d0fbd-2e46-51fd-81f9-73d38063af2d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 83,
+        "tabla": "source_links",
+        "id": "06dcdcba-288e-52f8-ad85-2f010b84916d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 84,
+        "tabla": "entities",
+        "id": "b967b977-8c89-587d-89fb-47ac71773a5f",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 85,
+        "tabla": "agents",
+        "id": "b967b977-8c89-587d-89fb-47ac71773a5f",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 86,
+        "tabla": "source_links",
+        "id": "c2f66cee-0191-5c47-863b-112a9bfcbe6b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 87,
+        "tabla": "heritage_interventions",
+        "id": "84e5d0db-2ed7-5a39-83e1-1be3d95164f4",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 88,
+        "tabla": "source_links",
+        "id": "bd850409-0aaf-5add-a510-1cbc920278ff",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 89,
+        "tabla": "heritage_interventions",
+        "id": "3e1af412-d888-5f43-b5bc-982fecf23ba5",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 90,
+        "tabla": "source_links",
+        "id": "09a07602-e6a0-501a-8ed0-52b31a5e7828",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 91,
+        "tabla": "entities",
+        "id": "d1c48105-f70c-567e-9548-d2263df6046a",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 92,
+        "tabla": "agents",
+        "id": "d1c48105-f70c-567e-9548-d2263df6046a",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 93,
+        "tabla": "source_links",
+        "id": "7f1df8c2-0da3-53d0-863a-ac7a44e933cc",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 94,
+        "tabla": "heritage_interventions",
+        "id": "f39d87ff-50b6-531d-a465-e4c99ce4618d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 95,
+        "tabla": "source_links",
+        "id": "1babf2d0-aa5e-5266-8a07-d8a044141f54",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 96,
+        "tabla": "entities",
+        "id": "8d520783-366d-5f23-8b4d-ee60f5ab76db",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 97,
+        "tabla": "heritage_assets",
+        "id": "8d520783-366d-5f23-8b4d-ee60f5ab76db",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 98,
+        "tabla": "sources",
+        "id": "0063885a-7765-5d66-ac76-d2c52f5f8849",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 99,
+        "tabla": "source_links",
+        "id": "64fd552f-80d1-5d2e-8aff-243e5eb7371b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 100,
+        "tabla": "entities",
+        "id": "c9652777-ebf4-528d-9970-05ddbe5de18b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 101,
+        "tabla": "agents",
+        "id": "c9652777-ebf4-528d-9970-05ddbe5de18b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 102,
+        "tabla": "source_links",
+        "id": "88fb21a8-8932-51e8-828b-4ff73b5cb5e6",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 103,
+        "tabla": "heritage_interventions",
+        "id": "3f7b93ee-b8da-5e0b-a5b0-c7a217f09a2d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 104,
+        "tabla": "source_links",
+        "id": "7ca7699f-d338-535f-a9a0-7df51dc1d492",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 105,
+        "tabla": "heritage_interventions",
+        "id": "4ec309af-a779-5a7e-bc97-cf33448a200b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 106,
+        "tabla": "source_links",
+        "id": "04f1f9b0-9964-56cb-9040-1f5fbdf5bfa1",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 107,
+        "tabla": "entities",
+        "id": "468d021d-351a-5217-b24f-6795f68eee84",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 108,
+        "tabla": "heritage_assets",
+        "id": "468d021d-351a-5217-b24f-6795f68eee84",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 109,
+        "tabla": "sources",
+        "id": "cf2ba1dc-c179-5853-8a6d-a8882c65f2c5",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 110,
+        "tabla": "source_links",
+        "id": "16f21e4c-8c66-5e88-a0e5-42b2480ec255",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 111,
+        "tabla": "sources",
+        "id": "f9652508-d818-5993-996d-d6bf57a4a2fb",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 112,
+        "tabla": "source_links",
+        "id": "5f5b8463-bde7-5ccf-9b83-2a9fc5334a6b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 113,
+        "tabla": "entities",
+        "id": "ff7ca65f-e2a4-52de-9ec7-cf3d12eddbd0",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 114,
+        "tabla": "agents",
+        "id": "ff7ca65f-e2a4-52de-9ec7-cf3d12eddbd0",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 115,
+        "tabla": "source_links",
+        "id": "8a4b2f55-fd6e-58da-9276-3ae067f8274d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 116,
+        "tabla": "heritage_interventions",
+        "id": "00dac105-4e57-5aad-8be8-5c73c7fe9b95",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 117,
+        "tabla": "source_links",
+        "id": "fd72ce76-ae84-5d2a-9351-e5274208f04f",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 118,
+        "tabla": "entities",
+        "id": "9d649ffb-899d-5b44-a128-eb3fc76e712b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 119,
+        "tabla": "agents",
+        "id": "9d649ffb-899d-5b44-a128-eb3fc76e712b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 120,
+        "tabla": "source_links",
+        "id": "8b7e6daa-4a7c-5d53-93ef-334e275beba3",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 121,
+        "tabla": "heritage_interventions",
+        "id": "c29ca78b-4b87-5d4f-93aa-a312378eb96c",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 122,
+        "tabla": "source_links",
+        "id": "a65927ae-553d-5df1-bbc8-4d91e4beb8ac",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 123,
+        "tabla": "heritage_interventions",
+        "id": "d768af49-9698-55ea-8567-6d6b1ddd0c69",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 124,
+        "tabla": "source_links",
+        "id": "865e4aca-241d-5db5-bf60-8d4dc9fefa6d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 125,
+        "tabla": "heritage_interventions",
+        "id": "91766776-b114-57cd-ab03-b38e90c57f9e",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 126,
+        "tabla": "source_links",
+        "id": "d0b73ad2-a45a-5c38-aeab-d1a379872b83",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 127,
+        "tabla": "heritage_assets",
+        "id": "959d0b76-a32a-4c27-8930-56670f7ff7c6",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 128,
+        "tabla": "heritage_assets",
+        "id": "ab27122c-a4c6-4f3f-bfbd-1055356f8a7e",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 129,
+        "tabla": "entities",
+        "id": "b88f7bf7-74de-5de9-bcd8-4fc90b8cf2fd",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 130,
+        "tabla": "agents",
+        "id": "b88f7bf7-74de-5de9-bcd8-4fc90b8cf2fd",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 131,
+        "tabla": "source_links",
+        "id": "4a6ea130-7722-59fc-9383-ff222b9c5107",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 132,
+        "tabla": "heritage_interventions",
+        "id": "28d6d3e4-facf-5746-9690-f79d2ff9e4b8",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 133,
+        "tabla": "source_links",
+        "id": "a3823b72-5b07-5840-8b13-f6cbcc11d339",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 134,
+        "tabla": "heritage_assets",
+        "id": "4ba5e53d-4251-4f12-b5ed-1631a5ad4997",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 135,
+        "tabla": "heritage_assets",
+        "id": "b1581405-02f6-4680-81ac-c7c1c9272d6b",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 136,
+        "tabla": "heritage_assets",
+        "id": "7ef7b631-014d-4cac-8952-368558edac1a",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 137,
+        "tabla": "heritage_assets",
+        "id": "98349fb9-1d8c-46de-88ff-a0a284747fc2",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 138,
+        "tabla": "heritage_interventions",
+        "id": "0d888a60-b3f5-40bd-96db-aa7c852aa5f3",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 139,
+        "tabla": "heritage_assets",
+        "id": "1ae1b9c5-6db6-4106-a3dd-31c2a343335b",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 140,
+        "tabla": "sources",
+        "id": "0fe0aa9d-57ba-5bfc-9d0d-5f59430416b9",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 141,
+        "tabla": "source_links",
+        "id": "0fb7d5e2-61d8-5a88-aa2f-8598911ebc67",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 142,
+        "tabla": "entities",
+        "id": "b41448a2-cef9-5741-978e-35175c24e247",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 143,
+        "tabla": "agents",
+        "id": "b41448a2-cef9-5741-978e-35175c24e247",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 144,
+        "tabla": "source_links",
+        "id": "a5e50961-4390-57cb-9932-4527050357ad",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 145,
+        "tabla": "heritage_interventions",
+        "id": "d5b20be6-d9fd-5a84-a0c6-1818e4bb19fa",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 146,
+        "tabla": "source_links",
+        "id": "2bff3acd-6182-55f0-90b9-92ad08079587",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 147,
+        "tabla": "entities",
+        "id": "ed1aa039-ee22-53b2-8454-bf71bd7f5a11",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 148,
+        "tabla": "agents",
+        "id": "ed1aa039-ee22-53b2-8454-bf71bd7f5a11",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 149,
+        "tabla": "source_links",
+        "id": "d2524823-7507-582a-80d6-f22260d06e6a",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 150,
+        "tabla": "heritage_interventions",
+        "id": "61889b54-8459-52f5-adc6-ef6a48a7faf1",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 151,
+        "tabla": "source_links",
+        "id": "d8b47acc-d5c3-53ed-84cb-be4716d68130",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 152,
+        "tabla": "entities",
+        "id": "055d3ab5-c543-56ef-9b73-bad8d40a16f6",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 153,
+        "tabla": "agents",
+        "id": "055d3ab5-c543-56ef-9b73-bad8d40a16f6",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 154,
+        "tabla": "source_links",
+        "id": "67901be1-0742-5bde-9be6-1b7bc63ed60d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 155,
+        "tabla": "heritage_interventions",
+        "id": "351fdd92-607a-5530-9cdf-0da86bb8fe54",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 156,
+        "tabla": "source_links",
+        "id": "be4a7679-d5c4-55f1-85e9-153475b9c505",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 157,
+        "tabla": "heritage_interventions",
+        "id": "caeaf510-3e3a-5e57-9e23-6a278f801d62",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 158,
+        "tabla": "source_links",
+        "id": "869674cc-20f2-51c3-9bc8-0dc017a3cf5c",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 159,
+        "tabla": "heritage_interventions",
+        "id": "558d00b4-332f-55cf-9f9a-b63879e82e53",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 160,
+        "tabla": "source_links",
+        "id": "45cc771d-52ff-5d13-8938-83f59b4ffc60",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 161,
+        "tabla": "heritage_interventions",
+        "id": "451c2e29-7958-5a79-82fc-651ed3a4a662",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 162,
+        "tabla": "source_links",
+        "id": "9c38bf10-64b1-5642-acf6-2ab35ec7fdef",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 163,
+        "tabla": "heritage_assets",
+        "id": "cccc5f4d-a960-49e2-a94b-7c878c661244",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 164,
+        "tabla": "heritage_assets",
+        "id": "c0160800-8000-4000-8000-000000000010",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 165,
+        "tabla": "entities",
+        "id": "6fd8cdf0-6fa3-5b0f-a131-a711060e20c7",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 166,
+        "tabla": "agents",
+        "id": "6fd8cdf0-6fa3-5b0f-a131-a711060e20c7",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 167,
+        "tabla": "source_links",
+        "id": "bc997757-4480-5564-b4b7-0c1f4a3d64f5",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 168,
+        "tabla": "heritage_interventions",
+        "id": "335ae3c0-9356-5e73-b2ab-e653b3aadef7",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 169,
+        "tabla": "source_links",
+        "id": "c0739a1e-3178-5b08-8419-41df0e7e118a",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 170,
+        "tabla": "heritage_interventions",
+        "id": "702ddad9-42fc-50d5-ba80-5abe97bcae42",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 171,
+        "tabla": "source_links",
+        "id": "70efcebe-c39e-5589-85cc-85387f153d5e",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 172,
+        "tabla": "heritage_assets",
+        "id": "985fce33-efbf-4943-88f8-cf8196ec5cc0",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 173,
+        "tabla": "heritage_interventions",
+        "id": "bf817668-5b79-5f8f-9292-7906331515d6",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 174,
+        "tabla": "source_links",
+        "id": "7568126e-f662-502e-abee-5bcb994ab16b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 175,
+        "tabla": "entities",
+        "id": "889b211b-e3c7-5932-a207-8a07e6b4d7f6",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 176,
+        "tabla": "heritage_assets",
+        "id": "889b211b-e3c7-5932-a207-8a07e6b4d7f6",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 177,
+        "tabla": "sources",
+        "id": "61cfa015-32fd-53bc-92a7-047afbd61abb",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 178,
+        "tabla": "source_links",
+        "id": "87730cb4-4f2f-5e8c-952d-aa24affde8bc",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 179,
+        "tabla": "heritage_interventions",
+        "id": "40aa6856-d5d3-53c4-9b9c-59b9ac2e2efa",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 180,
+        "tabla": "source_links",
+        "id": "7fb77e23-4061-5491-8ad8-cb5b78967084",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 181,
+        "tabla": "heritage_interventions",
+        "id": "62c4f167-891d-533c-b563-f75ceb336b57",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 182,
+        "tabla": "source_links",
+        "id": "d1ae8ea7-b15a-5fa9-b04a-b769a8ae074c",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 183,
+        "tabla": "entities",
+        "id": "a03407b5-e7d0-5f5d-95f3-43f8222186af",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 184,
+        "tabla": "heritage_assets",
+        "id": "a03407b5-e7d0-5f5d-95f3-43f8222186af",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 185,
+        "tabla": "sources",
+        "id": "cc299b7f-3794-5916-b9e2-b5b3af42d68a",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 186,
+        "tabla": "source_links",
+        "id": "fe4cecb5-006a-50cd-b96f-68ce4dc27472",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 187,
+        "tabla": "heritage_interventions",
+        "id": "f24231fa-a43d-5639-80dd-d4177fa60e43",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 188,
+        "tabla": "source_links",
+        "id": "9b6597d6-f1c1-5a23-9274-781c7858d645",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 189,
+        "tabla": "heritage_assets",
+        "id": "5e17de35-b32a-429a-a348-850a6794cb93",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 190,
+        "tabla": "sources",
+        "id": "bed28ba8-0d99-5239-a115-66b0bedf3abf",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 191,
+        "tabla": "source_links",
+        "id": "ebe36fd1-c32e-59b0-b010-bf78dbd46fd3",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 192,
+        "tabla": "entities",
+        "id": "cbd5456b-31eb-5f0f-876f-d4570da6882f",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 193,
+        "tabla": "heritage_assets",
+        "id": "cbd5456b-31eb-5f0f-876f-d4570da6882f",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 194,
+        "tabla": "source_links",
+        "id": "daa86ad8-47c9-5aeb-b7d9-88a1717aaf61",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 195,
+        "tabla": "sources",
+        "id": "203c51c7-f78a-571e-89c9-cc6af9e0b94a",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 196,
+        "tabla": "source_links",
+        "id": "a4c493aa-f483-5197-bacf-039baf3b0c8f",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 197,
+        "tabla": "entities",
+        "id": "f7f9d983-1017-5803-a77f-00f2d3b72176",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 198,
+        "tabla": "heritage_assets",
+        "id": "f7f9d983-1017-5803-a77f-00f2d3b72176",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 199,
+        "tabla": "sources",
+        "id": "d1dc4212-ea99-50c9-b799-46dcf3f3e0b5",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 200,
+        "tabla": "source_links",
+        "id": "0892a542-6979-5dd2-b5f7-21304d8bb9b2",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 201,
+        "tabla": "entities",
+        "id": "25da6d06-127e-599c-8b3f-53950e25f212",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 202,
+        "tabla": "heritage_assets",
+        "id": "25da6d06-127e-599c-8b3f-53950e25f212",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 203,
+        "tabla": "sources",
+        "id": "b899a575-3da6-51eb-86a8-d225ebcfc1aa",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 204,
+        "tabla": "source_links",
+        "id": "ccc063cc-e20f-516f-a526-079d7b199efd",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 205,
+        "tabla": "entities",
+        "id": "f815f38e-cefb-5e4f-8bdf-2cc073bdde1b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 206,
+        "tabla": "agents",
+        "id": "f815f38e-cefb-5e4f-8bdf-2cc073bdde1b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 207,
+        "tabla": "source_links",
+        "id": "20896854-911d-562f-8a28-b30e698763a7",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 208,
+        "tabla": "heritage_interventions",
+        "id": "05bbfe63-fede-5032-93cf-500cf298311b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 209,
+        "tabla": "source_links",
+        "id": "e57e99e6-88ae-5af4-9832-583d736bb421",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 210,
+        "tabla": "entities",
+        "id": "63396946-2157-548b-95f5-df23aa01cac2",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 211,
+        "tabla": "heritage_assets",
+        "id": "63396946-2157-548b-95f5-df23aa01cac2",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 212,
+        "tabla": "sources",
+        "id": "1c66a1bf-61bf-52f8-9212-71d73ec867dd",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 213,
+        "tabla": "source_links",
+        "id": "e03615c8-0e34-51bf-bdb5-15be14748fe8",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 214,
+        "tabla": "heritage_interventions",
+        "id": "d229c131-52a3-591f-83c9-c2ff319d7c68",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 215,
+        "tabla": "source_links",
+        "id": "b66d706d-6079-5cc6-8c43-97fcf4086ed7",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 216,
+        "tabla": "entities",
+        "id": "64a2b1e3-ae0e-5ea3-9987-4c7baa995747",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 217,
+        "tabla": "heritage_assets",
+        "id": "64a2b1e3-ae0e-5ea3-9987-4c7baa995747",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 218,
+        "tabla": "source_links",
+        "id": "14e12c51-2b2a-5bd6-8d3d-8689c425e730",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 219,
+        "tabla": "entities",
+        "id": "4d8f35e1-e070-502b-9674-dd1b7d33cdd4",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 220,
+        "tabla": "heritage_assets",
+        "id": "4d8f35e1-e070-502b-9674-dd1b7d33cdd4",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 221,
+        "tabla": "source_links",
+        "id": "b1526023-f900-538d-81e9-164d22ac6dc6",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 222,
+        "tabla": "entities",
+        "id": "df5b279f-8b9a-53b8-bc69-26cd5adbc001",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 223,
+        "tabla": "heritage_assets",
+        "id": "df5b279f-8b9a-53b8-bc69-26cd5adbc001",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 224,
+        "tabla": "source_links",
+        "id": "6cf17f1e-ff06-549d-b283-47de7f3b936b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 225,
+        "tabla": "heritage_interventions",
+        "id": "7fd4fe9a-669c-5cb1-9e62-6d73f4b228f0",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 226,
+        "tabla": "source_links",
+        "id": "c97efe8e-f06c-57ff-af83-8e18cdf4ecea",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 227,
+        "tabla": "entities",
+        "id": "7af00074-1dd9-58b8-a7ac-348e4ee5ab9c",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 228,
+        "tabla": "agents",
+        "id": "7af00074-1dd9-58b8-a7ac-348e4ee5ab9c",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 229,
+        "tabla": "source_links",
+        "id": "f4c1f993-4992-5a5d-a487-55e9980616fa",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 230,
+        "tabla": "heritage_interventions",
+        "id": "8e84a26a-aa5c-52c6-857e-3ed503adaa3e",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 231,
+        "tabla": "source_links",
+        "id": "7e09e826-64c8-57b7-acd5-6b5f48d00c4c",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 232,
+        "tabla": "entities",
+        "id": "8d204aab-0901-5300-b3e1-928a712dbf6a",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 233,
+        "tabla": "heritage_assets",
+        "id": "8d204aab-0901-5300-b3e1-928a712dbf6a",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 234,
+        "tabla": "source_links",
+        "id": "56b5cbb5-37d2-5507-9064-7826371c7b25",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 235,
+        "tabla": "heritage_interventions",
+        "id": "b56b85cc-f65f-5872-ba55-c87cd8e9ece9",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 236,
+        "tabla": "source_links",
+        "id": "5120d70d-7e98-5206-adc6-4d90d500c205",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 237,
+        "tabla": "entities",
+        "id": "25cc48ce-b147-5037-b5e1-d61158933582",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 238,
+        "tabla": "heritage_assets",
+        "id": "25cc48ce-b147-5037-b5e1-d61158933582",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 239,
+        "tabla": "source_links",
+        "id": "9e7fe06e-c50c-535e-99e3-57fff078b442",
+        "resultado": "insert",
+        "errores": []
+      }
+    ]
+  },
+  "02-provincia.json": {
+    "validas": 17,
+    "invalidas": 0,
+    "operaciones": {
+      "insert": 17,
+      "update": 0,
+      "reuse": 0
+    },
+    "filas": [
+      {
+        "fila": 1,
+        "tabla": "entities",
+        "id": "e28538c3-7df4-5a8e-91b5-81998bbed319",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 2,
+        "tabla": "heritage_assets",
+        "id": "e28538c3-7df4-5a8e-91b5-81998bbed319",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 3,
+        "tabla": "sources",
+        "id": "9b3f85c0-f2eb-5464-9eb4-23b25262de5e",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 4,
+        "tabla": "source_links",
+        "id": "0bd4a048-9a83-5852-aeaf-892575ca0949",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 5,
+        "tabla": "sources",
+        "id": "9a68cfde-bddd-539d-9d0b-0c51b946ef5f",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 6,
+        "tabla": "source_links",
+        "id": "c777e012-130f-5d70-abf3-a024aca589dd",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 7,
+        "tabla": "heritage_interventions",
+        "id": "3c5ed9f7-d665-5782-97bf-66e29289f7af",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 8,
+        "tabla": "source_links",
+        "id": "505b4cc6-f1b0-53be-91a0-ef889cdda7a0",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 9,
+        "tabla": "entities",
+        "id": "57510ca4-ff28-5010-af23-b17048b0d108",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 10,
+        "tabla": "heritage_assets",
+        "id": "57510ca4-ff28-5010-af23-b17048b0d108",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 11,
+        "tabla": "sources",
+        "id": "dbc206e6-acfe-5491-a02c-f43841cb6968",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 12,
+        "tabla": "source_links",
+        "id": "94bd4dcf-4033-529a-98f8-f02c24bb3798",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 13,
+        "tabla": "heritage_interventions",
+        "id": "f635f924-3672-50ca-aef3-e3fb18b5ef07",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 14,
+        "tabla": "source_links",
+        "id": "3afef16c-968c-536f-af0a-141f821d036d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 15,
+        "tabla": "entities",
+        "id": "c15e7a5d-b15e-54a9-815c-140d01e5145a",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 16,
+        "tabla": "heritage_assets",
+        "id": "c15e7a5d-b15e-54a9-815c-140d01e5145a",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 17,
+        "tabla": "source_links",
+        "id": "14c17e6e-4399-52e7-aec7-2f4f2496f0f1",
+        "resultado": "insert",
+        "errores": []
+      }
+    ]
+  },
+  "03-musica.json": {
+    "validas": 74,
+    "invalidas": 0,
+    "operaciones": {
+      "insert": 68,
+      "update": 6,
+      "reuse": 0
+    },
+    "filas": [
+      {
+        "fila": 1,
+        "tabla": "outing_music_positions",
+        "id": "5ab8c342-40e8-57be-82ee-f16c1d732450",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 2,
+        "tabla": "outing_music_assignments",
+        "id": "02d75e20-c292-550a-add0-b8aaf4bf8e56",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 3,
+        "tabla": "source_links",
+        "id": "269b7617-5052-5a8d-8552-2c84a01e1e5d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 4,
+        "tabla": "source_links",
+        "id": "cd739bb5-952e-58e3-8c82-8f2257a70343",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 5,
+        "tabla": "outing_music_positions",
+        "id": "debf9250-9dcd-5e3c-b1b9-4e6439ce8e48",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 6,
+        "tabla": "outing_music_assignments",
+        "id": "9b80a41f-7db7-5341-9f35-4355ba6782c7",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 7,
+        "tabla": "sources",
+        "id": "81da327e-9a87-5879-8f71-bfca267da413",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 8,
+        "tabla": "source_links",
+        "id": "471261a3-3c73-5e19-946c-6971109ce8d2",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 9,
+        "tabla": "source_links",
+        "id": "fe95e78a-3276-510d-ba9d-4d5d62282134",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 10,
+        "tabla": "music_accompaniment_periods",
+        "id": "525f8c35-9157-4f69-8179-d639cf7c27de",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 11,
+        "tabla": "source_links",
+        "id": "7c45b668-486b-52c4-9d79-c2968f9f05d1",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 12,
+        "tabla": "outing_music_positions",
+        "id": "efb2e69e-2ec5-5ae9-92ad-659681f2cfee",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 13,
+        "tabla": "outing_music_assignments",
+        "id": "7c83e60e-8e7a-5f8c-9134-30e674591bd9",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 14,
+        "tabla": "source_links",
+        "id": "54965f8b-e582-5928-bcab-19fbad7458f5",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 15,
+        "tabla": "outing_music_assignments",
+        "id": "2ab26117-ab5a-6fdb-14e5-c4af52900b4e",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 16,
+        "tabla": "sources",
+        "id": "af791a4f-a8fb-530e-9e50-6a03d4714c5d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 17,
+        "tabla": "source_links",
+        "id": "a45b4d8f-88c5-50de-b6f2-da04630d1f30",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 18,
+        "tabla": "source_links",
+        "id": "62e451c3-7d03-54fc-b91d-20bdbea98174",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 19,
+        "tabla": "music_accompaniment_periods",
+        "id": "8a71eb86-8674-4a02-b406-765cb5959423",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 20,
+        "tabla": "source_links",
+        "id": "fe919c1b-5521-55d1-8a78-a84948c89ac1",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 21,
+        "tabla": "outing_music_positions",
+        "id": "e1ea09c6-de9c-5672-9294-88f4e06e5a9d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 22,
+        "tabla": "outing_music_assignments",
+        "id": "5ea348cc-3b6d-5993-9407-7b1f93b1d550",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 23,
+        "tabla": "source_links",
+        "id": "5e16e367-4c4a-5085-ba7b-2924950096d8",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 24,
+        "tabla": "music_accompaniment_periods",
+        "id": "cc8f78ed-ab78-4926-b15f-ca5d6e0dc7d3",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 25,
+        "tabla": "source_links",
+        "id": "c3c388d0-505b-55bb-ac94-3563fd47245d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 26,
+        "tabla": "outing_music_positions",
+        "id": "6720a2f3-fc45-5064-8f92-c11422467f9c",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 27,
+        "tabla": "outing_music_assignments",
+        "id": "15e43598-307d-5357-97d0-b1c1cc4bae36",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 28,
+        "tabla": "source_links",
+        "id": "28a2c31f-1f2b-53b9-bbfa-eab7dcbc3f8a",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 29,
+        "tabla": "outing_music_positions",
+        "id": "5c29b5ed-3a57-5333-929c-a4d4a5289339",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 30,
+        "tabla": "outing_music_assignments",
+        "id": "b176b51b-ab2d-58c5-bde7-0c23068dcfa2",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 31,
+        "tabla": "source_links",
+        "id": "05d6e25d-efde-5820-9545-2f8045accbb4",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 32,
+        "tabla": "outing_music_positions",
+        "id": "c0e6171e-1454-59ee-a1a3-ea745288bbd6",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 33,
+        "tabla": "outing_music_assignments",
+        "id": "22a01603-c9f4-5237-bd69-d18315ad0396",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 34,
+        "tabla": "source_links",
+        "id": "19fe0364-0e3d-5b4e-81d7-0da31e5b19d2",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 35,
+        "tabla": "outing_music_positions",
+        "id": "5d146cff-d6bf-5416-b29a-6f1e7d1610d5",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 36,
+        "tabla": "outing_music_assignments",
+        "id": "a90a81f4-4fd3-50f4-9235-811c3d75ab9c",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 37,
+        "tabla": "source_links",
+        "id": "0d3200e9-4415-5cb3-8d5f-c5ff1c599db7",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 38,
+        "tabla": "source_links",
+        "id": "52ada526-35fa-5b9a-8e9d-94895d711414",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 39,
+        "tabla": "outing_music_positions",
+        "id": "4a956211-856c-5ac1-be3f-a5d72f39028d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 40,
+        "tabla": "outing_music_assignments",
+        "id": "c1ac6950-62d9-50aa-8d3b-58f8b5c28c48",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 41,
+        "tabla": "source_links",
+        "id": "af5f5370-d6df-5d43-8572-4838801a528d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 42,
+        "tabla": "music_accompaniment_periods",
+        "id": "25408b4f-f434-4b1d-9e67-8a98ae93200a",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 43,
+        "tabla": "source_links",
+        "id": "c149b938-6f12-5654-a68e-0224cf0408a2",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 44,
+        "tabla": "source_links",
+        "id": "b58f1a1c-2642-5c2a-817a-02dd021ab13e",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 45,
+        "tabla": "source_links",
+        "id": "5cf87f0b-cf43-5e80-ae62-901732bcc8af",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 46,
+        "tabla": "outing_music_positions",
+        "id": "c9442512-806e-5833-a801-e4b1e9c87de7",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 47,
+        "tabla": "outing_music_assignments",
+        "id": "8b8ee88e-083b-5d74-ae50-61e2bc466226",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 48,
+        "tabla": "source_links",
+        "id": "62525b97-c154-5acc-8470-c72a51e6edf0",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 49,
+        "tabla": "music_accompaniment_periods",
+        "id": "78afda1b-c942-4725-b93f-2bf2c9fc9e4b",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 50,
+        "tabla": "outing_music_positions",
+        "id": "eb0c0f32-fdd1-5138-81bb-2c0bd540d3f6",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 51,
+        "tabla": "outing_music_assignments",
+        "id": "d2122a55-33ff-5905-a4a0-0f8e82f6f12b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 52,
+        "tabla": "source_links",
+        "id": "1fade91d-ebcc-56fa-9120-35c9ab5dbfc0",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 53,
+        "tabla": "outing_music_positions",
+        "id": "ebaba8bb-3e45-54c9-b805-fc7d957d3eee",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 54,
+        "tabla": "outing_music_assignments",
+        "id": "5138438e-c83b-5f70-b8d6-5a682b31239c",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 55,
+        "tabla": "source_links",
+        "id": "fdc9dedd-22b8-5190-936b-52efdc45a15e",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 56,
+        "tabla": "outing_music_positions",
+        "id": "d56c60c2-4ca3-5b11-bc74-bdf0a106d02f",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 57,
+        "tabla": "outing_music_assignments",
+        "id": "d181e885-c234-5c82-a356-a4a8e00cb3b2",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 58,
+        "tabla": "source_links",
+        "id": "affe381a-c9c2-5598-9286-7e78863cd7ab",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 59,
+        "tabla": "outing_music_positions",
+        "id": "64c06b45-7426-57fd-9426-ce538a5032e8",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 60,
+        "tabla": "outing_music_assignments",
+        "id": "80715d15-f17b-5a5b-97f8-f49f21d30e9d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 61,
+        "tabla": "source_links",
+        "id": "92161653-7548-5e1e-8b28-a34c2904473c",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 62,
+        "tabla": "outing_music_positions",
+        "id": "b3df6278-8054-5abf-9aa7-3c085b0cd75e",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 63,
+        "tabla": "outing_music_assignments",
+        "id": "c44c017b-9e7b-599b-a169-cc503e4d72ad",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 64,
+        "tabla": "source_links",
+        "id": "e90a5a82-346a-5494-88e4-a5babf8e19ba",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 65,
+        "tabla": "source_links",
+        "id": "8ce1e97d-00fc-58b0-99d0-0199cf42489c",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 66,
+        "tabla": "outing_music_positions",
+        "id": "04a3d096-fd35-58d5-8c05-138ef6468578",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 67,
+        "tabla": "outing_music_assignments",
+        "id": "5f6d54bd-8cd0-5b61-b518-6a1ca3504b58",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 68,
+        "tabla": "source_links",
+        "id": "1e5316be-8e2b-5762-a942-b862cd5d5d2d",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 69,
+        "tabla": "outing_music_positions",
+        "id": "c115103d-9d72-580b-8228-e7916e335467",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 70,
+        "tabla": "outing_music_assignments",
+        "id": "d512db4a-84e0-54cb-9165-b3556d27cc6e",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 71,
+        "tabla": "source_links",
+        "id": "b5cc9f60-0ff9-5271-baf6-683dd9398637",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 72,
+        "tabla": "sources",
+        "id": "c7defa87-fab4-5902-bbd9-9e6c66045229",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 73,
+        "tabla": "source_links",
+        "id": "afcbac56-0c1f-546e-aa0d-f6cf45c49797",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 74,
+        "tabla": "source_links",
+        "id": "0f405a0c-7b19-5d6e-bd83-c6f0d50ab2e5",
+        "resultado": "insert",
+        "errores": []
+      }
+    ]
+  },
+  "04-musica-condicionada.json": {
+    "validas": 14,
+    "invalidas": 0,
+    "operaciones": {
+      "insert": 11,
+      "update": 3,
+      "reuse": 0
+    },
+    "filas": [
+      {
+        "fila": 1,
+        "tabla": "music_accompaniment_periods",
+        "id": "e023abb5-5dc4-4e02-8c2a-321b92dca891",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 2,
+        "tabla": "source_links",
+        "id": "f7145105-1a69-56d4-bed6-2708c22662bb",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 3,
+        "tabla": "outing_music_assignments",
+        "id": "685df6b8-d961-12f3-b819-137b17717449",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 4,
+        "tabla": "source_links",
+        "id": "d21c3712-18d0-5576-b655-3342dd588fad",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 5,
+        "tabla": "source_links",
+        "id": "2006801f-4048-53f9-9f8f-558ad046aceb",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 6,
+        "tabla": "outing_music_assignments",
+        "id": "91dc6353-58e6-53e6-9e3a-2f5598d6c73b",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 7,
+        "tabla": "source_links",
+        "id": "0669af54-516f-59f2-b068-db7105ccb62c",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 8,
+        "tabla": "source_links",
+        "id": "b7222660-dcfb-57d4-977e-6e652e8a0df9",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 9,
+        "tabla": "outing_music_assignments",
+        "id": "81d25750-4f5f-4924-bdf0-bbbb3e33df51",
+        "resultado": "update",
+        "errores": []
+      },
+      {
+        "fila": 10,
+        "tabla": "sources",
+        "id": "1cc7d7cc-07dd-56db-8917-97eeef8bcb02",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 11,
+        "tabla": "source_links",
+        "id": "b33aa637-6455-5335-bc36-520431606f97",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 12,
+        "tabla": "source_links",
+        "id": "b5083af6-90c2-56fa-aaf9-391b480a2c4e",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 13,
+        "tabla": "source_links",
+        "id": "d72c5501-a6d9-597d-ab13-5ab21ace4f39",
+        "resultado": "insert",
+        "errores": []
+      },
+      {
+        "fila": 14,
+        "tabla": "source_links",
+        "id": "10631f9c-0298-5354-aff0-b3819cc77440",
+        "resultado": "insert",
+        "errores": []
+      }
+    ]
+  }
+}
