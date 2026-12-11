@@ -49,6 +49,8 @@ export async function generateMetadata({ params }) {
     imagenes = [],
     bandas = [],
     historicoMusical = [],
+    efemerides = [],
+    estrenos = [],
     coverMedia = null,
     heritage = { phases: [], pieces: [], sources: [] },
   } = result;
@@ -67,7 +69,7 @@ export async function generateMetadata({ params }) {
     type: paso.tipo,
     context: hermandad?.localidad || hermandad?.nombrePopular,
     summary: paso.descripcion,
-    relations: [hermandad?.id, imagenes, bandas, historicoMusical, heritage.phases, heritage.pieces],
+    relations: [hermandad?.id, imagenes, bandas, historicoMusical, efemerides, heritage.phases, heritage.pieces, estrenos],
     sources: heritage.sources || [],
     publicValues: [paso, heritage.phases, heritage.pieces],
   });
@@ -112,6 +114,8 @@ export default async function PasoDetailPage({params}){
     imagenes = [],
     bandas = [],
     historicoMusical = [],
+    efemerides = [],
+    estrenos = [],
     coverMedia = null,
     galleryMedia = [],
     heritage = { phases: [], pieces: [], sources: [] },
@@ -206,12 +210,12 @@ export default async function PasoDetailPage({params}){
         items={chapterNavItems([
           { id: 'resumen', label: 'Inicio', icon: 'inicio', show: true },
           { id: 'acompanamiento', label: 'Música', icon: 'musica', show: bandas.length > 0 || historicoMusical.length > 0 },
-          { id: 'patrimonio', label: 'Patrimonio', icon: 'patrimonio', show: heritage.phases.length > 0 || heritage.pieces.length > 0 || heritage.sources.length > 0 },
+          { id: 'patrimonio', label: 'Patrimonio', icon: 'patrimonio', show: heritage.phases.length > 0 || heritage.pieces.length > 0 || heritage.sources.length > 0 || estrenos.length > 0 },
           { id: 'fotos', label: 'Fotos', icon: 'galeria', show: galleryMedia.length > 0 },
         ])}
       >
 
-      <section className="section" id="resumen" data-chapter="resumen"><div className="shell content-grid">
+      <section className="section" id="resumen" data-chapter="resumen"><div className="shell">
         <div>
           <SectionTitle eyebrow="Configuración actual" title="Datos del paso" />
           <EntityLastUpdated value={paso.updatedAt} />
@@ -226,34 +230,103 @@ export default async function PasoDetailPage({params}){
             <StepCrewFacts stepId={paso.id} />
           </div>
         </div>
-        {imagenes.length > 0 ? <aside className="brotherhood-summary-card">
+      </div>
+
+      {imagenes.length > 0 ? <section className={`section ${styles.sculpturesSection}`} id="imagenes-del-paso">
+        <div className="shell">
+          <SectionTitle eyebrow="Conjunto escultórico" title="Imágenes del paso" />
           {[
-            ['Imágenes que procesionan', imagenes.filter((imagen) => imagen.rol !== 'secundaria')],
-            ['Figuras del misterio', imagenes.filter((imagen) => imagen.rol === 'secundaria')],
-          ].filter(([, group]) => group.length).map(([label, group], index) => (
-            <div key={label} className={index ? 'step-images-group step-images-group-secondary' : 'step-images-group'}>
-              <span className="eyebrow">{label}</span>
-              <div className="step-images-list">
-                {group.map((imagen)=>(
-                  <Link key={imagen.slug} href={`/imagenes/${imagen.slug}`}>{imagen.nombre}{[publicText(imagen.autor), publicText(imagen.fecha)].filter(Boolean).length ? <span>{[publicText(imagen.autor), publicText(imagen.fecha)].filter(Boolean).join(' · ')}</span> : null}</Link>
-                ))}
+            ['Imágenes principales', imagenes.filter((imagen) => imagen.rol !== 'secundaria')],
+            [/misterio/i.test(paso.tipo) ? 'Figuras del misterio' : 'Figuras secundarias', imagenes.filter((imagen) => imagen.rol === 'secundaria')],
+          ].filter(([, group]) => group.length).map(([label, group]) => (
+            <div key={label} className={styles.figuresGroup}>
+              <h3>{label}</h3>
+              <div className={styles.figuresGrid}>
+                {group.map((imagen) => {
+                  const details = [
+                    ['Material', imagen.material], ['Técnica', imagen.tecnica],
+                    ['Dimensiones', imagen.dimensiones], ['Iconografía', imagen.iconografia],
+                    ['Estado actual', imagen.estadoActual],
+                  ].filter(([, value]) => publicText(value));
+                  return (
+                    <article key={imagen.id} className={styles.figureCard} id={`imagen-${imagen.slug || imagen.id}`}>
+                      <div className={styles.figureSummary}>
+                        {imagen.media?.path ? <figure className={styles.figurePortrait}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={imagen.media.path} alt={imagen.media.alt || imagen.nombre} loading="lazy" decoding="async" />
+                          {imagen.media.credit ? <figcaption>{imagen.media.credit}</figcaption> : null}
+                        </figure> : null}
+                        <div className={styles.figureIdentity}>
+                          <h4>{imagen.nombre}</h4>
+                          {publicText(imagen.autor) ? <p><strong>Autoría:</strong> {publicText(imagen.autor)}</p> : null}
+                          {publicText(imagen.fecha) ? <p><strong>Datación:</strong> {publicText(imagen.fecha)}</p> : null}
+                          {publicText(imagen.vestidor) ? <p><strong>Vestidor:</strong> {publicText(imagen.vestidor)}</p> : null}
+                        </div>
+                      </div>
+                      {publicText(imagen.descripcion) ? <p className={styles.figureDescription}>{publicText(imagen.descripcion)}</p> : null}
+                      {details.length ? <details className={styles.figureDetails}>
+                        <summary>Datos artísticos</summary>
+                        <dl>{details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{publicText(value)}</dd></div>)}</dl>
+                      </details> : null}
+                      {imagen.restauraciones?.length ? <div className={styles.figureRestorations}>
+                        <h5>Restauraciones e intervenciones</h5>
+                        <ul>{imagen.restauraciones.map(item => (
+                          <li key={item.id}>
+                            <strong>{[publicText(item.date), publicText(item.title)].filter(Boolean).join(' · ')}</strong>
+                            {publicText(item.author) ? <span>{publicText(item.author)}</span> : null}
+                            {publicText(item.description) ? <details><summary>Detalles</summary><p>{publicText(item.description)}</p></details> : null}
+                          </li>
+                        ))}</ul>
+                      </div> : null}
+                      {imagen.slug ? <Link className={styles.secondaryLink} href={`/imagenes/${imagen.slug}`} prefetch={false}>Ficha individual y documentación →</Link> : null}
+                    </article>
+                  );
+                })}
               </div>
             </div>
           ))}
-        </aside> : null}
-      </div></section>
+        </div>
+      </section> : null}
+
+      {efemerides.length > 0 ? <section className={`section ${styles.eventsSection}`} id="efemerides">
+        <div className="shell">
+          <SectionTitle eyebrow="Historia de las imágenes" title="Efemérides y actos singulares" />
+          <ol className={styles.eventTimeline}>
+            {efemerides.map(item => (
+              <li key={item.id} className={styles.eventItem}>
+                <div className={styles.eventDate}>{item.date ? new Date(`${item.date}T00:00:00Z`).toLocaleDateString('es-ES', { dateStyle: 'long', timeZone: 'UTC' }) : item.year || ''}</div>
+                <div className={styles.eventContent}>
+                  <div className={styles.eventMeta}>{item.status ? <span>{item.status}</span> : null}{item.type ? <small>{item.type}</small> : null}</div>
+                  <h3>{item.title}</h3>
+                  {item.participants.length || item.step ? <p className={styles.participants}>
+                    {item.participants.map(participant => <a key={participant.id} href={`#imagen-${participant.slug || participant.id}`}>{participant.name}</a>)}
+                    {item.step ? <small>Paso procesional documentado</small> : null}
+                  </p> : null}
+                  {publicText(item.description) ? <p>{publicText(item.description)}</p> : null}
+                  <div className={styles.eventLinks}>
+                    {item.href ? <Link className={styles.secondaryLink} href={item.href} prefetch={false}>Más información →</Link> : null}
+                    {item.sourceUrl ? <a className={styles.secondaryLink} href={item.sourceUrl} target="_blank" rel="noreferrer">Fuente oficial</a> : null}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section> : null}
+
+      </section>
 
       {(bandas.length > 0 || historicoMusical.length > 0) && (
         <section className={`section ${styles.accompanimentSection}`} id="acompanamiento" data-chapter="acompanamiento">
           <div className="shell">
             <SectionTitle
-              eyebrow={bandas.length > 0 ? 'Relación actual' : 'Histórico'}
+              eyebrow={bandas.length > 0 ? 'Vigente y anunciado' : 'Histórico'}
               title="Acompañamiento musical"
             />
             {bandas.length > 0 ? <div className={styles.accompanimentGrid}>
               {bandas.map((banda) => (
                 <Link className={styles.accompanimentCard} href={`/bandas/${banda.slug}`} key={banda.id}>
-                  <span>{banda.posicion}</span>
+                  <span>{banda.futura ? 'Próxima temporada · ' : ''}{banda.posicion}</span>
                   <strong>{banda.nombre}</strong>
                   <small>{[banda.salida, banda.periodo].filter(Boolean).join(' · ')}</small>
                   {banda.anterior ? <small className={styles.accompanimentPredecessor}>{banda.anterior}</small> : null}
@@ -278,7 +351,7 @@ export default async function PasoDetailPage({params}){
         </section>
       )}
 
-      {(heritage.phases.length > 0 || heritage.pieces.length > 0 || heritage.sources.length > 0) ? <section className={`section brotherhood-soft ${styles.heritageSection}`} id="patrimonio" data-chapter="patrimonio">
+      {(heritage.phases.length > 0 || heritage.pieces.length > 0 || heritage.sources.length > 0 || estrenos.length > 0) ? <section className={`section brotherhood-soft ${styles.heritageSection}`} id="patrimonio" data-chapter="patrimonio">
         <div className="shell">
           <div className={styles.heritageIntro}>
             <SectionTitle
@@ -286,6 +359,15 @@ export default async function PasoDetailPage({params}){
               title="Patrimonio y evolución"
             />
           </div>
+
+          {estrenos.length ? <div className={styles.pieces} aria-label="Estrenos documentados">
+              {estrenos.map(item => <article className={styles.piece} key={item.id}>
+                <div className={styles.pieceMeta}><span>Estreno documentado</span><small>{item.year || item.date || ''}</small></div>
+                <h3>{item.title}</h3>
+                {item.imageName ? <small>{item.imageName}</small> : null}
+                {publicText(item.description) ? <p>{publicText(item.description)}</p> : null}
+              </article>)}
+            </div> : null}
 
           {heritage.pieces.length ? (
             <div className={styles.pieces} aria-label="Piezas patrimoniales del paso">
