@@ -57,10 +57,13 @@ test('decidir, editar, preparar y cerrar exigen perfil administrador; simular so
 })
 
 test('el importador no aplica entero un lote que se está decidiendo en la Bandeja', () => {
+  // HC-EDITORIAL-INBOX-02: la guardia vive en el modelo puro (isUnderEditorialReview).
   const importer = read('app/panel/(protected)/datos/importar/actions.js')
-  assert.match(importer, /function hasEditorialDecisions/)
+  const model = read('lib/editorial/inbox-model.js')
+  assert.match(importer, /isUnderEditorialReview\(batch\)/)
   assert.match(importer, /EDITORIAL_REVIEW/)
-  assert.match(importer, /metadata\.editorial_origin_import_id\) return false/, 'el lote de publicación sí se aplica')
+  assert.match(model, /export function isUnderEditorialReview/)
+  assert.match(model, /metadata\.editorial_origin_import_id\) return false/, 'el lote de publicación sí se aplica')
 })
 
 test('contador de pendientes en el Panel y acceso en la navegación', () => {

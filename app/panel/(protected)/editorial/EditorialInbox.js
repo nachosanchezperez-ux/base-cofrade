@@ -160,6 +160,7 @@ function Report({ report }) {
   return <div className={styles.report}>
     <p><b>{report.included.length}</b> propuesta{report.included.length === 1 ? '' : 's'} aprobada{report.included.length === 1 ? '' : 's'} entrarían · <b>{report.recordCount}</b> fila{report.recordCount === 1 ? '' : 's'} del importador</p>
     {report.preflight ? <p>Preflight: {report.preflight.canApply ? 'sin errores' : `${report.preflight.invalidCount} con errores`} · {operations.insert || 0} nuevas · {operations.update || 0} cambios · {operations.reuse || 0} reutilizadas</p> : null}
+    {report.alreadyApplied?.length ? <p>{report.alreadyApplied.length} fila{report.alreadyApplied.length === 1 ? '' : 's'} ya aplicada{report.alreadyApplied.length === 1 ? '' : 's'} en una publicación anterior no se repite{report.alreadyApplied.length === 1 ? '' : 'n'}.</p> : null}
     {report.sections.length ? <p>Se actualizarían: {report.sections.join(', ')}</p> : null}
     {report.blocked.length ? <details open><summary>{report.blocked.length} aprobada{report.blocked.length === 1 ? '' : 's'} se quedarían fuera</summary><ul>{report.blocked.map((entry) => <li key={entry.key}><b>{entry.title}</b>: {entry.reasons.join(' ')}</li>)}</ul></details> : null}
     {report.preflight?.errors?.length ? <details><summary>Errores del preflight</summary><ul>{report.preflight.errors.map((entry) => <li key={entry.position}>Registro {entry.position + 1} ({entry.table}): {entry.errors.join(' ')}</li>)}</ul></details> : null}

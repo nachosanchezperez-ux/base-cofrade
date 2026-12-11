@@ -7,6 +7,8 @@ import { bulkImportPriority, findBulkImportTargetCollisions, validateBulkImportR
 import { applyBulkImportRecord, refreshBulkImportCounts } from '@/lib/panel/bulk-import'
 import { assertBulkImportBatchCanApply, preflightBulkImportBatch } from '@/lib/panel/bulk-import-preflight'
 import { revalidatePublicationForRecords } from '@/lib/panel/revalidate-publication'
+import { isUnderEditorialReview } from '@/lib/editorial/inbox-model'
+import { refreshEditorialSummary } from '@/lib/editorial/inbox-data'
 
 const UUID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 const SOURCE_FORMATS = new Set(['json', 'jsonl', 'csv'])
@@ -27,13 +29,6 @@ function assertResult(result, label) {
 
 function cleanText(value, maxLength = 180) {
   return String(value || '').trim().slice(0, maxLength)
-}
-
-function hasEditorialDecisions(batch) {
-  const metadata = batch?.metadata
-  if (!metadata || typeof metadata !== 'object' || metadata.editorial_origin_import_id) return false
-  const decisions = metadata.editorial?.decisions
-  return Boolean(decisions && typeof decisions === 'object' && Object.keys(decisions).length)
 }
 
 function batchCounts(batch) {
@@ -302,7 +297,7 @@ export async function applyBulkImportChunkAction(importIdInput) {
   if (!['ready', 'processing'].includes(batch.status)) throw new Error('El lote debe estar preparado antes de aplicarlo.')
   // HC-EDITORIAL-INBOX-01: si el lote ya se está decidiendo en la Bandeja
   // editorial, se publica desde allí (solo las aprobadas), no entero desde aquí.
-  if (batch.status === 'ready' && hasEditorialDecisions(batch)) {
+  if (['ready', 'processing'].includes(batch.status) && isUnderEditorialReview(batch)) {
     throw new Error('EDITORIAL_REVIEW: este lote se está revisando en la Bandeja editorial. Publica desde allí las propuestas aprobadas.')
   }
 
@@ -370,6 +365,20 @@ export async function applyBulkImportChunkAction(importIdInput) {
       changed_fields: counts,
     })
     if (auditError) console.error('[Hilo Cofrade] No se pudo auditar la importación masiva', auditError)
+
+    // HC-EDITORIAL-INBOX-02: al terminar un lote de publicación, su lote de
+    // origen pasa a «publicadas» en el resumen y en el contador sin esperar a
+    // que alguien abra la Bandeja.
+    const originId = batch.metadata?.editorial_origin_import_id
+    if (originId) {
+      try {
+        await refreshEditorialSummary(supabase, originId)
+      } catch (error) {
+        console.error('[Hilo Cofrade] Bandeja editorial: no se pudo actualizar el resumen del lote de origen', error)
+      }
+      revalidatePath('/panel/editorial')
+      revalidatePath('/panel', 'layout')
+    }
   }
 
   revalidatePath('/panel/datos/importar')
