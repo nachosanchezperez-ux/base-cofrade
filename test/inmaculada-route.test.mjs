@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildInmaculadaRoute, homeInmaculadaRoute, inmaculadaWindow, mapsRouteUrl, mapsSearchUrl, MAPS_ROUTE_MAX_STOPS } from '../lib/inmaculada-route.js'
+import { buildInmaculadaRoute, homeInmaculadaHighlight, homeInmaculadaRoute, inmaculadaWindow, mapsRouteUrl, mapsSearchUrl, MAPS_ROUTE_MAX_STOPS } from '../lib/inmaculada-route.js'
 
 const item = (id, date, extra = {}) => ({
   id, category: 'devotions', categoryLabel: 'Besamanos', title: `Besamanos ${id}`, organizer: `Hdad. ${id}`, organizerHref: `/hermandades/${id}`,
@@ -79,4 +79,15 @@ test('las tarjetas no repiten «Besamanos»: muestran la imagen', async () => {
   assert.equal(kissingStopTitle('Besamanos'), 'Besamanos')
   assert.equal(routeProcessionTitle('Procesión de la Inmaculada · Lebrija · 2026'), 'Procesión de la Inmaculada · Lebrija')
   assert.equal(routeProcessionTitle('Procesión de la Pura y Limpia del Postigo 2026'), 'Procesión de la Pura y Limpia del Postigo')
+})
+
+test('la portada no mantiene la Inmaculada tras la fiesta con besamanos ajenos', () => {
+  const unrelated = item('otro', '2026-12-13')
+  const expired = item('inmaculada', '2026-12-08')
+  assert.equal(homeInmaculadaHighlight([unrelated, expired], '2026-12-11'), null)
+  assert.equal(buildInmaculadaRoute([unrelated, expired], '2026-12-11').total, 2)
+  const pending = item('pura-y-limpia', '2026-12-12', { title: 'Besamanos de la Pura y Limpia' })
+  const highlight = homeInmaculadaHighlight([unrelated, expired, pending], '2026-12-11')
+  assert.equal(highlight.counts.kissing, 1)
+  assert.equal(highlight.kissing[0].date, '2026-12-12')
 })
