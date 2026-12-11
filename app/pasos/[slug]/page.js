@@ -237,7 +237,7 @@ export default async function PasoDetailPage({params}){
           <SectionTitle eyebrow="Conjunto escultórico" title="Imágenes del paso" />
           {[
             ['Imágenes principales', imagenes.filter((imagen) => imagen.rol !== 'secundaria')],
-            ['Figuras secundarias', imagenes.filter((imagen) => imagen.rol === 'secundaria')],
+            [/misterio/i.test(paso.tipo) ? 'Figuras del misterio' : 'Figuras secundarias', imagenes.filter((imagen) => imagen.rol === 'secundaria')],
           ].filter(([, group]) => group.length).map(([label, group]) => (
             <div key={label} className={styles.figuresGroup}>
               <h3>{label}</h3>

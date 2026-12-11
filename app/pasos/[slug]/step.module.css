@@ -414,7 +414,7 @@
 .figureRestorations ul { padding: 0; margin: 0; list-style: none; }
 .figureRestorations li { margin: .55rem 0; color: #415468; font-size: .84rem; display: grid; gap: 3px; }
 .figureRestorations li p { margin: .4rem 0; }
-.secondaryLink { display: inline-block; margin-top: .65rem; font-size: .82rem; font-weight: 650; color: var(--brotherhood-primary,#153b69); text-decoration: underline; text-underline-offset: 2px; }
+.secondaryLink { display: inline-block; margin-top: .65rem; font-size: .82rem; font-weight: 650; color: var(--brotherhood-primary,#153b69); text-decoration: none; }
 .eventTimeline { list-style: none; display: grid; gap: 12px; padding: 0; margin: 1rem 0 0; }
 .eventItem { display: grid; grid-template-columns: 9rem minmax(0,1fr); gap: 14px; border-bottom: 1px solid #dde5ec; padding: 12px 0; }
 .eventDate { color: var(--brotherhood-primary,#153b69); font-weight: 800; font-size: .9rem; }
