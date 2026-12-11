@@ -117,14 +117,13 @@ function Insignias({ items = [], unplaced = false, editable = false }) {
   </li>
 }
 
-// Segunda cofradía del mismo día (El Amor): su Cruz de Guía abre su cortejo.
-// La pieza, su foto y su banda documentadas están en el cortejo principal.
-function CrossMarker() {
+// Marca de apertura sin atribuirle la foto, banda ni datos de otra pieza.
+function CrossMarker({ label = 'Cruz de Guía' }) {
   return <li className={`${styles.stop} ${styles.cross}`}>
     <span className={styles.marker} aria-hidden="true">✝</span>
     <div className={styles.body}>
       <small className={styles.kind}>Abre el cortejo</small>
-      <h3>Cruz de Guía</h3>
+      <h3>{label}</h3>
     </div>
   </li>
 }
@@ -266,7 +265,7 @@ function Step({ step, number, mainCount, editable = false }) {
   </li>
 }
 
-// cortejos: [{ key, title, time, year, main, stepIds }] (lib/processional-cortejo.js
+// cortejos: [{ key, title, time, year, main, opening, stepIds }] (lib/processional-cortejo.js
 // · splitCortejos). Sin cortejos, uno solo con todos los pasos.
 // insignias: { byStep: { [stepId]: [card] }, unplaced: [card] } (insigniaCard).
 // editable: con la sesión del Panel aparecen los lápices (penitencia).
@@ -291,7 +290,9 @@ export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGui
           const mainCount = group.steps.filter((item) => !item.separateProcession).length
           return <Fragment key={group.key}>
             {many ? <CortejoHead cortejo={group} /> : null}
-            {crossVisible ? (group.main
+            {crossVisible ? (group.opening === 'cruz-alzada'
+              ? <CrossMarker label="Cruz alzada" />
+              : group.opening === 'cruz-de-guia' || group.main
               ? <CrossGuide music={crossGuide} upcoming={crossGuideUpcoming} photo={crossGuidePhoto} editId={crossEditable ? crossGuideEditId : ''} brotherhoodName={brotherhoodName} piece={crossGuidePiece} />
               : crossGuideAlways ? <CrossMarker /> : null) : null}
             {group.main ? <Insignias items={unplaced} unplaced editable={editable} /> : null}
