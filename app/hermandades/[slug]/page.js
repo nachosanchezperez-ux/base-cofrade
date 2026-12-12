@@ -635,7 +635,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
   // HC-CORTEJO-VISUAL-01: cortejos propios cuando la Hermandad saca dos
   // cofradías el mismo día (El Amor) e insignias documentadas en Patrimonio.
   const chapterCortejos = chapters && isPenitencia
-    ? splitCortejos({ steps: chapterSteps, outings: h.salidas || [], brotherhoodName: h.nombrePopular || h.nombreOficial || '' })
+    ? splitCortejos({ steps: chapterSteps, outings: h.salidas || [], brotherhoodName: h.nombrePopular || h.nombreOficial || '', brotherhoodSlug: h.slug || slug })
       .map(({ steps: cortejoSteps, ...cortejo }) => ({ ...cortejo, stepIds: cortejoSteps.map((paso) => paso.id) }))
     : null;
   const chapterInsignias = chapters && isPenitencia ? (() => {

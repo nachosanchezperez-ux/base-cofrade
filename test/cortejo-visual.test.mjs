@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
+  cortejoOpening,
   cortejoTitle,
   crossGuideSummary,
   insigniaCard,
@@ -30,12 +31,19 @@ const amorOutings = [
   { id: 'o-2027', tipo: 'Estación de penitencia', nombre: 'Estación de penitencia del Amor · Domingo de Ramos 2027', fecha: '2027-03-21', imagenIds: [] },
 ]
 
-test('El Amor: la Borriquita y el Amor, dos cortejos con su hora; el principal es el Amor', () => {
-  const cortejos = splitCortejos({ steps: amorSteps, outings: amorOutings, brotherhoodName: 'Hermandad del Amor' })
-  assert.deepEqual(cortejos.map((cortejo) => [cortejo.title, cortejo.time, cortejo.year, cortejo.main, cortejo.steps.map((step) => step.id)]), [
-    ['La Borriquita', '14:15', '2026', false, ['entrada']],
-    ['El Amor', '20:15', '2026', true, ['cristo', 'palio']],
+test('El Amor: la Borriquita con Cruz de Guía y el Amor con cruz alzada', () => {
+  const cortejos = splitCortejos({ steps: amorSteps, outings: amorOutings, brotherhoodName: 'Hermandad del Amor', brotherhoodSlug: 'hermandad-del-amor' })
+  assert.deepEqual(cortejos.map((cortejo) => [cortejo.title, cortejo.time, cortejo.year, cortejo.main, cortejo.opening, cortejo.steps.map((step) => step.id)]), [
+    ['La Borriquita', '14:15', '2026', false, 'cruz-de-guia', ['entrada']],
+    ['El Amor', '20:15', '2026', true, 'cruz-alzada', ['cristo', 'palio']],
   ])
+})
+
+test('apertura compartida entre ficha y programa, sin extender la excepción a otras Hermandades', () => {
+  assert.equal(cortejoOpening('hermandad-del-amor', 'borriquita'), 'cruz-de-guia')
+  assert.equal(cortejoOpening('hermandad-del-amor', 'amor'), 'cruz-alzada')
+  assert.equal(cortejoOpening('otra-hermandad', 'Borriquita'), null)
+  assert.equal(cortejoOpening('hermandad-del-amor', ''), null)
 })
 
 test('sin dos salidas el mismo día, o si un paso no se puede asignar, un único cortejo', () => {
@@ -126,7 +134,10 @@ test('programa: mismas piezas y reglas, sin escribir nada aparte', () => {
   const loader = read('lib/supabase/holy-week-programme.js')
   assert.match(loader, /loadProgrammeCortejoExtras\(supabase, ids\)/)
   assert.match(loader, /placeInsignias\(extras\.insignias/)
-  assert.match(loader, /if \(partial\) return items/)
+  assert.match(loader, /if \(partial && opening !== 'cruz-de-guia'\) return items/)
+  assert.match(loader, /opening === 'cruz-alzada'/)
+  assert.match(loader, /title: 'Cruz alzada', href: '', photo: null, bands: \[\]/)
+  assert.match(read('components/BrotherhoodChapterProcession.js'), /<CrossMarker label="Cruz alzada" \/>/)
   assert.match(loader, /find\(\(step\) => !step\.kind && step\.photo\)/)
   const extras = read('lib/supabase/holy-week-cortejo.js')
   assert.match(extras, /chooseCrossGuidePiece\(pieces\)/)
