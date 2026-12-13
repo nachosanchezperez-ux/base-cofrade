@@ -68,6 +68,8 @@ export default function BrotherhoodProgramHero({
   return (
     <section
       className={`${styles.hero} ${corporateStyles.corporateHero} ${compact ? readingHeroStyles.hero : ''} ${hasPhoto ? styles.hasPhoto : styles.noPhoto} ${resolvedFit === 'contain' ? styles.contained : styles.covered}`}
+      data-hero-photo={hasPhoto ? 'true' : 'false'}
+      data-hero-crest={media.crestSrc ? 'true' : 'false'}
       aria-labelledby="brotherhood-program-title"
       style={heroStyle}
     >
