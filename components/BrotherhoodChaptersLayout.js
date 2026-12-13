@@ -95,16 +95,22 @@ export default function BrotherhoodChaptersLayout({
   // lectura (sin tarjetas anidadas). En una Gloria vive dentro de Patrimonio.
   // Quién acompaña hoy (Cruz de Guía y pasos): el resumen musical de la
   // Hermandad; el detalle por paso sigue en Cortejo/Procesión.
-  const bandsToday = currentBands.length ? <div className={`shell ${styles.bandsToday}`}>
-    <h3 className={styles.bandsTodayTitle}>Acompañan hoy</h3>
-    <ul>{currentBands.map((band) => <li key={band.key} className={styles.bandToday}>
+  const bandsByProcession = new Map()
+  for (const band of currentBands) {
+    const group = band.procession || ''
+    if (!bandsByProcession.has(group)) bandsByProcession.set(group, [])
+    bandsByProcession.get(group).push(band)
+  }
+  const bandsToday = [...bandsByProcession].map(([procession, bands]) => <section key={procession} className={`shell ${styles.bandsToday}`}>
+    <h3 className={styles.bandsTodayTitle}>{procession || 'Acompañan hoy'}</h3>
+    <ul>{bands.map((band) => <li key={band.key} className={styles.bandToday}>
       <BandCrestBadge logoPath={band.logo?.logoPath} background={band.logo?.background} size={48} />
       <span className={styles.bandTodayText}>
         {band.bandaSlug ? <a href={`/bandas/${band.bandaSlug}`}>{band.banda}</a> : <strong>{band.banda}</strong>}
         {band.where.length ? <span>{band.where.join(' · ')}</span> : null}
       </span>
     </li>)}</ul>
-  </div> : null
+  </section>)
 
   const music = <div id="musica" className={styles.flow}>
     {bandsToday}
