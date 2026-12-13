@@ -65,7 +65,11 @@
     gap: 4px 10px;
     margin: 0;
   }
-  .hero.hero :global([class*='__crest']) { width: 48px; height: 54px; }
+  .hero.hero[data-hero-crest='true'] :global([class*='__crest']) {
+    width: clamp(56px, 16.4vw, 72px);
+    height: auto;
+    aspect-ratio: 178 / 202;
+  }
   .hero.hero :global([class*='__identityBody']) h1 {
     grid-column: 1 / -1;
     max-width: none;
@@ -76,15 +80,16 @@
   }
   .hero.hero :global([class*='__context']) { font-size: 11px; }
   .hero[data-hero-photo='true'] :global([class*='__content']) {
-    padding-top: clamp(104px, 28vw, 164px);
+    padding-top: clamp(120px, 34vw, 180px);
   }
   :global(.brotherhood-page) .hero.hero.hero[data-hero-photo='true'] :global([class*='BrotherhoodProgramHero-module'][class*='__photoVeil']) {
     background: linear-gradient(180deg,
-      rgba(0, 0, 0, .66) 0,
-      rgba(0, 0, 0, .25) 68px,
-      rgba(0, 0, 0, .12) 96px,
-      rgba(0, 0, 0, .78) clamp(150px, 44vw, 224px),
-      rgba(0, 0, 0, .91) clamp(224px, 62vw, 320px),
+      rgba(0, 0, 0, .68) 0,
+      rgba(0, 0, 0, .36) 45px,
+      rgba(0, 0, 0, .09) 90px,
+      rgba(0, 0, 0, .13) clamp(112px, 36vw, 170px),
+      rgba(0, 0, 0, .78) clamp(186px, 53vw, 260px),
+      rgba(0, 0, 0, .92) clamp(238px, 66vw, 330px),
       rgba(0, 0, 0, .96) 100%) !important;
   }
 }
