@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import HiloInstagramLink from './HiloInstagramLink';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
@@ -197,6 +198,7 @@ export default function HiloHeader() {
               );
             })}
           </nav>
+          <HiloInstagramLink placement="menu" />
         </div>
       </div>
     </>
