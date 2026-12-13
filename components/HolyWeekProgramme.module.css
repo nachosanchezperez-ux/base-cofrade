@@ -1259,3 +1259,14 @@ a.iconButton {
 .stepPhoto[data-contain="true"] img {
   object-fit: contain;
 }
+
+/* Navegación al pie de una salida, con la misma jerarquía que la jornada. */
+.related { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--hc-border, #d8e0e9); }
+.related h4 { margin: 0 0 .65rem; }
+.related p { margin: .65rem 0 .35rem; font-size: .82rem; }
+.relatedLinks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .45rem; }
+.relatedLinks li { min-width: 0; }
+.relatedLinks a { display: flex; flex-direction: column; justify-content: center; min-height: 48px; height: 100%; padding: .55rem .65rem; border: 1px solid var(--hc-border, #d8e0e9); border-radius: .65rem; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.relatedLinks a:hover { border-color: var(--hc-navy, #112339); }
+.relatedLinks a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.relatedLinks a span { font-size: .72rem; }

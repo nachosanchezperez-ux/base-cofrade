@@ -14,6 +14,7 @@ import {
   itemShareUrl,
   itemsForMunicipality,
   municipalityFacets,
+  relatedProgrammeItems,
   pairProvinceOutings,
   programmeDayIdForOuting,
   programmeSchedule,
@@ -333,4 +334,17 @@ test('la interfaz: escudo a la ficha y cada hábito subido a su cromo, sin texto
   assert.doesNotMatch(component, /habit\.summary|step\.habits/)
   const loader = read('lib/supabase/holy-week-programme.js')
   assert.match(loader, /from\('brotherhood_habits'\)[^\n]*\.eq\('status', 'published'\)\.not\('image_path', 'is', null\)/)
+})
+
+test('seguir en el programa enlaza jornada y municipio sin repetir una hermandad', () => {
+  const item = (key, slug, municipalitySlug) => ({ key, slug, scope: 'provincia', municipalitySlug, municipality: municipalitySlug })
+  const algaba = item('jesus', 'jesus-algaba', 'la-algaba')
+  const dolores = item('dolores', 'dolores-lebrija', 'lebrija')
+  const soledad = item('soledad', 'soledad-algaba', 'la-algaba')
+  const madruga = { id: 'madrugada', provinceItems: [algaba, dolores] }
+  const viernes = { id: 'viernes-santo', provinceItems: [soledad, { ...algaba, key: 'jesus-tarde' }] }
+  const result = relatedProgrammeItems([madruga, viernes], madruga, algaba)
+  assert.deepEqual(result.sameDay.map(({ item }) => item.key), ['dolores'])
+  assert.deepEqual(result.sameMunicipality.map(({ item }) => item.key), ['soledad'])
+  assert.equal(relatedProgrammeItems([madruga], madruga, dolores).sameMunicipality.length, 0)
 })

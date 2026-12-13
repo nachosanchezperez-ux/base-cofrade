@@ -29,6 +29,7 @@ import {
   municipalityFacets,
   municipalityOf,
   municipalityQuery,
+  relatedProgrammeItems,
   timesStatus,
   whatsAppUrl,
 } from '@/lib/holy-week-programme-app'
@@ -221,7 +222,34 @@ function HabitFigure({ habit, named = false }) {
   </Link>
 }
 
-function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, hidden = false }) {
+function RelatedProgramme({ days, day, item, onRelated }) {
+  const { sameDay, sameMunicipality, municipality } = relatedProgrammeItems(days, day, item)
+  const sections = [
+    { label: 'En la misma jornada', items: sameDay, showDay: false },
+    { label: `Más en ${municipality.name}`, items: sameMunicipality, showDay: true },
+  ].filter((section) => section.items.length)
+  if (!sections.length) return null
+  return <nav className={styles.related} aria-label="Seguir por el Programa de Mano">
+    <h4>Seguir en el programa</h4>
+    {sections.map((section) => <div key={section.label}>
+      <p>{section.label}</p>
+      <ul className={styles.relatedLinks}>
+        {section.items.map(({ day: targetDay, item: target }) => <li key={`${targetDay.id}--${target.key}`}>
+          <Link href={itemShareUrl(targetDay.id, target, '')} prefetch={false} onClick={(event) => {
+            if (targetDay.id !== day.id || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+            event.preventDefault()
+            onRelated(targetDay.id, target)
+          }}>
+            <span>{section.showDay ? targetDay.name : municipalityOf(target).name}</span>
+            <strong>{target.name}</strong>
+          </Link>
+        </li>)}
+      </ul>
+    </div>)}
+  </nav>
+}
+
+function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, days, onRelated, hidden = false }) {
   const panelId = `panel-${day.id}--${item.key}`
   const accent = item.color || 'var(--hc-navy, #112339)'
   const hasTimes = item.departure && !item.legs.length
@@ -325,6 +353,7 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
           onDone={(method) => trackEvent('programme_share', { share_target: 'hermandad', share_method: method, day: day.id })}
         />
       </div>
+      {open ? <RelatedProgramme days={days} day={day} item={item} onRelated={onRelated} /> : null}
     </div>
   </li>
 }
@@ -700,6 +729,11 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
                 onToggle={() => setOpenKey(openKey === key ? '' : key)}
                 followed={followedSlugs.has(item.slug)}
                 onFollow={() => follow(item)}
+                days={days}
+                onRelated={(dayId, target) => {
+                  window.history.pushState(null, '', itemShareUrl(dayId, target, ''))
+                  goTo(dayId, target)
+                }}
                 onPull={(text) => { setQuery(text); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
               />
             })}
