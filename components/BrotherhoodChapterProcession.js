@@ -32,7 +32,8 @@ function BandLogo({ item }) {
   </span>
 }
 
-function musicLabel(items, upcoming) {
+function musicLabel(items, upcoming, label) {
+  if (label) return label
   if (upcoming) return `Lo acompañará ${upcoming.toLowerCase()}`
   const period = items.length === 1 && /^desde\s+\d{4}$/i.test(String(items[0].periodo || '').trim()) ? ` ${String(items[0].periodo).trim().toLowerCase()}` : ''
   return `Lo acompaña${period}`
@@ -40,13 +41,13 @@ function musicLabel(items, upcoming) {
 
 // Con logo: cada banda en su línea, con su logo delante. Sin ningún logo (o
 // solo texto heredado), como siempre: la nota y los nombres seguidos.
-function Music({ items = [], fallback = '', upcoming = '' }) {
+function Music({ items = [], fallback = '', upcoming = '', label = '' }) {
   if (!items.length && !fallback) return null
   if (items.some((item) => item.bandaLogo)) {
     return <div className={styles.music}>
       <div className={styles.musicBands}>
         {/* «Lo acompañará desde 2027»: firmado para una temporada que aún no ha empezado. */}
-        <small>{musicLabel(items, upcoming)}</small>
+        <small>{musicLabel(items, upcoming, label)}</small>
         {items.map((item) => <p key={item.id || item.banda} className={styles.bandRow}>
           <BandLogo item={item} />
           <BandLink item={item} />
@@ -57,7 +58,7 @@ function Music({ items = [], fallback = '', upcoming = '' }) {
   return <p className={styles.music}>
     <span className={styles.musicIcon} aria-hidden="true">♪</span>
     <span>
-      <small>{musicLabel(items, upcoming)}</small>
+      <small>{musicLabel(items, upcoming, label)}</small>
       {items.length
         ? items.map((item, index) => <span key={item.id || item.banda}>{index ? ' · ' : ''}<BandLink item={item} /></span>)
         : <span>{fallback}</span>}
@@ -229,7 +230,7 @@ function StepImages({ images }) {
 function Step({ step, number, mainCount, editable = false }) {
   const technical = [step.ejecucion, step.sistemaPortadores, step.materiales].filter(Boolean)
   const hasDetails = step.descripcion || technical.length || step.estadoActual
-  const kind = [step.separateProcession ? 'Otra salida' : mainCount > 1 ? String(number) : '', step.tipo].filter(Boolean).join(' · ')
+  const kind = [!step.separateProcession && mainCount > 1 ? String(number) : '', step.tipo].filter(Boolean).join(' · ')
   // Si el nombre del paso solo repite el de sus imágenes, manda la imagen:
   // el tipo enlaza a la ficha del paso y su nombre completo queda en el título.
   const repeats = step.images.length > 0 && step.images.every((image) => normalized(step.nombre).includes(normalized(image.nombre)))
@@ -251,7 +252,8 @@ function Step({ step, number, mainCount, editable = false }) {
       {step.images.length ? <StepImages images={step.images} /> : null}
       {step.figures.length ? <p className={styles.figures}>Figuras: {step.figures.map((image, i) => <span key={image.id}>{i ? ', ' : ''}{image.fichaDisponible && image.slug ? <Link href={`/imagenes/${image.slug}`} prefetch={false}>{image.nombre}</Link> : image.nombre}</span>)}</p> : null}
       {step.capataz ? <p className={styles.people}>Capataz: <strong>{step.capataz}</strong></p> : null}
-      <Music items={step.music} fallback={step.musicFallback} />
+      <Music items={step.openingMusic} label="Abre el cortejo" />
+      <Music items={step.music} fallback={step.musicFallback} label={step.separateProcession ? 'Tras el paso' : ''} />
       {(step.upcomingMusic || []).map((group) => <Music key={group.label} items={group.items} upcoming={group.label} />)}
       {step.media?.credit ? <small className={styles.credit}>Foto: {step.media.credit.replace(/^Fotograf[ií]a\s*·\s*/i, '')}</small> : null}
       {editable && !step.media?.path ? <FrontPhotoEdit kind="step" targetId={step.id} targetName={step.nombre} placement="inline" /> : null}
@@ -276,16 +278,19 @@ export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGui
   const crossVisible = showCrossGuide && (crossGuideAlways || crossGuide.length || crossGuideUpcoming.length || crossGuidePhoto?.path || (crossGuidePiece && !crossGuidePiece.empty))
   const crossEditable = crossGuideAlways || crossGuidePhoto?.path
   const byId = new Map(steps.map((step) => [step.id, step]))
-  const groups = cortejos?.length > 1
+  const separate = steps.filter((step) => step.separateProcession)
+  const groups = (cortejos?.length > 1
     ? cortejos.map((cortejo) => ({ ...cortejo, steps: (cortejo.stepIds || []).map((id) => byId.get(id)).filter(Boolean) }))
-    : [{ key: 'cortejo', title: '', main: true, steps }]
+    : [{ key: 'cortejo', title: '', main: true, steps }])
+    .map((group) => ({ ...group, steps: group.steps.filter((step) => !step.separateProcession) }))
+    .filter((group) => group.steps.length || (!separate.length && group.main))
   const many = groups.length > 1
   const placed = insignias?.byStep || {}
   const unplaced = insignias?.unplaced || []
   return <section className={`section ${styles.section}`} id="pasos" aria-labelledby="pasos-titulo">
     <div className="shell">
-      <h2 className={styles.title} id="pasos-titulo">{title}</h2>
-      <ol className={styles.order}>
+      <h2 className={styles.title} id="pasos-titulo">{groups.length ? title : 'Salidas procesionales'}</h2>
+      {groups.length ? <ol className={styles.order} aria-label={title}>
         {groups.map((group) => {
           const mainCount = group.steps.filter((item) => !item.separateProcession).length
           return <Fragment key={group.key}>
@@ -306,7 +311,13 @@ export default function BrotherhoodChapterProcession({ title = 'Pasos', crossGui
             })}
           </Fragment>
         })}
-      </ol>
+      </ol> : null}
+      {separate.map((step) => <section key={step.id} aria-labelledby={`salida-${step.id}`}>
+        <h3 className={styles.title} id={`salida-${step.id}`}>{step.separateTitle || 'Otra salida procesional'}</h3>
+        <ol className={styles.order}>
+          <Step step={step} mainCount={1} editable={editable} />
+        </ol>
+      </section>)}
     </div>
   </section>
 }

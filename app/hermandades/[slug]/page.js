@@ -573,14 +573,26 @@ export default async function HermandadDetailPage({ params, reading: readingOver
     )}
     {paso.estadoActual && <p className="step-current-state">{paso.estadoActual}</p>}
   </>);
+  const separateStep = (step) => isPenitencia && isOtherProcessionalStep(step);
+  const isOpeningMusic = (item) => /^cruz de gu[ií]a\b/i.test(String(item?.posicion || '').trim());
+  const separateTitle = (step) => {
+    if (!/\bgloria\b/i.test(step.tipo || '')) return 'Otra salida procesional';
+    const ids = new Set([...(step.imagenes || []), ...(step.imagenesDetalle || []).map((i) => i.id)]);
+    const dates = (h.salidas || []).filter((outing) => /gloria/i.test(outing.tipo || '')
+      && outing.imagenIds?.some((id) => ids.has(id)) && /^\d{4}-\d{2}-\d{2}$/.test(outing.fecha || ''));
+    const date = dates.map((outing) => outing.fecha).sort().at(-1);
+    const month = date ? new Intl.DateTimeFormat('es-ES', { month: 'long', timeZone: 'UTC' }).format(new Date(date)) : '';
+    return month ? `Procesión de Gloria · ${month}` : 'Procesión de Gloria';
+  };
+  const hasSeparateSteps = steps.some(separateStep);
   // Ficha por capítulos: quién acompaña hoy, una línea por banda con sus puestos.
   const chapterCurrentBands = chapters ? (() => {
     const byBand = new Map();
-    const add = (item, where) => {
+    const add = (item, where, procession = hasSeparateSteps ? 'Estación de penitencia' : '') => {
       const name = publicText(item.banda);
       if (!name) return;
-      const key = item.bandaSlug || name;
-      const entry = byBand.get(key) || { key, banda: name, bandaSlug: item.bandaSlug || '', where: [] };
+      const key = procession + ':' + (item.bandaSlug || name);
+      const entry = byBand.get(key) || { key, banda: name, bandaSlug: item.bandaSlug || '', procession, where: [] };
       if (where && !entry.where.includes(where)) entry.where.push(where);
       byBand.set(key, entry);
     };
@@ -591,7 +603,10 @@ export default async function HermandadDetailPage({ params, reading: readingOver
       if (!tipo) return paso.nombre;
       return /^paso\b/i.test(tipo) ? tipo : `Paso de ${tipo}`;
     };
-    steps.forEach((paso) => stepAccompaniments(currentMusicItems, paso.id).forEach((item) => add(item, stepPlace(paso))));
+    steps.forEach((paso) => stepAccompaniments(currentMusicItems, paso.id).forEach((item) => {
+      if (separateStep(paso)) add(item, isOpeningMusic(item) ? 'Abre el cortejo' : stepPlace(paso), `${separateTitle(paso)} · ${paso.nombre}`);
+      else add(item, stepPlace(paso));
+    }));
     return [...byBand.values()];
   })() : [];
   // Escudos de las bandas (acompañamiento actual y «Tira del hilo») y foto o
@@ -615,7 +630,8 @@ export default async function HermandadDetailPage({ params, reading: readingOver
     const music = stepAccompaniments(currentMusicItems, paso.id);
     return {
       ...paso,
-      separateProcession: isPenitencia && isOtherProcessionalStep(paso),
+      separateProcession: separateStep(paso),
+      separateTitle: separateStep(paso) ? separateTitle(paso) : '',
       media: entityCoverMedia.get(paso.id) || null,
       framing: getStepPhotoFraming(paso.slug).card,
       // La ficha del titular completa (descripción, técnica, iconografía) y,
@@ -626,8 +642,9 @@ export default async function HermandadDetailPage({ params, reading: readingOver
       })),
       figures: stepImages.filter((imagen) => imagen.rol === 'secundaria'),
       capataz: publicText(paso.capatazActual),
-      music,
-      musicFallback: music.length ? '' : publicText(paso.acompanamientoActual),
+      openingMusic: separateStep(paso) ? music.filter(isOpeningMusic) : [],
+      music: separateStep(paso) ? music.filter((item) => !isOpeningMusic(item)) : music,
+      musicFallback: music.length || separateStep(paso) ? '' : publicText(paso.acompanamientoActual),
       upcomingMusic: groupUpcomingAccompaniments(stepAccompaniments(upcomingMusicItems, paso.id)),
       descripcion: publicText(paso.descripcion),
     };
