@@ -89,18 +89,20 @@ function StepPhoto({ photo, size = 64, className }) {
 
 // Horario de la tarjeta: confirmado de 2027 (macizo) o referencia de 2026 (con borde).
 function TimeChip({ item, day }) {
+  const routeOfficial = item.routeSource === 'oficial' && item.timesSource !== 'oficial'
+  const routeChip = routeOfficial ? <span className={styles.timeChip} data-tone="oficial"><em>Recorrido 2027</em></span> : null
   const status = timesStatus(item)
   if (!item.departure) {
     const pending = item.uncertainDay ? 'Madrugada o Viernes · hora por confirmar' : (day.order === 'salida' ? 'Hora de salida por confirmar' : 'Hora por confirmar')
-    return <span className={styles.timeChip} data-tone="pending">{pending}</span>
+    return <><span className={styles.timeChip} data-tone="pending">{pending}</span>{routeChip}</>
   }
-  return <span className={styles.timeChip} data-tone={status.tone}>
+  return <><span className={styles.timeChip} data-tone={status.tone}>
     <span>
       <span className={styles.srOnly}>Salida </span><strong>{item.departure}</strong>
       {item.arrival ? <><span aria-hidden="true"> → </span><span className={styles.srOnly}>, entrada </span><strong>{item.arrival}</strong></> : null}
     </span>
-    <em>{status.label}</em>
-  </span>
+    <em>{routeOfficial ? `Horario · ${status.label}` : status.label}</em>
+  </span>{routeChip}</>
 }
 
 function canShareNatively() {
