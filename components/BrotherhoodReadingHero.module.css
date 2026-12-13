@@ -44,3 +44,47 @@
 @media(min-width:701px) {
   .officialCollapsible summary { cursor: text; pointer-events: none; }
 }
+
+/* Móvil: la foto tiene su propio aire y el titular ocupa las dos columnas. */
+@media (max-width: 700px) {
+  .hero.hero :global([class*='__identityLockup']) {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 9px 12px;
+    align-items: center;
+    width: 100%;
+  }
+  .hero[data-hero-crest='false'] :global([class*='__identityLockup']) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero[data-hero-crest='false'] :global([class*='__crestFallback']) { display: none; }
+  .hero.hero :global([class*='__identityBody']) { display: contents; }
+  .hero.hero :global([class*='__identityCopy']) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px 10px;
+    margin: 0;
+  }
+  .hero.hero :global([class*='__crest']) { width: 48px; height: 54px; }
+  .hero.hero :global([class*='__identityBody']) h1 {
+    grid-column: 1 / -1;
+    max-width: none;
+    text-align: start;
+    font-size: clamp(32px, 9.2vw, 52px);
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+  }
+  .hero.hero :global([class*='__context']) { font-size: 11px; }
+  .hero[data-hero-photo='true'] :global([class*='__content']) {
+    padding-top: clamp(104px, 28vw, 164px);
+  }
+  :global(.brotherhood-page) .hero.hero.hero[data-hero-photo='true'] :global([class*='BrotherhoodProgramHero-module'][class*='__photoVeil']) {
+    background: linear-gradient(180deg,
+      rgba(0, 0, 0, .66) 0,
+      rgba(0, 0, 0, .25) 68px,
+      rgba(0, 0, 0, .12) 96px,
+      rgba(0, 0, 0, .78) clamp(150px, 44vw, 224px),
+      rgba(0, 0, 0, .91) clamp(224px, 62vw, 320px),
+      rgba(0, 0, 0, .96) 100%) !important;
+  }
+}
