@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import HiloInstagramLink from './HiloInstagramLink';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ANALYTICS_PREFERENCES_EVENT } from '@/lib/analytics/client';
@@ -22,6 +23,7 @@ export default function HiloFooter() {
             className={styles.brandLogo}
           />
         </div>
+        <HiloInstagramLink />
         <div className={styles.meta}>
           <nav aria-label="Información legal">
             <Link href="/colabora">Colabora</Link>
