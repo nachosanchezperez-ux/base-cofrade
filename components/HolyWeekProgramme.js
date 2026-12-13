@@ -731,6 +731,9 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
                 onFollow={() => follow(item)}
                 days={days}
                 onRelated={(dayId, target) => {
+                  // La apertura manual no añade un hash. Guarda la salida de origen
+                  // en la entrada actual para que Atrás restaure esta tarjeta.
+                  window.history.replaceState(window.history.state, '', itemShareUrl(day.id, item, ''))
                   window.history.pushState(null, '', itemShareUrl(dayId, target, ''))
                   goTo(dayId, target)
                 }}
