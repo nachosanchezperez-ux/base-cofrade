@@ -18,6 +18,10 @@ import styles from './FrontPhotoEdit.module.css'
 // placement="empty" pinta un botón «Añadir…» que ocupa el hueco sin imagen;
 // placement="inline", un botón «Añadir foto» pequeño dentro del texto;
 // placement="thumb", el lápiz más pequeño, sobre una miniatura.
+//   kind="crest" → escudo en la cabecera de la ficha (#escudos-front); targetId
+//                  es la Hermandad. Con escudo, placement="crest" (lápiz en su
+//                  esquina); sin él, placement="crestEmpty" (botón «Añadir
+//                  escudo» claro sobre la cabecera oscura).
 //
 // Al guardar, la foto se ve al momento (#foto-front-al-momento): la página
 // cacheada se regenera en segundo plano y la primera recarga aún trae la
@@ -26,8 +30,8 @@ import styles from './FrontPhotoEdit.module.css'
 
 const FrontPhotoSheet = lazy(() => import('@/components/panel/FrontPhotoSheet'))
 
-const EMPTY_LABELS = { outing: 'Añadir foto', habit: 'Añadir dibujo o foto', crossGuide: 'Añadir foto', step: 'Añadir foto', piece: 'Añadir foto' }
-const TARGET_LABELS = { outing: 'foto', habit: 'imagen de la túnica', crossGuide: 'foto de la Cruz de Guía', step: 'foto del paso', piece: 'foto de la pieza' }
+const EMPTY_LABELS = { outing: 'Añadir foto', habit: 'Añadir dibujo o foto', crossGuide: 'Añadir foto', step: 'Añadir foto', piece: 'Añadir foto', crest: 'Añadir escudo' }
+const TARGET_LABELS = { outing: 'foto', habit: 'imagen de la túnica', crossGuide: 'foto de la Cruz de Guía', step: 'foto del paso', piece: 'foto de la pieza', crest: 'escudo' }
 const SECOND_REFRESH_MS = 6000
 
 // Sustituye la imagen ya pintada por el servidor (next/image: src y srcset).
@@ -79,10 +83,13 @@ export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName =
   }
 
   // Hueco sin imagen ya rellenado: se pinta la nueva con su lápiz encima.
-  const showSaved = Boolean(saved?.path) && placement === 'empty'
+  const fillsGap = placement === 'empty' || placement === 'crestEmpty'
+  const showSaved = Boolean(saved?.path) && fillsGap
   const label = `${hasPhoto || saved ? 'Cambiar' : 'Añadir'} ${TARGET_LABELS[kind] || 'foto'}: ${targetName}`
-  const addButton = (placement === 'empty' && !showSaved) || (placement === 'inline' && !saved)
-  const buttonClass = placement === 'inline' && !saved ? styles.inline : addButton ? styles.empty : styles.pencil
+  const addButton = (fillsGap && !showSaved) || (placement === 'inline' && !saved)
+  const buttonClass = placement === 'inline' && !saved
+    ? styles.inline
+    : placement === 'crestEmpty' && addButton ? styles.crestAdd : addButton ? styles.empty : styles.pencil
 
   const button = (
     <button
@@ -109,7 +116,7 @@ export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName =
   return (
     <>
       {showSaved ? (
-        <figure className={styles.savedFigure}>
+        <figure className={placement === 'crestEmpty' ? styles.savedCrest : styles.savedFigure} data-crest-saved={placement === 'crestEmpty' || undefined}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={saved.path} alt={saved.alt || ''} />
           {button}

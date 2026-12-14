@@ -13,6 +13,8 @@ const KEEP_BELOW_BYTES = 3 * 1024 * 1024
 export const SOURCE_LABELS = { event: 'Foto propia', step: 'Foto del Paso', titular: 'Foto del titular' }
 
 function optimizable(src = '') {
+  // Los SVG (escudos) no pasan por el optimizador de imágenes.
+  if (/\.svg(?:[?#]|$)/i.test(src)) return false
   return src.startsWith('/') || /\.supabase\.co\/storage\/v1\/object\/public\//.test(src) || src.startsWith('https://upload.wikimedia.org/wikipedia/commons/')
 }
 
@@ -41,6 +43,21 @@ function loadImage(src) {
     image.onerror = () => reject(new Error('No se pudo leer la imagen.'))
     image.src = src
   })
+}
+
+// Medidas de una imagen que se sube tal cual (escudos: PNG, WEBP o SVG con
+// transparencia, #escudos-front). Un SVG puede no tener medidas: se devuelven
+// vacías y no pasa nada.
+export async function readImageSize(file) {
+  const url = URL.createObjectURL(file)
+  try {
+    const image = await loadImage(url)
+    return { width: image.naturalWidth || null, height: image.naturalHeight || null }
+  } catch {
+    return { width: null, height: null }
+  } finally {
+    URL.revokeObjectURL(url)
+  }
 }
 
 // Las fotos del móvil pesan mucho: se reducen a 2560 px de lado mayor antes de
