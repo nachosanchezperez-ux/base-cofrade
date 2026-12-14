@@ -23,8 +23,14 @@ import {
   saveEntityCoverCreditAction,
   saveEntityCoverPhotoAction,
 } from '@/app/panel/(protected)/hermandades/foto-portada-actions'
+import {
+  loadCrestPhotoAction,
+  prepareCrestPhotoUploadAction,
+  saveCrestPhotoAction,
+} from '@/app/panel/(protected)/hermandades/foto-escudo-actions'
+import { CREST_TYPES, crestSizeAdvice } from '@/lib/brotherhood-crest-upload'
 import { createClient as createBrowserSupabaseClient } from '@/lib/supabase/client'
-import { ACCEPTED, MAX_BYTES, Thumb, prepareFile } from './photo-sheet-helpers'
+import { ACCEPTED, MAX_BYTES, Thumb, prepareFile, readImageSize } from './photo-sheet-helpers'
 import styles from './CrewEventPhotoEditor.module.css'
 
 // Foto de una ficha cambiada desde la web con la sesión del Panel abierta:
@@ -34,6 +40,9 @@ import styles from './CrewEventPhotoEditor.module.css'
 //                su crédito también se cambia sin volver a subir la foto.
 //   step / piece → portada de un paso o de una insignia en el cortejo
 //                  (HC-CORTEJO-VISUAL-01); la misma que usan su ficha y Patrimonio.
+//   crest → escudo de la Hermandad en la cabecera de su ficha (#escudos-front):
+//           PNG, WEBP o SVG tal cual, sin recomprimir, para no perder la
+//           transparencia.
 // Subir desde la galería del móvil y guardar sin salir de la página. Misma
 // estética que la hoja de las igualás.
 
@@ -113,10 +122,32 @@ const KINDS = {
     empty: 'Sin foto.',
     reach: () => 'Se ve entera en el cortejo y en Patrimonio. Mejor recortada sobre fondo blanco o PNG transparente.',
   },
+  crest: {
+    label: 'Escudo de la Hermandad',
+    uploadLabel: 'Subir escudo',
+    changeLabel: 'Cambiar escudo',
+    idField: 'brotherhood_id',
+    load: loadCrestPhotoAction,
+    prepare: prepareCrestPhotoUploadAction,
+    save: saveCrestPhotoAction,
+    presentations: false,
+    credit: false,
+    accepted: [...CREST_TYPES.keys()],
+    formatError: 'El escudo debe ser PNG, WEBP o SVG.',
+    keepOriginal: true,
+    advice: crestSizeAdvice,
+    aspect: () => '8 / 9',
+    empty: 'Sin escudo. La ficha muestra solo el color de la Hermandad.',
+    reach: () => 'Sale en la cabecera de la ficha, el directorio, la Agenda y las igualás. Mejor PNG o SVG con fondo transparente y sin aire alrededor.',
+  },
 }
+
+// Fichas con imagen vertical y entera (fondo claro en la vista previa).
+const CONTAINED_KINDS = ['habit', 'crossGuide', 'piece', 'crest']
 
 export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName, onClose, onSaved }) {
   const config = KINDS[kind] || KINDS.outing
+  const accepted = config.accepted || ACCEPTED
   const dialogRef = useRef(null)
   const [context, setContext] = useState(null)
   const [loadError, setLoadError] = useState('')
@@ -160,11 +191,11 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
     setError('')
     setNotice('')
     if (!original) return
-    if (!ACCEPTED.includes(original.type)) { setError('Formato no admitido. Usa JPG, PNG, WEBP, GIF o AVIF.'); return }
+    if (!accepted.includes(original.type)) { setError(config.formatError || 'Formato no admitido. Usa JPG, PNG, WEBP, GIF o AVIF.'); return }
     setPhase('Preparando la foto…')
-    const prepared = await prepareFile(original)
+    const prepared = config.keepOriginal ? { file: original, ...(await readImageSize(original)) } : await prepareFile(original)
     setPhase('')
-    if (prepared.file.size > MAX_BYTES) { setError('La foto no puede superar 10 MB.'); return }
+    if (prepared.file.size > MAX_BYTES) { setError(kind === 'crest' ? 'El escudo no puede superar 10 MB.' : 'La foto no puede superar 10 MB.'); return }
     setUpload({ ...prepared, url: URL.createObjectURL(prepared.file) })
     // Foto nueva, crédito nuevo: no se arrastra el de la foto anterior.
     if (config.saveCredit) setCredit('')
@@ -236,6 +267,7 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
   }
 
   const previewSrc = upload?.url || context?.hero?.path || ''
+  const sizeAdvice = upload ? config.advice?.({ fileType: upload.file.type, width: upload.width, height: upload.height }) || '' : ''
   const fit = !config.presentations || presentation === 'contain' ? 'contain' : 'cover'
 
   return (
@@ -254,7 +286,7 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
           {kind === 'habit' && context.target?.status !== 'published' ? <p className={styles.current}>Este hábito aún no está publicado. Puedes guardar su imagen sin publicarlo. {context.target?.panelHref ? <a href={context.target.panelHref}>Editar descripción y estado en el panel →</a> : null}</p> : null}
           <div className={styles.sources} hidden={!context.canEdit}>
             <label className={styles.sourceButton}>
-              <input type="file" accept={ACCEPTED.join(',')} onChange={handleFile} disabled={pending} />
+              <input type="file" accept={accepted.join(',')} onChange={handleFile} disabled={pending} />
               <span aria-hidden="true">＋</span> {context.hero || upload ? config.changeLabel : config.uploadLabel}
             </label>
           </div>
@@ -263,7 +295,7 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
             <div className={styles.editorArea}>
               <div className={styles.previews} aria-hidden="true">
                 <figure>
-                  <span className={styles.mobileFrame} style={{ width: ['habit', 'crossGuide', 'piece'].includes(kind) ? 'min(70%, 240px)' : 'min(100%, 320px)', aspectRatio: config.aspect(fit), background: ['habit', 'crossGuide', 'piece'].includes(kind) ? '#f4f6f9' : undefined }}>
+                  <span className={styles.mobileFrame} style={{ width: CONTAINED_KINDS.includes(kind) ? 'min(70%, 240px)' : 'min(100%, 320px)', aspectRatio: config.aspect(fit), background: CONTAINED_KINDS.includes(kind) ? '#f4f6f9' : undefined }}>
                     <Thumb src={previewSrc} width={640} height={480} style={{ objectFit: fit }} />
                   </span>
                   <figcaption>{upload ? 'Nueva' : 'Actual'}</figcaption>
@@ -286,6 +318,8 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
                 </div>
               </fieldset> : null}
               <p className={styles.reach}>{config.reach(fit)}</p>
+              {/* Aviso suave, no bloquea (escudo pequeño: #escudos-front). */}
+              {sizeAdvice ? <p className={styles.current} role="note">{sizeAdvice}</p> : null}
               <details className={styles.more} open>
                 <summary>{config.credit ? 'Crédito' : 'Descripción'}</summary>
                 {config.credit ? <label><span>Autor de la foto</span><input value={credit} onChange={(event) => setCredit(event.target.value)} placeholder="Nombre del fotógrafo" disabled={pending} /></label> : null}

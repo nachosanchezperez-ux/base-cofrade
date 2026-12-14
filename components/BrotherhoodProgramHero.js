@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import BrotherhoodDirectoryCrestImage from './BrotherhoodDirectoryCrestImage'
+import FrontPhotoEdit from './FrontPhotoEdit'
 import EntityVisualFallback from './EntityVisualFallback'
 import HeroTopRow from './HeroTopRow'
 import SiteBreadcrumb from './SiteBreadcrumb'
@@ -42,6 +43,9 @@ export default function BrotherhoodProgramHero({
   editHref = '',
   collapseOfficialName = false,
   localityOnce = false,
+  // Hermandad cuyo escudo se puede subir con el lápiz (#escudos-front). El
+  // lápiz solo aparece con la sesión del Panel abierta.
+  crestEditId = '',
 }) {
   const visibleFacts = facts.filter((fact) => fact?.label && fact?.value).slice(0, 4)
   const hasPhoto = Boolean(media.photoSrc)
@@ -120,10 +124,14 @@ export default function BrotherhoodProgramHero({
                   priority
                   fallbackClassName={styles.crest}
                 />
+                <FrontPhotoEdit kind="crest" targetId={crestEditId} targetName={title} hasPhoto placement="crest" />
               </span>
             ) : (
-              // Sin escudo: en móvil no se pinta el relleno (ver .crestFallback).
-              <EntityVisualFallback className={`${styles.crest} ${styles.crestFallback}`} />
+              <span className={styles.crestSlot}>
+                {/* Sin escudo: en móvil no se pinta el relleno (ver .crestFallback). */}
+                <EntityVisualFallback className={`${styles.crest} ${styles.crestFallback}`} />
+                <FrontPhotoEdit kind="crest" targetId={crestEditId} targetName={title} placement="crestEmpty" />
+              </span>
             )}
             <div className={styles.identityBody}>
               <div className={styles.identityCopy}>

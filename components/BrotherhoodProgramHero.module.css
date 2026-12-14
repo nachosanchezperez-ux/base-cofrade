@@ -156,6 +156,13 @@
   overflow: visible;
 }
 
+/* Lápiz del escudo (#escudos-front): va dentro del hueco del escudo. */
+.crest { position: relative; }
+.crestSlot { position: relative; display: grid; place-items: center; }
+.crestSlot > * { grid-area: 1 / 1; }
+.crestSlot > button, .crestSlot > figure { z-index: 2; }
+.crestSlot:has(> figure) > :first-child { visibility: hidden; }
+
 .crest img {
   width: 100%;
   height: 100%;
@@ -502,4 +509,11 @@
   .crestFallback {
     display: none;
   }
+
+  /* Sin escudo en móvil: el hueco no ocupa sitio; con sesión del Panel queda
+     solo el botón «Añadir escudo» encima del nombre. */
+  .crestSlot { display: contents; }
+  .crestSlot > * { grid-area: auto; }
+  .crestSlot > button { justify-self: start; }
+  .crestSlot > figure { width: 96px; height: 112px; }
 }
