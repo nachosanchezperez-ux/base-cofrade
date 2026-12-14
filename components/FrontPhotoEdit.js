@@ -21,7 +21,9 @@ import styles from './FrontPhotoEdit.module.css'
 //   kind="crest" → escudo en la cabecera de la ficha (#escudos-front); targetId
 //                  es la Hermandad. Con escudo, placement="crest" (lápiz en su
 //                  esquina); sin él, placement="crestEmpty" (botón «Añadir
-//                  escudo» claro sobre la cabecera oscura).
+//                  escudo» claro sobre la cabecera oscura). En el directorio de
+//                  Hermandades, placement="directory": lápiz pequeño en la banda
+//                  del escudo de cada tarjeta, con escudo o sin él.
 //
 // Al guardar, la foto se ve al momento (#foto-front-al-momento): la página
 // cacheada se regenera en segundo plano y la primera recarga aún trae la
@@ -83,10 +85,11 @@ export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName =
   }
 
   // Hueco sin imagen ya rellenado: se pinta la nueva con su lápiz encima.
-  const fillsGap = placement === 'empty' || placement === 'crestEmpty'
+  const addsInGap = placement === 'empty' || placement === 'crestEmpty'
+  const fillsGap = addsInGap || placement === 'directory'
   const showSaved = Boolean(saved?.path) && fillsGap
   const label = `${hasPhoto || saved ? 'Cambiar' : 'Añadir'} ${TARGET_LABELS[kind] || 'foto'}: ${targetName}`
-  const addButton = (fillsGap && !showSaved) || (placement === 'inline' && !saved)
+  const addButton = (addsInGap && !showSaved) || (placement === 'inline' && !saved)
   const buttonClass = placement === 'inline' && !saved
     ? styles.inline
     : placement === 'crestEmpty' && addButton ? styles.crestAdd : addButton ? styles.empty : styles.pencil
@@ -116,7 +119,7 @@ export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName =
   return (
     <>
       {showSaved ? (
-        <figure className={placement === 'crestEmpty' ? styles.savedCrest : styles.savedFigure} data-crest-saved={placement === 'crestEmpty' || undefined}>
+        <figure className={placement === 'crestEmpty' ? styles.savedCrest : placement === 'directory' ? styles.savedDirectory : styles.savedFigure} data-crest-saved={placement === 'crestEmpty' || placement === 'directory' || undefined}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={saved.path} alt={saved.alt || ''} />
           {button}

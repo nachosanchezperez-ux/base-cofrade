@@ -99,3 +99,16 @@ test('cabecera de la ficha: lápiz en el escudo y, sin escudo, «Añadir escudo�
   assert.match(css, /\.crestSlot \{ display: contents; \}/)
   assert.match(css, /\.crestSlot > \* \{ grid-area: auto; \}/)
 })
+
+test('directorio: lápiz del escudo en cada tarjeta, fuera del enlace y solo con la Hermandad abierta', () => {
+  const index = read('components/BrotherhoodPublicIndex.js')
+  assert.match(index, /\{showCrest \? <FrontPhotoEdit kind="crest" targetId=\{item\.id\} targetName=\{name\} hasPhoto=\{Boolean\(item\.escudoPath\)\} placement="directory" \/> : null\}/)
+  // El lápiz va después de </Link>, nunca dentro.
+  assert.match(index, /<\/Link>\n      \{showCrest \? <FrontPhotoEdit kind="crest"/)
+  assert.match(index, /<li className=\{styles\.item\} style=\{cardColor\}>/)
+  assert.match(read('components/BrotherhoodPublicIndex.module.css'), /\.item \{ position: relative; \}/)
+  const front = read('components/FrontPhotoEdit.js')
+  assert.match(front, /const fillsGap = addsInGap \|\| placement === 'directory'/)
+  assert.match(front, /placement === 'directory' \? styles\.savedDirectory/)
+  assert.match(read('components/FrontPhotoEdit.module.css'), /\.pencil\[data-placement="directory"\]/)
+})
