@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import BrotherhoodDirectoryCrestImage from '@/components/BrotherhoodDirectoryCrestImage'
+import FrontPhotoEdit from '@/components/FrontPhotoEdit'
 import { directorySecondaryLabel, directorySlug, displayName } from '@/lib/brotherhood-directory'
 import { groupBrotherhoodsByLocality } from '@/lib/brotherhood-public-index'
 import { CALENDAR_VIEWS, calendarSelection, calendarSections, localityAnchor } from '@/lib/brotherhood-locality-calendar'
@@ -19,13 +20,17 @@ const LOCALITY_FILTERS = [
 // Tarjeta del directorio (24/11/2026): escudo grande sobre el color de la
 // Hermandad (o azul marino si no consta) y nombre debajo. Sin escudo, sus
 // iniciales en ese color: nunca un hueco vacío.
+// Con la sesión del Panel, un lápiz en la banda del escudo permite subirlo o
+// cambiarlo sin entrar en la ficha (#escudos-directorio). Va fuera del enlace.
 function BrotherhoodRow({ item, showCrest }) {
   const secondary = directorySecondaryLabel(item)
   const name = displayName(item)
+  // En la tarjeta y en el <li>: el escudo recién subido usa el mismo color.
+  const cardColor = item.color ? { '--hc-card-color': item.color } : undefined
   return (
-    <li>
+    <li className={styles.item} style={cardColor}>
       <Link href={`/hermandades/${item.slug}`} prefetch={false} className={styles.row}
-        style={item.color ? { '--hc-card-color': item.color } : undefined} data-color={item.color ? 'own' : 'hilo'}>
+        style={cardColor} data-color={item.color ? 'own' : 'hilo'}>
         <span className={styles.crest} aria-hidden="true">
           {item.escudoPath ? (
             showCrest ? <BrotherhoodDirectoryCrestImage src={item.escudoPath} alt="" width={56} height={66}
@@ -36,6 +41,7 @@ function BrotherhoodRow({ item, showCrest }) {
         </span>
         <span className={styles.copy}><strong>{name}</strong>{secondary ? <span>{secondary}</span> : null}</span>
       </Link>
+      {showCrest ? <FrontPhotoEdit kind="crest" targetId={item.id} targetName={name} hasPhoto={Boolean(item.escudoPath)} placement="directory" /> : null}
     </li>
   )
 }

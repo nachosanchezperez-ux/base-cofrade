@@ -13,8 +13,8 @@ test('túnica: lápiz sobre la imagen y, sin imagen, botón que ocupa el hueco',
   const front = read('components/FrontPhotoEdit.js')
   assert.match(front, /EMPTY_LABELS = \{ outing: 'Añadir foto', habit: 'Añadir dibujo o foto', crossGuide: 'Añadir foto', step: 'Añadir foto', piece: 'Añadir foto'(?:, [a-z]+: '[^']+')* \}/)
   // Sin imagen (placement="empty"), el botón ocupa el hueco; con ella, el lápiz.
-  assert.match(front, /const fillsGap = placement === 'empty' \|\| placement === 'crestEmpty'/)
-  assert.match(front, /const addButton = \(fillsGap && !showSaved\) \|\| \(placement === 'inline' && !saved\)/)
+  assert.match(front, /const addsInGap = placement === 'empty' \|\| placement === 'crestEmpty'/)
+  assert.match(front, /const addButton = \(addsInGap && !showSaved\) \|\| \(placement === 'inline' && !saved\)/)
   assert.match(front, /: addButton \? styles\.empty : styles\.pencil/)
 })
 
