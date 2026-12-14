@@ -55,6 +55,7 @@ import BrotherhoodChapterHabit from '@/components/BrotherhoodChapterHabit';
 import FrontPhotoEdit from '@/components/FrontPhotoEdit';
 import FrontPendingHabitEdits from '@/components/FrontPendingHabitEdits';
 import { orderBrotherhoodSteps, isOtherProcessionalStep } from '@/lib/brotherhood-processional-order';
+import { heroContrastStyle } from '@/lib/brotherhood-hero-contrast';
 import { documentedHabits as habitsWithFields, habitsBeforeSteps } from '@/lib/brotherhood-habits';
 import { brotherhoodThread } from '@/lib/brotherhood-thread';
 import EntitySectionNav from '@/components/EntitySectionNav';
@@ -950,7 +951,9 @@ export default async function HermandadDetailPage({ params, reading: readingOver
       '--brotherhood-dark': h.colores?.oscuro || '#0D2949',
       '--brotherhood-on-secondary': h.colores?.sobreSecundario || '#FFFFFF',
       // Texto legible del cortejo (HC-CORTEJO-VISUAL-01).
-      '--brotherhood-ink': cortejoInkColor(h.colores?.primario || '#153B69', h.colores?.oscuro || '#0D2949')
+      '--brotherhood-ink': cortejoInkColor(h.colores?.primario || '#153B69', h.colores?.oscuro || '#0D2949'),
+      // Cabecera sin foto legible con colores claros (4,5:1); las oscuras no cambian.
+      ...heroContrastStyle(h.colores?.primario || '#153B69'),
     }}>
       <JsonLd data={breadcrumbJsonLd([
         { name: 'Inicio', path: '/' },
