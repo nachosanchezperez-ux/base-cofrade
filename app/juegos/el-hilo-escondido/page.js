@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { hiloAccountsEnabled } from '@/lib/hilo-account'
 import JsonLd from '@/components/JsonLd'
 import HiddenThreadGame from '@/components/HiddenThreadGame'
 import { breadcrumbJsonLd, socialMetadata } from '@/lib/seo'
@@ -40,7 +41,7 @@ export default async function HiddenThreadPage() {
         </div>
       </header>
 
-      <HiddenThreadGame initialDayKey={initialDayKey} threads={threads} />
+      <HiddenThreadGame initialDayKey={initialDayKey} threads={threads} accountEnabled={hiloAccountsEnabled()} />
 
       <aside className={styles.recommendation} aria-label="Otro juego cofrade">
         <div className="shell">

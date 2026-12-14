@@ -114,7 +114,7 @@ function prefersReducedMotion() {
   return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 }
 
-export default function HiddenThreadGame({ initialDayKey = '', threads = {} }) {
+export default function HiddenThreadGame({ initialDayKey = '', threads = {}, accountEnabled = false }) {
   const [dateKey, setDateKey] = useState(initialDayKey)
   const [mode, setMode] = useState('daily')
   // Día que se está jugando: null es hoy; una fecha pasada es una partida del archivo.
@@ -753,6 +753,7 @@ export default function HiddenThreadGame({ initialDayKey = '', threads = {} }) {
           {completed && shareData ? (
             <section className={styles.finale} aria-labelledby="hilo-final-titulo">
               <h3 id="hilo-final-titulo">¡Reto completado! Comparte tu resultado</h3>
+              {accountEnabled ? <Link className={styles.secondaryButton} href="/mi-hilo">Guarda tu racha y tus partidas en Mi Hilo →</Link> : null}
 
               {!isDaily ? (
                 <div className={styles.connection}>
