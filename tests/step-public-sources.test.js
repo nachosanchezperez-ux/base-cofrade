@@ -6,7 +6,7 @@ import vm from 'node:vm'
 import { meetsPublicEditorialMinimum, publicEditorialRobots } from '../lib/supabase/public-entity-page.js'
 import { loadPublicRowsInBatches, loadPublicRowsInPages } from '../lib/supabase/public-query-batches.js'
 import { freshestUpdatedAt, latestChildUpdates } from '../lib/sitemap-child-freshness.js'
-import { contextualEntitySeoTitle } from '../lib/seo.js'
+import { contextualEntitySeoTitle, entitySocialImages } from '../lib/seo.js'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 function load(context, path) {
@@ -42,7 +42,7 @@ function fixture(kind, options = {}) {
   } }
   const context = vm.createContext({ createPublicClient: () => client, console,
     isBrotherhoodEditorialHeritageType, meetsPublicEditorialMinimum, publicEditorialRobots, loadPublicRowsInBatches, loadPublicRowsInPages, freshestUpdatedAt, latestChildUpdates,
-    process: { env: { VERCEL_ENV: 'preview' } }, seoDescription: (v) => v, pageTitle: (v) => v, contextualEntitySeoTitle })
+    process: { env: { VERCEL_ENV: 'preview' } }, seoDescription: (v) => v, pageTitle: (v) => v, contextualEntitySeoTitle, entitySocialImages })
   load(context, 'lib/supabase/step-heritage.js')
   load(context, 'lib/supabase/public-indexability.js')
   const page = read('app/pasos/[slug]/page.js')
