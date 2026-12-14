@@ -53,6 +53,9 @@ function getComponents() {
       '@/components/BrotherhoodDirectoryCrestImage': function UnexpectedCrest() {
         throw new Error('SSR fixtures do not exercise images; verify crests in browser QA')
       },
+      // Lápiz del escudo (#escudos-directorio): en el servidor no pinta nada; solo
+      // aparece en el navegador con la sesión del Panel. Igual que aquí.
+      '@/components/FrontPhotoEdit': function FrontPhotoEdit() { return null },
     }
     const index = await compileComponent('components/BrotherhoodPublicIndex.js', dependencies)
     return compileComponent('components/HermandadesDirectoryV4.js', {
