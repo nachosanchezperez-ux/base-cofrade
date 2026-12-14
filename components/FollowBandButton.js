@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import useFollowedBands from '@/components/useFollowedBands'
 import styles from './FollowBrotherhoodButton.module.css'
 
@@ -36,7 +37,9 @@ export default function FollowBandButton({ slug, name, municipality = '', placem
         <span>{isFollowing ? 'Siguiendo' : 'Seguir banda'}</span>
       </button>
       <p className={styles.hint} aria-live="polite">
-        {isFollowing ? 'Sus crucetas nuevas aparecerán destacadas en Novedades.' : 'Guárdala en este móvil, sin registrarte.'}
+        {isFollowing
+          ? <>Sus conciertos, crucetas y cambios aparecen en <Link href="/mi-hilo">Mi Hilo</Link>.</>
+          : 'Guárdala en este móvil, sin registrarte.'}
       </p>
     </div>
   )

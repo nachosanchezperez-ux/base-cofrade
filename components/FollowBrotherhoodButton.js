@@ -38,7 +38,7 @@ export default function FollowBrotherhoodButton({ slug, name, municipality = '',
       </button>
       <p className={styles.hint} aria-live="polite">
         {isFollowing
-          ? <>Sus citas llevan una estrella en <Link href="/agenda-cofrade?mis=1">tu Agenda</Link>.</>
+          ? <>Sus citas llevan una estrella en <Link href="/agenda-cofrade?mis=1">tu Agenda</Link> y te esperan en <Link href="/mi-hilo">Mi Hilo</Link>.</>
           : compact ? 'Sin registrarte: se guarda en este móvil.' : 'Guárdala en este móvil, sin registrarte.'}
       </p>
     </div>

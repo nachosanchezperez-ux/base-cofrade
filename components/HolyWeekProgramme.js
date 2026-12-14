@@ -556,7 +556,15 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
   }
 
   function follow(item) {
-    writeFollowed(toggleFollowed(followed, { slug: item.slug, name: item.parentName || item.name, municipality: municipalityOf(item).name }))
+    const isFollowing = followedSlugs.has(item.slug)
+    const brotherhood = { slug: item.slug, name: item.parentName || item.name, municipality: municipalityOf(item).name }
+    writeFollowed(toggleFollowed(followed, brotherhood))
+    // Mismo evento que «Seguir hermandad» (Mi Hilo): el favorito es el mismo.
+    trackEvent(isFollowing ? 'unfollow_brotherhood' : 'follow_brotherhood', {
+      brotherhood_name: brotherhood.name,
+      municipality: brotherhood.municipality,
+      placement: 'programa_de_mano',
+    })
   }
 
   const badge = day ? dayBadge(day) : null
