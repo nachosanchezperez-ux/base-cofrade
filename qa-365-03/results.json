@@ -1,0 +1,842 @@
+{
+ "miHilo": [
+  {
+   "overflow": 0,
+   "smallTargets": 5,
+   "smallSamples": [
+    "Colabora 62x20",
+    "Aviso legal 74x20",
+    "Privacidad 72x20",
+    "Cookies 55x20",
+    "Preferencias de cookies 163x20"
+   ],
+   "broken": 0,
+   "calendarLinks": [],
+   "mainTextStart": "MI HILO Lo que sigues Tus hermandades, bandas y localidades, con sus próximas citas y novedades. Sin registro: se guarda en este móvil. Empieza a tirar del hilo Sigue tus hermandades, tus bandas y tu pueblo con la estrella de su ficha. Aquí verás sus próximas citas, de hoy al fin de semana, y lo último que cambie. Con citas estos días Hermandad de Bendición y Esperanza Hermandad de La O Hermandad ",
+   "docHeight": 1520,
+   "width": 375,
+   "follows": false,
+   "screenshot": "mi-hilo-vacio-375.jpg",
+   "events": [
+    {
+     "name": "mi_hilo_open",
+     "parameters": {
+      "followed_brotherhoods": 0,
+      "followed_bands": 0,
+      "followed_municipalities": 0,
+      "has_follows": false,
+      "return_bucket": "primera"
+     },
+     "at": "2026-12-15T20:14:01.621Z"
+    },
+    {
+     "name": "page_view",
+     "parameters": {
+      "page_title": "Mi Hilo · Hilo Cofrade",
+      "page_location": "https://hilocofrade.es/mi-hilo",
+      "page_path": "/mi-hilo"
+     },
+     "at": "2026-12-15T20:14:01.623Z"
+    }
+   ]
+  },
+  {
+   "overflow": 0,
+   "smallTargets": 10,
+   "smallSamples": [
+    "La Casa de la Esperanza 180x22",
+    "Candelá de la O 118x22",
+    "hermandades 100x19",
+    "bandas 52x19",
+    "Agenda 54x19",
+    "Colabora 62x20",
+    "Aviso legal 74x20",
+    "Privacidad 72x20"
+   ],
+   "broken": 0,
+   "calendarLinks": [
+    "webcal://hilocofrade.es/calendario/mi-hilo/h.hermandad-de-la-macarena_b.banda-del-sol_l.lebrija.ics",
+    "https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fhilocofrade.es%2Fcalendario%2Fmi-hilo%2Fh.hermandad-de-la-maca"
+   ],
+   "mainTextStart": "MI HILO Lo que sigues Sigues 1 hermandad · 1 banda · 1 localidad. Se guarda en este móvil, sin registro. Tu agenda Este fin de semana 1 cita sáb 19 DIC CONCIERTO La Casa de la Esperanza 20:30 · Auditorio FIBES II, Sevilla La Macarena Próximas citas 27 citas jue 17 DIC BESAMANOS Besamanos a María Santísima de la Esperanza Macarena 09:00 · Basílica de Santa María de la Esperanza Macarena, Sevilla La",
+   "docHeight": 3696,
+   "width": 375,
+   "follows": true,
+   "screenshot": "mi-hilo-con-375.jpg",
+   "events": [
+    {
+     "name": "mi_hilo_open",
+     "parameters": {
+      "followed_brotherhoods": 1,
+      "followed_bands": 1,
+      "followed_municipalities": 1,
+      "has_follows": true,
+      "return_bucket": "primera"
+     },
+     "at": "2026-12-15T20:14:05.887Z"
+    },
+    {
+     "name": "mi_hilo_agenda_view",
+     "parameters": {
+      "items_count": 28,
+      "today_count": 0,
+      "updates_count": 1
+     },
+     "at": "2026-12-15T20:14:05.887Z"
+    },
+    {
+     "name": "page_view",
+     "parameters": {
+      "page_title": "Mi Hilo · Hilo Cofrade",
+      "page_location": "https://hilocofrade.es/mi-hilo",
+      "page_path": "/mi-hilo"
+     },
+     "at": "2026-12-15T20:14:05.889Z"
+    }
+   ]
+  },
+  {
+   "overflow": 0,
+   "smallTargets": 5,
+   "smallSamples": [
+    "Colabora 62x20",
+    "Aviso legal 74x20",
+    "Privacidad 72x20",
+    "Cookies 55x20",
+    "Preferencias de cookies 163x20"
+   ],
+   "broken": 0,
+   "calendarLinks": [],
+   "mainTextStart": "MI HILO Lo que sigues Tus hermandades, bandas y localidades, con sus próximas citas y novedades. Sin registro: se guarda en este móvil. Empieza a tirar del hilo Sigue tus hermandades, tus bandas y tu pueblo con la estrella de su ficha. Aquí verás sus próximas citas, de hoy al fin de semana, y lo último que cambie. Con citas estos días Hermandad de Bendición y Esperanza Hermandad de La O Hermandad ",
+   "docHeight": 1523,
+   "width": 390,
+   "follows": false,
+   "screenshot": "mi-hilo-vacio-390.jpg",
+   "events": [
+    {
+     "name": "mi_hilo_open",
+     "parameters": {
+      "followed_brotherhoods": 0,
+      "followed_bands": 0,
+      "followed_municipalities": 0,
+      "has_follows": false,
+      "return_bucket": "primera"
+     },
+     "at": "2026-12-15T20:14:09.967Z"
+    },
+    {
+     "name": "page_view",
+     "parameters": {
+      "page_title": "Mi Hilo · Hilo Cofrade",
+      "page_location": "https://hilocofrade.es/mi-hilo",
+      "page_path": "/mi-hilo"
+     },
+     "at": "2026-12-15T20:14:09.974Z"
+    }
+   ]
+  },
+  {
+   "overflow": 0,
+   "smallTargets": 10,
+   "smallSamples": [
+    "La Casa de la Esperanza 180x22",
+    "Candelá de la O 118x22",
+    "hermandades 100x19",
+    "bandas 52x19",
+    "Agenda 54x19",
+    "Colabora 62x20",
+    "Aviso legal 74x20",
+    "Privacidad 72x20"
+   ],
+   "broken": 0,
+   "calendarLinks": [
+    "webcal://hilocofrade.es/calendario/mi-hilo/h.hermandad-de-la-macarena_b.banda-del-sol_l.lebrija.ics",
+    "https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fhilocofrade.es%2Fcalendario%2Fmi-hilo%2Fh.hermandad-de-la-maca"
+   ],
+   "mainTextStart": "MI HILO Lo que sigues Sigues 1 hermandad · 1 banda · 1 localidad. Se guarda en este móvil, sin registro. Tu agenda Este fin de semana 1 cita sáb 19 DIC CONCIERTO La Casa de la Esperanza 20:30 · Auditorio FIBES II, Sevilla La Macarena Próximas citas 27 citas jue 17 DIC BESAMANOS Besamanos a María Santísima de la Esperanza Macarena 09:00 · Basílica de Santa María de la Esperanza Macarena, Sevilla La",
+   "docHeight": 3702,
+   "width": 390,
+   "follows": true,
+   "screenshot": "mi-hilo-con-390.jpg",
+   "afterMore": 5902,
+   "events": [
+    {
+     "name": "mi_hilo_open",
+     "parameters": {
+      "followed_brotherhoods": 1,
+      "followed_bands": 1,
+      "followed_municipalities": 1,
+      "has_follows": true,
+      "return_bucket": "primera"
+     },
+     "at": "2026-12-15T20:14:14.034Z"
+    },
+    {
+     "name": "mi_hilo_agenda_view",
+     "parameters": {
+      "items_count": 28,
+      "today_count": 0,
+      "updates_count": 1
+     },
+     "at": "2026-12-15T20:14:14.034Z"
+    },
+    {
+     "name": "page_view",
+     "parameters": {
+      "page_title": "Mi Hilo · Hilo Cofrade",
+      "page_location": "https://hilocofrade.es/mi-hilo",
+      "page_path": "/mi-hilo"
+     },
+     "at": "2026-12-15T20:14:14.038Z"
+    },
+    {
+     "name": "calendar_add",
+     "parameters": {
+      "calendar_scope": "followed",
+      "calendar_client": "webcal",
+      "item_name": "Mi Hilo"
+     },
+     "at": "2026-12-15T20:14:17.401Z"
+    }
+   ]
+  }
+ ],
+ "follow": {
+  "found": true,
+  "before": "false",
+  "after": "true",
+  "url": "https://hilocofrade.es/hermandades/hermandad-de-la-macarena",
+  "stored": "[{\"slug\":\"hermandad-de-la-macarena\",\"name\":\"La Macarena\",\"municipality\":\"Sevilla\"}]",
+  "events": [
+   {
+    "name": "page_view",
+    "parameters": {
+     "page_title": "La Macarena (Sevilla): titulares y pasos · Hilo Cofrade",
+     "page_location": "https://hilocofrade.es/hermandades/hermandad-de-la-macarena",
+     "page_path": "/hermandades/hermandad-de-la-macarena"
+    },
+    "at": "2026-12-15T20:14:19.148Z"
+   },
+   {
+    "name": "follow_brotherhood",
+    "parameters": {
+     "brotherhood_name": "La Macarena",
+     "municipality": "Sevilla",
+     "placement": "ficha_hermandad"
+    },
+    "at": "2026-12-15T20:14:20.804Z"
+   }
+  ],
+  "afterUnfollow": "[]"
+ },
+ "foremenUi": [
+  {
+   "overflow": 0,
+   "smallTargets": 7,
+   "smallSamples": [
+    "← Volver a la portada 140x19",
+    "Nueva consulta 119x22",
+    "Colabora 62x20",
+    "Aviso legal 74x20",
+    "Privacidad 72x20",
+    "Cookies 55x20",
+    "Preferencias de cookies 163x20"
+   ],
+   "broken": 0,
+   "calendarLinks": [],
+   "mainTextStart": "← Volver a la portada TIRA DEL HILO Pregunta a Hilo Cofrade Conversa con la enciclopedia: pregunta como lo harías a otro cofrade, sigue preguntando sobre la respuesta y descubre cómo se relacionan hermandades, imágenes, bandas y marchas. Solo responde con lo que está publicado en Hilo Cofrade. TÚ capataces del Domingo de Ramos 2027 HILO COFRADE Capataces · Sevilla capital · 2027. 0 de 18 pasos con",
+   "docHeight": 3109,
+   "width": 375,
+   "filters": 1,
+   "screenshot": "capataces-375.jpg",
+   "events": [
+    {
+     "name": "site_search",
+     "parameters": {
+      "search_term": "capataces del Domingo de Ramos 2027",
+      "results_count": 0
+     },
+     "at": "2026-12-15T20:14:22.201Z"
+    },
+    {
+     "name": "page_view",
+     "parameters": {
+      "page_title": "Pregunta a Hilo Cofrade | Tira del hilo · Hilo Cofrade",
+      "page_location": "https://hilocofrade.es/pregunta",
+      "page_path": "/pregunta"
+     },
+     "at": "2026-12-15T20:14:22.214Z"
+    }
+   ]
+  },
+  {
+   "overflow": 0,
+   "smallTargets": 7,
+   "smallSamples": [
+    "← Volver a la portada 140x19",
+    "Nueva consulta 119x22",
+    "Colabora 62x20",
+    "Aviso legal 74x20",
+    "Privacidad 72x20",
+    "Cookies 55x20",
+    "Preferencias de cookies 163x20"
+   ],
+   "broken": 0,
+   "calendarLinks": [],
+   "mainTextStart": "← Volver a la portada TIRA DEL HILO Pregunta a Hilo Cofrade Conversa con la enciclopedia: pregunta como lo harías a otro cofrade, sigue preguntando sobre la respuesta y descubre cómo se relacionan hermandades, imágenes, bandas y marchas. Solo responde con lo que está publicado en Hilo Cofrade. TÚ capataces del Domingo de Ramos 2027 HILO COFRADE Capataces · Sevilla capital · 2027. 0 de 18 pasos con",
+   "docHeight": 3043,
+   "width": 390,
+   "filters": 1,
+   "screenshot": "capataces-390.jpg",
+   "events": [
+    {
+     "name": "site_search",
+     "parameters": {
+      "search_term": "capataces del Domingo de Ramos 2027",
+      "results_count": 0
+     },
+     "at": "2026-12-15T20:14:27.636Z"
+    },
+    {
+     "name": "page_view",
+     "parameters": {
+      "page_title": "Pregunta a Hilo Cofrade | Tira del hilo · Hilo Cofrade",
+      "page_location": "https://hilocofrade.es/pregunta",
+      "page_path": "/pregunta"
+     },
+     "at": "2026-12-15T20:14:27.640Z"
+    }
+   ]
+  }
+ ],
+ "foremenCoverage": [
+  {
+   "q": "capataces del viernes de dolores 2027",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2027. 0 de 10 pasos con capataz documentado. En otros 8 pasos se indica el capataz vigente en ficha, sin confirmación para 2027.",
+   "items": 10,
+   "sinConfirmar": 10,
+   "sinDato": 0,
+   "vigente": 8,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del sabado de pasion 2027",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2027. 0 de 16 pasos con capataz documentado. En otros 6 pasos se indica el capataz vigente en ficha, sin confirmación para 2027.",
+   "items": 16,
+   "sinConfirmar": 16,
+   "sinDato": 0,
+   "vigente": 6,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del domingo de ramos 2027",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2027. 0 de 18 pasos con capataz documentado. En otros 9 pasos se indica el capataz vigente en ficha, sin confirmación para 2027.",
+   "items": 18,
+   "sinConfirmar": 18,
+   "sinDato": 0,
+   "vigente": 9,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del lunes santo 2027",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2027. 2 de 17 pasos con capataz documentado. En otros 6 pasos se indica el capataz vigente en ficha, sin confirmación para 2027.",
+   "items": 17,
+   "sinConfirmar": 15,
+   "sinDato": 0,
+   "vigente": 6,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del martes santo 2027",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2027. 2 de 18 pasos con capataz documentado. En otros 10 pasos se indica el capataz vigente en ficha, sin confirmación para 2027.",
+   "items": 18,
+   "sinConfirmar": 16,
+   "sinDato": 0,
+   "vigente": 10,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del miercoles santo 2027",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2027. 0 de 19 pasos con capataz documentado. En otros 10 pasos se indica el capataz vigente en ficha, sin confirmación para 2027.",
+   "items": 19,
+   "sinConfirmar": 19,
+   "sinDato": 0,
+   "vigente": 10,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del jueves santo 2027",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2027. 0 de 14 pasos con capataz documentado. En otros 9 pasos se indica el capataz vigente en ficha, sin confirmación para 2027.",
+   "items": 14,
+   "sinConfirmar": 14,
+   "sinDato": 0,
+   "vigente": 9,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del madrugada 2027",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2027. 2 de 12 pasos con capataz documentado. En otros 6 pasos se indica el capataz vigente en ficha, sin confirmación para 2027.",
+   "items": 12,
+   "sinConfirmar": 10,
+   "sinDato": 0,
+   "vigente": 6,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del viernes santo 2027",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2027. 0 de 12 pasos con capataz documentado. En otros 4 pasos se indica el capataz vigente en ficha, sin confirmación para 2027.",
+   "items": 12,
+   "sinConfirmar": 12,
+   "sinDato": 0,
+   "vigente": 4,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del sabado santo 2027",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2027. 1 de 11 pasos con capataz documentado. En otros 3 pasos se indica el capataz vigente en ficha, sin confirmación para 2027.",
+   "items": 11,
+   "sinConfirmar": 10,
+   "sinDato": 0,
+   "vigente": 3,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del domingo de resurreccion 2027",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2027. 0 de 2 pasos con capataz documentado.",
+   "items": 2,
+   "sinConfirmar": 2,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del viernes de dolores 2026",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2026. 0 de 10 pasos con capataz documentado. Los pasos se muestran según el Programa de Mano actual; los nombres corresponden a 2026.",
+   "items": 10,
+   "sinConfirmar": 0,
+   "sinDato": 10,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del sabado de pasion 2026",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2026. 0 de 16 pasos con capataz documentado. Los pasos se muestran según el Programa de Mano actual; los nombres corresponden a 2026.",
+   "items": 16,
+   "sinConfirmar": 0,
+   "sinDato": 16,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del domingo de ramos 2026",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2026. 0 de 18 pasos con capataz documentado. Los pasos se muestran según el Programa de Mano actual; los nombres corresponden a 2026.",
+   "items": 18,
+   "sinConfirmar": 0,
+   "sinDato": 18,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del lunes santo 2026",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Sevilla capital · 2026. 4 de 17 pasos con capataz documentado. Los pasos se muestran según el Programa de Mano actual; los nombres corresponden a 2026.",
+   "items": 17,
+   "sinConfirmar": 0,
+   "sinDato": 13,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del martes santo 2026",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del miercoles santo 2026",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del jueves santo 2026",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del madrugada 2026",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del viernes santo 2026",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del sabado santo 2026",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del domingo de resurreccion 2026",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del viernes de dolores 2027 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del sabado de pasion 2027 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del domingo de ramos 2027 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del lunes santo 2027 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del martes santo 2027 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del miercoles santo 2027 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del jueves santo 2027 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del madrugada 2027 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del viernes santo 2027 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del sabado santo 2027 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del domingo de resurreccion 2027 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del viernes de dolores 2026 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del sabado de pasion 2026 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del domingo de ramos 2026 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del lunes santo 2026 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del martes santo 2026 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del miercoles santo 2026 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del jueves santo 2026 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del madrugada 2026 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del viernes santo 2026 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del sabado santo 2026 provincia",
+   "status": 429,
+   "kind": "not_documented",
+   "roster": false,
+   "answer": "Has hecho muchas consultas seguidas. Espera un momento y vuelve a preguntar.",
+   "items": 0,
+   "sinConfirmar": 0,
+   "sinDato": 0,
+   "vigente": 0,
+   "referencia2026": 0
+  },
+  {
+   "q": "capataces del domingo de resurreccion 2026 provincia",
+   "status": 200,
+   "kind": "answer",
+   "roster": true,
+   "answer": "Capataces · Provincia de Sevilla (sin la capital) · 2026. 0 de 4 pasos con capataz documentado. Los pasos se muestran según el Programa de Mano actual; los nombres corresponden a 2026.",
+   "items": 4,
+   "sinConfirmar": 0,
+   "sinDato": 4,
+   "vigente": 0,
+   "referencia2026": 0
+  }
+ ]
+}
