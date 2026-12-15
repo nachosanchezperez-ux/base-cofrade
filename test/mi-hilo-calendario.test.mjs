@@ -2,16 +2,17 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { calendarSubscribeLinks, miHiloCalendarFollows, miHiloCalendarPath } from '../lib/agenda-ics-links.js'
-import { miHiloCalendarItems } from '../lib/agenda-ics.js'
+import { buildAgendaCalendar, miHiloCalendarItems } from '../lib/agenda-ics.js'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 
-test('solo hermandades: se conserva la ruta «Mis hermandades» (suscripciones existentes)', () => {
+test('Mi Hilo usa siempre su ruta; «Mis hermandades» sigue existiendo para quien ya está suscrito', () => {
   assert.equal(
     miHiloCalendarPath({ brotherhoods: [{ slug: 'hermandad-de-la-macarena' }], bands: [], municipalities: [] }),
-    '/calendario/mis-hermandades/hermandad-de-la-macarena.ics',
+    '/calendario/mi-hilo/h.hermandad-de-la-macarena.ics',
   )
   assert.equal(miHiloCalendarPath({}), '')
+  assert.match(read('app/calendario/mis-hermandades/[slugs]/route.js'), /brotherhoodsCalendarItems\(items, slugs\)/)
 })
 
 test('con bandas o localidades: una ruta de Mi Hilo ordenada y estable', () => {
@@ -50,11 +51,30 @@ test('reúne actos de hermandades, bandas y localidades seguidas, una vez cada u
   assert.deepEqual(result.map((item) => item.key), ['a1', 'a2', 'a3'])
 })
 
+test('incluye las igualás y ensayos de lo seguido, sin suspendidas ni pasadas, con su enlace', () => {
+  const crew = [
+    { id: 'c1', title: 'Igualá de prueba', eventTypeLabel: 'Igualá', date: '2099-02-01', startTime: '21:00', isUpcoming: true, location: 'Casa hermandad', municipality: 'Lebrija', brotherhoodName: 'Otra', brotherhoodHref: '/hermandades/otra', anchor: 'iguala-c1' },
+    { id: 'c2', title: 'Ensayo de prueba', eventTypeLabel: 'Ensayo', date: '2099-02-02', isUpcoming: true, municipality: 'Sevilla', brotherhoodName: 'A', brotherhoodHref: '/hermandades/a-her', detailHref: '/igualas-y-ensayos/ensayo-prueba' },
+    { id: 'c3', title: 'Suspendida', date: '2099-02-03', isUpcoming: true, eventStatus: 'cancelled', municipality: 'Lebrija', brotherhoodHref: '/hermandades/otra' },
+    { id: 'c4', title: 'Pasada', date: '2000-02-03', isUpcoming: false, municipality: 'Lebrija', brotherhoodHref: '/hermandades/otra' },
+    { id: 'c5', title: 'No seguida', date: '2099-02-03', isUpcoming: true, municipality: 'Écija', brotherhoodHref: '/hermandades/otra' },
+  ]
+  const result = miHiloCalendarItems([], { brotherhoods: ['a-her'], municipalities: ['lebrija'] }, crew)
+  assert.deepEqual(result.map((item) => item.key), ['crew:c1', 'crew:c2'])
+  const body = buildAgendaCalendar({ name: 'Mi Hilo', items: result, now: new Date('2026-12-15T12:00:00Z') })
+  assert.match(body, /SUMMARY:Igualá de prueba/)
+  assert.match(body, /DTSTART;TZID=Europe\/Madrid:20990201T210000/)
+  assert.match(body, /URL:https:\/\/hilocofrade\.es\/igualas-y-ensayos#iguala-c1/)
+  assert.match(body.replace(/\r\n /g, ''), /URL:https:\/\/hilocofrade\.es\/igualas-y-ensayos\/ensayo-prueba/)
+  assert.doesNotMatch(body, /Suspendida|Pasada|No seguida/)
+})
+
 test('Mi Hilo ofrece la suscripción también a quien sigue solo bandas o localidades', () => {
   const source = read('components/MiHilo.js')
   assert.match(source, /path=\{miHiloCalendarPath\(follows\)\}/)
   assert.match(source, /\{followCount \? \(\s*<CalendarSubscribeLinks/)
   const route = read('app/calendario/mi-hilo/[seleccion]/route.js')
-  assert.match(route, /miHiloCalendarItems\(items, follows\)/)
+  assert.match(route, /miHiloCalendarItems\(items, follows, crewEvents\)/)
+  assert.match(route, /getCrewEventDirectory\(\)\.catch/)
   assert.match(route, /status: 404/)
 })

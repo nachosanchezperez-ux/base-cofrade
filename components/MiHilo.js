@@ -307,12 +307,11 @@ export default function MiHilo({ entries = [], updates = [], suggestions = { bro
                   Mientras, mira la <Link href="/agenda-cofrade">agenda completa</Link>.
                 </p>
               )}
-              {/* Una suscripción con todo lo seguido; solo hermandades mantiene la
-                  ruta «Mis hermandades» de siempre. */}
+              {/* Una suscripción con todo lo seguido, igualás incluidas. */}
               {followCount ? (
                 <CalendarSubscribeLinks
                   path={miHiloCalendarPath(follows)}
-                  label={follows.bands.length || follows.municipalities.length ? 'Mi Hilo' : 'Mis hermandades'}
+                  label="Mi Hilo"
                   scope="followed"
                   className={styles.subscribe}
                 />
