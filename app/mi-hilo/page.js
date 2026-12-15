@@ -2,6 +2,7 @@ import { connection } from 'next/server'
 import MiHilo from '@/components/MiHilo'
 import { buildMiHiloAgenda, miHiloSuggestions } from '@/lib/mi-hilo'
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade'
+import { PLATFORM_UPDATES_EXTENDED_LIMIT } from '@/lib/platform-updates'
 import { getPublicPlatformUpdates } from '@/lib/supabase/platform-updates'
 import { getCrewEventDirectory } from '@/lib/supabase/public-directory-cache'
 
@@ -29,7 +30,8 @@ export default async function MiHiloPage() {
       console.error('[Hilo Cofrade] Mi Hilo sin igualás temporalmente', { error: error instanceof Error ? error.message : String(error) })
       return []
     }),
-    getPublicPlatformUpdates().catch((error) => {
+    // 40 avisos (la campana muestra 10): más margen para cruzar con lo seguido.
+    getPublicPlatformUpdates(PLATFORM_UPDATES_EXTENDED_LIMIT).catch((error) => {
       console.error('[Hilo Cofrade] Mi Hilo sin novedades temporalmente', { error: error instanceof Error ? error.message : String(error) })
       return []
     }),

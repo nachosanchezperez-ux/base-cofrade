@@ -177,7 +177,7 @@ test('la página no se indexa, no hace consultas nuevas y no pide registro', () 
   assert.doesNotMatch(page, /from\('|createClient|auth/)
   assert.match(page, /getAgendaCofrade\(\)/)
   assert.match(page, /getCrewEventDirectory\(\)/)
-  assert.match(page, /getPublicPlatformUpdates\(\)/)
+  assert.match(page, /getPublicPlatformUpdates\(PLATFORM_UPDATES_EXTENDED_LIMIT\)/)
 })
 
 test('analítica con consentimiento y sin nombres en las aperturas', () => {
@@ -214,4 +214,13 @@ test('retorno a Mi Hilo por tramos, guardando solo la fecha de la última apertu
 
 test('el botón activo sobre fondo claro (Agenda, guía municipal) se ve en granate', () => {
   assert.match(read('components/FollowBrotherhoodButton.module.css'), /\.compact \.active \{ border-color: #9f1730; background: #9f1730; color: #fff; \}/)
+})
+
+test('Mi Hilo pide 40 novedades; la campana y la portada siguen con 10', () => {
+  const page = readFileSync(new URL('../app/mi-hilo/page.js', import.meta.url), 'utf8')
+  assert.match(page, /getPublicPlatformUpdates\(PLATFORM_UPDATES_EXTENDED_LIMIT\)/)
+  const api = readFileSync(new URL('../app/api/novedades/route.js', import.meta.url), 'utf8')
+  assert.match(api, /getPublicPlatformUpdates\(\)/)
+  const loader = readFileSync(new URL('../lib/supabase/platform-updates.js', import.meta.url), 'utf8')
+  assert.match(loader, /hilo-cofrade-platform-updates-v6-mi-hilo-40/)
 })
