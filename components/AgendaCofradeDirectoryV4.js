@@ -1,5 +1,6 @@
 'use client'
 
+import { eventScheduleChange } from '@/lib/event-schedule-change'
 import { agendaScheduleDateLabel } from '@/lib/agenda-schedule-steps'
 import EventScheduleNotice from '@/components/EventScheduleNotice'
 import Image from 'next/image'
@@ -745,7 +746,8 @@ export default function AgendaCofradeDirectoryV4({
                         <span>{displayDateInfo.month}</span>
                         {displayDateInfo.year && String(displayDateInfo.year) !== currentYear ? <small>{displayDateInfo.year}</small> : null}
                       </time>
-                      <div className={`${styles.cardBody} ${mobileStyles.cardBody}`}><EventScheduleNotice item={item} />
+                      <div className={`${styles.cardBody} ${mobileStyles.cardBody}`}>
+                        {eventScheduleChange(item).status !== 'rescheduled' ? <EventScheduleNotice item={item} /> : null}
                         {isOutingEvent(item) && !item.timeText ? (
                           <div className={mobileStyles.outingTimes}>
                             <div><span>Salida</span><strong>{item.startTime || scheduleTimeHint(item.schedule, 'departure') || 'Por confirmar'}</strong><small>{schedulePrecision(item.schedule, 'departure')}</small></div>
