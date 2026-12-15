@@ -28,7 +28,8 @@ const ICONS = {
     </>
   ),
   // Estrella: lo que no pasa todos los años.
-  extraordinarias: <path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z" />,
+  // Mi Hilo: la estrella de seguir (antes, Extraordinarias).
+  'mi-hilo': <path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z" />,
 }
 
 function TabIcon({ name }) {

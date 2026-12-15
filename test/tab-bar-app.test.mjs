@@ -4,8 +4,8 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { activeTab, showTabBar, TAB_ITEMS } from '../lib/tab-bar.js'
 
-test('cinco accesos de consulta diaria: Inicio, Agenda, Semana Santa, Música y Extraordinarias', () => {
-  assert.deepEqual(TAB_ITEMS.map((item) => item.label), ['Inicio', 'Agenda', 'Semana Santa', 'Música', 'Extraordinarias'])
+test('cinco accesos de consulta diaria: Inicio, Agenda, Semana Santa, Música y Mi Hilo (propuesta 15/12/2026)', () => {
+  assert.deepEqual(TAB_ITEMS.map((item) => item.label), ['Inicio', 'Agenda', 'Semana Santa', 'Música', 'Mi Hilo'])
   // Todas son rutas que ya existen: no se crean secciones nuevas.
   for (const item of TAB_ITEMS.filter((tab) => tab.href !== '/')) {
     assert.ok(existsSync(new URL(`../app${item.href}/page.js`, import.meta.url)), item.href)
@@ -21,8 +21,10 @@ test('marca la pestaña de la sección actual (gana la ruta más larga)', () => 
   assert.equal(activeTab('/semana-santa/2027/cambios-musicales'), 'musica')
   assert.equal(activeTab('/bandas/banda-del-sol'), 'musica')
   assert.equal(activeTab('/marchas/amarguras'), 'musica')
-  assert.equal(activeTab('/extraordinarias'), 'extraordinarias')
-  assert.equal(activeTab('/virgenes-coronadas'), 'extraordinarias')
+  assert.equal(activeTab('/mi-hilo'), 'mi-hilo')
+  // Extraordinarias sale de la barra pero no se queda sin pestaña ni acceso.
+  assert.equal(activeTab('/extraordinarias'), 'agenda')
+  assert.equal(activeTab('/virgenes-coronadas'), 'semana-santa')
   assert.equal(activeTab('/agenda-cofradeX'), '')
   assert.equal(activeTab('/el-hilo-se-mueve'), '')
 })

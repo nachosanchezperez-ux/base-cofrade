@@ -187,11 +187,13 @@ test('analítica con consentimiento y sin nombres en las aperturas', () => {
   assert.match(read('components/HolyWeekProgramme.js'), /placement: 'programa_de_mano'/)
 })
 
-test('accesos: menú y pestaña Agenda, sin quitar ni cambiar la barra inferior', () => {
+test('accesos: menú y pestaña propia en la barra inferior (propuesta 15/12/2026)', () => {
   const agenda = MENU_GROUPS.find((group) => group.id === 'agenda').sections[0].links.map(([href]) => href)
   assert.ok(agenda.includes('/mi-hilo'))
-  assert.deepEqual(TAB_ITEMS.map((item) => item.key), ['inicio', 'agenda', 'semana-santa', 'musica', 'extraordinarias'])
-  assert.equal(activeTab('/mi-hilo'), 'agenda')
+  assert.deepEqual(TAB_ITEMS.map((item) => item.key), ['inicio', 'agenda', 'semana-santa', 'musica', 'mi-hilo'])
+  assert.equal(activeTab('/mi-hilo'), 'mi-hilo')
+  // Extraordinarias conserva su grupo del menú.
+  assert.ok(MENU_GROUPS.some((group) => group.id === 'extraordinarias'))
   assert.match(read('components/MunicipalityAgendaHub.js'), /<FollowMunicipalityButton slug=\{hub\.slug\}/)
 })
 
