@@ -8,7 +8,7 @@ import useFollowedBrotherhoods from '@/components/useFollowedBrotherhoods'
 import useFollowedMunicipalities from '@/components/useFollowedMunicipalities'
 import { trackEvent } from '@/lib/analytics/client'
 import { agendaDayTimes, madridNow } from '@/lib/agenda-clock'
-import { followedCalendarPath } from '@/lib/agenda-ics-links'
+import { miHiloCalendarPath } from '@/lib/agenda-ics-links'
 import { plural } from '@/lib/plural'
 import {
   MI_HILO_ENTITY_HREF,
@@ -307,10 +307,11 @@ export default function MiHilo({ entries = [], updates = [], suggestions = { bro
                   Mientras, mira la <Link href="/agenda-cofrade">agenda completa</Link>.
                 </p>
               )}
-              {follows.brotherhoods.length ? (
+              {/* Una suscripción con todo lo seguido, igualás incluidas. */}
+              {followCount ? (
                 <CalendarSubscribeLinks
-                  path={followedCalendarPath(follows.brotherhoods.map((item) => item.slug))}
-                  label="Mis hermandades"
+                  path={miHiloCalendarPath(follows)}
+                  label="Mi Hilo"
                   scope="followed"
                   className={styles.subscribe}
                 />
