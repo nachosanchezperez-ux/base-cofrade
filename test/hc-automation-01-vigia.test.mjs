@@ -105,12 +105,12 @@ test('el piloto no programa cron, solo lee y reutiliza el motor de Ingesta estru
 
 test('una convocatoria con varios pasos y ensayos da un registro por cita, con su paso', async () => {
   const { extractProposals } = await import('../lib/source-watch/extract.js')
-  const text = 'Paso de Misterio Igualá: 6 de febrero a las 12:00 h. Primer Ensayo: 18 de febrero a las 21:00 h. Paso de Palio Igualá: 7 de febrero a las 12:00 h.'
+  const text = 'Paso de Misterio Igualá: 6 de febrero a las 12:00 h. Primer Ensayo: 18 de febrero a las 21:00 h. Paso del Santísimo Cristo de la Humildad Igualá: 7 de febrero a las 12:00 h.'
   const proposals = extractProposals(item('Convocatoria de igualás y ensayos', text, '2026-12-01'), brotherhood, opts)
   assert.deepEqual(proposals.map((p) => [p.record.subtipo, p.record.fecha, p.record.hora, p.record.paso]), [
     ['iguala', '2027-02-06', '12:00', 'Paso de Misterio'],
     ['ensayo', '2027-02-18', '21:00', 'Paso de Misterio'],
-    ['iguala', '2027-02-07', '12:00', 'Paso de Palio'],
+    ['iguala', '2027-02-07', '12:00', 'Paso del Santísimo Cristo de la Humildad'],
   ])
   assert.equal(new Set(proposals.map((p) => p.id)).size, 3)
   assert.ok(proposals.every((p) => p.confidence === 'alta' && p.record.evidencia.length > 10))
