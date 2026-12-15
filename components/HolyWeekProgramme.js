@@ -648,6 +648,8 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
             </button>
           </li>)}
         </ul> : <p className={styles.noResults}>Aún no has marcado ninguna. Abre una cofradía y toca la estrella para añadirla.</p>}
+        {/* Las mismas estrellas alimentan Mi Hilo: una sola línea, solo si hay algo marcado. */}
+        {mine.length ? <p className={styles.mineMore}><Link href="/mi-hilo" onClick={() => trackEvent('mi_hilo_entry', { placement: 'programa_de_mano' })}>Sus cultos y citas de todo el año, en Mi Hilo <span aria-hidden="true">→</span></Link></p> : null}
       </section>
 
       {day ? <section id={day.id} className={styles.day} hidden={showMine} aria-labelledby={`${day.id}-titulo`}>
