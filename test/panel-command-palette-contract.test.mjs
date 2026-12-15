@@ -8,6 +8,7 @@ const palette = read('components/panel/PanelCommandPalette.js')
 const paletteStyles = read('components/panel/PanelCommandPalette.module.css')
 const searchRoute = read('app/api/panel/search/route.js')
 const layout = read('app/panel/(protected)/layout.js')
+const navigation = read('lib/panel/navigation.js')
 
 test('la paleta global abre con comando de teclado y acciones explícitas', () => {
   assert.match(palette, /event\.metaKey \|\| event\.ctrlKey/)
@@ -21,10 +22,12 @@ test('la paleta global abre con comando de teclado y acciones explícitas', () =
 test('la búsqueda global conserva recientes y ofrece altas editoriales seguras', () => {
   assert.match(palette, /hilo-panel-recents-v1/)
   assert.match(palette, /localStorage\.setItem/)
-  assert.match(palette, /\/panel\/hermandades\/nueva/)
-  assert.match(palette, /\/panel\/imagenes\/nueva/)
-  assert.match(palette, /\/panel\/pasos\/nuevo/)
-  assert.match(palette, /\/panel\/agentes\/nuevo/)
+  // Desde HC-PANEL-360 · B1 las altas viven en lib/panel/navigation.js.
+  assert.match(palette, /CREATE_ITEMS = PANEL_CREATE_ITEMS/)
+  assert.match(navigation, /\/panel\/hermandades\/nueva/)
+  assert.match(navigation, /\/panel\/imagenes\/nueva/)
+  assert.match(navigation, /\/panel\/pasos\/nuevo/)
+  assert.match(navigation, /\/panel\/agentes\/nuevo/)
   assert.match(palette, /canEdit \? CREATE_ITEMS/)
 })
 
@@ -43,6 +46,7 @@ test('el endpoint de búsqueda exige sesión editorial y limita las entidades na
 test('la paleta se monta una sola vez en el layout protegido y tiene adaptación móvil', () => {
   assert.match(layout, /PanelCommandPalette/)
   assert.match(layout, /canEdit=\{canEdit\}/)
+  assert.match(layout, /role=\{user\.role\}/)
   assert.match(paletteStyles, /z-index: 120/)
   assert.match(paletteStyles, /@media \(max-width: 860px\)/)
   assert.match(paletteStyles, /max-height: min\(78vh, 720px\)/)

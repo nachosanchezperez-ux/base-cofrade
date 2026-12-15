@@ -162,7 +162,7 @@ export default async function PanelExtraordinaryOutingsPage({ searchParams }) {
       </section>
 
       {canEdit ? (
-        <section className={styles.editorSection}>
+        <section className={styles.editorSection} id="crear">
           <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Nueva salida</span><h2>Crear extraordinaria</h2></div><p>Se crea como borrador. Después entrarás en la ficha completa para añadir horarios, música, fuentes y multimedia.</p></div>
           <form action={createExtraordinaryAction} className={`${styles.panelCard} ${styles.editorForm}`}>
             <div className={styles.formGrid}>
