@@ -95,8 +95,16 @@ test('el feed mezcla fuentes, conserva orden cronológico y no supera diez aviso
     rootEntityId: `band-${index}`,
     dateTime: new Date(now.getTime() - (index + 2) * 3600000).toISOString(),
   }))
-  const items = buildPlatformUpdates({ discoveryThreads: threads, musicChanges: [music()], limit: 50, now })
+  const items = buildPlatformUpdates({ discoveryThreads: threads, musicChanges: [music()], now })
   assert.equal(items.length, 10)
+  // Mi Hilo pide más (hasta 40); nunca por encima de ese tope.
+  assert.equal(buildPlatformUpdates({ discoveryThreads: threads, musicChanges: [music()], limit: 50, now }).length, 15)
+  const many = Array.from({ length: 60 }, (_, index) => discovery({
+    id: `band-many-${index}:discography`,
+    rootEntityId: `band-many-${index}`,
+    dateTime: new Date(now.getTime() - (index + 2) * 3600000).toISOString(),
+  }))
+  assert.equal(buildPlatformUpdates({ discoveryThreads: many, limit: 50, now }).length, 40)
   assert.equal(items[0].id, 'music-change:incoming-2027')
   assert.equal(items[1].dateVerb, 'Actualizado')
   assert.ok(items.every((item, index) => !index || item.dateTime <= items[index - 1].dateTime))
