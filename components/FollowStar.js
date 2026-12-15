@@ -26,7 +26,7 @@ function StarButton({ active, name, onToggle, variant = 'corner', children }) {
   return (
     <button
       type="button"
-      className={variant === 'pill' ? styles.pill : styles.corner}
+      className={variant === 'pill' ? styles.pill : variant === 'inline' ? styles.inline : styles.corner}
       aria-pressed={active}
       aria-label={children ? undefined : `${active ? 'Dejar de seguir' : 'Seguir'} ${name}`}
       title={children ? undefined : (active ? 'Siguiendo · en Mi Hilo' : 'Seguir en Mi Hilo')}
@@ -42,11 +42,12 @@ function StarButton({ active, name, onToggle, variant = 'corner', children }) {
   )
 }
 
-export function FollowBrotherhoodStar({ slug, name, municipality = '', placement = 'directorio_hermandades' }) {
+// variant 'inline': junto al nombre, dentro del flujo (rutas de besamanos).
+export function FollowBrotherhoodStar({ slug, name, municipality = '', placement = 'directorio_hermandades', variant = 'corner' }) {
   const { followed, toggle } = useFollowedBrotherhoods()
   if (!slug) return null
   const active = followed.some((item) => item.slug === slug)
-  return <StarButton active={active} name={name} onToggle={() => toggle({ slug, name, municipality }, placement)} />
+  return <StarButton active={active} name={name} variant={variant} onToggle={() => toggle({ slug, name, municipality }, placement)} />
 }
 
 export function FollowBandStar({ slug, name, municipality = '', placement = 'directorio_bandas' }) {
