@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import BrotherhoodDirectoryCrestImage from './BrotherhoodDirectoryCrestImage'
 import EntityVisualFallback from './EntityVisualFallback'
+import { FollowBandStar } from './FollowStar'
 import contractStyles from './DirectoryCardContract.module.css'
 import enhancementStyles from './RelationalEntityDirectoryEnhancements.module.css'
 import styles from './RelationalEntityDirectory.module.css'
@@ -250,7 +251,7 @@ export default function RelationalEntityDirectory({
     const authorNames = compactNames(item.authorNames)
     const presentationClass = isBand ? bandMediaClass(item) : ''
 
-    return (
+    const card = (
       <Link
         className={`${styles.card} ${contractStyles.contract} ${enhancementStyles.card} ${isBand ? enhancementStyles.bandCard : ''}`}
         href={item.href}
@@ -307,6 +308,17 @@ export default function RelationalEntityDirectory({
         </span>
         <span className={`${styles.arrow} ${contractStyles.action}`} aria-hidden="true">→</span>
       </Link>
+    )
+    if (!isBand) return card
+    // Mi Hilo: seguir la banda sin entrar en la ficha (fuera del enlace).
+    const bandSlug = /^\/bandas\/([a-z0-9-]+)$/.exec(item.href || '')?.[1] || ''
+    return (
+      <div className={enhancementStyles.followSlot} key={item.href}>
+        {card}
+        <span className={enhancementStyles.followCorner}>
+          <FollowBandStar slug={bandSlug} name={item.name} municipality={item.municipality || ''} />
+        </span>
+      </div>
     )
   }
 

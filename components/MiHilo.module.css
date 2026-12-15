@@ -245,6 +245,10 @@
 }
 
 .subscribe a {
+  /* ≥ 24 px de objetivo táctil (medían 21 px en producción, 15/12/2026). */
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   color: #17283a;
   font-weight: 800;
   text-decoration: none;
