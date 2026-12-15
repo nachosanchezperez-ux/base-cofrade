@@ -62,7 +62,22 @@ function StopCard({ stop, selected, onToggle }) {
   )
 }
 
-export default function InmaculadaRoute({ route, today = '', routeKey = 'inmaculada', feastLabel = 'La Inmaculada' }) {
+function TownList({ towns, selected, onToggle }) {
+  return towns.map((town) => (
+    <div key={town.municipality} className={styles.town}>
+      <h3 className={styles.townTitle}>{town.municipality} <span>{town.stops.length}</span></h3>
+      <ul className={styles.stops}>
+        {town.stops.map((stop) => (
+          <StopCard key={stop.id} stop={stop} selected={selected.includes(stop.id)} onToggle={onToggle} />
+        ))}
+      </ul>
+    </div>
+  ))
+}
+
+// othersLabel: título del bloque de otros besamanos del día (solo la ruta de
+// la Esperanza lo trae); también se pueden añadir a «Mi ruta».
+export default function InmaculadaRoute({ route, today = '', routeKey = 'inmaculada', feastLabel = 'La Inmaculada', othersLabel = 'Otros besamanos del día' }) {
   const { days, window: range } = route
   const initialDay = days.find((day) => day.date === today)?.date
     || days.find((day) => day.date >= today)?.date
@@ -76,7 +91,7 @@ export default function InmaculadaRoute({ route, today = '', routeKey = 'inmacul
     try { window.localStorage.setItem(storageKey(range.year, routeKey), JSON.stringify(selected)) } catch { /* sin almacenamiento */ }
   }, [selected, range.year, routeKey])
 
-  const stopsById = useMemo(() => new Map(days.flatMap((day) => day.towns.flatMap((town) => town.stops)).map((stop) => [stop.id, stop])), [days])
+  const stopsById = useMemo(() => new Map(days.flatMap((day) => [...day.towns, ...(day.others || [])].flatMap((town) => town.stops)).map((stop) => [stop.id, stop])), [days])
   const chosen = selected.map((id) => stopsById.get(id)).filter(Boolean)
   const day = days.find((item) => item.date === activeDay) || days[0]
   const toggle = (id) => setSelected((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id])
@@ -117,16 +132,13 @@ export default function InmaculadaRoute({ route, today = '', routeKey = 'inmacul
             </span>
           </Link>
         ))}
-        {day.towns.map((town) => (
-          <div key={town.municipality} className={styles.town}>
-            <h3 className={styles.townTitle}>{town.municipality} <span>{town.stops.length}</span></h3>
-            <ul className={styles.stops}>
-              {town.stops.map((stop) => (
-                <StopCard key={stop.id} stop={stop} selected={selected.includes(stop.id)} onToggle={toggle} />
-              ))}
-            </ul>
+        <TownList towns={day.towns} selected={selected} onToggle={toggle} />
+        {day.others?.length ? (
+          <div className={styles.others}>
+            <h3 className={styles.othersTitle}>{othersLabel} <span>{day.othersCount}</span></h3>
+            <TownList towns={day.others} selected={selected} onToggle={toggle} />
           </div>
-        ))}
+        ) : null}
       </section>
 
       {chosen.length ? (
