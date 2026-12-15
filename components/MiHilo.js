@@ -12,11 +12,13 @@ import { followedCalendarPath } from '@/lib/agenda-ics-links'
 import { plural } from '@/lib/plural'
 import {
   MI_HILO_ENTITY_HREF,
+  MI_HILO_LAST_OPEN_KEY,
   MI_HILO_UPCOMING_PREVIEW,
   groupMiHiloAgenda,
   matchMiHiloAgenda,
   matchMiHiloUpdates,
   miHiloFollowCount,
+  miHiloReturnBucket,
 } from '@/lib/mi-hilo'
 import styles from './MiHilo.module.css'
 
@@ -240,13 +242,21 @@ export default function MiHilo({ entries = [], updates = [], suggestions = { bro
   useEffect(() => {
     if (!mounted || !now || opened.current) return
     opened.current = true
+    let lastOpen = ''
+    try {
+      lastOpen = window.localStorage.getItem(MI_HILO_LAST_OPEN_KEY) || ''
+      window.localStorage.setItem(MI_HILO_LAST_OPEN_KEY, today)
+    } catch {
+      // Sin almacenamiento: la apertura se mide sin tramo de retorno.
+    }
     trackEvent('mi_hilo_open', {
       followed_brotherhoods: follows.brotherhoods.length,
       followed_bands: follows.bands.length,
       followed_municipalities: follows.municipalities.length,
       has_follows: followCount > 0,
+      return_bucket: miHiloReturnBucket(lastOpen, today),
     })
-  }, [mounted, now, follows, followCount])
+  }, [mounted, now, today, follows, followCount])
 
   useEffect(() => {
     if (!mounted || !now || agendaViewed.current || !followCount) return

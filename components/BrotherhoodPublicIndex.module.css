@@ -50,3 +50,6 @@
 @media (max-width: 620px) { .views button { flex-grow: 1; } .views button:last-child { flex-basis: 100%; } }
 @media (max-width: 430px) { .summary h3 { flex-basis: 100%; font-size: 20px; } .summary { min-height: 88px; } .content { padding-inline: 12px; } .copy strong { font-size: 15px; } .crest { height: 84px; } }
 @media (prefers-reduced-motion: reduce) { .index * { scroll-behavior: auto; } .row { transition: none; } }
+
+/* Mi Hilo (15/12/2026): seguir la localidad desde su grupo del directorio. */
+.localityFollow { margin-top: 10px; }
