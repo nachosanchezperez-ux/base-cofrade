@@ -1,6 +1,7 @@
 /* Estrella de seguir en los directorios: 32 px (objetivo táctil ≥ 24 px),
    blanca sobre la banda del escudo o la imagen; granate al seguir. */
 .corner,
+.inline,
 .pill {
   display: inline-flex;
   align-items: center;
@@ -26,6 +27,14 @@
   box-shadow: 0 1px 3px rgba(13, 41, 73, .12);
 }
 
+.inline {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 999px;
+}
+
 .pill {
   min-height: 32px;
   padding: 0 12px;
@@ -35,6 +44,7 @@
 }
 
 .corner[aria-pressed='true'],
+.inline[aria-pressed='true'],
 .pill[aria-pressed='true'] {
   border-color: #9f1730;
   background: #9f1730;
@@ -42,6 +52,7 @@
 }
 
 .corner:focus-visible,
+.inline:focus-visible,
 .pill:focus-visible {
   outline: 3px solid #9f1730;
   outline-offset: 2px;
