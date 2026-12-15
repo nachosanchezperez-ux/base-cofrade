@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Navegador aislado
         run: |
+          # El repositorio apt de Microsoft devuelve 403 (15/12/2026): fuera.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft*.list
           python -m venv "$RUNNER_TEMP/qa"
           "$RUNNER_TEMP/qa/bin/pip" install playwright==1.57.0
           "$RUNNER_TEMP/qa/bin/playwright" install --with-deps chromium
