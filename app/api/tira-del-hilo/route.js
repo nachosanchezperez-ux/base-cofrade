@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 import { askPublicHiloCofrade, searchPublicHiloEntities } from '@/lib/supabase/tira-public'
 import { getHiloLookupIntent, selectHiloNavigationItems } from '@/lib/tira-search-intent'
+import { getForemenRosterIntent } from '@/lib/tira-foremen'
+import { askForemenRoster } from '@/lib/supabase/tira-foremen'
 import { clientKey, tiraQuestionLimiter } from '@/lib/request-rate-limit'
 
 export const dynamic = 'force-dynamic'
@@ -127,6 +129,13 @@ export async function POST(request) {
 
     if (question.length > 320) {
       return NextResponse.json({ error: 'La consulta es demasiado larga.' }, { status: 400 })
+    }
+
+    const foremenIntent = getForemenRosterIntent(question)
+    if (foremenIntent) {
+      return NextResponse.json(await askForemenRoster(foremenIntent), {
+        headers: { 'Cache-Control': 'no-store' },
+      })
     }
 
     const lookupIntent = getHiloLookupIntent(question)

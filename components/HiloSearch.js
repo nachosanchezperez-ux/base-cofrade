@@ -15,8 +15,11 @@ import styles from './HiloSearch.module.css';
 import responseStyles from './HiloSearchResponse.module.css';
 import upgradeStyles from './HiloSearchUpgrade.module.css';
 import { plural } from '@/lib/plural';
+import { PROGRAMME_DAYS, PROGRAMME_YEAR, REFERENCE_YEAR } from '@/lib/holy-week-programme';
+import { foremenRosterQuestion } from '@/lib/tira-foremen';
 
 const starterQuestions = [
+  '¿Cuáles son los capataces de la Semana Santa de Sevilla?',
   '¿Qué imágenes de La Cena son anteriores al siglo XX?',
   '¿Qué autores han trabajado en más de un paso?',
   '¿Qué bandas acompañan a hermandades de gloria en Cantillana?',
@@ -191,12 +194,49 @@ function SearchResultContent({ item }) {
   );
 }
 
+function ForemenFilters({ filters, onFollowUp }) {
+  function submit(event) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    onFollowUp(foremenRosterQuestion({
+      year: data.get('year'),
+      scope: data.get('scope'),
+      day: data.get('day'),
+    }));
+  }
+
+  return (
+    <form className={responseStyles.foremenFilters} onSubmit={submit} aria-label="Filtrar el listado de capataces">
+      <label>Año
+        <select name="year" defaultValue={filters.year === REFERENCE_YEAR ? REFERENCE_YEAR : PROGRAMME_YEAR}>
+          <option value={PROGRAMME_YEAR}>{PROGRAMME_YEAR}</option>
+          <option value={REFERENCE_YEAR}>{REFERENCE_YEAR}</option>
+        </select>
+      </label>
+      <label>Ámbito
+        <select name="scope" defaultValue={filters.scope}>
+          <option value="sevilla">Sevilla capital</option>
+          <option value="provincia">Provincia (sin la capital)</option>
+        </select>
+      </label>
+      <label>Jornada
+        <select name="day" defaultValue={filters.day}>
+          <option value="">Todas</option>
+          {PROGRAMME_DAYS.map(({ id, name }) => <option value={id} key={id}>{name}</option>)}
+        </select>
+      </label>
+      <button type="submit">{filters.refresh ? 'Volver a consultar' : 'Ver capataces'}</button>
+    </form>
+  );
+}
+
 function AssistantAnswer({ message, onFollowUp, compact = false }) {
   const response = message.response || {};
   const publicItems = (response.items || []).filter((item) => publicText(item.label));
   const publicEntities = (response.entities || []).filter((entity) => publicText(entity.name));
   const compactItemLimit = Math.max(1, Math.min(Number(response.compactItemLimit) || 3, 12));
-  const visibleItems = compact ? publicItems.slice(0, compactItemLimit) : publicItems;
+  const roster = response.foremenRoster;
+  const visibleItems = compact && !roster ? publicItems.slice(0, compactItemLimit) : publicItems;
   const visibleEntities = compact ? publicEntities.slice(0, 3) : publicEntities;
   const itemGroups = visibleItems.reduce((groups, item) => {
     const label = publicText(item.group);
@@ -219,6 +259,7 @@ function AssistantAnswer({ message, onFollowUp, compact = false }) {
       </div>
 
       <p className={styles.answerText}>{response.answer}</p>
+      {roster ? <ForemenFilters filters={roster} onFollowUp={onFollowUp} /> : null}
 
       {!isGraphPath && (response.path || []).length > 0 ? (
         <div className={styles.answerPath} aria-label={`Ruta: ${response.path.join(', ')}`}>
@@ -230,6 +271,17 @@ function AssistantAnswer({ message, onFollowUp, compact = false }) {
 
       {isGraphPath && !compact ? (
         <HiloGraphPath response={response} />
+      ) : hasItems && roster ? (
+        <div className={responseStyles.groupedList}>
+          {[...itemGroups.values()].map(({ label, items }, index) => (
+            <details className={responseStyles.foremenDay} key={label} open={index === 0}>
+              <summary>{label} · {plural(items.length, 'paso', 'pasos')}</summary>
+              <div className={styles.answerList}>
+                {items.map((item, itemIndex) => <AnswerListItem item={item} index={itemIndex} key={`${item.label}-${itemIndex}`} />)}
+              </div>
+            </details>
+          ))}
+        </div>
       ) : hasItems ? (
         <div className={`${styles.answerList} ${responseStyles.groupedList}`}>
           {[...itemGroups.values()].map((group, groupIndex) => (
