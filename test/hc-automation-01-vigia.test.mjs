@@ -102,3 +102,31 @@ test('el piloto no programa cron, solo lee y reutiliza el motor de Ingesta estru
   assert.match(script, /robotsAllows/)
   assert.doesNotMatch(script, /OPENAI|anthropic|openai\.com/i)
 })
+
+test('una convocatoria con varios pasos y ensayos da un registro por cita, con su paso', async () => {
+  const { extractProposals } = await import('../lib/source-watch/extract.js')
+  const text = 'Paso de Misterio Igualá: 6 de febrero a las 12:00 h. Primer Ensayo: 18 de febrero a las 21:00 h. Paso de Palio Igualá: 7 de febrero a las 12:00 h.'
+  const proposals = extractProposals(item('Convocatoria de igualás y ensayos', text, '2026-12-01'), brotherhood, opts)
+  assert.deepEqual(proposals.map((p) => [p.record.subtipo, p.record.fecha, p.record.hora, p.record.paso]), [
+    ['iguala', '2027-02-06', '12:00', 'Paso de Misterio'],
+    ['ensayo', '2027-02-18', '21:00', 'Paso de Misterio'],
+    ['iguala', '2027-02-07', '12:00', 'Paso de Palio'],
+  ])
+  assert.equal(new Set(proposals.map((p) => p.id)).size, 3)
+  assert.ok(proposals.every((p) => p.confidence === 'alta' && p.record.evidencia.length > 10))
+})
+
+test('confianza justificada: tipo solo en el cuerpo → baja y a revisión', async () => {
+  const { extractProposals } = await import('../lib/source-watch/extract.js')
+  const [proposal] = extractProposals(item('Presentación del Anuario', 'Se recoge desde el 17 de diciembre (sábado y domingo de Besamanos).'), brotherhood, opts)
+  assert.equal(proposal.status, 'review')
+  assert.equal(proposal.confidence, 'baja')
+  assert.match(proposal.reasons.join(' '), /solo del texto/)
+})
+
+test('la evidencia es literal: conserva tildes y mayúsculas del original', async () => {
+  const { extractProposals, normalizeText } = await import('../lib/source-watch/extract.js')
+  assert.equal(normalizeText('Igualá Ñ').length, 'Igualá Ñ'.length)
+  const [proposal] = extractProposals(item('Solemne Triduo', 'Los días 17, 18 y 19 de diciembre, a las 20:30 h, en la Basílica.'), brotherhood, opts)
+  assert.match(proposal.record.evidencia, /Los días 17, 18 y 19 de diciembre/)
+})

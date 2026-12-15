@@ -42,7 +42,7 @@ globalThis.fetch = async (input, init) => {
 const { createClient } = await import('@supabase/supabase-js')
 const { parseStructuredIngest } = await import('@/lib/ingest/structured/contract')
 const { resolveStructuredReferences, computeStructuredReview } = await import('@/lib/panel/structured-ingestion')
-const { extractProposal, toIngestDocument, contentHash } = await import('@/lib/source-watch/extract')
+const { extractProposals, toIngestDocument, contentHash } = await import('@/lib/source-watch/extract')
 const { parseFeed, parseWordPressPosts, discoverFeedLinks, robotsAllows } = await import('@/lib/source-watch/feeds')
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -66,7 +66,11 @@ const byOrigin = new Map()
 for (const link of links || []) {
   try {
     const origin = new URL(link.url).origin
-    if (!byOrigin.has(origin)) byOrigin.set(origin, { origin, url: link.url, owner: { id: link.entity_id, type: link.entities.entity_type, name: link.entities.name } })
+    const current = byOrigin.get(origin)
+    // Si una web la comparten Hermandad y banda (p. ej. su sección musical), manda la Hermandad.
+    if (!current || (current.owner.type !== 'brotherhood' && link.entities.entity_type === 'brotherhood')) {
+      byOrigin.set(origin, { origin, url: link.url, owner: { id: link.entity_id, type: link.entities.entity_type, name: link.entities.name }, shared: current ? [current.owner.name] : [] })
+    } else if (current.owner.name !== link.entities.name) current.shared.push(link.entities.name)
   } catch {}
 }
 const sources = [...byOrigin.values()].sort((a, b) => a.origin.localeCompare(b.origin)).slice(0, MAX_SOURCES)
@@ -130,7 +134,14 @@ for (let index = 0; index < sources.length; index += CONCURRENCY) {
 }
 
 // ── 3-5. Circuito editorial (repetible sobre la misma información) ───────────
-const fingerprint = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16)
+// Los lotes llevan identificadores nuevos (uuid) en cada simulación: se
+// renumeran por orden de aparición para comparar solo el contenido.
+const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi
+const fingerprint = (value) => {
+  const seen = new Map()
+  const text = JSON.stringify(value).replace(UUID, (id) => { if (!seen.has(id)) seen.set(id, `id${seen.size}`); return seen.get(id) })
+  return createHash('sha256').update(text).digest('hex').slice(0, 16)
+}
 
 async function pass(state, { force = false } = {}) {
   const nextState = { ...state }
@@ -145,7 +156,7 @@ async function pass(state, { force = false } = {}) {
       counts[change]++
       nextState[item.guid] = hash
       if (change === 'unchanged' && !force) continue
-      proposals.push({ ...extractProposal(item, source.owner, { today }), detected: change, origin: source.origin })
+      for (const proposal of extractProposals(item, source.owner, { today })) proposals.push({ ...proposal, detected: change, origin: source.origin })
     }
   }
   const reviewed = []
@@ -212,7 +223,7 @@ const lines = [
   '',
   `- Fuentes (webs oficiales en Hilo): ${sources.length} · con canal legible: ${read.filter((source) => source.status === 'ok').length} · inaccesibles o sin canal: ${read.filter((source) => source.status !== 'ok').length}`,
   `- Publicaciones de los últimos ${LOOKBACK_DAYS} días: ${pass1.counts.items} (nuevas ${pass1.counts.new}, cambiadas ${pass1.counts.modified}, sin cambios ${pass1.counts.unchanged})`,
-  `- Clasificación: propuestas ${statusCount('candidate')} · rectificación/cancelación ${statusCount('review')} · ya pasadas ${statusCount('past')} · sin fecha u otro dato ${statusCount('incomplete')} · noticias sin acto ${statusCount('skipped')}`,
+  `- Clasificación: propuestas ${statusCount('candidate')} · a revisión (confianza baja, rectificación o cancelación) ${statusCount('review')} · ya pasadas ${statusCount('past')} · sin fecha u otro dato ${statusCount('incomplete')} · noticias sin acto ${statusCount('skipped')}`,
   `- Motor de Ingesta estructurada: listas ${engineCount('ready')} · revisar ${engineCount('possible')} · ya existen en Hilo ${engineCount('duplicate')} · bloqueadas ${engineCount('blocked')}`,
   `- Consumo: ${[...contacted.values()].reduce((sum, count) => sum + count, 0)} peticiones (${foreign.reduce((sum, [, count]) => sum + count, 0)} a ${foreign.length} webs, ${supabaseRequests} a Supabase, todas de lectura) · ${(bytes / 1024 / 1024).toFixed(1)} MB descargados`,
   '',
@@ -225,7 +236,7 @@ const lines = [
   '',
   '| Web | Entidad | Estado | Canal | Publicaciones | Peticiones | ms |',
   '|---|---|---|---|---|---|---|',
-  ...read.map((source) => `| ${source.origin} | ${source.owner.name} | ${source.status} | ${source.channel || '—'} | ${source.items.length} | ${source.requests} | ${source.ms} |`),
+  ...read.map((source) => `| ${source.origin} | ${source.owner.name}${source.shared?.length ? ` (también: ${source.shared.join(', ')})` : ''} | ${source.status} | ${source.channel || '—'} | ${source.items.length} | ${source.requests} | ${source.ms} |`),
   '',
   '## Propuestas',
   '',
@@ -236,7 +247,7 @@ for (const entry of pass1.reviewed) {
   for (const [position, proposal] of entry.group.entries()) {
     const item = entry.items?.[position]
     const record = proposal.record
-    lines.push(`- **${proposal.title}** · \`${proposal.id}\` · ${record.tipo} ${record.fecha || record.fecha_inicio}${record.fecha_fin ? `→${record.fecha_fin}` : ''}${record.hora ? ` ${record.hora}` : ''} · vigía: ${proposal.status}${item ? ` · motor: ${item.status}` : ''}`)
+    lines.push(`- **${proposal.title}** · \`${proposal.id}\` · ${record.tipo} ${record.fecha || record.fecha_inicio}${record.fecha_fin ? `→${record.fecha_fin}` : ''}${record.hora ? ` ${record.hora}` : ''}${record.paso ? ` · ${record.paso}` : ''}${record.subtipo ? ` · ${record.subtipo}` : ''} · vigía: ${proposal.status}, confianza ${proposal.confidence}${item ? ` · motor: ${item.status}` : ''}`)
     lines.push(`  - Fuente: ${proposal.sourceUrl}`)
     lines.push(`  - Evidencia: «${record.evidencia.slice(0, 160)}»`)
     for (const reason of proposal.reasons) lines.push(`  - ⚠ ${reason}`)
