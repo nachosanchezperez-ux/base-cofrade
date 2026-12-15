@@ -43,7 +43,7 @@ test('periodos explícitos, referencias de 2026 y puestos confirmados no se mezc
     row('s1', 'new', { year_from: 2027, role_name: 'Capataz general' }),
     row('s1', 'draft', { year_from: 2027, status: 'draft' }),
     row('s1', 'aux', { year_from: 2027, role_name: 'Auxiliar de capataz' }),
-    row('s2', 'old', { year_from: 2026, is_current: true }),
+    row('s2', 'old', { year_from: 2026 }),
     row('s2', 'late', { date_from: '2027-03-23', year_from: 2027 }),
     row('s2', 'old', { date_from: '2026-03-31', date_to: '2026-12-31' }),
     row('s3', 'term', { year_from: 2025, year_to: 2028 }),
@@ -55,6 +55,9 @@ test('periodos explícitos, referencias de 2026 y puestos confirmados no se mezc
   assert.deepEqual(response.items.map(({ meta }) => meta), ['Nombre 2027', 'Sin confirmar · Referencia de 2026: Nombre anterior', 'Mandato vigente'])
   assert.deepEqual(response.items.map(({ href }) => href), ['/pasos/misterio', '/pasos/palio', '/pasos/cristo'])
   assert.equal(buildForemenResponse({ ...intent, year: 2026 }, steps, periods, stepIds, agents).items[1].meta, 'Nombre anterior')
+  const current = buildForemenResponse(intent, steps, [...periods, row('s2', 'old', { is_current: true })], stepIds, agents)
+  assert.equal(current.items[1].meta, 'Sin confirmar · Vigente en ficha: Nombre anterior')
+  assert.match(current.answer, /otro paso se indica/)
 })
 
 test('al volver al buscador pide refrescar el listado en vez de guardar una lista truncada', () => {
