@@ -1,0 +1,227 @@
+{
+ "url": "https://hilocofrade.es/agenda-cofrade/besamanos-esperanza",
+ "runs": [
+  {
+   "width": 375,
+   "status": 200,
+   "days": [
+    {
+     "title": "Otros besamanos ese día 1",
+     "items": [
+      "S Santa María de la Encarnación Dolorosa Parroquia de Nuestra Señora del Mayor Dolor, Sevilla 11:00–14:00 y 17"
+     ],
+     "buttons": 1,
+     "buttonLabels": [
+      "+ Añadir a mi ruta"
+     ],
+     "minButton": [
+      155,
+      44
+     ],
+     "overflow": 0,
+     "day": "17"
+    },
+    {
+     "title": "Otros besamanos ese día 2",
+     "items": [
+      "S Santa María de la Encarnación Dolorosa Parroquia de Nuestra Señora del Mayor Dolor, Sevilla 11:00–21:00 Cómo",
+      "María Santísima de Guadalupe Las Aguas Capilla de Nuestra Señora del Rosario 17:00–20:00 Cómo llegar + Añadir "
+     ],
+     "buttons": 3,
+     "buttonLabels": [
+      "+ Añadir a mi ruta",
+      "Seguir Las Aguas",
+      "+ Añadir a mi ruta"
+     ],
+     "minButton": [
+      32,
+      32
+     ],
+     "overflow": 0,
+     "day": "18"
+    },
+    {
+     "title": "Otros besamanos ese día 5",
+     "items": [
+      "S Santa María de la Encarnación Dolorosa Parroquia de Nuestra Señora del Mayor Dolor, Sevilla 11:00–21:00 Cómo",
+      "Nuestra Señora de Loreto Hermandad de San Isidoro Parroquia de San Isidoro 11:00–14:00 y 17:30–20:30 (salvo mi",
+      "María Santísima de Guadalupe Las Aguas Capilla de Nuestra Señora del Rosario 11:00–14:00 y 17:00–20:30 Cómo ll",
+      "María Santísima de la Salud San Jerónimo Parroquia de Nuestra Señora del Rosario 11:00–14:00 y 17:00–19:30 Cóm",
+      "Nuestra Señora del Amparo Coronada Nuestra Señora del Amparo Real Parroquia de Santa María Magdalena 17:30–21:"
+     ],
+     "buttons": 9,
+     "buttonLabels": [
+      "+ Añadir a mi ruta",
+      "Seguir Hermandad de San Isidoro",
+      "+ Añadir a mi ruta",
+      "Seguir Las Aguas",
+      "+ Añadir a mi ruta",
+      "Seguir San Jerónimo",
+      "+ Añadir a mi ruta",
+      "Seguir Nuestra Señora del Amparo",
+      "+ Añadir a mi ruta"
+     ],
+     "minButton": [
+      32,
+      32
+     ],
+     "overflow": 0,
+     "day": "19",
+     "toggle": {
+      "label": "+ Añadir a mi ruta",
+      "pressed": "true",
+      "bar": "Mi ruta · 1 parada A pie, en el orden en que las elegiste Abrir en Google Maps Vaciar",
+      "afterSecondClick": "false",
+      "barAfter": 0
+     }
+    },
+    {
+     "title": "Otros besamanos ese día 4",
+     "items": [
+      "Nuestra Señora del Amparo Coronada Nuestra Señora del Amparo Real Parroquia de Santa María Magdalena 10:00–14:",
+      "S Santa María de la Encarnación Dolorosa Parroquia de Nuestra Señora del Mayor Dolor, Sevilla 11:00–14:00 y 17",
+      "Nuestra Señora de Loreto Hermandad de San Isidoro Parroquia de San Isidoro 11:00–14:00 y 17:30–20:30 (salvo mi",
+      "María Santísima de Guadalupe Las Aguas Capilla de Nuestra Señora del Rosario 11:00–12:30 y 16:30–20:00 Cómo ll"
+     ],
+     "buttons": 7,
+     "buttonLabels": [
+      "Seguir Nuestra Señora del Amparo",
+      "+ Añadir a mi ruta",
+      "+ Añadir a mi ruta",
+      "Seguir Hermandad de San Isidoro",
+      "+ Añadir a mi ruta",
+      "Seguir Las Aguas",
+      "+ Añadir a mi ruta"
+     ],
+     "minButton": [
+      32,
+      32
+     ],
+     "overflow": 0,
+     "day": "20"
+    }
+   ],
+   "chips": [
+    "Martes 15 2 besamanos",
+    "Miércoles 16 2 besamanos",
+    "Jueves 17 5 besamanos",
+    "Viernes 18 11 besamanos",
+    "Sábado 19 8 besamanos",
+    "Domingo 20 6 besamanos",
+    "Lunes 21 1 besamanos"
+   ],
+   "pageErrors": []
+  },
+  {
+   "width": 390,
+   "status": 200,
+   "days": [
+    {
+     "title": "Otros besamanos ese día 1",
+     "items": [
+      "S Santa María de la Encarnación Dolorosa Parroquia de Nuestra Señora del Mayor Dolor, Sevilla 11:00–14:00 y 17"
+     ],
+     "buttons": 1,
+     "buttonLabels": [
+      "+ Añadir a mi ruta"
+     ],
+     "minButton": [
+      155,
+      44
+     ],
+     "overflow": 0,
+     "day": "17"
+    },
+    {
+     "title": "Otros besamanos ese día 2",
+     "items": [
+      "S Santa María de la Encarnación Dolorosa Parroquia de Nuestra Señora del Mayor Dolor, Sevilla 11:00–21:00 Cómo",
+      "María Santísima de Guadalupe Las Aguas Capilla de Nuestra Señora del Rosario 17:00–20:00 Cómo llegar + Añadir "
+     ],
+     "buttons": 3,
+     "buttonLabels": [
+      "+ Añadir a mi ruta",
+      "Seguir Las Aguas",
+      "+ Añadir a mi ruta"
+     ],
+     "minButton": [
+      32,
+      32
+     ],
+     "overflow": 0,
+     "day": "18"
+    },
+    {
+     "title": "Otros besamanos ese día 5",
+     "items": [
+      "S Santa María de la Encarnación Dolorosa Parroquia de Nuestra Señora del Mayor Dolor, Sevilla 11:00–21:00 Cómo",
+      "Nuestra Señora de Loreto Hermandad de San Isidoro Parroquia de San Isidoro 11:00–14:00 y 17:30–20:30 (salvo mi",
+      "María Santísima de Guadalupe Las Aguas Capilla de Nuestra Señora del Rosario 11:00–14:00 y 17:00–20:30 Cómo ll",
+      "María Santísima de la Salud San Jerónimo Parroquia de Nuestra Señora del Rosario 11:00–14:00 y 17:00–19:30 Cóm",
+      "Nuestra Señora del Amparo Coronada Nuestra Señora del Amparo Real Parroquia de Santa María Magdalena 17:30–21:"
+     ],
+     "buttons": 9,
+     "buttonLabels": [
+      "+ Añadir a mi ruta",
+      "Seguir Hermandad de San Isidoro",
+      "+ Añadir a mi ruta",
+      "Seguir Las Aguas",
+      "+ Añadir a mi ruta",
+      "Seguir San Jerónimo",
+      "+ Añadir a mi ruta",
+      "Seguir Nuestra Señora del Amparo",
+      "+ Añadir a mi ruta"
+     ],
+     "minButton": [
+      32,
+      32
+     ],
+     "overflow": 0,
+     "day": "19",
+     "toggle": {
+      "label": "+ Añadir a mi ruta",
+      "pressed": "true",
+      "bar": "Mi ruta · 1 parada A pie, en el orden en que las elegiste Abrir en Google Maps Vaciar",
+      "afterSecondClick": "false",
+      "barAfter": 0
+     }
+    },
+    {
+     "title": "Otros besamanos ese día 4",
+     "items": [
+      "Nuestra Señora del Amparo Coronada Nuestra Señora del Amparo Real Parroquia de Santa María Magdalena 10:00–14:",
+      "S Santa María de la Encarnación Dolorosa Parroquia de Nuestra Señora del Mayor Dolor, Sevilla 11:00–14:00 y 17",
+      "Nuestra Señora de Loreto Hermandad de San Isidoro Parroquia de San Isidoro 11:00–14:00 y 17:30–20:30 (salvo mi",
+      "María Santísima de Guadalupe Las Aguas Capilla de Nuestra Señora del Rosario 11:00–12:30 y 16:30–20:00 Cómo ll"
+     ],
+     "buttons": 7,
+     "buttonLabels": [
+      "Seguir Nuestra Señora del Amparo",
+      "+ Añadir a mi ruta",
+      "+ Añadir a mi ruta",
+      "Seguir Hermandad de San Isidoro",
+      "+ Añadir a mi ruta",
+      "Seguir Las Aguas",
+      "+ Añadir a mi ruta"
+     ],
+     "minButton": [
+      32,
+      32
+     ],
+     "overflow": 0,
+     "day": "20"
+    }
+   ],
+   "chips": [
+    "Martes 15 2 besamanos",
+    "Miércoles 16 2 besamanos",
+    "Jueves 17 5 besamanos",
+    "Viernes 18 11 besamanos",
+    "Sábado 19 8 besamanos",
+    "Domingo 20 6 besamanos",
+    "Lunes 21 1 besamanos"
+   ],
+   "pageErrors": []
+  }
+ ]
+}
