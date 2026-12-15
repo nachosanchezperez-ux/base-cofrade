@@ -64,7 +64,7 @@ export default async function PanelMarchesPage({ searchParams }) {
       </section>
 
       {canEdit ? (
-        <section className={styles.editorSection}>
+        <section className={styles.editorSection} id="crear">
           <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Nueva obra</span><h2>Crear Marcha</h2></div><p>Después podrás vincular autores, dedicatorias, grabaciones y Fuentes.</p></div>
           <form action={createMarchAction} className={`${styles.panelCard} ${styles.editorForm}`}>
             <datalist id="music-types"><option value="Banda de Música" /><option value="Cornetas y Tambores" /><option value="Agrupación Musical" /><option value="Marcha procesional" /></datalist>

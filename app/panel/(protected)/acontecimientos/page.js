@@ -51,7 +51,7 @@ export default async function PanelEventsPage({ searchParams }) {
         ))}</div> : <p className={styles.emptyText}>No hay Acontecimientos que coincidan con este filtro.</p>}
       </section>
 
-      {canEdit ? <section className={styles.editorSection}>
+      {canEdit ? <section className={styles.editorSection} id="crear">
         <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Nuevo hecho</span><h2>Crear Acontecimiento</h2></div><p>Se crea como entidad independiente; después podrás añadir relaciones, Fuentes y multimedia.</p></div>
         <form action={createEventAction} className={`${styles.panelCard} ${styles.editorForm}`}>
           {contextEntityId ? <input type="hidden" name="context_entity_id" value={contextEntityId} /> : null}

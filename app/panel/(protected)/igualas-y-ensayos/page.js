@@ -48,7 +48,7 @@ export default async function PanelCrewEventsPage({ searchParams }) {
         ))}</div> : <p className={styles.emptyText}>No hay convocatorias que coincidan con este filtro.</p>}
       </section>
 
-      {canEdit ? <section className={styles.editorSection}>
+      {canEdit ? <section className={styles.editorSection} id="crear">
         <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Nueva convocatoria</span><h2>Crear igualá o ensayo</h2></div><p>Primero crea la cita; después podrás vincular todos sus Pasos, responsables y Fuentes.</p></div>
         <form action={createCrewEventAction} className={`${styles.panelCard} ${styles.editorForm}`}>
           <div className={styles.formGrid}>
