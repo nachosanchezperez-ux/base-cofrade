@@ -162,7 +162,7 @@ def foremen_coverage(browser):
                 }
                 rows.append(row)
                 print('COVER', json.dumps(row, ensure_ascii=False), flush=True)
-                time.sleep(1.2)
+                time.sleep(4.6)  # límite público: 15 preguntas por minuto
     ctx.close()
     return rows
 
@@ -173,15 +173,18 @@ def main():
     report = {}
     with sync_playwright() as p:
         browser = p.chromium.launch()
+        only = sys.argv[2] if len(sys.argv) > 2 else ''
         for name, fn in (('miHilo', lambda: mi_hilo(browser, out)), ('follow', lambda: follow_from_ficha(browser, out)),
                          ('foremenUi', lambda: foremen_ui(browser, out)), ('foremenCoverage', lambda: foremen_coverage(browser))):
+            if only and name != only:
+                continue
             try:
                 report[name] = fn()
             except Exception as error:  # noqa: BLE001
                 report[name] = {'error': str(error)[:400]}
                 print('ERROR', name, str(error)[:400], flush=True)
         browser.close()
-    (out / 'results.json').write_text(json.dumps(report, ensure_ascii=False, indent=1))
+    (out / (f'results-{only}.json' if only else 'results.json')).write_text(json.dumps(report, ensure_ascii=False, indent=1))
 
 
 if __name__ == '__main__':
