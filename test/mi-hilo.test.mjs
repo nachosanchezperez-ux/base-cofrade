@@ -12,6 +12,8 @@ import {
   miHiloFollowCount,
   miHiloSuggestions,
   municipalitySlugOf,
+  miHiloReturnBucket,
+  MI_HILO_LAST_OPEN_KEY,
 } from '../lib/mi-hilo.js'
 import {
   FOLLOWED_MUNICIPALITIES_STORAGE_KEY,
@@ -191,4 +193,23 @@ test('accesos: menú y pestaña Agenda, sin quitar ni cambiar la barra inferior'
   assert.deepEqual(TAB_ITEMS.map((item) => item.key), ['inicio', 'agenda', 'semana-santa', 'musica', 'extraordinarias'])
   assert.equal(activeTab('/mi-hilo'), 'agenda')
   assert.match(read('components/MunicipalityAgendaHub.js'), /<FollowMunicipalityButton slug=\{hub\.slug\}/)
+})
+
+test('retorno a Mi Hilo por tramos, guardando solo la fecha de la última apertura', () => {
+  assert.equal(MI_HILO_LAST_OPEN_KEY, 'hc:mi-hilo:ultima-apertura:v1')
+  assert.equal(miHiloReturnBucket('', '2026-12-15'), 'primera')
+  assert.equal(miHiloReturnBucket('2026-12-15', '2026-12-15'), 'mismo_dia')
+  assert.equal(miHiloReturnBucket('2026-12-14', '2026-12-15'), '1_7_dias')
+  assert.equal(miHiloReturnBucket('2026-12-08', '2026-12-15'), '1_7_dias')
+  assert.equal(miHiloReturnBucket('2026-12-07', '2026-12-15'), '8_30_dias')
+  assert.equal(miHiloReturnBucket('2026-11-14', '2026-12-15'), 'mas_30_dias')
+  // Fechas imposibles o futuras: como una primera apertura.
+  assert.equal(miHiloReturnBucket('2027-01-01', '2026-12-15'), 'primera')
+  assert.equal(miHiloReturnBucket('basura', '2026-12-15'), 'primera')
+  assert.equal(miHiloReturnBucket('2026-12-14', ''), '')
+  assert.match(read('components/MiHilo.js'), /return_bucket: miHiloReturnBucket\(lastOpen, today\)/)
+})
+
+test('el botón activo sobre fondo claro (Agenda, guía municipal) se ve en granate', () => {
+  assert.match(read('components/FollowBrotherhoodButton.module.css'), /\.compact \.active \{ border-color: #9f1730; background: #9f1730; color: #fff; \}/)
 })
