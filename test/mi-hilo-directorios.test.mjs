@@ -27,3 +27,14 @@ test('la estrella usa los mismos almacenes y eventos que las fichas', () => {
 test('Mi Hilo: los enlaces del calendario llegan a 32 px de alto', () => {
   assert.match(read('components/MiHilo.module.css'), /\.subscribe a \{[^}]*min-height: 32px;/)
 })
+
+test('las rutas de besamanos (Inmaculada y Esperanza) permiten seguir la hermandad sin salir', () => {
+  const route = read('components/InmaculadaRoute.js')
+  assert.match(route, /<FollowBrotherhoodStar slug=\{brotherhoodSlugFromHref\(stop\.brotherhoodHref\)\}/)
+  assert.match(route, /placement="ruta_besamanos" variant="inline"/)
+  // Solo con enlace a /hermandades/…: sin enlace no hay slug y no se pinta la estrella.
+  const star = read('components/FollowStar.js')
+  assert.match(star, /if \(!slug\) return null/)
+  assert.match(star, /variant === 'inline' \? styles\.inline/)
+  assert.match(read('components/FollowStar.module.css'), /\.inline \{[^}]*width: 32px;\s*height: 32px;/)
+})

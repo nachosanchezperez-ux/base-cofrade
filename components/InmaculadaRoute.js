@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { FollowBrotherhoodStar } from '@/components/FollowStar'
+import { brotherhoodSlugFromHref } from '@/lib/followed-brotherhoods'
 import { MAPS_ROUTE_MAX_STOPS, mapsRouteUrl } from '@/lib/inmaculada-route'
 import styles from './InmaculadaRoute.module.css'
 
@@ -37,7 +39,11 @@ function StopCard({ stop, selected, onToggle }) {
         {stop.isMagno || stop.isExtraordinary ? <span className={styles.badge}>{stop.isMagno ? 'Besamanos Magno' : 'Extraordinario'}</span> : null}
         <strong className={styles.stopTitle}>{stop.displayTitle || stop.title}</strong>
         {stop.brotherhoodHref
-          ? <Link className={styles.brotherhood} href={stop.brotherhoodHref}>{stop.brotherhood}</Link>
+          ? <span className={styles.brotherhoodRow}>
+            <Link className={styles.brotherhood} href={stop.brotherhoodHref}>{stop.brotherhood}</Link>
+            {/* Seguir sin salir de la ruta: mismo almacén que la ficha y Mi Hilo. */}
+            <FollowBrotherhoodStar slug={brotherhoodSlugFromHref(stop.brotherhoodHref)} name={stop.brotherhood} municipality={stop.municipality} placement="ruta_besamanos" variant="inline" />
+          </span>
           : stop.brotherhood ? <span className={styles.brotherhood}>{stop.brotherhood}</span> : null}
         <span className={styles.meta}>
           {stop.place ? <span>{stop.place}</span> : null}
