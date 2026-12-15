@@ -75,3 +75,35 @@ test('la Candelá de la O lleva el escudo de su Hermandad, sin hueco si falta, y
   assert.match(read('../lib/supabase/concert-events.js'), /brotherhoodCrestPath: brotherhood\?\.crest_path \|\| ''/)
   assert.match(read('../lib/supabase/agenda-cofrade.js'), /relatedBrotherhoodCrestPath: item\.brotherhoodCrestPath \|\| ''/)
 })
+
+test('los demás besamanos de esos días van aparte, se pueden añadir a la ruta y no cuentan en las cifras', async () => {
+  const { esperanzaCompanionItems, esperanzaHeroSummary } = await import('../lib/esperanza-route.js')
+  const items = [
+    item('Besamanos a la Esperanza Macarena', 'macarena', '2026-12-20'),
+    { ...item('Besamanos a María Santísima de Guadalupe', 'guadalupe', '2026-12-20'), place: 'Capilla del Rosario' },
+    { ...item('Devoto Besamanos a María Santísima de la Salud', 'salud', '2026-12-19'), date: '2026-12-19' },
+    { ...item('Besamanos a Nuestra Señora de Loreto', 'loreto'), isCancelled: true },
+    { ...item('Besamanos a la Virgen del Rosario', 'fuera'), date: '2026-12-23', endDate: '2026-12-23' },
+    { ...item('Función a Nuestra Señora de la Esperanza', 'funcion'), categoryLabel: 'Función' },
+  ]
+  assert.deepEqual(esperanzaCompanionItems(items, '2026-12-15').map((entry) => entry.id), ['guadalupe', 'salud'])
+  const route = buildEsperanzaRoute(items, '2026-12-15')
+  assert.equal(route.total, 3)
+  assert.equal(route.feastCount, 1)
+  assert.equal(route.othersTotal, 4)
+  const friday = route.days.find((day) => day.date === '2026-12-18')
+  assert.deepEqual(friday.towns.flatMap((town) => town.stops.map((stop) => stop.id)), ['macarena:2026-12-18'])
+  assert.deepEqual(friday.others.flatMap((town) => town.stops.map((stop) => stop.id)), ['guadalupe:2026-12-18'])
+  assert.equal(friday.others[0].stops[0].mapsUrl.includes('Capilla%20del%20Rosario'), true)
+  assert.equal(route.days.find((day) => day.date === '2026-12-19').othersCount, 2)
+  assert.equal(esperanzaHeroSummary(route).besamanos, 1)
+  assert.equal(esperanzaHeroSummary(route).feastCount, 1)
+})
+
+test('la ruta pinta el bloque de otros besamanos y los mete en «Mi ruta»', async () => {
+  const { readFileSync } = await import('node:fs')
+  const source = readFileSync(new URL('../components/InmaculadaRoute.js', import.meta.url), 'utf8')
+  assert.match(source, /\[\.\.\.day\.towns, \.\.\.\(day\.others \|\| \[\]\)\]/)
+  assert.match(source, /<TownList towns=\{day\.others\}/)
+  assert.match(readFileSync(new URL('../app/agenda-cofrade/besamanos-esperanza/page.js', import.meta.url), 'utf8'), /othersLabel="Otros besamanos ese día"/)
+})

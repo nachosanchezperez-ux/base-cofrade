@@ -74,7 +74,7 @@ export default async function EsperanzaRoutePage() {
                 <img className={hero.jewelInline} {...EMBLEM} />
               </div>
               <p className={hero.lead}>
-                Las Esperanzas, La O y el Sol en Sevilla y su provincia: horarios y templos día a día y una ruta a tu medida en Google Maps.
+                Las Esperanzas, La O y el Sol en Sevilla y su provincia: horarios y templos día a día, los demás besamanos de esas jornadas y una ruta a tu medida en Google Maps.
               </p>
               {summary ? (
                 <>
@@ -108,7 +108,7 @@ export default async function EsperanzaRoutePage() {
       </header>
 
       <div id="ruta-esperanza" className={hero.routeAnchor}>
-      {route?.days.length ? <InmaculadaRoute route={route} today={agendaData.today} routeKey="esperanza" feastLabel="La Esperanza" /> : (
+      {route?.days.length ? <InmaculadaRoute route={route} today={agendaData.today} routeKey="esperanza" feastLabel="La Esperanza" othersLabel="Otros besamanos ese día" /> : (
         <section className="shell">
           <p className={styles.empty}>
             Todavía no hay besamanos anunciados para estos días. Mientras, consulta la{' '}
