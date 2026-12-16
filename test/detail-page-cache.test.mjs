@@ -126,7 +126,8 @@ test('Igualás de una Hermandad no escanea todos los lugares', () => {
   const loader = read('lib/supabase/crew-events.js')
 
   assert.match(loader, /const placeIds = \[\.\.\.new Set\(events\.map/)
-  assert.match(loader, /\.from\('places'\)[\s\S]*\.in\('id', placeIds\)/)
+  // Sigue filtrando por los lugares de las convocatorias, ahora por tandas (URL corta).
+  assert.match(loader, /selectInBatches\(\s*placeIds,[\s\S]*?\.from\('places'\)[\s\S]*?\.in\('id', batch\)/)
   assert.match(loader, /const \[stepLinks, agentLinks\] = await Promise\.all/)
   assert.doesNotMatch(loader, /await supabase\.from\('places'\)\.select\('id, name, municipality_id'\),/)
 })
