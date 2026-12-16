@@ -4,10 +4,13 @@ import { createClient } from '@/lib/supabase/server'
 import { STRUCTURED_MODEL_NAME } from '@/lib/ingest/structured/contract'
 import { GITHUB_ONLY_JOBS, ageLabel, groupRunsByJob } from '@/lib/panel/automations'
 import styles from '@/app/panel/panel.module.css'
+import SourceWatchRunner from './SourceWatchRunner'
 
 // HC-AUTOMATION-02 · Automatizaciones: solo lecturas (audit_log, Ingesta, Importar).
 export const metadata = { title: 'Automatizaciones · Panel' }
 export const dynamic = 'force-dynamic'
+// El vigía lanzado desde aquí revisa 16 webs con un presupuesto de 45 s.
+export const maxDuration = 60
 
 const REPO = 'https://github.com/nachosanchezperez-ux/base-cofrade/actions/workflows'
 const STATE = { correcta: 'Correcta', avisos: 'Con avisos', fallo: 'Fallo' }
@@ -24,6 +27,7 @@ function RunLine({ run }) {
   if (run.documents !== null) parts.push(`${run.documents} a revisión`)
   if (run.anonymized !== null) parts.push(`${run.anonymized} contactos anonimizados · ${run.attachments} archivos · ${run.attempts} intentos`)
   if (run.durationMs) parts.push(`${Math.round(run.durationMs / 100) / 10} s`)
+  if (run.trigger === 'panel') parts.push(run.actor ? `a mano · ${run.actor.replace(/ · Vigía de fuentes \(manual\)$/, '')}` : 'a mano')
   return <div>
     <span><strong>{STATE[run.state]}</strong><small style={{ display: 'block', marginTop: 3 }}>{new Date(run.at).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', dateStyle: 'short', timeStyle: 'short' })} · {parts.join(' · ')}</small>
       {run.errors.length ? <small style={{ display: 'block', marginTop: 3, color: 'var(--panel-red)' }}>{run.errors.slice(0, 3).join(' · ')}{run.errors.length > 3 ? ` · y ${run.errors.length - 3} más` : ''}</small> : null}
@@ -33,10 +37,10 @@ function RunLine({ run }) {
 }
 
 export default async function AutomationsPage() {
-  await requirePanelUser()
+  const user = await requirePanelUser()
   const supabase = await createClient()
   const [runs, pendingDocs, openBatches] = await Promise.all([
-    supabase.from('audit_log').select('id, created_at, summary, changed_fields').eq('object_type', 'automation_run').order('created_at', { ascending: false }).limit(60),
+    supabase.from('audit_log').select('id, created_at, summary, actor_label, changed_fields').eq('object_type', 'automation_run').order('created_at', { ascending: false }).limit(60),
     supabase.from('document_imports').select('id', { count: 'exact', head: true }).eq('model_name', STRUCTURED_MODEL_NAME).eq('status', 'review').eq('analysis->document->>origin', 'vigia'),
     supabase.from('bulk_imports').select('id', { count: 'exact', head: true }).in('status', ['staging', 'ready']).eq('metadata->>origin', 'vigia'),
   ])
@@ -62,6 +66,11 @@ export default async function AutomationsPage() {
       </article>)}
       <article className={styles.metricCard}><span>Pendientes del vigía</span><strong>{pending['source-watch']}</strong><small>{openBatches.count ?? 0} lotes abiertos en la Bandeja</small></article>
     </section>
+
+    {user.role === 'admin' ? <section className={styles.editorSection} aria-labelledby="source-watch-run-title">
+      <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>A mano · solo administración</span><h2 id="source-watch-run-title">Lanzar el vigía de fuentes</h2></div><p>Mientras no haya ejecución diaria, se lanza desde aquí. Cada ejecución real queda en el historial a tu nombre.</p></div>
+      <SourceWatchRunner />
+    </section> : null}
 
     {jobs.map((job) => <section key={job.job} className={styles.editorSection}>
       <div className={styles.sectionHeading}>
