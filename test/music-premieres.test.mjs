@@ -50,3 +50,8 @@ test('navegación independiente de Música en escritorio y móvil', () => {
   assert.equal(activeMenuHref('/estrenos-musicales/2026'), '/estrenos-musicales')
   assert.equal(activeTab('/estrenos-musicales/2026'), 'musica')
 })
+
+test('la tipología de las agrupaciones no se duplica por capitalización', () => {
+  const data = buildPremiereDirectory({ ...fixture, bands: [{ ...fixture.bands[0], band_type: 'Agrupación musical' }] })
+  assert.deepEqual(premiereFacetOptions(data).formacion, ['Agrupación Musical'])
+})
