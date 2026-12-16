@@ -46,6 +46,8 @@
 .related { display: flex; gap: 18px; flex-wrap: wrap; padding-top: 16px; }
 .page a:focus-visible,.page input:focus-visible,.page select:focus-visible,.page button:focus-visible { outline: 3px solid #b88029; outline-offset: 3px; }
 @media (max-width: 770px) { .finder { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 14px; } .cards { grid-template-columns: 1fr; } }
-@media (max-width: 420px) { .finder { grid-template-columns: 1fr; } .heroInner { padding-top: 18px; } .metrics dt { font-size: .73rem; } .card { padding: 13px; } }
+@media (max-width: 420px) { .finder { gap: 9px; } .heroInner { padding-top: 18px; } .metrics dt { font-size: .73rem; } .card { padding: 13px; } }
 
 .page a:hover { color: #966120; }
+
+@media (max-width: 350px) { .finder { grid-template-columns: 1fr; } }

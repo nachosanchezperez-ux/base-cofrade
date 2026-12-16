@@ -12,7 +12,7 @@ import styles from './premieres.module.css'
 export const revalidate = 300
 
 const labels = {
-  provincia: 'Provincia del estreno', localidad: 'Localidad', banda: 'Banda', autor: 'Autor',
+  provincia: 'Provincia de la banda', localidad: 'Localidad de la banda', banda: 'Banda', autor: 'Autor',
   dedicatoria: 'Dedicatoria', formacion: 'Tipo de formación', tipo: 'Tipo de novedad',
 }
 const titleFor = (year) => 'Estrenos musicales ' + year + ' en Andalucía'
@@ -44,7 +44,7 @@ function PremiereCard({ item }) {
   return <article className={styles.card}>
     <div className={styles.band}>
       <BandCrestBadge logoPath={item.logoPath} background={item.logoBackground} size={44} />
-      <div><Link href={item.bandHref}>{item.bandName}</Link><span>{item.type}</span></div>
+      <div><Link href={item.bandHref}>{item.bandName}</Link><span>{item.type}{item.municipality ? ' · ' + item.municipality : ''}{item.province !== item.municipality ? ' · ' + item.province : ''}</span></div>
     </div>
     <div className={styles.cardBody}>
       <div className={styles.badges}>
@@ -56,7 +56,7 @@ function PremiereCard({ item }) {
       {item.dedications.length ? <p className={styles.details}><strong>Dedicatoria:</strong> <RelatedNames items={item.dedications} /></p> : null}
       <p className={styles.details}>
         {item.date ? <time dateTime={item.date}>{dateFormat.format(new Date(item.date + 'T00:00:00Z'))}</time> : 'Fecha exacta por documentar'}
-        {' · '}{[item.municipality, item.province && item.province !== item.municipality ? item.province : '', item.venue].filter(Boolean).join(' · ') || 'Lugar por documentar'}
+        {' · '}{[item.premiereMunicipality, item.venue].filter(Boolean).join(' · ') || 'Lugar del estreno por documentar'}
       </p>
     </div>
     <footer className={styles.cardFoot}>
@@ -92,7 +92,7 @@ export default async function PremiereYearPage({ params, searchParams }) {
         <SiteBreadcrumb items={breadcrumbs} tone="dark" showAccent={false} />
         <p className={styles.kicker}>Música · Andalucía</p>
         <h1>Estrenos musicales {year}</h1>
-        <p>Las novedades del patrimonio musical cofrade de las ocho provincias andaluzas, con sus intérpretes, autores y dedicatorias.</p>
+        <p>Las novedades de las formaciones musicales de las ocho provincias andaluzas, con sus autores y dedicatorias.</p>
         <dl className={styles.metrics}>
           <div><dd>{items.length}</dd><dt>Estrenos y novedades</dt></div>
           <div><dd>{bands}</dd><dt>Formaciones</dt></div>
@@ -121,7 +121,7 @@ export default async function PremiereYearPage({ params, searchParams }) {
         <h2>{group.key === 'undated' ? 'Sin fecha exacta documentada' : monthFormat.format(new Date(group.key + '-01T00:00:00Z'))}</h2>
         <div className={styles.cards}>{group.items.map((item) => <PremiereCard key={item.id} item={item}/>)}</div>
       </section>)}
-      <p className={styles.note}>Archivo en crecimiento. El filtro geográfico corresponde al lugar del estreno, no a la sede de la formación. Las novedades de bandas andaluzas cuyo lugar aún no consta se muestran sin provincia documentada.</p>
+      <p className={styles.note}>Archivo en crecimiento. La provincia y localidad corresponden a la sede documentada de la banda. El lugar del estreno se indica por separado, incluso cuando se celebra fuera de Andalucía.</p>
       <nav className={styles.related} aria-label="Más música"><Link href="/bandas">Bandas</Link><Link href="/marchas">Marchas</Link><Link href="/crucetas-musicales">Crucetas musicales</Link></nav>
     </section>
   </div>
