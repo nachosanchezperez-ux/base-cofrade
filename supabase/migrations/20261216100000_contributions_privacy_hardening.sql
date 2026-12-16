@@ -6,6 +6,11 @@
 -- 2. El Panel solo puede modificar las columnas editoriales, nunca el contacto,
 --    el consentimiento ni la huella.
 --
+-- hc-despliegue: tolerante
+-- Si el código llega antes que la migración, la función aún no existe: la bandeja
+-- muestra «No se pudo leer el correo» y nada falla. Si la migración llega antes,
+-- solo la ficha de una aportación en el Panel falla unos minutos (hoy hay 0).
+--
 -- No borra ni modifica filas. Vuelta atrás:
 --   grant select, update on public.contributions to authenticated;
 --   drop function public.panel_contribution_contact_email(uuid);
