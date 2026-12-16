@@ -196,7 +196,8 @@ test('la bandeja solo deja resolver a editores, audita y vincula sin publicar', 
   assert.match(read('app/panel/(protected)/igualas-y-ensayos/actions.js'), /linkContributionToObject\(supabase, user, contributionId, \{ type: 'crew_event'/)
   const page = read('app/panel/(protected)/aportaciones/page.js')
   assert.match(page, /Posibles duplicados/)
-  assert.match(page, /canEdit \? \(focused\.contact_email/)
+  // Desde HC-PANEL-360 · C2 el correo solo lo ve la administración.
+  assert.match(page, /user\.role === 'admin' \? \(focused\.contact_email/)
 })
 
 test('las claves de prueba de Turnstile solo sirven fuera de producción', () => {

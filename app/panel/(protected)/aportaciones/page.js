@@ -90,16 +90,16 @@ function chosenEntity(entity) {
 
 export default async function PanelContributionsPage({ searchParams }) {
   const query = await searchParams
-  const [user, data] = await Promise.all([
-    requirePanelUser(),
-    getPanelContributions({
-      status: query?.status,
-      type: query?.type,
-      category: query?.categoria,
-      search: query?.search,
-      focusedId: String(query?.id || ''),
-    }),
-  ])
+  // El rol decide si se pide el correo (solo administración).
+  const user = await requirePanelUser()
+  const data = await getPanelContributions({
+    status: query?.status,
+    type: query?.type,
+    category: query?.categoria,
+    search: query?.search,
+    focusedId: String(query?.id || ''),
+    role: user.role,
+  })
   const canEdit = ['admin', 'editor'].includes(user.role)
   const pendingCount = data.contributions.filter((item) => item.status === 'pending').length
   const duplicateGroups = contributionDuplicateGroups(data.contributions)
@@ -175,7 +175,7 @@ export default async function PanelContributionsPage({ searchParams }) {
               ) : <p>{focusedData?.entity?.name ? `«${focusedData.entity.name}» no está en Hilo Cofrade todavía.` : 'Sin ficha vinculada.'}</p>}
             </section>
             {focused.page_url && safeExternalUrl(focused.page_url) && !entity ? <section className={localStyles.detailBlock}><h3>Página relacionada</h3><p><a href={safeExternalUrl(focused.page_url)} target="_blank" rel="noopener noreferrer">Abrir URL sin previsualización</a></p></section> : null}
-            <section className={localStyles.detailBlock}><h3>Contacto</h3><p>{focused.contact_name || 'Sin nombre'}{canEdit ? (focused.contact_email ? ` · ${focused.contact_email}` : ' · Sin correo') : focused.contact_email ? ' · Correo visible para editores' : ''}</p></section>
+            <section className={localStyles.detailBlock}><h3>Contacto</h3><p>{focused.contact_name || 'Sin nombre'}{user.role === 'admin' ? (focused.contact_email ? ` · ${focused.contact_email}` : focused.contact_email_checked === false ? ' · No se pudo leer el correo' : ' · Sin correo') : ' · El correo solo lo ve la administración'}</p></section>
             {focused.source_urls?.length ? <section className={`${localStyles.detailBlock} ${localStyles.wide}`}><h3>Fuentes y documentos</h3><ul className={localStyles.sourceList}>{focused.source_urls.map((source) => safeExternalUrl(source) ? <li key={source}><a href={safeExternalUrl(source)} target="_blank" rel="noopener noreferrer">{source}</a></li> : null)}</ul></section> : null}
             {focused.contribution_attachments?.length ? <section className={`${localStyles.detailBlock} ${localStyles.wide}`}><h3>Archivos en cuarentena</h3><ul className={localStyles.attachmentList}>{focused.contribution_attachments.map((attachment) => <li key={attachment.id}>{attachment.signedUrl ? <a href={attachment.signedUrl} target="_blank" rel="noopener noreferrer">Descargar {attachment.original_name}</a> : <strong>Archivo temporalmente no disponible</strong>}<span>{attachment.verified_mime_type} · {(attachment.byte_size / 1024 / 1024).toFixed(2)} MB{attachment.width && attachment.height ? ` · ${attachment.width} × ${attachment.height} px` : ''} · {attachment.status}</span>{attachment.verified_mime_type.startsWith('image/') ? <span>Crédito: {attachment.credit || 'No indicado'} · Texto alternativo: {attachment.alt_text || 'No indicado'}{focused.rights_confirmed ? ' · Cesión de derechos confirmada' : ''}</span> : <span>Documento sin previsualización · descargar solo para la revisión necesaria.</span>}</li>)}</ul></section> : null}
             {data.duplicates.contributions.length || data.duplicates.records.length ? (
