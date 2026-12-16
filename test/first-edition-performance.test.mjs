@@ -61,7 +61,7 @@ test('public collaboration fails closed until privacy and anti-bot are activated
   assert.match(footer, /href="\/colabora"/)
   assert.doesNotMatch(sitemap, /absoluteUrl\('\/colabora'\)/)
   assert.match(collaboration, /index:\s*contributionReadiness\(\)\.enabled/)
-  assert.match(form, /disabled=\{!enabled \|\| pending\}/)
+  assert.match(form, /disabled=\{!enabled \|\| busy\}/)
   assert.match(form, /Vista previa segura/)
   assert.match(security, /PUBLIC_CONTRIBUTIONS_ENABLED === 'true'/)
   assert.match(collaboration, /process\.env\.VERCEL_ENV === 'preview'/)
