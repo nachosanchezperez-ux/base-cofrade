@@ -23,7 +23,7 @@ jobs:
           "$RUNNER_TEMP/qa/bin/pip" install playwright==1.57.0
           "$RUNNER_TEMP/qa/bin/playwright" install --with-deps chromium
       - name: Certificación sobre producción (solo lectura)
-        run: "$RUNNER_TEMP/qa/bin/python scripts/qa-colabora.py qa-365-03/colabora"
+        run: "$RUNNER_TEMP/qa/bin/python scripts/qa-fichas.py qa-365-03/fichas"
       - name: Guardar resultados en la rama
         if: always()
         run: |
