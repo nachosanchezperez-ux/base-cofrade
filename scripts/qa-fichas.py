@@ -20,11 +20,13 @@ def get(url, timeout=40):
         return str(type(e).__name__), '', round(time.time() - started, 2)
 
 status, index, _ = get(f'{BASE}/sitemap.xml')
-maps = re.findall(r'<loc>([^<]+)</loc>', index)
-urls = []
+locs = re.findall(r'<loc>([^<]+)</loc>', index)
+maps = [u for u in locs if u.endswith('.xml')]
+urls = [u for u in locs if not u.endswith('.xml')]
 for m in maps:
     s, body, _ = get(m)
-    urls += re.findall(r'<loc>([^<]+)</loc>', body)
+    urls += [u for u in re.findall(r'<loc>([^<]+)</loc>', body) if not u.endswith('.xml')]
+urls = sorted(set(urls))
 igualas = sorted({u for u in urls if '/igualas-y-ensayos/' in u})
 families = {}
 for u in urls:
