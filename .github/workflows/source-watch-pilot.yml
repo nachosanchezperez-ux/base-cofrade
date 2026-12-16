@@ -1,0 +1,70 @@
+name: Piloto vigía de fuentes
+
+# HC-AUTOMATION-01 · Piloto de detección de convocatorias en webs oficiales.
+# Solo lectura: lee los canales públicos (WordPress, RSS) de las webs que ya
+# están en Hilo, respeta robots.txt y pasa lo detectado por el motor de Ingesta
+# estructurada sin guardar nada. Sin IA, sin OCR y SIN programación (cron): solo
+# se lanza en una PR que toque el vigía o a mano. Coste: Actions gratuito.
+
+on:
+  pull_request:
+    paths:
+      - 'lib/source-watch/**'
+      - 'scripts/source-watch/**'
+      - '.github/workflows/source-watch-pilot.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-watch-pilot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Europe/Madrid
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - name: Comprobar configuración
+        id: config
+        run: |
+          if [ -z "$NEXT_PUBLIC_SUPABASE_URL" ] || [ -z "$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "### Vigía de fuentes · sin configurar" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.configured == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.config.outputs.configured == 'true'
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependencias
+        if: steps.config.outputs.configured == 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Vigía (solo lectura, tres pasadas para comprobar idempotencia)
+        if: steps.config.outputs.configured == 'true'
+        run: node --import ./scripts/structured-ingest/register.mjs scripts/source-watch/pilot.mjs --out=watch-report
+
+      - name: Resumen
+        if: always() && steps.config.outputs.configured == 'true'
+        run: |
+          if [ -f watch-report/watch.md ]; then cat watch-report/watch.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.config.outputs.configured == 'true'
+        with:
+          name: source-watch-report
+          path: watch-report
+          retention-days: 14
