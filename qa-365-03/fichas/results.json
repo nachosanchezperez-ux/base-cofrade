@@ -1,16 +1,54 @@
 {
  "sitemapIndex": 200,
- "sitemaps": 3677,
- "urls": 0,
+ "sitemaps": 0,
+ "urls": 3682,
  "igualas": {
-  "total": 0,
-  "status": {}
+  "total": 25,
+  "status": {
+   "200": 25
+  }
  },
  "sample": {
-  "total": 0,
-  "status": {}
+  "total": 44,
+  "status": {
+   "200": 44
+  }
  },
  "notOk": [],
- "slowest": [],
- "cuatrovitas": []
+ "slowest": [
+  [
+   7.65,
+   "https://hilocofrade.es/agenda-cofrade/rosarios/virgen-angeles-rosario-vespertino-coronacion-2019"
+  ],
+  [
+   0.88,
+   "https://hilocofrade.es/agenda-cofrade/adviento"
+  ],
+  [
+   0.79,
+   "https://hilocofrade.es/"
+  ],
+  [
+   0.66,
+   "https://hilocofrade.es/acompanamientos-musicales"
+  ],
+  [
+   0.59,
+   "https://hilocofrade.es/semana-santa/2027/cambios-musicales"
+  ]
+ ],
+ "cuatrovitas": [
+  [
+   "https://hilocofrade.es/igualas-y-ensayos/ensayo-cuadrilla-alta-virgen-cuatrovitas-2026-09-14",
+   200
+  ],
+  [
+   "https://hilocofrade.es/igualas-y-ensayos/ensayo-cuadrilla-baja-virgen-cuatrovitas-2026-09-07",
+   200
+  ],
+  [
+   "https://hilocofrade.es/igualas-y-ensayos/iguala-virgen-cuatrovitas-2026",
+   200
+  ]
+ ]
 }
