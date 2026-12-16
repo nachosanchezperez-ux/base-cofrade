@@ -72,6 +72,14 @@ function missingCategoryColumns(error) {
   return /42703|PGRST204/.test(text) && /category|payload/.test(text)
 }
 
+// Si la base aún no admite una categoría nueva (p. ej. «comunicado» antes de
+// aplicar su migración), se guarda con la columna vacía: la categoría sigue en
+// payload.category y la bandeja la lee de ahí (contributionData).
+function categoryNotAllowed(error) {
+  const text = `${error?.code || ''} ${error?.message || ''}`
+  return /23514/.test(text) && /contributions_category_check/.test(text)
+}
+
 function publicError(error) {
   if (error instanceof ContributionValidationError) return error.message
   return GENERIC_ERROR
@@ -190,6 +198,9 @@ export async function submitContributionAction(_previousState, formData) {
     if (created.error && composed && missingCategoryColumns(created.error)) {
       console.warn('[Hilo Cofrade] Colabora sin columnas de categoría: se guarda solo con la explicación')
       created = await supabase.from('contributions').insert(row).select('id').single()
+    } else if (created.error && composed && categoryNotAllowed(created.error)) {
+      console.warn('[Hilo Cofrade] Colabora: categoría aún no admitida por la base; se guarda en el payload')
+      created = await supabase.from('contributions').insert({ ...row, category: null, payload: categoryColumns.payload }).select('id').single()
     }
     if (created.error || !created.data) {
       throw new Error(`Contribution insert failed: ${created.error?.message || 'missing row'}`)

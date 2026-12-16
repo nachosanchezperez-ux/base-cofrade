@@ -1,9 +1,11 @@
 'use client'
 
-import { startTransition, useActionState, useEffect, useState } from 'react'
+import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Script from 'next/script'
-import { CONTRIBUTION_CATEGORIES, contributionCategory } from '@/lib/contributions/categories'
+import { CONTRIBUTION_CATEGORIES, CONTRIBUTOR_PROFILES, contributionCategory } from '@/lib/contributions/categories'
+import { colaboraOrigin, colaboraStep } from '@/lib/contributions/analytics'
+import { trackEvent } from '@/lib/analytics/client'
 import { submitContributionAction } from './actions'
 import EntitySearchField from './EntitySearchField'
 import { prepareAttachments } from './prepareAttachments'
@@ -64,16 +66,45 @@ export default function ContributionForm({ enabled, formTicket, turnstileSiteKey
   const [clientError, setClientError] = useState('')
   const [preparing, setPreparing] = useState(false)
   const today = madridToday()
+  const [profile, setProfile] = useState('')
   const category = contributionCategory(categoryKey)
   const busy = pending || preparing
+  // Analítica (con consentimiento): solo categoría, perfil y origen. Nunca
+  // textos, archivos, fichas concretas ni datos de contacto.
+  const funnel = useRef({ started: false, submitted: false, step: 'categoria', category: '' })
+
+  useEffect(() => {
+    trackEvent('colabora_open', { origin: colaboraOrigin(prefill), category: prefill?.category || '' })
+    const leave = () => {
+      const current = funnel.current
+      if (current.started && !current.submitted) trackEvent('colabora_abandon', { category: current.category, last_step: current.step })
+    }
+    window.addEventListener('pagehide', leave)
+    return () => window.removeEventListener('pagehide', leave)
+  }, [prefill])
 
   useEffect(() => {
     if (state.status === 'error') window.turnstile?.reset?.()
-  }, [state])
+    if (state.status === 'success' && !funnel.current.submitted) {
+      funnel.current.submitted = true
+      trackEvent('colabora_submit', { category: funnel.current.category, profile, with_files: funnel.current.withFiles ? 'si' : 'no', origin: colaboraOrigin(prefill) })
+    }
+  }, [state, profile, prefill])
 
   function chooseCategory(key) {
     setCategoryKey(key)
     setClientError('')
+    funnel.current.category = key
+    funnel.current.step = 'campos'
+    if (!funnel.current.started) {
+      funnel.current.started = true
+      trackEvent('colabora_start', { category: key, profile, origin: colaboraOrigin(prefill) })
+    }
+  }
+
+  function noteStep(event) {
+    const step = colaboraStep(event.target?.name)
+    if (step) funnel.current.step = step
   }
 
   function checkFiles(event) {
@@ -102,6 +133,8 @@ export default function ContributionForm({ enabled, formTicket, turnstileSiteKey
     }
     data.delete('attachments')
     for (const file of prepared.files) data.append('attachments', file)
+    funnel.current.withFiles = prepared.files.length > 0
+    funnel.current.step = 'envio'
     startTransition(() => formAction(data))
   }
 
@@ -138,7 +171,7 @@ export default function ContributionForm({ enabled, formTicket, turnstileSiteKey
         </div>
       ) : null}
 
-      <form onSubmit={submit} className={styles.form} aria-busy={busy} id="aportacion">
+      <form onSubmit={submit} onFocusCapture={noteStep} className={styles.form} aria-busy={busy} id="aportacion">
         <input type="hidden" name="form_ticket" value={formTicket} />
         <input type="hidden" name="contribution_type" value={category?.type || ''} />
         <label className={styles.trap} aria-hidden="true">
@@ -170,6 +203,13 @@ export default function ContributionForm({ enabled, formTicket, turnstileSiteKey
         {category ? (
           <>
             <div className={styles.fieldGrid} key={category.key}>
+              <label>
+                <span>¿Quién eres? <small className={styles.inlineHint}>(opcional)</small></span>
+                <select name="contributor_profile" value={profile} onChange={(event) => setProfile(event.target.value)} disabled={busy}>
+                  <option value="">Prefiero no decirlo</option>
+                  {CONTRIBUTOR_PROFILES.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                </select>
+              </label>
               {category.entity ? (
                 <EntitySearchField
                   prefix="entity"

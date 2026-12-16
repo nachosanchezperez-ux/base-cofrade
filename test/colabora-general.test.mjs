@@ -31,7 +31,7 @@ const iguala = {
 }
 
 test('hay una categoría por cada tipo de aportación del encargo', () => {
-  assert.deepEqual(CATEGORY_KEYS, ['igualas', 'cultos', 'musica', 'patrimonio', 'correccion', 'documentos', 'sugerencia'])
+  assert.deepEqual(CATEGORY_KEYS, ['igualas', 'cultos', 'musica', 'patrimonio', 'comunicado', 'correccion', 'documentos', 'sugerencia'])
   assert.equal(contributionCategory('correccion').type, 'correction')
   assert.equal(contributionCategory('documentos').type, 'media')
   for (const key of ['igualas', 'cultos', 'musica', 'patrimonio']) assert.equal(contributionCategory(key).type, 'new_record')
