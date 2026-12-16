@@ -2,11 +2,13 @@ import Link from 'next/link'
 import { createContributionFormTicket, contributionReadiness } from '@/lib/contributions/security'
 import { socialMetadata } from '@/lib/seo'
 import { contributionPrefill } from '@/lib/contributions/prefill'
+import { findEntityByPath } from '@/lib/contributions/entity-search'
+import { getPublicEntityDirectory } from '@/lib/supabase/public-directory-cache'
 import ContributionForm from './ContributionForm'
 import styles from './page.module.css';
 
 const title = 'Colabora con Hilo Cofrade'
-const description = 'Envía correcciones, información documentada, imágenes, PDF o sugerencias para revisión editorial.'
+const description = 'Aporta igualás, cultos, cambios musicales, patrimonio, correcciones, fotografías o documentos. Todo se revisa antes de publicarse.'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,10 +23,10 @@ export const metadata = {
 }
 
 const steps = [
-  ['1', 'Cuéntanos', 'Elige el tipo de aportación y explica con claridad qué dato debemos corregir, ampliar o documentar.'],
-  ['2', 'Documenta', 'Añade enlaces, fotografías o PDF que nos permitan comprobar la información y conocer su procedencia.'],
-  ['3', 'Contrastamos', 'El equipo revisa las fuentes, la autoría y los derechos antes de aceptar cualquier cambio.'],
-  ['4', 'Completamos el hilo', 'Si la aportación queda verificada, un editor la incorpora manualmente a la ficha correspondiente.'],
+  ['1', 'Cuéntanos', 'Elige qué aportas y la ficha a la que se refiere. Solo verás los campos que hacen falta.'],
+  ['2', 'Documenta', 'Un enlace al anuncio, el cartel, una foto o un PDF nos permite comprobarlo.'],
+  ['3', 'Contrastamos', 'El equipo revisa las fuentes, la autoría y los derechos antes de aceptar nada.'],
+  ['4', 'Completamos el hilo', 'Si se confirma, un editor lo incorpora a la Agenda o a la ficha y queda enlazado.'],
 ]
 
 function ClosedContributionsPage() {
@@ -58,6 +60,14 @@ export default async function ColaboraPage({ searchParams }) {
 
   const formTicket = readiness.enabled ? createContributionFormTicket() : ''
   const prefill = contributionPrefill(await searchParams)
+  // La ficha desde la que se llega queda ya elegida en el buscador.
+  if (prefill?.path) {
+    try {
+      prefill.entity = findEntityByPath(await getPublicEntityDirectory(), prefill.path)
+    } catch {
+      prefill.entity = null
+    }
+  }
 
   return (
     <div className={styles.page}>
@@ -66,28 +76,13 @@ export default async function ColaboraPage({ searchParams }) {
           <span className={styles.eyebrow}>Colabora con Hilo Cofrade</span>
           <h1>Ayúdanos a seguir tirando del hilo</h1>
           <p>
-            Cada dato, fotografía o documento puede completar una historia cofrade.
-            Cuéntanos qué debemos revisar y aporta las fuentes que nos ayuden a contrastarlo.
+            Igualás, cultos, cambios musicales, estrenos, correcciones o fotografías:
+            cada dato completa una historia cofrade. Lo revisamos antes de publicarlo.
           </p>
         </div>
       </header>
 
       <div className={`shell ${styles.content}`}>
-        <section className={styles.process} aria-labelledby="proceso-aportacion">
-          <div className={styles.sectionHeading}>
-            <span className={styles.eyebrow}>Cómo funciona</span>
-            <h2 id="proceso-aportacion">Tu aportación, paso a paso</h2>
-          </div>
-          <ol>
-            {steps.map(([number, label, copy]) => (
-              <li key={number}>
-                <span>{number}</span>
-                <div><strong>{label}</strong><p>{copy}</p></div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
         <div className={styles.formLayout}>
           <ContributionForm
             prefill={prefill}
@@ -120,6 +115,22 @@ export default async function ColaboraPage({ searchParams }) {
             </p>
           </aside>
         </div>
+
+        <section className={styles.process} aria-labelledby="proceso-aportacion">
+          <div className={styles.sectionHeading}>
+            <span className={styles.eyebrow}>Cómo funciona</span>
+            <h2 id="proceso-aportacion">Tu aportación, paso a paso</h2>
+          </div>
+          <ol>
+            {steps.map(([number, label, copy]) => (
+              <li key={number}>
+                <span>{number}</span>
+                <div><strong>{label}</strong><p>{copy}</p></div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
       </div>
     </div>
   )
