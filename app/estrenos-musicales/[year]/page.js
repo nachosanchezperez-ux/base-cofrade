@@ -104,7 +104,7 @@ export default async function PremiereYearPage({ params, searchParams }) {
       <nav className={styles.years} aria-label="Seleccionar año">
         {(years.length ? years : [year]).map((value) => <Link key={value} href={yearPath(value)} aria-current={value === year ? 'page' : undefined}>{value}</Link>)}
       </nav>
-      <form className={styles.finder} action={path} method="get" aria-label="Buscar y filtrar estrenos">
+      <form key={JSON.stringify(filters)} className={styles.finder} action={path} method="get" aria-label="Buscar y filtrar estrenos">
         <label className={styles.search}><span>Buscar</span><input type="search" name="q" defaultValue={filters.q} placeholder="Marcha, banda, autor, dedicatoria…" maxLength={250}/></label>
         {Object.entries(labels).map(([key, label]) => <label key={key}><span>{label}</span>
           <select name={key} defaultValue={filters[key]}>

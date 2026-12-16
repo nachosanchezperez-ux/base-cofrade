@@ -61,3 +61,9 @@ test('la tipología de las agrupaciones no se duplica por capitalización', () =
   const data = buildPremiereDirectory({ ...fixture, bands: [{ ...fixture.bands[0], band_type: 'Agrupación musical' }] })
   assert.deepEqual(premiereFacetOptions(data).formacion, ['Agrupación Musical'])
 })
+
+test('el formulario se remonta al cambiar los filtros y limpiar no conserva valores previos', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const page = await readFile(new URL('../app/estrenos-musicales/[year]/page.js', import.meta.url), 'utf8')
+  assert.match(page, /<form key=\{JSON\.stringify\(filters\)\}/)
+})
