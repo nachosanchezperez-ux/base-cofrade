@@ -47,7 +47,8 @@ test('el flujo de producción precalienta tras la verificación sin bloquear', (
   assert.match(workflow, /timeout-minutes: 25/)
   const script = readFileSync(new URL('../scripts/prewarm-public-fichas.mjs', import.meta.url), 'utf8')
   assert.match(script, /const FAMILIES = \['hermandades', 'pasos', 'imagenes', 'bandas'\]/)
-  assert.match(script, /const CONCURRENCY = 4/)
+  // HC-AUTOMATION-03: 2 a la vez por defecto, nunca más de 4.
+  assert.match(script, /const CONCURRENCY = Math\.min\(4, Math\.max\(1, Number\(process\.env\.PREWARM_CONCURRENCY\) \|\| 2\)\)/)
   assert.match(script, /\/sitemaps\/\$\{family\}\.xml/)
   // Presupuesto propio por debajo del límite del trabajo.
   assert.match(script, /const TOTAL_BUDGET_MS = 20 \* 60_000/)
