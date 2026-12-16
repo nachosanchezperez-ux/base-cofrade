@@ -1,0 +1,67 @@
+{
+ "runs": [
+  {
+   "start": "/colabora",
+   "status": 200,
+   "page": {
+    "open": true,
+    "turnstile": false,
+    "testKey": null,
+    "honeypot": true,
+    "categories": [
+     "igualas",
+     "cultos",
+     "musica",
+     "patrimonio",
+     "comunicado",
+     "correccion",
+     "documentos",
+     "sugerencia"
+    ],
+    "profiles": [],
+    "checked": "",
+    "fileAccept": null,
+    "overflow": 0
+   },
+   "events": [],
+   "leaks": [],
+   "emailPattern": false,
+   "formPosts": [],
+   "pageErrors": []
+  },
+  {
+   "start": "/colabora?ficha=/hermandades/hermandad-de-la-macarena&categoria=igualas",
+   "status": 200,
+   "page": {
+    "open": true,
+    "turnstile": true,
+    "testKey": false,
+    "honeypot": true,
+    "categories": [
+     "igualas",
+     "cultos",
+     "musica",
+     "patrimonio",
+     "comunicado",
+     "correccion",
+     "documentos",
+     "sugerencia"
+    ],
+    "profiles": [
+     "hermandad",
+     "banda",
+     "cofrade",
+     "fotografo"
+    ],
+    "checked": "igualas",
+    "fileAccept": "image/jpeg,image/png,image/webp,application/pdf,.pdf",
+    "overflow": 0
+   },
+   "events": [],
+   "leaks": [],
+   "emailPattern": false,
+   "formPosts": [],
+   "pageErrors": []
+  }
+ ]
+}
