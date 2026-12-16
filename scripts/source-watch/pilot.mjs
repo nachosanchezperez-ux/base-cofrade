@@ -25,13 +25,9 @@ const args = Object.fromEntries(process.argv.slice(2).map((arg) => { const [key,
 const outDir = path.resolve(ROOT, args.out || 'watch-report')
 const MAX_SOURCES = Number(args['max-sources'] || 60)
 const LOOKBACK_DAYS = Number(args['lookback-days'] || 60)
-const TIMEOUT_MS = 10_000
-const CONCURRENCY = 3
-const AGENT = 'HiloCofradeBot/0.1 (+https://hilocofrade.es; vigia de fuentes, solo lectura)'
 const today = args.today || new Date().toISOString().slice(0, 10)
 
 const contacted = new Map()
-let bytes = 0
 const originalFetch = globalThis.fetch
 globalThis.fetch = async (input, init) => {
   const url = new URL(typeof input === 'string' ? input : input.url)
@@ -40,98 +36,21 @@ globalThis.fetch = async (input, init) => {
 }
 
 const { createClient } = await import('@supabase/supabase-js')
-const { parseStructuredIngest } = await import('@/lib/ingest/structured/contract')
 const { resolveStructuredReferences, computeStructuredReview } = await import('@/lib/panel/structured-ingestion')
-const { extractProposals, toIngestDocument, contentHash } = await import('@/lib/source-watch/extract')
-const { parseFeed, parseWordPressPosts, discoverFeedLinks, robotsAllows } = await import('@/lib/source-watch/feeds')
+const { createFetcher, detectChanges, groupByOrigin, loadWatchSources, readSources, reviewGroup } = await import('@/lib/source-watch/run')
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 if (!url || !key) { console.error('Faltan NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.'); process.exit(2) }
 const supabaseHost = new URL(url).host
 const client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
+const engine = { resolveStructuredReferences, computeStructuredReview }
 
-// ── 1. Registro de fuentes (datos existentes, sin tabla nueva) ────────────────
-const { data: links, error } = await client
-  .from('entity_social_links')
-  .select('url, entity_id, entities!inner(name, entity_type, status)')
-  .eq('platform', 'website')
-  .eq('is_public', true)
-  .in('entities.entity_type', ['brotherhood', 'band'])
-  .eq('entities.status', 'published')
-  .limit(500)
-if (error) { console.error('No se pudo leer el registro de fuentes:', error.message); process.exit(2) }
-
-const byOrigin = new Map()
-for (const link of links || []) {
-  try {
-    const origin = new URL(link.url).origin
-    const current = byOrigin.get(origin)
-    // Si una web la comparten Hermandad y banda (p. ej. su sección musical), manda la Hermandad.
-    if (!current || (current.owner.type !== 'brotherhood' && link.entities.entity_type === 'brotherhood')) {
-      byOrigin.set(origin, { origin, url: link.url, owner: { id: link.entity_id, type: link.entities.entity_type, name: link.entities.name }, shared: current ? [current.owner.name] : [] })
-    } else if (current.owner.name !== link.entities.name) current.shared.push(link.entities.name)
-  } catch {}
-}
-const sources = [...byOrigin.values()].sort((a, b) => a.origin.localeCompare(b.origin)).slice(0, MAX_SOURCES)
-
-async function get(target, accept = '*/*') {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
-  const started = Date.now()
-  try {
-    const response = await fetch(target, { headers: { 'user-agent': AGENT, accept }, redirect: 'follow', signal: controller.signal })
-    const body = response.ok ? await response.text() : ''
-    bytes += body.length
-    return { ok: response.ok, status: response.status, body, type: response.headers.get('content-type') || '', ms: Date.now() - started, finalUrl: response.url }
-  } catch (cause) {
-    return { ok: false, status: cause?.name === 'AbortError' ? 'timeout' : 'network', body: '', ms: Date.now() - started }
-  } finally {
-    clearTimeout(timer)
-  }
-}
-
-// ── 2. Lectura de canales ─────────────────────────────────────────────────────
-async function readSource(source) {
-  const result = { ...source, status: '', channel: '', items: [], requests: 0, ms: 0 }
-  const started = Date.now()
-  const robots = await get(`${source.origin}/robots.txt`, 'text/plain'); result.requests++
-  const allowed = (pathName) => !robots.ok || robotsAllows(robots.body, pathName)
-  if (robots.status === 'timeout' || robots.status === 'network') { result.status = `inaccesible (${robots.status})`; result.ms = Date.now() - started; return result }
-
-  if (allowed('/wp-json/')) {
-    const wp = await get(`${source.origin}/wp-json/wp/v2/posts?per_page=15&_fields=id,date,date_gmt,modified_gmt,link,title,content`, 'application/json'); result.requests++
-    if (wp.ok && /json/.test(wp.type)) {
-      try { result.items = parseWordPressPosts(JSON.parse(wp.body)); result.channel = 'wordpress' } catch {}
-    }
-  }
-  if (!result.items.length && allowed('/feed/')) {
-    const feed = await get(`${source.origin}/feed/`, 'application/rss+xml, application/xml'); result.requests++
-    if (feed.ok && /<(rss|feed)[\s>]/i.test(feed.body)) { result.items = parseFeed(feed.body); result.channel = 'rss' }
-  }
-  if (!result.items.length && allowed('/')) {
-    const home = await get(source.url, 'text/html'); result.requests++
-    if (!home.ok) result.status = `inaccesible (HTTP ${home.status})`
-    else {
-      const [feedUrl] = discoverFeedLinks(home.body, home.finalUrl || source.origin)
-      if (feedUrl && allowed(new URL(feedUrl).pathname)) {
-        const feed = await get(feedUrl, 'application/rss+xml, application/xml'); result.requests++
-        if (feed.ok) { result.items = parseFeed(feed.body); result.channel = 'rss' }
-      }
-    }
-  }
-  if (!allowed('/') && !result.items.length) result.status = 'excluida por robots.txt'
-  if (!result.status) result.status = result.items.length ? 'ok' : 'sin canal público legible'
-  const since = new Date(Date.parse(today) - LOOKBACK_DAYS * 86400000).toISOString().slice(0, 10)
-  result.items = result.items.filter((item) => !item.published || item.published >= since)
-  result.ms = Date.now() - started
-  return result
-}
-
-const read = []
-for (let index = 0; index < sources.length; index += CONCURRENCY) {
-  read.push(...await Promise.all(sources.slice(index, index + CONCURRENCY).map(readSource)))
-}
+// ── 1-2. Registro de fuentes y lectura de canales (núcleo compartido) ────────
+let sources
+try { sources = (await loadWatchSources(client)).slice(0, MAX_SOURCES) } catch (cause) { console.error(cause.message); process.exit(2) }
+const fetcher = createFetcher()
+const read = await readSources(sources, { get: fetcher.get, today, lookbackDays: LOOKBACK_DAYS })
 
 // ── 3-5. Circuito editorial (repetible sobre la misma información) ───────────
 // Los lotes llevan identificadores nuevos (uuid) en cada simulación: se
@@ -144,51 +63,27 @@ const fingerprint = (value) => {
 }
 
 async function pass(state, { force = false } = {}) {
-  const nextState = { ...state }
-  const counts = { items: 0, new: 0, modified: 0, unchanged: 0 }
-  const proposals = []
-  for (const source of read) {
-    for (const item of source.items) {
-      counts.items++
-      const hash = contentHash(item)
-      const previous = state[item.guid]
-      const change = !previous ? 'new' : previous !== hash ? 'modified' : 'unchanged'
-      counts[change]++
-      nextState[item.guid] = hash
-      if (change === 'unchanged' && !force) continue
-      for (const proposal of extractProposals(item, source.owner, { today })) proposals.push({ ...proposal, detected: change, origin: source.origin })
-    }
-  }
+  const { counts, proposals, nextState } = detectChanges(read, state, { today, force })
   const reviewed = []
-  const bySource = new Map()
-  for (const proposal of proposals.filter((entry) => entry.record)) {
-    if (!bySource.has(proposal.origin)) bySource.set(proposal.origin, [])
-    bySource.get(proposal.origin).push(proposal)
-  }
-  for (const [origin, group] of bySource) {
-    const parsed = parseStructuredIngest(JSON.stringify(toIngestDocument(group)))
-    if (parsed.errors.length) { reviewed.push({ origin, error: parsed.errors.join(' · '), group }); continue }
-    try {
-      const resolutions = await resolveStructuredReferences(client, parsed.records)
-      const review = await computeStructuredReview(client, { document: parsed.document, records: parsed.records, resolutions }, {})
-      reviewed.push({
-        origin,
-        group,
-        batch: fingerprint(review.built.records.map((record) => ({ table: record.table, data: record.data }))),
-        rows: review.built.records.length,
-        items: review.preview.items.map((item) => ({
-          proposal: group[item.index]?.id,
-          status: item.status,
-          included: item.included,
-          blocking: item.blocking,
-          duplicates: item.duplicates.map((duplicate) => `${duplicate.level}: ${duplicate.label}`),
-          warnings: item.warnings.map((warning) => warning.message),
-        })),
-        certifier: review.certification.summary,
-      })
-    } catch (cause) {
-      reviewed.push({ origin, group, error: cause instanceof Error ? cause.message : String(cause) })
-    }
+  for (const [origin, group] of groupByOrigin(proposals)) {
+    const result = await reviewGroup(client, origin, group, engine)
+    if (result.error) { reviewed.push({ origin, error: result.error, group }); continue }
+    const { review } = result
+    reviewed.push({
+      origin,
+      group,
+      batch: fingerprint(review.built.records.map((record) => ({ table: record.table, data: record.data }))),
+      rows: review.built.records.length,
+      items: review.preview.items.map((item) => ({
+        proposal: group[item.index]?.id,
+        status: item.status,
+        included: item.included,
+        blocking: item.blocking,
+        duplicates: item.duplicates.map((duplicate) => `${duplicate.level}: ${duplicate.label}`),
+        warnings: item.warnings.map((warning) => warning.message),
+      })),
+      certifier: review.certification.summary,
+    })
   }
   return { counts, proposals, reviewed, nextState }
 }
@@ -225,7 +120,7 @@ const lines = [
   `- Publicaciones de los últimos ${LOOKBACK_DAYS} días: ${pass1.counts.items} (nuevas ${pass1.counts.new}, cambiadas ${pass1.counts.modified}, sin cambios ${pass1.counts.unchanged})`,
   `- Clasificación: propuestas ${statusCount('candidate')} · a revisión (confianza baja, rectificación o cancelación) ${statusCount('review')} · ya pasadas ${statusCount('past')} · sin fecha u otro dato ${statusCount('incomplete')} · noticias sin acto ${statusCount('skipped')}`,
   `- Motor de Ingesta estructurada: listas ${engineCount('ready')} · revisar ${engineCount('possible')} · ya existen en Hilo ${engineCount('duplicate')} · bloqueadas ${engineCount('blocked')}`,
-  `- Consumo: ${[...contacted.values()].reduce((sum, count) => sum + count, 0)} peticiones (${foreign.reduce((sum, [, count]) => sum + count, 0)} a ${foreign.length} webs, ${supabaseRequests} a Supabase, todas de lectura) · ${(bytes / 1024 / 1024).toFixed(1)} MB descargados`,
+  `- Consumo: ${[...contacted.values()].reduce((sum, count) => sum + count, 0)} peticiones (${foreign.reduce((sum, [, count]) => sum + count, 0)} a ${foreign.length} webs, ${supabaseRequests} a Supabase, todas de lectura) · ${(fetcher.stats.bytes / 1024 / 1024).toFixed(1)} MB descargados`,
   '',
   '## Idempotencia',
   '',
@@ -263,7 +158,7 @@ if (others.length) {
 
 await mkdir(outDir, { recursive: true })
 await writeFile(path.join(outDir, 'watch.md'), `${lines.join('\n')}\n`)
-await writeFile(path.join(outDir, 'watch.json'), JSON.stringify({ today, sources: read.map(({ items, ...source }) => ({ ...source, items: items.length })), pass1: { counts: pass1.counts, proposals: pass1.proposals, reviewed: pass1.reviewed }, idempotency, contacted: Object.fromEntries(contacted), bytes }, null, 2))
+await writeFile(path.join(outDir, 'watch.json'), JSON.stringify({ today, sources: read.map(({ items, ...source }) => ({ ...source, items: items.length })), pass1: { counts: pass1.counts, proposals: pass1.proposals, reviewed: pass1.reviewed }, idempotency, contacted: Object.fromEntries(contacted), bytes: fetcher.stats.bytes }, null, 2))
 await writeFile(path.join(outDir, 'state.json'), JSON.stringify(pass1.nextState, null, 2))
 console.log(lines.join('\n'))
 if (!idempotency.sameIdsWhenForced || !idempotency.sameBatchesWhenForced || idempotency.secondRunProposals) process.exit(1)

@@ -99,7 +99,9 @@ test('el piloto no programa cron, solo lee y reutiliza el motor de Ingesta estru
   assert.doesNotMatch(script, /\.(insert|upsert|delete|rpc)\(/)
   assert.doesNotMatch(script, /from\([^)]*\)\s*\.update\(/)
   assert.match(script, /computeStructuredReview/)
-  assert.match(script, /robotsAllows/)
+  // Desde HC-AUTOMATION-02 la lectura vive en el núcleo compartido (lib/source-watch/run.js).
+  assert.match(script, /readSources/)
+  assert.match(readFileSync(new URL('../lib/source-watch/run.js', import.meta.url), 'utf8'), /robotsAllows/)
   assert.doesNotMatch(script, /OPENAI|anthropic|openai\.com/i)
 })
 

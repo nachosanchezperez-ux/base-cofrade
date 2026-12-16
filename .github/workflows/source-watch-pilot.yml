@@ -11,6 +11,8 @@ on:
     paths:
       - 'lib/source-watch/**'
       - 'scripts/source-watch/**'
+      - 'lib/ingest/structured/**'
+      - 'app/api/cron/source-watch/**'
       - '.github/workflows/source-watch-pilot.yml'
   workflow_dispatch:
 
@@ -57,10 +59,15 @@ jobs:
         if: steps.config.outputs.configured == 'true'
         run: node --import ./scripts/structured-ingest/register.mjs scripts/source-watch/pilot.mjs --out=watch-report
 
+      - name: Ciclo programado simulado (HC-AUTOMATION-02, escrituras a memoria)
+        if: steps.config.outputs.configured == 'true'
+        run: node --import ./scripts/structured-ingest/register.mjs scripts/source-watch/cycle.mjs --out=watch-report/cycle
+
       - name: Resumen
         if: always() && steps.config.outputs.configured == 'true'
         run: |
           if [ -f watch-report/watch.md ]; then cat watch-report/watch.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f watch-report/cycle/cycle.md ]; then cat watch-report/cycle/cycle.md >> "$GITHUB_STEP_SUMMARY"; fi
 
       - uses: actions/upload-artifact@v4
         if: always() && steps.config.outputs.configured == 'true'
