@@ -23,7 +23,42 @@
     "fileAccept": null,
     "overflow": 0
    },
-   "events": [],
+   "afterCategory": {
+    "turnstile": true,
+    "testKey": false,
+    "profiles": [
+     "hermandad",
+     "banda",
+     "cofrade",
+     "fotografo"
+    ],
+    "fileAccept": "image/jpeg,image/png,image/webp,application/pdf,.pdf"
+   },
+   "events": [
+    {
+     "name": "colabora_open",
+     "parameters": {
+      "origin": "directo"
+     },
+     "at": "2026-12-16T12:25:29.924Z"
+    },
+    {
+     "name": "colabora_start",
+     "parameters": {
+      "category": "igualas",
+      "origin": "directo"
+     },
+     "at": "2026-12-16T12:25:31.500Z"
+    },
+    {
+     "name": "colabora_abandon",
+     "parameters": {
+      "category": "igualas",
+      "last_step": "campos"
+     },
+     "at": "2026-12-16T12:25:33.238Z"
+    }
+   ],
    "leaks": [],
    "emailPattern": false,
    "formPosts": [],
@@ -57,7 +92,27 @@
     "fileAccept": "image/jpeg,image/png,image/webp,application/pdf,.pdf",
     "overflow": 0
    },
-   "events": [],
+   "afterCategory": {
+    "turnstile": true,
+    "testKey": false,
+    "profiles": [
+     "hermandad",
+     "banda",
+     "cofrade",
+     "fotografo"
+    ],
+    "fileAccept": "image/jpeg,image/png,image/webp,application/pdf,.pdf"
+   },
+   "events": [
+    {
+     "name": "colabora_open",
+     "parameters": {
+      "origin": "ficha_hermandades",
+      "category": "igualas"
+     },
+     "at": "2026-12-16T12:25:35.080Z"
+    }
+   ],
    "leaks": [],
    "emailPattern": false,
    "formPosts": [],
