@@ -17,6 +17,9 @@ with sync_playwright() as p:
         ctx = browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale='es-ES')
         ctx.add_init_script("try{localStorage.setItem('hc_analytics_consent_v1','granted')}catch(e){}")
         page = ctx.new_page()
+        captured = []
+        page.expose_function('__qaEvent', lambda raw: captured.append(json.loads(raw)))
+        page.add_init_script("""setInterval(() => { const d = window.__hiloAnalyticsDebug; if (d && !d.__qa) { const push = d.events.push.bind(d.events); d.events.forEach(e => window.__qaEvent(JSON.stringify(e))); d.events.push = (...a) => { a.forEach(e => window.__qaEvent(JSON.stringify(e))); return push(...a) }; d.__qa = true } }, 15)""")
         posts = []
         page.on('request', lambda req: posts.append(req.url) if req.method == 'POST' else None)
         page.route('**/*', lambda r: r.abort() if any(b in r.request.url for b in BLOCK) else r.continue_())
@@ -41,10 +44,12 @@ with sync_playwright() as p:
         if not run['page']['checked'] and run['page']['categories']:
             page.locator('input[name=category]').first.check(force=True)
         page.wait_for_timeout(400)
+        run['afterCategory'] = page.evaluate("""() => ({ turnstile: !!document.querySelector('.cf-turnstile'), testKey: /^[123]x0000/.test(document.querySelector('.cf-turnstile')?.getAttribute('data-sitekey') || ''), profiles: [...document.querySelectorAll('select[name=contributor_profile] option')].map(o => o.value).filter(Boolean), fileAccept: document.querySelector('input[type=file][name=attachments]')?.getAttribute('accept') || null })""")
         prof = page.locator('select[name=contributor_profile]')
         if prof.count():
             options = run['page']['profiles']
-            if options: prof.select_option(options[0])
+            options = page.evaluate("() => [...document.querySelectorAll('select[name=contributor_profile] option')].map(o => o.value).filter(Boolean)")
+            if options: prof.select_option(options[-1])
         # Datos personales y texto libre inventados: no deben llegar a la analítica.
         for selector, value in (('input[name=contact_name]', SECRETS[0]), ('input[name=contact_email]', SECRETS[1]), ('textarea', SECRETS[2])):
             loc = page.locator(selector)
@@ -55,9 +60,7 @@ with sync_playwright() as p:
         page.screenshot(path=str(out / f"colabora-{'ficha' if 'ficha' in start else 'directo'}.jpg"), type='jpeg', quality=65, full_page=False)
         page.goto(BASE + '/', wait_until='domcontentloaded')  # salir sin enviar → abandono
         page.wait_for_timeout(800)
-        events = page.evaluate("() => (window.__hiloAnalyticsDebug && window.__hiloAnalyticsDebug.events) || []")
-        page.goto(BASE + start, wait_until='domcontentloaded')
-        page.wait_for_timeout(500)
+        events = captured
         run['events'] = [e for e in events if str(e.get('name', '')).startswith('colabora_')] if isinstance(events, list) else events
         blob = json.dumps(events, ensure_ascii=False)
         run['leaks'] = [s for s in SECRETS if s.split('@')[0] in blob or s in blob]
