@@ -33,6 +33,7 @@ test('HC-SEO-02 reparte cada URL pública en una única familia medible', () => 
     'marchas',
     'autores',
     'crucetas',
+    'estrenos',
     'agenda',
   ]);
 

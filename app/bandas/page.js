@@ -63,7 +63,7 @@ export default async function BandasPage({ searchParams } = {}) {
         <p className="page-lead">
           Formaciones conectadas con hermandades, pasos, salidas, responsables y patrimonio musical. Explora el archivo de{' '}
           <DirectoryIntroLink href="/marchas">marchas procesionales</DirectoryIntroLink>{' '}
-          y el directorio de <DirectoryIntroLink href="/autores">autores y oficios</DirectoryIntroLink>.
+          el directorio de <DirectoryIntroLink href="/autores">autores y oficios</DirectoryIntroLink> y los <DirectoryIntroLink href="/estrenos-musicales">estrenos musicales de Andalucía</DirectoryIntroLink>.
         </p>
         <p>
           <Link className="button button-ghost" href="/acompanamientos-musicales" style={{ fontSize: '16px', gap: '10px' }}>

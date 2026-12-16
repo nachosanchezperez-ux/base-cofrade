@@ -47,6 +47,7 @@ async function harness({ fail = '', delay = 0 } = {}) {
     ],
     getRosaryOutings: [{ detailHref: rosaryPath, municipality: 'Pilas', updatedAt: '2026-10-02' }],
     getMusicalRepertoires: [{ href: '/crucetas-musicales/cruceta', entries: [{ marchHref: '/marchas/marcha' }] }],
+    getPublicPremiereSitemapEntries: [{ year: 2026, updatedAt: '2026-12-01' }],
     getPublicMarchSitemapEntries: [{ slug: 'marcha', updatedAt: '2026-09-24' }],
     getPublicAgentSitemapEntries: [{ slug: 'autor', updatedAt: '2026-09-30' }],
   };
@@ -75,6 +76,7 @@ const readersBySegment = {
   marchas: ['getPublicMarchSitemapEntries'],
   autores: ['getPublicAgentSitemapEntries'],
   crucetas: ['getMusicalRepertoires'],
+  estrenos: ['getPublicPremiereSitemapEntries'],
   agenda: ['getExtraordinaryDirectory', 'getGloryDirectory', 'getCrewEventDirectory', 'getRosaryOutings', 'getIndexableBrotherhoodDirectory'],
 };
 for (const [segment, expected] of Object.entries(readersBySegment)) {
