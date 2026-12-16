@@ -49,6 +49,7 @@ export default async function PanelMasterDataPage({ searchParams }) {
       <div className={styles.panelCard}><div className={styles.moduleList}>
         <ModuleRow href="/panel/datos/ingestion" label="Ingestión asistida" count="URL → lote" note="Captura Fuentes, extrae propuestas con evidencia, resuelve entidades y entrega un lote al preflight existente" />
         <ModuleRow href="/panel/datos/importar" label="Importación masiva" count="CSV · JSON" note="Carga por lotes, preflight global, referencias relacionales y Apply bloqueado ante cualquier incidencia" />
+        <ModuleRow href="/panel/datos/automatizaciones" label="Automatizaciones" count="Ejecuciones" note="Última ejecución de cada tarea programada, fuentes revisadas, errores y propuestas pendientes de revisión" />
       </div></div>
     </section>
 

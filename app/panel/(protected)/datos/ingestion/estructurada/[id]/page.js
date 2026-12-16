@@ -65,6 +65,9 @@ export default async function StructuredReviewPage({ params }) {
       warnings: item.warnings,
       duplicates: item.duplicates,
       evidence: item.record.evidence,
+      // HC-AUTOMATION-02: lo que añade el vigía de fuentes a cada registro.
+      confidence: item.record.raw?.confianza || '',
+      change: item.record.raw?.cambio || '',
       sourceUrl: item.record.sourceUrl,
       facts: facts(item.record),
       certifier: review.certification.byIndex[item.index] || [],
