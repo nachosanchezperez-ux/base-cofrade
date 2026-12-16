@@ -45,7 +45,7 @@ test('/colabora no publica el formulario hasta completar su configuración', () 
   assert.match(publicForm, /name="contribution_type"/)
   assert.match(publicForm, /name="privacy_consent"/)
   assert.match(publicForm, /cf-turnstile/)
-  assert.match(publicForm, /disabled=\{!enabled \|\| pending\}/)
+  assert.match(publicForm, /disabled=\{!enabled \|\| busy\}/)
   assert.doesNotMatch(publicForm, /createBrowserClient|SUPABASE_SERVICE_ROLE|SUPABASE_SECRET/)
 })
 
