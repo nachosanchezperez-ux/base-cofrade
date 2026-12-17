@@ -24,7 +24,7 @@ import {
   updateEditorialMeta,
   validateEditedRecord,
 } from '@/lib/editorial/inbox-data'
-import { AUDIT_OBJECT_TYPE, applyDecisions, applyEdit } from '@/lib/editorial/inbox-model'
+import { AUDIT_OBJECT_TYPE, applyDecisions, applyEdit, readyToApprove } from '@/lib/editorial/inbox-model'
 import { DECISION_STATES, INBOX_PATH } from '@/lib/editorial/inbox-labels'
 
 const UUID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
@@ -107,6 +107,25 @@ export async function decideProposalsAction({ selection, state, note = '' }) {
 
   revalidateInbox()
   return { changed, skipped }
+}
+
+/**
+ * HC-EDITORIAL-INBOX-03 · Aprueba de una vez las pendientes de un lote que no
+ * tienen ningún conflicto. Las que tienen conflicto quedan pendientes para
+ * revisarlas una a una. No publica: solo guarda la decisión, con historial.
+ * `expected` es el número que vio quien pulsa: si el lote cambió, no se aprueba.
+ */
+export async function approveReadyInBatchAction({ importId: importIdInput, expected, note = '' }) {
+  await requirePanelAdmin()
+  const importId = assertImportId(importIdInput)
+  const supabase = await createClient()
+  const inbox = await buildEditorialInbox(supabase, { certify: false, onlyImportId: importId })
+  const keys = readyToApprove(inbox.proposals).map((proposal) => proposal.key)
+  if (!keys.length) return { changed: 0, skipped: [], left: inbox.proposals.filter((proposal) => proposal.state === 'pending').length }
+  if (Number(expected) !== keys.length) throw new Error(`El lote ha cambiado (ahora hay ${keys.length} listas, no ${Number(expected) || 0}). Recarga la Bandeja antes de aprobar.`)
+  const result = await decideProposalsAction({ selection: [{ importId, keys }], state: 'approved', note: String(note || '').slice(0, 500) || 'Aprobación del lote tras revisar una muestra; las propuestas con conflicto quedan pendientes.' })
+  const left = inbox.proposals.filter((proposal) => proposal.state === 'pending').length - result.changed
+  return { ...result, left }
 }
 
 /**

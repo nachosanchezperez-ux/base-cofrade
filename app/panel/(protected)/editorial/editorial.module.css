@@ -169,3 +169,17 @@
   .actionButton { padding: 0 16px; }
   .barButtons { grid-template-columns: repeat(3, max-content); justify-content: end; }
 }
+
+/* HC-EDITORIAL-INBOX-03 · Bandeja por lotes */
+.queue { display: grid; gap: 10px; }
+.queueItem { display: grid; gap: 6px; padding: 12px; border-radius: 12px; border: 1px solid rgba(37,45,55,.12); background: #fff; font-size: .8rem; }
+.queueItem header strong { display: block; font-size: .88rem; overflow-wrap: anywhere; }
+.queueItem header small { color: #737a83; }
+.queueItem p { margin: 0; }
+.queueCounts { display: flex; flex-wrap: wrap; gap: 4px 12px; color: #4f5862; }
+.queueDate { font-weight: 700; color: #17191d; }
+.queueItem a.secondaryButton { display: inline-flex; align-items: center; text-decoration: none; }
+.approveReady { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.approveReady small { color: #4f5862; }
+.lotBar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 12px; border-radius: 12px; background: rgba(37,45,55,.04); font-size: .78rem; color: #4f5862; }
+.lotBar a { color: #353d47; font-weight: 700; }
