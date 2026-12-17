@@ -70,6 +70,8 @@ function compactAgendaItem(item) {
     imageAlt: item.imageAlt,
     // Crédito de la foto (acto o titular); el escudo no lleva.
     imageCredit: item.photo?.credit || '',
+    // Origen de la foto (acto o titular): decide el lápiz de la imagen (HC-AGENDA-LAPIZ-01).
+    imageSource: item.photo?.source || '',
     relatedBrotherhoodHref: item.relatedBrotherhoodHref,
     relatedBrotherhoodName: item.relatedBrotherhoodName,
     repertoireText: item.repertoireText,

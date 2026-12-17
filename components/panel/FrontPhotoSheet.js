@@ -50,6 +50,8 @@ import styles from './CrewEventPhotoEditor.module.css'
 //                su crédito también se cambia sin volver a subir la foto.
 //   step / piece → portada de un paso o de una insignia en el cortejo
 //                  (HC-CORTEJO-VISUAL-01); la misma que usan su ficha y Patrimonio.
+//   image → portada de una imagen titular desde la Agenda y las rutas de
+//           besamanos (HC-AGENDA-LAPIZ-01); la misma que su ficha.
 //   crest → escudo de la Hermandad en la cabecera de su ficha (#escudos-front):
 //           PNG, WEBP o SVG tal cual, sin recomprimir, para no perder la
 //           transparencia.
@@ -116,6 +118,21 @@ const KINDS = {
     aspect: () => '4 / 3',
     empty: 'Sin foto. El cortejo muestra el número del paso sobre el hilo.',
     reach: () => 'Es la portada del paso: su ficha, el cortejo, el Programa de Mano y las igualás.',
+  },
+  image: {
+    label: 'Foto de la imagen',
+    uploadLabel: 'Subir foto',
+    changeLabel: 'Cambiar foto',
+    idField: 'entity_id',
+    load: loadEntityCoverPhotoAction,
+    prepare: prepareEntityCoverPhotoUploadAction,
+    save: saveEntityCoverPhotoAction,
+    saveCredit: saveEntityCoverCreditAction,
+    presentations: false,
+    credit: true,
+    aspect: () => '1 / 1',
+    empty: 'Sin foto. La Agenda muestra el escudo de la Hermandad o la inicial.',
+    reach: () => 'Es la foto de la imagen: su ficha, la Agenda (en sus cultos sin foto propia) y las rutas de besamanos. Mejor con el rostro centrado; en la Agenda se ve cuadrada y pequeña.',
   },
   piece: {
     label: 'Foto de la pieza',

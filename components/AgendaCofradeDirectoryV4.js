@@ -17,6 +17,8 @@ import { agendaItemShare, agendaItemSharePath } from '@/lib/share'
 import { agendaInitialStateFromParams } from '@/lib/agenda-cofrade-url-state'
 import { AGENDA_VIEW_STATE_KEY, agendaFilterSearch, agendaHashAfterFilterChange, agendaRestoreScrollTop, readAgendaView, serializeAgendaView } from '@/lib/agenda-view-state'
 import AgendaEventThread from '@/components/AgendaEventThread'
+import FrontPhotoEdit from '@/components/FrontPhotoEdit'
+import { agendaPhotoEditTarget } from '@/lib/agenda-event-photo'
 import ShareActions from '@/components/ShareActions'
 import HomeDiscoverIcon from '@/components/HomeDiscoverIcon'
 import useFollowedBrotherhoods from '@/components/useFollowedBrotherhoods'
@@ -160,12 +162,17 @@ function EventVisual({ item }) {
   const [src, setSrc] = useState(item.imagePath || fallback)
   const [kind, setKind] = useState(item.imageKind || (src ? 'crest' : 'fallback'))
   const emptyVisual = visualFallbacks[item.category] || { icon: 'agenda', label: 'Acto' }
+  // Lápiz de la foto de la imagen titular (HC-AGENDA-LAPIZ-01): solo con la
+  // sesión del Panel; el público no ve ni descarga nada más.
+  const edit = agendaPhotoEditTarget(item)
+  const pencil = edit ? <FrontPhotoEdit kind="image" placement="agenda" targetId={edit.id} targetName={edit.name} hasPhoto={edit.hasPhoto} /> : null
 
   if (!src) {
     return (
-      <div className={`${styles.cardVisual} ${visualStyles.visualContainer} ${mobileStyles.visual} ${visualStyles.fallbackFrame}`} aria-hidden="true">
-        <span className={visualStyles.fallbackMark}><HomeDiscoverIcon name={emptyVisual.icon} /></span>
-        <small>{emptyVisual.label}</small>
+      <div className={`${styles.cardVisual} ${visualStyles.visualContainer} ${mobileStyles.visual} ${visualStyles.fallbackFrame}`}>
+        <span className={visualStyles.fallbackMark} aria-hidden="true"><HomeDiscoverIcon name={emptyVisual.icon} /></span>
+        <small aria-hidden="true">{emptyVisual.label}</small>
+        {pencil}
       </div>
     )
   }
@@ -195,6 +202,7 @@ function EventVisual({ item }) {
         className={kind === 'photo' ? styles.cardPhoto : styles.cardCrest}
         onError={handleError}
       />
+      {pencil}
     </div>
   )
 }
