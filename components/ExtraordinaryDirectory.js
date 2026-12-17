@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import styles from './ExtraordinaryDirectory.module.css'
@@ -7,6 +8,13 @@ import ShareActions from '@/components/ShareActions'
 import { trackEvent } from '@/lib/analytics/client'
 import { plural } from '@/lib/plural'
 import { composeShareMessage, shareAbsoluteUrl } from '@/lib/share'
+import EntityVisualFallback from '@/components/EntityVisualFallback'
+import {
+  extraordinaryCountdown,
+  extraordinaryDateTile,
+  extraordinaryKindBadge,
+  extraordinaryTimeLine,
+} from '@/lib/extraordinary-visual'
 import {
   ANDALUSIAN_PROVINCES,
   EXTRAORDINARY_KINDS,
@@ -60,10 +68,59 @@ function monthAnchor(key) {
   return `extraordinarias-${String(key || 'sin-fecha').replace(/[^a-z0-9-]/gi, '-')}`
 }
 
-function cardDate(item) {
-  if (item.datePrecision === 'year') return { day: '—', month: String(item.year || '') }
-  if (item.datePrecision === 'month') return { day: '—', month: item.dateParts?.month || '' }
-  return { day: item.dateParts?.day || '—', month: item.dateParts?.month || '' }
+// Rótulo de estado solo cuando aporta algo: la cuenta atrás ya dice cuánto falta
+// y la cabecera del mes, cuándo es.
+function cardStatus(item, isNext) {
+  if (!item.isUpcoming) return statusLabel(item)
+  return isNext ? 'Próxima' : ''
+}
+
+function isSvg(path = '') {
+  return /\.svg(?:$|\?)/i.test(path)
+}
+
+// Foto de la salida, de su imagen o de su hermandad; sin foto, el escudo sobre
+// los colores de la hermandad; sin escudo, el hilo. Nunca un hueco vacío.
+function CardVisual({ outing }) {
+  if (outing.photo?.src) {
+    return (
+      <Image
+        className={styles.photo}
+        src={outing.photo.src}
+        alt={outing.photo.alt || outing.title}
+        fill
+        sizes="(max-width: 899px) 120px, 150px"
+        style={{ objectPosition: outing.photo.focus || '50% 30%', objectFit: outing.photo.fit === 'contain' ? 'contain' : 'cover' }}
+      />
+    )
+  }
+  if (outing.crestPath) {
+    return (
+      <Image
+        className={styles.crest}
+        src={outing.crestPath}
+        alt={outing.brotherhoodName ? `Escudo de ${outing.brotherhoodName}` : ''}
+        width={96}
+        height={116}
+        unoptimized={isSvg(outing.crestPath)}
+      />
+    )
+  }
+  return <EntityVisualFallback className={styles.fallback} />
+}
+
+// Bandas que ponen la música, enlazadas a su ficha cuando la tienen.
+function MusicList({ bands }) {
+  return (
+    <ul className={styles.musicList}>
+      {bands.map((band, index) => (
+        <li key={`${band.id || band.name}-${index}`}>
+          {band.href ? <Link href={band.href} prefetch={false}>{band.name}</Link> : <span>{band.name}</span>}
+          {band.context ? <small>{band.context}</small> : null}
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 function shareFor(item) {
@@ -113,30 +170,41 @@ function hasDetails(item) {
 
 function ExtraordinaryCard({ outing, isNext, isOpen, onToggle, highlighted }) {
   const music = outing.music || []
-  const date = cardDate(outing)
-  const timeConfirmed = outing.datePrecision === 'day' && outing.confirmation !== 'pending'
+  const tile = extraordinaryDateTile(outing)
+  const timeLine = extraordinaryTimeLine(outing)
+  const countdown = extraordinaryCountdown(outing.daysLeft)
+  const chip = cardStatus(outing, isNext)
   const share = shareFor(outing)
   const otherMusic = (outing.allMusic || []).filter((band) => !music.some((item) => item.id === band.id))
+  const palette = outing.palette || {}
+  const style = {
+    '--x-primary': palette.primario || undefined,
+    '--x-dark': palette.oscuro || undefined,
+  }
 
   return (
     <article
       className={styles.card}
       id={outing.anchor}
       data-scope={outing.territory}
+      data-archive={outing.isUpcoming ? undefined : 'true'}
       data-highlight={highlighted ? 'true' : undefined}
+      style={style}
     >
-      <time className={styles.dateBlock} dateTime={outing.datePrecision === 'day' ? outing.date : String(outing.date || '').slice(0, outing.datePrecision === 'month' ? 7 : 4)}>
-        <strong>{date.day}</strong>
-        <span>{date.month}</span>
-      </time>
+      <div className={`${styles.media} ${outing.photo?.src ? styles.mediaPhoto : styles.mediaIdentity}`}>
+        <CardVisual outing={outing} />
+        <span className={styles.kindBadge}>{extraordinaryKindBadge(outing.kind)}</span>
+      </div>
 
       <div className={styles.cardMain}>
         <div className={styles.cardTopline}>
           <span className={styles.territoryBadge} data-scope={outing.territory}>{territoryLabel(outing)}</span>
-          <span className={styles.cardStatus}>
-            {outing.confirmation === 'pending' ? <small data-status="pending">Por confirmar</small> : null}
-            <small data-status={outing.eventStatus} data-next={isNext ? 'true' : undefined}>{isNext && outing.datePrecision === 'day' ? (outing.urgencyLabel || 'PRÓXIMA') : statusLabel(outing)}</small>
-          </span>
+          {chip || outing.confirmation === 'pending' ? (
+            <span className={styles.cardStatus}>
+              {outing.confirmation === 'pending' ? <small data-status="pending">Por confirmar</small> : null}
+              {chip ? <small data-status={outing.eventStatus} data-next={isNext ? 'true' : undefined}>{chip}</small> : null}
+            </span>
+          ) : null}
         </div>
 
         <h4>
@@ -161,20 +229,38 @@ function ExtraordinaryCard({ outing, isNext, isOpen, onToggle, highlighted }) {
           </p>
         ) : null}
 
-        {outing.reason ? <p className={styles.reason}>{outing.reason}</p> : null}
+        {tile ? (
+          <div className={styles.dateHero}>
+            <time
+              className={styles.dateTile}
+              data-kind={tile.kind}
+              dateTime={outing.datePrecision === 'day' ? outing.date : String(outing.date || '').slice(0, outing.datePrecision === 'month' ? 7 : 4) || undefined}
+              aria-label={outing.datePrecision === 'day' ? (outing.dateParts?.weekdayLabel || outing.dateParts?.label) : tile.label}
+            >
+              <span className={styles.dateMonth}>{tile.month}</span>
+              <span className={styles.dateDay}>{tile.day}</span>
+              {tile.year ? <span className={styles.dateYear}>{tile.year}</span> : null}
+            </time>
+            <span className={styles.dateText}>
+              <strong>{outing.datePrecision === 'day' ? (outing.dateParts?.weekdayLabel || outing.dateParts?.label) : tile.label}</strong>
+              {timeLine ? <span className={styles.timeLine}>{timeLine}</span> : null}
+              {outing.origin && outing.datePrecision === 'day' && outing.confirmation !== 'pending' ? <span className={styles.placeLine}>{outing.origin}</span> : null}
+              {countdown ? <span className={styles.countdown}>{countdown}</span> : null}
+            </span>
+          </div>
+        ) : null}
 
-        {timeConfirmed && (outing.departureTime || outing.returnTime || outing.origin) ? (
-          <div className={styles.cardFacts}>
-            {outing.departureTime ? <span><b>Salida</b>{outing.departureTime}</span> : null}
-            {outing.returnTime ? <span><b>Entrada</b>{outing.returnTime}</span> : null}
-            {outing.origin ? <span><b>Lugar</b>{outing.origin}</span> : null}
+        {outing.reason ? (
+          <div className={styles.fact}>
+            <span className={styles.factLabel}>Motivo</span>
+            <p className={styles.reason}>{outing.reason}</p>
           </div>
         ) : null}
 
         {music.length ? (
-          <div className={styles.musicLine}>
-            <b>Música</b>
-            <span>{music.map((band) => band.name).join(' · ')}</span>
+          <div className={`${styles.fact} ${styles.musicFact}`}>
+            <span className={styles.factLabel}>Música</span>
+            <MusicList bands={music} />
           </div>
         ) : null}
 
@@ -189,8 +275,14 @@ function ExtraordinaryCard({ outing, isNext, isOpen, onToggle, highlighted }) {
               </ol>
             ) : null}
             {outing.routeSummary ? <p><b>Recorrido</b> {outing.routeSummary}</p> : null}
-            {otherMusic.length ? <p><b>Más música</b> {otherMusic.map((band) => band.context ? `${band.name} (${band.context})` : band.name).join(' · ')}</p> : null}
+            {otherMusic.length ? (
+              <div className={styles.moreMusic}>
+                <b>Más música</b>
+                <MusicList bands={otherMusic} />
+              </div>
+            ) : null}
             {outing.publicNotes ? <p className={styles.note}>{outing.publicNotes}</p> : null}
+            {outing.photo?.credit ? <p className={styles.note}>{outing.photo.credit}</p> : null}
             {outing.isStandalone ? (
               <Link className={styles.cardDetailLink} href={outing.detailHref} onClick={() => trackExtraordinaryOpen(outing)}>
                 Guía completa <span>→</span>
