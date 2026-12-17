@@ -196,7 +196,7 @@ function ExtraordinaryCard({ outing, isNext, isOpen, onToggle, highlighted }) {
         <span className={styles.kindBadge}>{extraordinaryKindBadge(outing.kind)}</span>
       </div>
 
-      <div className={styles.cardMain}>
+      <div className={styles.cardHead}>
         <div className={styles.cardTopline}>
           <span className={styles.territoryBadge} data-scope={outing.territory}>{territoryLabel(outing)}</span>
           {chip || outing.confirmation === 'pending' ? (
@@ -228,7 +228,9 @@ function ExtraordinaryCard({ outing, isNext, isOpen, onToggle, highlighted }) {
             ))}
           </p>
         ) : null}
+      </div>
 
+      <div className={styles.cardBody}>
         {tile ? (
           <div className={styles.dateHero}>
             <time
