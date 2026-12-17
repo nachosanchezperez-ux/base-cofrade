@@ -1,13 +1,17 @@
 -- Vírgenes Coronadas · «Camino de la coronación»: imágenes que han iniciado el
 -- trámite de su coronación canónica (17/12/2026). Pedido por Nacho el
 -- 17/12/2026 («Puedes incorporar a las que han iniciado el trámite como la
--- Inmaculada de Morón»). Solo DML. Idempotente.
+-- Inmaculada de Morón»). Solo DML. Idempotente. Aplicado en producción el
+-- 17/12/2026 por SQL directo. La ficha de la imagen ya existe (noindex); el
+-- «Camino de la coronación» solo se ve al fusionar la PR #1598.
 --
 -- 1. Inmaculada Concepción, patrona de Morón de la Frontera. El 7/12/2026,
 --    último día de la novena en la Parroquia Mayor de San Miguel Arcángel, el
 --    delegado diocesano de Hermandades y Cofradías anunció la apertura del
 --    expediente. Sin fecha: la dará a conocer el arzobispo.
---    · Imagen nueva en revisión (solo nombre y tipo; sin página pública).
+--    · Imagen nueva, publicada (se sirve noindex mientras la ficha sea escasa,
+--      como la Sangre de Huévar) y titular de su asociación. En revisión no se
+--      veía: la RLS pública solo deja leer entidades publicadas.
 --    · Acontecimiento «Inicio de expediente de coronación», celebrado.
 --    · Hermandad: Asociación de Fieles de la Inmaculada Concepción, Patrona de
 --      Morón y San Fernando Rey (ya en Hilo). Dos fuentes de prensa.
@@ -17,6 +21,7 @@
 --
 -- Recuperación:
 --   delete from public.source_links where entity_id = 'c0261217-c0e1-4000-8000-000000000001';
+--   delete from public.brotherhood_images where image_entity_id = 'c0261217-1a00-4000-8000-000000000001';
 --   delete from public.entity_relations where source_entity_id = 'c0261217-c0e1-4000-8000-000000000001';
 --   delete from public.entities where id in ('c0261217-c0e1-4000-8000-000000000001', 'c0261217-1a00-4000-8000-000000000001');
 --   delete from public.entity_relations where source_entity_id = '880da4bd-fc09-4e1f-b977-5c0de063d0fb'
@@ -27,13 +32,23 @@ begin;
 
 -- 1 · Inmaculada de Morón
 insert into public.entities (id, entity_type, name, slug, status)
-select 'c0261217-1a00-4000-8000-000000000001', 'image', 'Inmaculada Concepción', 'inmaculada-concepcion-moron', 'review'
+select 'c0261217-1a00-4000-8000-000000000001', 'image', 'Inmaculada Concepción', 'inmaculada-concepcion-moron', 'published'
 where not exists (select 1 from public.entities where id = 'c0261217-1a00-4000-8000-000000000001' or slug = 'inmaculada-concepcion-moron');
 
 insert into public.images (entity_id, image_type)
 select 'c0261217-1a00-4000-8000-000000000001', 'Virgen de Gloria'
 where exists (select 1 from public.entities where id = 'c0261217-1a00-4000-8000-000000000001')
   and not exists (select 1 from public.images where entity_id = 'c0261217-1a00-4000-8000-000000000001');
+
+update public.entities set status = 'published', updated_at = now()
+where id = 'c0261217-1a00-4000-8000-000000000001' and status = 'review';
+
+insert into public.brotherhood_images (brotherhood_entity_id, image_entity_id, relation_type, status)
+select '52c7ddc3-ea53-423e-9c00-e7f0318998b9', 'c0261217-1a00-4000-8000-000000000001', 'titular', 'published'
+where exists (select 1 from public.images where entity_id = 'c0261217-1a00-4000-8000-000000000001')
+  and not exists (select 1 from public.brotherhood_images
+                  where brotherhood_entity_id = '52c7ddc3-ea53-423e-9c00-e7f0318998b9'
+                    and image_entity_id = 'c0261217-1a00-4000-8000-000000000001');
 
 insert into public.entities (id, entity_type, name, slug, summary, status)
 select 'c0261217-c0e1-4000-8000-000000000001', 'event',
