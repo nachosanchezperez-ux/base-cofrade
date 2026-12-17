@@ -1,0 +1,1889 @@
+{
+ "today": "2026-12-17",
+ "runs": [
+  {
+   "label": "A · Simular como el Panel (16 webs)",
+   "summary": {
+    "job": "source-watch",
+    "version": 1,
+    "dryRun": true,
+    "durationMs": 27908,
+    "sources": {
+     "total": 48,
+     "reviewed": 16,
+     "ok": 12,
+     "withoutChannel": 2,
+     "unreachable": [
+      {
+       "origin": "https://elrosariodesanlucar.com",
+       "status": "network"
+      },
+      {
+       "origin": "https://hdad-virgendelacabeza.blogspot.com",
+       "status": 429
+      }
+     ],
+     "robots": 0
+    },
+    "items": {
+     "items": 33,
+     "sourcesChanged": 12,
+     "sourcesUnchanged": 0,
+     "withoutAct": 32
+    },
+    "proposals": {
+     "nueva": 9,
+     "rectificacion": 0,
+     "cancelacion": 0,
+     "duplicado": 0
+    },
+    "documents": [
+     {
+      "id": null,
+      "origin": "https://jesusdespojado.org",
+      "owner": "Jesús Despojado",
+      "sha": "5a58a75f77ebd0ef",
+      "records": 9,
+      "outcomes": [
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva"
+      ],
+      "proposalIds": [
+       "3f8eaf4d714c0f95",
+       "20098e7bd2749dc4",
+       "1a78b5bb68a81e3b",
+       "d52b994e259c4e4e",
+       "dd0019e315b3f806",
+       "1fcefc77ab62b34e",
+       "14ed9bdf39858c8c",
+       "7bfbe766fa5e1ad4",
+       "8613dc1c0dafda81"
+      ]
+     }
+    ],
+    "skippedDocuments": 0,
+    "errors": [],
+    "requests": {
+     "web": 41,
+     "bytes": 1018925,
+     "supabase": 35
+    },
+    "cursor": 0,
+    "nextCursor": 16,
+    "checkpoint": 12,
+    "trigger": "cron",
+    "actor": "Automatización · Vigía de fuentes"
+   }
+  },
+  {
+   "label": "B · Vuelta completa (48 webs)",
+   "summary": {
+    "job": "source-watch",
+    "version": 1,
+    "dryRun": false,
+    "durationMs": 110631,
+    "sources": {
+     "total": 48,
+     "reviewed": 48,
+     "ok": 38,
+     "withoutChannel": 7,
+     "unreachable": [
+      {
+       "origin": "https://elrosariodesanlucar.com",
+       "status": "network"
+      },
+      {
+       "origin": "https://rosariodesantiago.blogspot.com",
+       "status": 429
+      },
+      {
+       "origin": "https://www.hdadmontemayorsevilla.com",
+       "status": "timeout"
+      }
+     ],
+     "robots": 0
+    },
+    "items": {
+     "items": 127,
+     "sourcesChanged": 38,
+     "sourcesUnchanged": 0,
+     "withoutAct": 119
+    },
+    "proposals": {
+     "nueva": 10,
+     "rectificacion": 0,
+     "cancelacion": 0,
+     "duplicado": 17
+    },
+    "documents": [
+     {
+      "id": "doc-1",
+      "origin": "https://jesusdespojado.org",
+      "owner": "Jesús Despojado",
+      "sha": "5a58a75f77ebd0ef",
+      "records": 9,
+      "outcomes": [
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva"
+      ],
+      "proposalIds": [
+       "3f8eaf4d714c0f95",
+       "20098e7bd2749dc4",
+       "1a78b5bb68a81e3b",
+       "d52b994e259c4e4e",
+       "dd0019e315b3f806",
+       "1fcefc77ab62b34e",
+       "14ed9bdf39858c8c",
+       "7bfbe766fa5e1ad4",
+       "8613dc1c0dafda81"
+      ]
+     },
+     {
+      "id": "doc-2",
+      "origin": "https://www.hermandaddelamacarena.es",
+      "owner": "La Macarena",
+      "sha": "548422308e5db31e",
+      "records": 1,
+      "outcomes": [
+       "nueva"
+      ],
+      "proposalIds": [
+       "13b6e6eb4178071e"
+      ]
+     }
+    ],
+    "skippedDocuments": 0,
+    "errors": [],
+    "requests": {
+     "web": 134,
+     "bytes": 4163685,
+     "supabase": 84
+    },
+    "cursor": 0,
+    "nextCursor": 0,
+    "checkpoint": 38,
+    "trigger": "cron",
+    "actor": "Automatización · Vigía de fuentes"
+   }
+  },
+  {
+   "label": "C1 · Repetición con punto de control",
+   "summary": {
+    "job": "source-watch",
+    "version": 1,
+    "dryRun": false,
+    "durationMs": 91149,
+    "sources": {
+     "total": 48,
+     "reviewed": 48,
+     "ok": 36,
+     "withoutChannel": 7,
+     "unreachable": [
+      {
+       "origin": "https://elrosariodesanlucar.com",
+       "status": "network"
+      },
+      {
+       "origin": "https://hdad-virgendelacabeza.blogspot.com",
+       "status": 429
+      },
+      {
+       "origin": "https://hermandaddelpilar.blogspot.com",
+       "status": 429
+      },
+      {
+       "origin": "https://rosariodesantiago.blogspot.com",
+       "status": 429
+      },
+      {
+       "origin": "https://www.hdadmontemayorsevilla.com",
+       "status": "timeout"
+      }
+     ],
+     "robots": 0
+    },
+    "items": {
+     "items": 132,
+     "sourcesChanged": 1,
+     "sourcesUnchanged": 35,
+     "withoutAct": 8
+    },
+    "proposals": {
+     "nueva": 1,
+     "rectificacion": 0,
+     "cancelacion": 0,
+     "duplicado": 6
+    },
+    "documents": [
+     {
+      "id": "doc-3",
+      "origin": "https://www.hermandaddelamacarena.es",
+      "owner": "La Macarena",
+      "sha": "ab20ba4f3386cabc",
+      "records": 1,
+      "outcomes": [
+       "nueva"
+      ],
+      "proposalIds": [
+       "62db9554c75dbc39"
+      ]
+     }
+    ],
+    "skippedDocuments": 0,
+    "errors": [],
+    "requests": {
+     "web": 130,
+     "bytes": 3747079,
+     "supabase": 29
+    },
+    "cursor": 0,
+    "nextCursor": 0,
+    "checkpoint": 38,
+    "trigger": "cron",
+    "actor": "Automatización · Vigía de fuentes"
+   }
+  },
+  {
+   "label": "C2 · Repetición forzada",
+   "summary": {
+    "job": "source-watch",
+    "version": 1,
+    "dryRun": false,
+    "durationMs": 91379,
+    "sources": {
+     "total": 48,
+     "reviewed": 48,
+     "ok": 38,
+     "withoutChannel": 7,
+     "unreachable": [
+      {
+       "origin": "https://elrosariodesanlucar.com",
+       "status": "network"
+      },
+      {
+       "origin": "https://hermandaddelpilar.blogspot.com",
+       "status": 429
+      },
+      {
+       "origin": "https://www.hdadmontemayorsevilla.com",
+       "status": "timeout"
+      }
+     ],
+     "robots": 0
+    },
+    "items": {
+     "items": 132,
+     "sourcesChanged": 38,
+     "sourcesUnchanged": 0,
+     "withoutAct": 123
+    },
+    "proposals": {
+     "nueva": 0,
+     "rectificacion": 0,
+     "cancelacion": 0,
+     "duplicado": 28
+    },
+    "documents": [],
+    "skippedDocuments": 0,
+    "errors": [],
+    "requests": {
+     "web": 132,
+     "bytes": 4358148,
+     "supabase": 84
+    },
+    "cursor": 0,
+    "nextCursor": 0,
+    "checkpoint": 39,
+    "trigger": "cron",
+    "actor": "Automatización · Vigía de fuentes"
+   }
+  }
+ ],
+ "proposals": [
+  {
+   "title": "Vigía · Jesús Despojado",
+   "source": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027",
+   "outcomes": [
+    "nueva",
+    "nueva",
+    "nueva",
+    "nueva",
+    "nueva",
+    "nueva",
+    "nueva",
+    "nueva",
+    "nueva"
+   ],
+   "excludedByDefault": [],
+   "records": [
+    {
+     "kind": "iguala",
+     "date": "2027-01-08",
+     "time": "21:00",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "iguala",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "igualás y ensayos. IGUALÁS Paso de Misterio: viernes 8 de enero de 2027, a las 21:00 h. Paso de Palio: viernes 15 de ene",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-01-08",
+     "time": "21:00",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "ensayo",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "ensayos. IGUALÁS Paso de Misterio: viernes 8 de enero de 2027, a las 21:00 h. Paso de Palio: viernes 15 de enero de 2027",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-02-21",
+     "time": "09:00",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "ensayo",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "ENSAYOS Paso de Misterio: 1.º Ensayo: domingo 21 de febrero, a las 9:00 h. 2.º Ensayo: domingo 28 de febrero, a las 9:0",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-02-21",
+     "time": "09:00",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "ensayo",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "Ensayo: domingo 21 de febrero, a las 9:00 h. 2.º Ensayo: domingo 28 de febrero, a las 9:00 h. 3.º Ensayo: domingo 7 de m",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-02-28",
+     "time": "09:00",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "ensayo",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "Ensayo: domingo 28 de febrero, a las 9:00 h. 3.º Ensayo: domingo 7 de marzo, a las 9:00 h. Paso de Palio: 1.º Ensayo: d",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-03-07",
+     "time": "09:00",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "ensayo",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "Ensayo: domingo 7 de marzo, a las 9:00 h. Paso de Palio: 1.º Ensayo: domingo 24 de enero, a las 9:30 h. 2.º Ensayo: dom",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-01-24",
+     "time": "09:30",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "ensayo",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "Ensayo: domingo 24 de enero, a las 9:30 h. 2.º Ensayo: domingo 31 de enero, a las 9:30 h. 3.º Ensayo y mudá: domingo 21",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-01-31",
+     "time": "09:30",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "ensayo",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "Ensayo: domingo 31 de enero, a las 9:30 h. 3.º Ensayo y mudá: domingo 21 de febrero, en horario pendiente de confirmar.",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-02-21",
+     "time": "",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "muda",
+     "confidence": "media",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027». · Sin hora legible",
+     "evidence": "mudá: domingo 21 de febrero, en horario pendiente de confirmar. Todos los ensayos de ambos pasos se realizarán en la nav",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    }
+   ],
+   "parseErrors": 0
+  },
+  {
+   "title": "Vigía · La Macarena",
+   "source": "https://www.hermandaddelamacarena.es/2026/12/devoto-besamanos-a-maria-santisima-de-la-esperanza-2",
+   "outcomes": [
+    "nueva"
+   ],
+   "excludedByDefault": [],
+   "records": [
+    {
+     "kind": "procesion",
+     "date": "2026-12-18",
+     "time": "",
+     "brotherhood": "La Macarena",
+     "subtype": "",
+     "confidence": "baja",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «Misa de acción de gracias de la Asociación de enfermos y trasplantados de Sevilla y Huelva». · Tipo deducido solo del texto, no del título · Sin hora legible",
+     "evidence": "donaciones de sangre que se celebrará este próximo viernes 18 de diciembre en la casa hermandad. Carmen Domínguez Torres “Meli”",
+     "sourceUrl": "https://www.hermandaddelamacarena.es/2026/12/misa-de-accion-de-gracias-de-la-asociacion-de-enfermos-y-trasplantados-de-sevilla-y-huelva"
+    }
+   ],
+   "parseErrors": 0
+  },
+  {
+   "title": "Vigía · La Macarena",
+   "source": "https://www.hermandaddelamacarena.es/2026/12/devoto-besamanos-a-maria-santisima-de-la-esperanza-2",
+   "outcomes": [
+    "nueva"
+   ],
+   "excludedByDefault": [],
+   "records": [
+    {
+     "kind": "procesion",
+     "date": "2026-12-18",
+     "time": "",
+     "brotherhood": "La Macarena",
+     "subtype": "",
+     "confidence": "baja",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «Misa de acción de gracias de la Asociación de enfermos y trasplantados de Sevilla y Huelva». · Tipo deducido solo del texto, no del título · Sin hora legible",
+     "evidence": "donaciones de sangre que se celebrará este próximo viernes 18 de diciembre en la casa hermandad. 📸 Carmen Domínguez Torres “Meli”",
+     "sourceUrl": "https://www.hermandaddelamacarena.es/2026/12/misa-de-accion-de-gracias-de-la-asociacion-de-enfermos-y-trasplantados-de-sevilla-y-huelva"
+    }
+   ],
+   "parseErrors": 0
+  }
+ ],
+ "candidates": {
+  "total": 139,
+  "ms": 200024,
+  "requests": 395,
+  "bytes": 14015062,
+  "rows": [
+   {
+    "host": "www.amargura.org",
+    "name": "Hermandad de la Amargura",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 15,
+    "futureActs": 0
+   },
+   {
+    "host": "amsantamariamagdalenadearahal.blogspot.com",
+    "name": "Santa María Magdalena de Arahal",
+    "type": "band",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "blogger",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "amueci.com",
+    "name": "Banda de Música AMUECI",
+    "type": "band",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "aprosariosj.wixsite.com",
+    "name": "San Jerónimo",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "apssafligidosmaravillas.blogspot.com",
+    "name": "Las Maravillas de San Diego",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "inaccesible (HTTP 429)",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.artesacro.org",
+    "name": "Santo Entierro de Dos Hermanas",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "ok",
+    "channel": "rss",
+    "items": 25,
+    "futureActs": 9
+   },
+   {
+    "host": "www.aytomoguer.es",
+    "name": "Banda Sinfónica del Liceo Municipal de la Música de Moguer",
+    "type": "band",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "inaccesible (network)",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.bandaalvarezquintero.es",
+    "name": "Asociación Musical Álvarez Quintero",
+    "type": "band",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "bandacarmona.webador.es",
+    "name": "Banda de Cornetas y Tambores Nuestra Señora de Gracia de Carmona",
+    "type": "band",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "bandadealbaida.es",
+    "name": "Sociedad Filarmónica de Albaida del Aljarafe",
+    "type": "band",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "bandadelapuebladelrio.com",
+    "name": "Banda Municipal de Música de La Puebla del Río",
+    "type": "band",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "bandademusicaelsaucejo.com",
+    "name": "Banda de Música de El Saucejo",
+    "type": "band",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.bandademusicavillademarchena.es",
+    "name": "Banda de Música Villa de Marchena",
+    "type": "band",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "bandajesusnazarenoarahal.blogspot.com",
+    "name": "Nazareno de Arahal",
+    "type": "band",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "blogger",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.bandamunicipaldebollullos.com",
+    "name": "Banda Municipal de Bollullos del Condado",
+    "type": "band",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "bandasagradocorazondejesusdemarchena.blogspot.com",
+    "name": "Banda de Cornetas y Tambores Sagrado Corazón de Jesús",
+    "type": "band",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "blogger",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.bandasayones.com",
+    "name": "Banda de Cornetas y Tambores Sayones de Nuestro Padre Jesús Nazareno de Pozoblanco",
+    "type": "band",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "blogger",
+    "items": 2,
+    "futureActs": 0
+   },
+   {
+    "host": "www.bandaveracruzutrera.es",
+    "name": "Banda de Cornetas y Tambores Santa Vera+Cruz de Utrera",
+    "type": "band",
+    "verdict": "propia",
+    "status": "inaccesible (HTTP 429)",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "bmaznalcollar.es",
+    "name": "Banda Municipal de Música de Aznalcóllar",
+    "type": "band",
+    "verdict": "propia",
+    "status": "excluida por robots.txt",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.borriquitadecoria.es",
+    "name": "Borriquita de Coria del Río",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "borriquitalospalacios.org",
+    "name": "Hermandad de la Borriquita de Los Palacios",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "cadenaser.com",
+    "name": "Hermandad de los Javieres",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "inaccesible (HTTP 403)",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "capuchinossevilla.org",
+    "name": "Hermandad de la Divina Pastora de Capuchinos",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "cofradiadelahumildad.com",
+    "name": "Agrupación Musical Dulce Nombre de Jesús de Granada",
+    "type": "band",
+    "verdict": "de la Hermandad, no de la banda",
+    "status": "ok",
+    "channel": "rss",
+    "items": 15,
+    "futureActs": 0
+   },
+   {
+    "host": "www.cofradiasyhermandades.es",
+    "name": "Vera-Cruz y Virgen de la Sangre de Gerena",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.colegiatadeosuna.es",
+    "name": "Misericordia de Osuna",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "comolosangeles.es",
+    "name": "Banda de Cornetas y Tambores Nuestra Señora de los Ángeles",
+    "type": "band",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "congregacionnazarena.es",
+    "name": "Hermandad de Jesús Nazareno de Estepa",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 1,
+    "futureActs": 0
+   },
+   {
+    "host": "www.desamparadosalcosa.es",
+    "name": "Desamparados de Alcosa",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 5,
+    "futureActs": 0
+   },
+   {
+    "host": "www.descendimientocordoba.org",
+    "name": "Banda de Cornetas y Tambores Nuestro Padre Jesús Caído y Nuestra Señora de la Fuensanta de Córdoba",
+    "type": "band",
+    "verdict": "de la Hermandad, no de la banda",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.dipusevilla.es",
+    "name": "Vera Cruz de Salteras",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "divinoperdon.es",
+    "name": "Divino Perdón",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "excluida por robots.txt",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "doloresdelcerro.com",
+    "name": "Hermandad del Cerro del Águila",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.elcastillodelasguardas.es",
+    "name": "Misericordia y Dolores de El Castillo de las Guardas",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "esperanzadetriana.es",
+    "name": "Esperanza de Triana",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.europapress.es",
+    "name": "La Exaltación",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "ok",
+    "channel": "rss",
+    "items": 10,
+    "futureActs": 0
+   },
+   {
+    "host": "federband.org",
+    "name": "Banda de Música Santa Ana de Dos Hermanas",
+    "type": "band",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 4,
+    "futureActs": 0
+   },
+   {
+    "host": "filarmonicadepilascom.wordpress.com",
+    "name": "Sociedad Filarmónica de Pilas",
+    "type": "band",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "rss",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.gran-poder.es",
+    "name": "Hermandad del Gran Poder",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 15,
+    "futureActs": 0
+   },
+   {
+    "host": "granpoderlospalacios.es",
+    "name": "Hermandad del Gran Poder de Los Palacios y Villafranca",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.granpodermontellano.es",
+    "name": "Gran Poder de Montellano",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "guaditoca.es",
+    "name": "Hermandad de Nuestra Señora de Guaditoca",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hdadsantacruzcamas.com",
+    "name": "Santa Cruz de Camas",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "blogger",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandad-estrella.org",
+    "name": "Hermandad de la Estrella",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 12,
+    "futureActs": 1
+   },
+   {
+    "host": "www.hermandadborriquitalebrija.org",
+    "name": "Entrada Triunfal de Lebrija",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 15,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandadbuenfin.es",
+    "name": "Hermandad del Buen Fin",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 2,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddeconfalon.es",
+    "name": "Agrupación Musical Santísimo Cristo de la Sagrada Columna y Azotes de Écija",
+    "type": "band",
+    "verdict": "de la Hermandad, no de la banda",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandaddeconsolacion.es",
+    "name": "Hermandad de la Vera Cruz, Soledad y Consolación",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandaddeelsilencio.org",
+    "name": "El Silencio",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 3,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandaddefatima.es",
+    "name": "Salud y Encarnación de Osuna",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandaddelaborriquita.com",
+    "name": "La Borriquita de Mairena del Alcor",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandaddelacandelaria.com",
+    "name": "Hermandad de la Candelaria de Sevilla",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandaddelahiniesta.es",
+    "name": "Hermandad de la Hiniesta",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 10,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddelamilagrosa.es",
+    "name": "La Milagrosa",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 9,
+    "futureActs": 9
+   },
+   {
+    "host": "www.hermandaddelapaz.org",
+    "name": "Hermandad de la Paz",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 6,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandaddelaresurreccion.com",
+    "name": "La Resurrección",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 15,
+    "futureActs": 3
+   },
+   {
+    "host": "www.hermandaddelasalud.es",
+    "name": "Hermandad de la Salud de La Rinconada",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddelased.org",
+    "name": "Hermandad de la Sed",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 5,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandaddelasoledad.org",
+    "name": "La Soledad de San Lorenzo",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 6,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddelatrinidad.es",
+    "name": "Hermandad de la Trinidad",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "inaccesible (HTTP 503)",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddelcachorro.org",
+    "name": "Hermandad del Cachorro",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 12,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddelcalvario.org",
+    "name": "El Calvario",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 8,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddelcastillo.org",
+    "name": "Hermandad del Castillo de Lebrija",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddeljuncal.blogspot.com",
+    "name": "Real Hermandad Sacramental del Juncal",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "blogger",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandaddelmuseo.org",
+    "name": "El Museo",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 1,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddelosdolores.com",
+    "name": "Dolores de Lebrija",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddelosdolores.org",
+    "name": "Torreblanca",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 8,
+    "futureActs": 2
+   },
+   {
+    "host": "hermandaddelosestudiantes.es",
+    "name": "Hermandad de los Estudiantes",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 8,
+    "futureActs": 2
+   },
+   {
+    "host": "hermandaddelossastres.blogspot.com",
+    "name": "Nuestra Señora de los Reyes · Sastres",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "inaccesible (HTTP 429)",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddelrociodesevilla.org",
+    "name": "Hermandad del Rocío de Sevilla (El Salvador)",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddelrosario.org",
+    "name": "Hermandad del Rosario de Santiponce",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddelsantoentierromoron.blogspot.com",
+    "name": "Banda de Música de El Campillo",
+    "type": "band",
+    "verdict": "de la Hermandad, no de la banda",
+    "status": "inaccesible (HTTP 429)",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddemontesion.com",
+    "name": "Hermandad de Monte-Sión",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 8,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandaddenuestropadrejesus.es",
+    "name": "Hermandad de Nuestro Padre Jesús Nazareno de La Puebla de Cazalla",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandaddepasion.org",
+    "name": "Pasión",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 15,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddepazycaridad.com",
+    "name": "Agrupación Musical Paz y Caridad de Estepa",
+    "type": "band",
+    "verdict": "de la Hermandad, no de la banda",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandaddesanbernardo.com",
+    "name": "Hermandad de San Bernardo",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 1,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandaddesantacruz.com",
+    "name": "Santa Cruz",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 3,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandaddesantamarta.org",
+    "name": "Hermandad de Santa Marta",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "inaccesible (timeout)",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandaddesantiago.es",
+    "name": "Banda de Música Santa Ana de Dos Hermanas",
+    "type": "band",
+    "verdict": "de la Hermandad, no de la banda",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 7,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandadesdegranada.com",
+    "name": "Agrupación Musical Dulce Nombre de Jesús de Granada",
+    "type": "band",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 15,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandadesdeparadas.jimdofree.com",
+    "name": "Santo Entierro de Paradas",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "ok",
+    "channel": "rss",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandadmatrizmontemayor.com",
+    "name": "Hermandad de Nuestra Señora de Montemayor de Sevilla",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandadmisericordia.com",
+    "name": "Hermandad de la Santa Caridad y Misericordia de Arahal",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 15,
+    "futureActs": 1
+   },
+   {
+    "host": "hermandadnazarenohuelva.com",
+    "name": "Banda del Nazareno de Huelva",
+    "type": "band",
+    "verdict": "de la Hermandad, no de la banda",
+    "status": "ok",
+    "channel": "rss",
+    "items": 3,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandadnuestropadrejesusnazareno.blogspot.com",
+    "name": "Hermandad de los Blancos de Salteras",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "inaccesible (HTTP 429)",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandadredencion.com",
+    "name": "Hermandad de la Redención",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 3,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandadsanjoseobrero.es",
+    "name": "San José Obrero",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 11,
+    "futureActs": 0
+   },
+   {
+    "host": "hermandadsanroque.com",
+    "name": "Hermandad de San Roque de Sevilla",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 3,
+    "futureActs": 1
+   },
+   {
+    "host": "www.hermandadsantiagoaznalcazar.es",
+    "name": "Hermandad de Santiago de Aznalcázar",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "inaccesible (network)",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.hermandadyedraecija.com",
+    "name": "Hermandad de la Yedra de Écija",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "humildadsevillaeste.es",
+    "name": "La Redención",
+    "type": "band",
+    "verdict": "de la Hermandad, no de la banda",
+    "status": "ok",
+    "channel": "rss",
+    "items": 7,
+    "futureActs": 0
+   },
+   {
+    "host": "humildadycaridad.com",
+    "name": "Agrupación Parroquial Humildad y Caridad – El Olivo",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 1,
+    "futureActs": 0
+   },
+   {
+    "host": "www.humilladerocaceres.org",
+    "name": "Banda de Cornetas y Tambores Cristo del Humilladero",
+    "type": "band",
+    "verdict": "de la Hermandad, no de la banda",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "javieres.com",
+    "name": "Hermandad de los Javieres",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 6,
+    "futureActs": 0
+   },
+   {
+    "host": "www.jesusnazarenoutrera.es",
+    "name": "Hermandad de Jesús Nazareno de Utrera",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "jesusobrero.es",
+    "name": "Hermandad de Bendición y Esperanza",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 9,
+    "futureActs": 3
+   },
+   {
+    "host": "www.juntadeandalucia.es",
+    "name": "Hermandad de la Estrella",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.laexaltacion.org",
+    "name": "La Exaltación",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 10,
+    "futureActs": 0
+   },
+   {
+    "host": "lanzada.org",
+    "name": "Hermandad de la Sagrada Lanzada",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 6,
+    "futureActs": 1
+   },
+   {
+    "host": "www.lapazmalaga.com",
+    "name": "Banda de Música Nuestra Señora de la Paz de Málaga",
+    "type": "band",
+    "verdict": "de la Hermandad, no de la banda",
+    "status": "ok",
+    "channel": "rss",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "laquintaangustia.org",
+    "name": "La Quinta Angustia",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "lasaguas.es",
+    "name": "Las Aguas",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 15,
+    "futureActs": 0
+   },
+   {
+    "host": "lasoledad.org",
+    "name": "Hermandad de la Soledad de Alcalá del Río",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "rss",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.madrediosrosario.com",
+    "name": "Madre de Dios del Rosario",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "mercedespuertareal.com",
+    "name": "Hermandad de las Mercedes de la Puerta Real",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.montserratsevilla.com",
+    "name": "Montserrat",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 4,
+    "futureActs": 0
+   },
+   {
+    "host": "municipaldemairena.com",
+    "name": "Banda Municipal de Música de Mairena del Alcor",
+    "type": "band",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 1,
+    "futureActs": 0
+   },
+   {
+    "host": "noticiasdoloresdelcerro.wordpress.com",
+    "name": "Banda Municipal de Música San Antonio de Padua",
+    "type": "band",
+    "verdict": "de la Hermandad, no de la banda",
+    "status": "ok",
+    "channel": "rss",
+    "items": 7,
+    "futureActs": 0
+   },
+   {
+    "host": "nueva.hermandadsagradamortaja.org",
+    "name": "La Sagrada Mortaja",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "rss",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "parroquiadesanbernardodesevilla.blogspot.com",
+    "name": "Hermandad de San Bernardo",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "ok",
+    "channel": "blogger",
+    "items": 15,
+    "futureActs": 0
+   },
+   {
+    "host": "parroquiasangonzalosevilla.es",
+    "name": "Hermandad de San Gonzalo",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 1,
+    "futureActs": 0
+   },
+   {
+    "host": "www.parroquiasantagenovevasevilla.com",
+    "name": "Hermandad de Santa Genoveva",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "pastoradecapuchinos.com",
+    "name": "Hermandad de la Divina Pastora de Capuchinos",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "pastoradetriana.com",
+    "name": "Pastora de Triana",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "pazymisericordia.com",
+    "name": "Paz y Misericordia",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "rss",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "periodicodigital.eusa.es",
+    "name": "Hermandad del Buen Fin",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 15,
+    "futureActs": 1
+   },
+   {
+    "host": "www.pilas.es",
+    "name": "Borriquita de Pilas",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.puraylimpiadelpostigo.org",
+    "name": "Pura y Limpia del Postigo",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "rescatadolasolana.es",
+    "name": "Banda de Cornetas y Tambores Nuestro Padre Jesús Rescatado de La Solana",
+    "type": "band",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 15,
+    "futureActs": 0
+   },
+   {
+    "host": "sacramentaldecamas.es",
+    "name": "Hermandad Sacramental de Camas",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 2,
+    "futureActs": 0
+   },
+   {
+    "host": "www.sanlucarlamayor.es",
+    "name": "Vera Cruz de Sanlúcar la Mayor",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.santagenoveva.com",
+    "name": "Hermandad de Santa Genoveva",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 3,
+    "futureActs": 0
+   },
+   {
+    "host": "www.santamarialablanca.com",
+    "name": "Nuestra Señora de las Nieves",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.santoentierro.org",
+    "name": "El Santo Entierro",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "servitascarmona.com",
+    "name": "Orden Seglar Servita Carmona",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "inaccesible (network)",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "siete-palabras.com",
+    "name": "Banda de Música Villa de Guillena",
+    "type": "band",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 13,
+    "futureActs": 0
+   },
+   {
+    "host": "soledadsanbuenaventura.com",
+    "name": "Soledad de San Buenaventura",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 4,
+    "futureActs": 0
+   },
+   {
+    "host": "www.tocina.es",
+    "name": "Banda de Música Guadalrosal",
+    "type": "band",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "trescaidas.org",
+    "name": "Hermandad de San Isidoro",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 1,
+    "futureActs": 1
+   },
+   {
+    "host": "turismodeosuna.es",
+    "name": "Misericordia de Osuna",
+    "type": "brotherhood",
+    "verdict": "ajena (prensa, institución, parroquia o directorio)",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 1,
+    "futureActs": 0
+   },
+   {
+    "host": "www.veracruzdecampillos.com",
+    "name": "Agrupación Musical Vera Cruz de Campillos",
+    "type": "band",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "veracruzlospalacios.com",
+    "name": "Hermandad de la Vera Cruz de Los Palacios",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 15,
+    "futureActs": 0
+   },
+   {
+    "host": "veracruzsevilla.org",
+    "name": "Hermandad de la Vera+Cruz",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 15,
+    "futureActs": 0
+   },
+   {
+    "host": "victoriacoronacion.columnayazotes.es",
+    "name": "Hermandad de Las Cigarreras",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "www.virgendeaguassantas.com",
+    "name": "Aguas Santas de Villaverde del Río",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "inaccesible (timeout)",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "virgendelprado.blogspot.com",
+    "name": "Hermandad del Prado",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "sin canal público legible",
+    "channel": "",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "virgendelvalle.es",
+    "name": "Hermandad de Nuestra Señora del Valle Coronada",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "wordpress",
+    "items": 0,
+    "futureActs": 0
+   },
+   {
+    "host": "virgenguadalupe.wordpress.com",
+    "name": "Guadalupe de la Misericordia",
+    "type": "brotherhood",
+    "verdict": "propia",
+    "status": "ok",
+    "channel": "rss",
+    "items": 0,
+    "futureActs": 0
+   }
+  ]
+ }
+}
