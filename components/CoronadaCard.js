@@ -102,7 +102,7 @@ export default function CoronadaCard({ item, priority = false, headingLevel = 3 
         <Visual item={item} priority={priority} />
         {item.year ? (
           <span className={styles.year}>
-            <small>{item.isInProcess ? 'Expediente' : item.isUpcoming ? 'Prevista' : item.kindLabel === 'Coronada' ? 'Coronada' : item.kindLabel}</small>
+            <small>{item.isInProcess ? (/^Cabildo/.test(item.acts.at(-1)?.label || '') ? 'Cabildo' : 'Expediente') : item.isUpcoming ? 'Prevista' : item.kindLabel === 'Coronada' ? 'Coronada' : item.kindLabel}</small>
             {item.year}
           </span>
         ) : null}
