@@ -24,7 +24,7 @@ jobs:
       - name: Vigía · simulación, vuelta completa, repetición y candidatas (solo lectura)
         env:
           SKIP_CANDIDATES: '1'
-        run: node --import ./scripts/structured-ingest/register.mjs scripts/source-watch/qa-automation-04.mjs qa-automation-04
+        run: node --import ./scripts/structured-ingest/register.mjs scripts/source-watch/qa-automation-04-reread.mjs
       - name: Guardar resultados en la rama temporal
         if: always()
         run: |
