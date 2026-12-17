@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildInmaculadaRoute, homeInmaculadaHighlight, homeInmaculadaRoute, inmaculadaWindow, mapsRouteUrl, mapsSearchUrl, MAPS_ROUTE_MAX_STOPS } from '../lib/inmaculada-route.js'
+import { buildInmaculadaRoute, homeInmaculadaHighlight, homeInmaculadaRoute, inmaculadaWindow, mapsRouteUrl, mapsSearchUrl, MAPS_ROUTE_MAX_STOPS, routeTravelMode } from '../lib/inmaculada-route.js'
 
 const item = (id, date, extra = {}) => ({
   id, category: 'devotions', categoryLabel: 'Besamanos', title: `Besamanos ${id}`, organizer: `Hdad. ${id}`, organizerHref: `/hermandades/${id}`,
@@ -43,6 +43,18 @@ test('enlaces de Google Maps: lugar y ruta a pie con un máximo de paradas', () 
   assert.equal(url.searchParams.get('destination'), `T${MAPS_ROUTE_MAX_STOPS - 1}, Sevilla`)
   assert.equal(url.searchParams.get('waypoints').split('|').length, MAPS_ROUTE_MAX_STOPS - 1)
   assert.equal(mapsRouteUrl([]), '')
+})
+
+test('la ruta pasa a ir en coche cuando junta varias localidades', () => {
+  const sevilla = [{ place: 'Capilla de los Marineros', municipality: 'Sevilla' }, { place: 'Basílica de la Macarena', municipality: '' }]
+  assert.equal(routeTravelMode(sevilla), 'walking')
+  const mixed = [...sevilla, { place: 'Hermanas de la Cruz', municipality: 'Estepa' }]
+  assert.equal(routeTravelMode(mixed), 'driving')
+  assert.equal(new URL(mapsRouteUrl(mixed)).searchParams.get('travelmode'), 'driving')
+  assert.equal(routeTravelMode([{ place: 'Vera-Cruz', municipality: 'Marchena' }, { place: 'San Juan', municipality: 'marchena' }]), 'walking')
+  const beyond = [...Array.from({ length: MAPS_ROUTE_MAX_STOPS }, (_, i) => ({ place: `T${i}`, municipality: 'Sevilla' })), { place: 'Lejos', municipality: 'Écija' }]
+  assert.equal(routeTravelMode(beyond), 'walking')
+  assert.equal(routeTravelMode([]), 'walking')
 })
 
 test('el acceso de la portada solo aparece en temporada y con besamanos', () => {

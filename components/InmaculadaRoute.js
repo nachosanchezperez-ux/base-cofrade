@@ -5,11 +5,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { FollowBrotherhoodStar } from '@/components/FollowStar'
 import { brotherhoodSlugFromHref } from '@/lib/followed-brotherhoods'
-import { MAPS_ROUTE_MAX_STOPS, mapsRouteUrl } from '@/lib/inmaculada-route'
+import { MAPS_ROUTE_MAX_STOPS, mapsRouteUrl, routeTravelMode } from '@/lib/inmaculada-route'
 import styles from './InmaculadaRoute.module.css'
 
 // «Mi ruta» de la Inmaculada (29/11/2026): días en pestañas, paradas por
-// localidad y selección propia que se abre en Google Maps (a pie). La
+// localidad y selección propia que se abre en Google Maps (a pie, o en coche
+// si junta varias localidades). La
 // selección se recuerda en este navegador; si el almacenamiento falla, se
 // queda en memoria.
 function storageKey(year, routeKey = 'inmaculada') {
@@ -148,7 +149,7 @@ export default function InmaculadaRoute({ route, today = '', routeKey = 'inmacul
               <b>Mi ruta · {chosen.length} {chosen.length === 1 ? 'parada' : 'paradas'}</b>
               {chosen.length > MAPS_ROUTE_MAX_STOPS
                 ? <small>Google Maps abre las {MAPS_ROUTE_MAX_STOPS} primeras</small>
-                : <small>A pie, en el orden en que las elegiste</small>}
+                : <small>{routeTravelMode(chosen) === 'driving' ? 'En coche, por varias localidades' : 'A pie'}, en el orden en que las elegiste</small>}
             </span>
             <a className={styles.barOpen} href={routeUrl} target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
             <button type="button" className={styles.barClear} onClick={() => setSelected([])}>Vaciar</button>
