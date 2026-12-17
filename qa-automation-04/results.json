@@ -1,0 +1,502 @@
+{
+ "today": "2026-12-17",
+ "runs": [
+  {
+   "label": "A · Simular como el Panel (16 webs)",
+   "summary": {
+    "job": "source-watch",
+    "version": 1,
+    "dryRun": true,
+    "durationMs": 45081,
+    "sources": {
+     "total": 48,
+     "reviewed": 16,
+     "ok": 8,
+     "withoutChannel": 5,
+     "unreachable": [
+      {
+       "origin": "https://elrosariodesanlucar.com",
+       "status": "network"
+      },
+      {
+       "origin": "https://hermandaddelamparo.com",
+       "status": "timeout"
+      },
+      {
+       "origin": "https://hermandaddeldulcenombre.org",
+       "status": "timeout"
+      }
+     ],
+     "robots": 0
+    },
+    "items": {
+     "items": 22,
+     "sourcesChanged": 8,
+     "sourcesUnchanged": 0,
+     "withoutAct": 21
+    },
+    "proposals": {
+     "nueva": 8,
+     "rectificacion": 0,
+     "cancelacion": 0,
+     "duplicado": 0
+    },
+    "documents": [
+     {
+      "id": null,
+      "origin": "https://jesusdespojado.org",
+      "owner": "Jesús Despojado",
+      "sha": "6dff2cd27e53d552",
+      "records": 8,
+      "outcomes": [
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva"
+      ],
+      "proposalIds": [
+       "babe2935221638d5",
+       "51de06a3092126f6",
+       "b52e93414445bafe",
+       "1113a4951b63bc63",
+       "4efadca31ed1638d",
+       "a043be7f98579ebc",
+       "f42e82548ee43ca9",
+       "84cfdb7f88d86ead"
+      ]
+     }
+    ],
+    "skippedDocuments": 0,
+    "errors": [],
+    "requests": {
+     "web": 46,
+     "bytes": 964505,
+     "supabase": 35
+    },
+    "cursor": 0,
+    "nextCursor": 16,
+    "checkpoint": 8,
+    "trigger": "cron",
+    "actor": "Automatización · Vigía de fuentes"
+   }
+  },
+  {
+   "label": "B · Vuelta completa (48 webs)",
+   "summary": {
+    "job": "source-watch",
+    "version": 1,
+    "dryRun": false,
+    "durationMs": 132666,
+    "sources": {
+     "total": 48,
+     "reviewed": 48,
+     "ok": 24,
+     "withoutChannel": 15,
+     "unreachable": [
+      {
+       "origin": "https://elrosariodesanlucar.com",
+       "status": "network"
+      },
+      {
+       "origin": "https://hdad-virgendelacabeza.blogspot.com",
+       "status": 429
+      },
+      {
+       "origin": "https://hermandaddelamparo.com",
+       "status": "timeout"
+      },
+      {
+       "origin": "https://hermandaddeldulcenombre.org",
+       "status": "timeout"
+      },
+      {
+       "origin": "https://hermandaddelpilar.blogspot.com",
+       "status": 429
+      },
+      {
+       "origin": "https://veracruzdegerena.com",
+       "status": "timeout"
+      },
+      {
+       "origin": "https://www.dulcenombrebellavista.es",
+       "status": "timeout"
+      },
+      {
+       "origin": "https://www.hdadmontemayorsevilla.com",
+       "status": "timeout"
+      },
+      {
+       "origin": "https://www.vera-cruz.org",
+       "status": 403
+      }
+     ],
+     "robots": 0
+    },
+    "items": {
+     "items": 95,
+     "sourcesChanged": 24,
+     "sourcesUnchanged": 0,
+     "withoutAct": 86
+    },
+    "proposals": {
+     "nueva": 9,
+     "rectificacion": 0,
+     "cancelacion": 0,
+     "duplicado": 18
+    },
+    "documents": [
+     {
+      "id": "doc-1",
+      "origin": "https://jesusdespojado.org",
+      "owner": "Jesús Despojado",
+      "sha": "6dff2cd27e53d552",
+      "records": 8,
+      "outcomes": [
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva",
+       "nueva"
+      ],
+      "proposalIds": [
+       "babe2935221638d5",
+       "51de06a3092126f6",
+       "b52e93414445bafe",
+       "1113a4951b63bc63",
+       "4efadca31ed1638d",
+       "a043be7f98579ebc",
+       "f42e82548ee43ca9",
+       "84cfdb7f88d86ead"
+      ]
+     },
+     {
+      "id": "doc-2",
+      "origin": "https://www.hermandaddelamacarena.es",
+      "owner": "La Macarena",
+      "sha": "ab20ba4f3386cabc",
+      "records": 1,
+      "outcomes": [
+       "nueva"
+      ],
+      "proposalIds": [
+       "a5c8195c8eb1887a"
+      ]
+     }
+    ],
+    "skippedDocuments": 0,
+    "errors": [],
+    "requests": {
+     "web": 141,
+     "bytes": 2828748,
+     "supabase": 84
+    },
+    "cursor": 0,
+    "nextCursor": 0,
+    "checkpoint": 24,
+    "trigger": "cron",
+    "actor": "Automatización · Vigía de fuentes"
+   }
+  },
+  {
+   "label": "C1 · Repetición con punto de control",
+   "summary": {
+    "job": "source-watch",
+    "version": 1,
+    "dryRun": false,
+    "durationMs": 114944,
+    "sources": {
+     "total": 48,
+     "reviewed": 48,
+     "ok": 23,
+     "withoutChannel": 16,
+     "unreachable": [
+      {
+       "origin": "https://elrosariodesanlucar.com",
+       "status": "network"
+      },
+      {
+       "origin": "https://hdad-virgendelacabeza.blogspot.com",
+       "status": 429
+      },
+      {
+       "origin": "https://hermandaddelamparo.com",
+       "status": "timeout"
+      },
+      {
+       "origin": "https://hermandaddeldulcenombre.org",
+       "status": "timeout"
+      },
+      {
+       "origin": "https://hermandaddelpilar.blogspot.com",
+       "status": 429
+      },
+      {
+       "origin": "https://lasoledaddecantillana.blogspot.com",
+       "status": 429
+      },
+      {
+       "origin": "https://veracruzdegerena.com",
+       "status": "timeout"
+      },
+      {
+       "origin": "https://www.dulcenombrebellavista.es",
+       "status": "timeout"
+      },
+      {
+       "origin": "https://www.vera-cruz.org",
+       "status": 403
+      }
+     ],
+     "robots": 0
+    },
+    "items": {
+     "items": 95,
+     "sourcesChanged": 0,
+     "sourcesUnchanged": 23,
+     "withoutAct": 0
+    },
+    "proposals": {
+     "nueva": 0,
+     "rectificacion": 0,
+     "cancelacion": 0,
+     "duplicado": 0
+    },
+    "documents": [],
+    "skippedDocuments": 0,
+    "errors": [],
+    "requests": {
+     "web": 143,
+     "bytes": 2536856,
+     "supabase": 1
+    },
+    "cursor": 0,
+    "nextCursor": 0,
+    "checkpoint": 24,
+    "trigger": "cron",
+    "actor": "Automatización · Vigía de fuentes"
+   }
+  },
+  {
+   "label": "C2 · Repetición forzada",
+   "summary": {
+    "job": "source-watch",
+    "version": 1,
+    "dryRun": false,
+    "durationMs": 126965,
+    "sources": {
+     "total": 48,
+     "reviewed": 48,
+     "ok": 26,
+     "withoutChannel": 16,
+     "unreachable": [
+      {
+       "origin": "https://elrosariodesanlucar.com",
+       "status": "network"
+      },
+      {
+       "origin": "https://hermandaddelamparo.com",
+       "status": "timeout"
+      },
+      {
+       "origin": "https://hermandaddeldulcenombre.org",
+       "status": "timeout"
+      },
+      {
+       "origin": "https://veracruzdegerena.com",
+       "status": "timeout"
+      },
+      {
+       "origin": "https://www.dulcenombrebellavista.es",
+       "status": "timeout"
+      },
+      {
+       "origin": "https://www.vera-cruz.org",
+       "status": 403
+      }
+     ],
+     "robots": 0
+    },
+    "items": {
+     "items": 95,
+     "sourcesChanged": 26,
+     "sourcesUnchanged": 0,
+     "withoutAct": 86
+    },
+    "proposals": {
+     "nueva": 0,
+     "rectificacion": 0,
+     "cancelacion": 0,
+     "duplicado": 27
+    },
+    "documents": [],
+    "skippedDocuments": 0,
+    "errors": [],
+    "requests": {
+     "web": 146,
+     "bytes": 3313601,
+     "supabase": 84
+    },
+    "cursor": 0,
+    "nextCursor": 0,
+    "checkpoint": 26,
+    "trigger": "cron",
+    "actor": "Automatización · Vigía de fuentes"
+   }
+  }
+ ],
+ "proposals": [
+  {
+   "title": "Vigía · Jesús Despojado",
+   "source": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027",
+   "outcomes": [
+    "nueva",
+    "nueva",
+    "nueva",
+    "nueva",
+    "nueva",
+    "nueva",
+    "nueva",
+    "nueva"
+   ],
+   "excludedByDefault": [],
+   "records": [
+    {
+     "kind": "iguala",
+     "date": "2027-01-08",
+     "time": "21:00",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "iguala",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "IGUALÁS Paso de Misterio: viernes 8 de enero de 2027, a las 21:00 h. Paso de Palio: viernes 15 de enero de 2027, a las 2",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-01-15",
+     "time": "21:00",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "iguala",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "Paso de Palio: viernes 15 de enero de 2027, a las 21:00 h. Ambas igualás se celebrarán en nuestra Capilla del Mayor Dolo",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-02-21",
+     "time": "09:00",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "ensayo",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "Ensayo: domingo 21 de febrero, a las 9:00 h. 2.º Ensayo: domingo 28 de febrero, a las 9:00 h. 3.º Ensayo: domingo 7 de m",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-02-28",
+     "time": "09:00",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "ensayo",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "Ensayo: domingo 28 de febrero, a las 9:00 h. 3.º Ensayo: domingo 7 de marzo, a las 9:00 h. Paso de Palio: 1.º Ensayo: d",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-03-07",
+     "time": "09:00",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "ensayo",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "Ensayo: domingo 7 de marzo, a las 9:00 h. Paso de Palio: 1.º Ensayo: domingo 24 de enero, a las 9:30 h. 2.º Ensayo: dom",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-01-24",
+     "time": "09:30",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "ensayo",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "Ensayo: domingo 24 de enero, a las 9:30 h. 2.º Ensayo: domingo 31 de enero, a las 9:30 h. 3.º Ensayo y mudá: domingo 21",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-01-31",
+     "time": "09:30",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "ensayo",
+     "confidence": "alta",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027».",
+     "evidence": "Ensayo: domingo 31 de enero, a las 9:30 h. 3.º Ensayo y mudá: domingo 21 de febrero, en horario pendiente de confirmar.",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    },
+    {
+     "kind": "iguala",
+     "date": "2027-02-21",
+     "time": "",
+     "brotherhood": "Jesús Despojado",
+     "subtype": "muda",
+     "confidence": "media",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «CALENDARIO DE IGUALÁS Y ENSAYOS DE COSTALEROS PARA 2027». · Sin hora legible",
+     "evidence": "mudá: domingo 21 de febrero, en horario pendiente de confirmar. Todos los ensayos de ambos pasos se realizarán en la nav",
+     "sourceUrl": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027"
+    }
+   ],
+   "parseErrors": 0
+  },
+  {
+   "title": "Vigía · La Macarena",
+   "source": "https://www.hermandaddelamacarena.es/2026/12/devoto-besamanos-a-maria-santisima-de-la-esperanza-2",
+   "outcomes": [
+    "nueva"
+   ],
+   "excludedByDefault": [
+    "0"
+   ],
+   "records": [
+    {
+     "kind": "procesion",
+     "date": "2026-12-18",
+     "time": "",
+     "brotherhood": "La Macarena",
+     "subtype": "",
+     "confidence": "baja",
+     "change": "",
+     "notes": "Detectado por el vigía de fuentes en «Misa de acción de gracias de la Asociación de enfermos y trasplantados de Sevilla y Huelva». · Tipo deducido solo del texto, no del título · Sin hora legible",
+     "evidence": "donaciones de sangre que se celebrará este próximo viernes 18 de diciembre en la casa hermandad. 📸 Carmen Domínguez Torres “Meli”",
+     "sourceUrl": "https://www.hermandaddelamacarena.es/2026/12/misa-de-accion-de-gracias-de-la-asociacion-de-enfermos-y-trasplantados-de-sevilla-y-huelva"
+    }
+   ],
+   "parseErrors": 0
+  }
+ ],
+ "candidates": {
+  "total": 0,
+  "ms": 0,
+  "requests": 0,
+  "bytes": 0,
+  "rows": []
+ }
+}
