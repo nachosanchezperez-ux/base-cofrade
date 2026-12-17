@@ -1,0 +1,43 @@
+{
+  "today": "2026-12-17",
+  "channels": [
+    {
+      "channel": "wordpress",
+      "items": 5,
+      "proposals": 8,
+      "guids": [
+        "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027/"
+      ],
+      "matches": 8,
+      "outcomes": [
+        "duplicado",
+        "duplicado",
+        "duplicado",
+        "duplicado",
+        "duplicado",
+        "duplicado",
+        "duplicado",
+        "duplicado"
+      ]
+    },
+    {
+      "channel": "rss",
+      "items": 10,
+      "proposals": 8,
+      "guids": [
+        "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027/"
+      ],
+      "matches": 8,
+      "outcomes": [
+        "duplicado",
+        "duplicado",
+        "duplicado",
+        "duplicado",
+        "duplicado",
+        "duplicado",
+        "duplicado",
+        "duplicado"
+      ]
+    }
+  ]
+}
