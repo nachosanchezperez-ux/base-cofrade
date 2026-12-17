@@ -1,7 +1,8 @@
 import Link from 'next/link'
-import { filterFacets, filterProposals } from '@/lib/editorial/inbox-model'
+import { batchQueue, filterFacets, filterProposals, sortByUrgency } from '@/lib/editorial/inbox-model'
 import { DATE_FILTERS, INBOX_PATH, STATE_FILTERS } from '@/lib/editorial/inbox-labels'
 import EditorialInbox from './EditorialInbox'
+import BatchQueue, { ApproveReadyButton } from './BatchQueue'
 import panelStyles from '@/app/panel/panel.module.css'
 import styles from './editorial.module.css'
 
@@ -66,8 +67,16 @@ function SelectFilter({ name, label, value, options, all }) {
   </label>
 }
 
+// Con estado «Pendientes» y sin filtros, la Bandeja abre por lotes (trabajos),
+// no con la lista entera: «?vista=lista» la muestra completa.
+export function showsQueue(filters) {
+  const narrowed = ['hermandad', 'municipio', 'tipo', 'fuente', 'lote', 'desde', 'q'].some((key) => filters[key])
+  return filters.estado === 'pendientes' && !narrowed && filters.vista !== 'lista'
+}
+
 export function pageSlice(inbox, filters) {
-  const filtered = filterProposals(inbox.proposals, filters)
+  if (showsQueue(filters)) return { filtered: [], pages: 1, page: 1, slice: [] }
+  const filtered = sortByUrgency(filterProposals(inbox.proposals, filters))
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const page = Math.min(filters.pagina, pages)
   return { filtered, pages, page, slice: filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) }
@@ -80,6 +89,8 @@ export default function InboxView({ inbox, filters, user, history = new Map(), r
   const { filtered, pages, page, slice } = pageSlice(inbox, filters)
   const activeFilters = ['hermandad', 'municipio', 'tipo', 'fuente', 'lote', 'desde', 'q'].filter((key) => filters[key]).length
   const summary = inbox.summary
+  const queue = showsQueue(filters) ? batchQueue(inbox.proposals, inbox.batches) : null
+  const lotQueue = filters.lote ? batchQueue(inbox.proposals, inbox.batches).find((entry) => entry.id === filters.lote) || null : null
 
   const cards = [
     ['detected', 'Novedades detectadas', 'todas'],
@@ -141,6 +152,13 @@ export default function InboxView({ inbox, filters, user, history = new Map(), r
       </form>
     </details>
 
+    {queue ? <BatchQueue queue={queue} canDecide={isAdmin} listHref={hrefWith(filters, { vista: 'lista', pagina: 1 })} /> : <>
+    {filters.lote && lotQueue ? <div className={styles.lotBar}>
+      <Link href={INBOX_PATH}>← Todos los lotes</Link>
+      <span>{lotQueue.pending} pendientes · {lotQueue.ready} sin conflictos{lotQueue.conflicts ? ` · ${lotQueue.conflicts} con conflictos (aparecen primero)` : ''}</span>
+      {isAdmin && lotQueue.ready ? <ApproveReadyButton batchId={lotQueue.id} ready={lotQueue.ready} conflicts={lotQueue.conflicts} label={lotQueue.label} /> : null}
+    </div> : null}
+    {!filters.lote && filters.vista === 'lista' && filters.estado === 'pendientes' ? <p className={styles.summaryNote}><Link href={INBOX_PATH}>← Ver por lotes</Link></p> : null}
     <EditorialInbox
       canDecide={isAdmin}
       canSimulate={canEdit}
@@ -149,6 +167,7 @@ export default function InboxView({ inbox, filters, user, history = new Map(), r
       batches={inbox.batches}
       state={filters.estado}
     />
+    </>}
 
     {pages > 1 ? <nav className={styles.pager} aria-label="Páginas">
       {page > 1 ? <Link href={hrefWith(filters, { pagina: page - 1 })}>← Anteriores</Link> : <span />}
