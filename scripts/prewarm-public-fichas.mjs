@@ -9,7 +9,11 @@ import { fichaPaths, runPool, sitemapPaths } from './lib/prewarm.mjs'
 
 const BASE_URL = 'https://hilocofrade.es'
 const FAMILIES = ['hermandades', 'pasos', 'imagenes', 'bandas']
-const CONCURRENCY = 4
+// HC-AUTOMATION-03: 2 a la vez (antes 4). Con 4, el precalentado multiplicaba
+// por ~21 las peticiones a Supabase (26.477 en 5 min frente a una mediana de
+// 1.227 el 16/12). Con 2 el pico se reparte y tarda unos minutos más, dentro del
+// presupuesto. Ajustable con PREWARM_CONCURRENCY (1–4) sin tocar el código.
+const CONCURRENCY = Math.min(4, Math.max(1, Number(process.env.PREWARM_CONCURRENCY) || 2))
 const REQUEST_TIMEOUT_MS = 30_000
 const TOTAL_BUDGET_MS = 20 * 60_000
 const USER_AGENT = 'Hilo-Cofrade-Prewarm/1.0'
@@ -71,4 +75,4 @@ for (const family of FAMILIES) {
   console.log(`${family}: ${done.length} correctas · ${failures.length} con error · ${skipped} omitidas · ${Math.round((Date.now() - familyStartedAt) / 1000)} s · p50 ${percentile(timings, 0.5)} ms · p90 ${percentile(timings, 0.9)} ms`)
 }
 
-console.log(`Precalentamiento terminado en ${Math.round((Date.now() - startedAt) / 1000)} s`)
+console.log(`Precalentamiento terminado en ${Math.round((Date.now() - startedAt) / 1000)} s · ${CONCURRENCY} a la vez`)
