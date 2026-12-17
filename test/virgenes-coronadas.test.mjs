@@ -8,6 +8,8 @@ import {
   coronationBands,
   coronationDateLabel,
   coronationYear,
+  daysUntil,
+  isCoronationProcess,
 } from '../lib/virgenes-coronadas.js'
 
 const root = new URL('../', import.meta.url)
@@ -219,4 +221,61 @@ test('en móvil la tarjeta va en fila y los títulos no los pisa la tipografía 
   assert.match(css, /@media \(max-width: 719px\)[\s\S]*?\.card \{[\s\S]*?grid-template-columns: 104px minmax\(0, 1fr\)/)
   const page = await read('app/virgenes-coronadas/virgenes-coronadas.module.css')
   assert.match(page, /:global\(#hc-app\) \.page:not\(:global\(#hc-panel\)\) \.upcoming h2/)
+})
+
+test('el expediente abierto no es coronación, pero sitúa a la imagen en el camino', () => {
+  assert.equal(isCoronationProcess({ event_type: 'Inicio de expediente de coronación' }), true)
+  assert.equal(isCoronationProcess({ event_type: 'Coronación canónica', name: 'Inicio del proceso de coronación canónica de la Virgen de la Piedad' }), true)
+  assert.equal(isCoronationProcess({ event_type: 'Coronación', name: 'Breve Pontificio para la Coronación Canónica' }), false)
+  assert.equal(isCoronationProcess({ event_type: 'Coronación canónica', name: 'Coronación canónica del Amparo' }), false)
+
+  const process = buildVirgenesCoronadas({
+    events: [
+      { entity_id: 'p1', name: 'Apertura del expediente de coronación canónica de la Inmaculada', event_type: 'Inicio de expediente de coronación', event_date: '2026-12-07', event_date_text: '7 de diciembre de 2026', event_status: 'held' },
+      { entity_id: 'p2', name: 'Inicio del expediente del Amparo', event_type: 'Inicio de expediente de coronación', event_date: '2024-11-15', event_status: 'held' },
+      { entity_id: 'c2', name: 'Coronación canónica del Amparo', event_type: 'Coronación canónica', event_date: '2027-11-08', event_date_text: '8 de noviembre de 2027', event_status: 'announced' },
+      { entity_id: 'p3', name: 'Inicio del expediente de las Mercedes', event_type: 'Inicio de expediente de coronación', event_date: '1990-01-01', event_status: 'held' },
+      { entity_id: 'c3', name: 'Coronación canónica de las Mercedes', event_type: 'Coronación canónica', event_date: '1997-08-15', event_status: 'held' },
+    ],
+    links: new Map([
+      ['p1', { imageId: 'inmaculada', officiants: [] }],
+      ['p2', { imageId: 'amparo', officiants: [] }],
+      ['c2', { imageId: 'amparo', officiants: [{ id: 'saiz' }] }],
+      ['p3', { imageId: 'mercedes', officiants: [] }],
+      ['c3', { imageId: 'mercedes', officiants: [{ id: 'amigo' }] }],
+    ]),
+    images: new Map([...images, ['inmaculada', { name: 'Inmaculada Concepción', slug: 'inmaculada-moron', cover: null }]]),
+    agents,
+    today: '2026-12-17',
+  })
+  // Sin coronación anunciada: «Camino de la coronación», fuera de las cifras.
+  assert.deepEqual(process.inProcess.map((item) => item.id), ['inmaculada'])
+  assert.equal(process.inProcess[0].isInProcess, true)
+  assert.equal(process.inProcess[0].acts[0].status, 'process')
+  assert.equal(process.inProcess[0].year, 2026)
+  assert.equal(process.stats.count, 1)
+  // Con fecha anunciada pasa a «Próximas» y conserva el expediente a la vista.
+  assert.deepEqual(process.upcoming.map((item) => item.id), ['amparo'])
+  assert.deepEqual(process.upcoming[0].acts.map((act) => act.kind), ['tramite', 'canonica'])
+  assert.equal(process.upcoming[0].kind, 'canonica')
+  assert.equal(process.upcoming[0].acts[1].daysLeft, 326)
+  // Ya coronada: el expediente es historia y no se repite en la tarjeta.
+  assert.deepEqual(process.crowned.find((item) => item.id === 'mercedes').acts.map((act) => act.kind), ['canonica'])
+})
+
+test('la cuenta atrás solo existe con día exacto y fecha por llegar', () => {
+  assert.equal(daysUntil('2027-07-03', '2026-12-17'), 198)
+  assert.equal(daysUntil('2026-12-17', '2026-12-17'), 0)
+  assert.equal(daysUntil('2026-12-16', '2026-12-17'), null)
+  assert.equal(daysUntil('', '2026-12-17'), null)
+})
+
+test('la tarjeta destaca la fecha de la coronación prevista con hoja de calendario', async () => {
+  const card = await read('components/CoronadaCard.js')
+  assert.match(card, /className=\{styles\.dateTile\}/)
+  assert.match(card, /className=\{styles\.countdown\}/)
+  assert.match(card, /Fecha de la coronación: <strong>por anunciar<\/strong>/)
+  const page = await read('app/virgenes-coronadas/page.js')
+  assert.match(page, /Camino de la coronación/)
+  assert.match(page, /daysLeft: act\.daysLeft \?\? null/)
 })

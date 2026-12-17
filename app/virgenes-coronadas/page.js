@@ -38,13 +38,16 @@ function compact(item) {
     kindLabel: item.kindLabel,
     year: item.year,
     isUpcoming: item.isUpcoming,
+    isInProcess: Boolean(item.isInProcess),
     acts: item.acts.map((act) => ({
       id: act.id,
+      kind: act.kind,
       label: act.label,
       date: act.date,
       dateLabel: act.dateLabel,
       isAnnounced: act.isAnnounced,
       status: act.status,
+      daysLeft: act.daysLeft ?? null,
       officiants: act.officiants,
       bands: act.bands || [],
     })),
@@ -53,7 +56,7 @@ function compact(item) {
 
 export default async function VirgenesCoronadasPage() {
   await connection()
-  const { upcoming, crowned, filters, stats } = await getVirgenesCoronadas()
+  const { upcoming, inProcess = [], crowned, filters, stats } = await getVirgenesCoronadas()
 
   return (
     <section className={`section page-top ${styles.page}`}>
@@ -98,6 +101,18 @@ export default async function VirgenesCoronadasPage() {
             <h2 id="proximas-coronaciones">{upcoming.length === 1 ? 'Próxima coronación' : 'Próximas coronaciones'}</h2>
             <div className={styles.upcomingList}>
               {upcoming.map((item, index) => <CoronadaCard key={item.id} item={compact(item)} priority={index < 2} />)}
+            </div>
+          </section>
+        ) : null}
+
+        {inProcess.length ? (
+          <section className={styles.upcoming} aria-labelledby="camino-de-la-coronacion">
+            <h2 id="camino-de-la-coronacion">Camino de la coronación</h2>
+            <p className={styles.sectionNote}>
+              Imágenes que han iniciado el trámite para su coronación canónica. La fecha aún no está anunciada.
+            </p>
+            <div className={styles.upcomingList}>
+              {inProcess.map((item) => <CoronadaCard key={item.id} item={compact(item)} />)}
             </div>
           </section>
         ) : null}

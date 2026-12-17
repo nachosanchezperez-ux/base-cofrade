@@ -72,6 +72,14 @@
   gap: 24px;
 }
 
+.sectionNote {
+  max-width: 620px;
+  margin: -6px 0 0;
+  color: var(--cor-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .block {
   display: grid;
   gap: 14px;

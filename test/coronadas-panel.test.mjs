@@ -4,13 +4,28 @@ import test from 'node:test'
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8')
 
-test('cada acto de Vírgenes Coronadas lleva «Editar en el Panel» solo para la sesión del Panel', async () => {
+test('cada acto de Vírgenes Coronadas lleva el lápiz de edición rápida solo para la sesión del Panel', async () => {
   const card = await read('components/CoronadaCard.js')
-  assert.match(card, /import PanelEditLink from '@\/components\/PanelEditLink'/)
-  assert.match(card, /<PanelEditLink href=\{`\/panel\/acontecimientos\/\$\{act\.id\}`\} label="Editar en el Panel" tone="light" \/>/)
-  const link = await read('components/PanelEditLink.js')
-  assert.match(link, /hasPanelSessionCookie\(document\.cookie\)/)
-  assert.match(link, /tone === 'light'/)
+  assert.match(card, /import CoronationFrontEdit from '@\/components\/CoronationFrontEdit'/)
+  assert.match(card, /<CoronationFrontEdit eventId=\{act\.id\} eventName=\{editName\} \/>/)
+  assert.match(card, /<CoronationFrontEdit mode="announce"/)
+  const edit = await read('components/CoronationFrontEdit.js')
+  assert.match(edit, /hasPanelSessionCookie\(document\.cookie\)/)
+  assert.match(edit, /lazy\(\(\) => import\('@\/components\/panel\/CoronationQuickSheet'\)\)/)
+  const sheet = await read('components/panel/CoronationQuickSheet.js')
+  assert.match(sheet, /abrir en el Panel/)
+})
+
+test('la edición rápida comprueba sesión y perfil, archiva sin borrar y deja auditoría', async () => {
+  const actions = await read('app/panel/(protected)/acontecimientos/coronacion-front-actions.js')
+  assert.match(actions, /^'use server'/)
+  assert.match(actions, /const auth = await panelEditor\(\)/)
+  assert.match(actions, /panelEditor\(\{ editing: false \}\)/)
+  assert.match(actions, /update\(\{ status: 'archived' \}\)/)
+  assert.doesNotMatch(actions, /from\('entity_relations'\)\.delete/)
+  assert.match(actions, /from\('audit_log'\)/)
+  assert.match(actions, /revalidateTag\('virgenes-coronadas', \{ expire: 0 \}\)/)
+  assert.match(actions, /«Ofició o presidió» solo puede enlazar con una persona/)
 })
 
 test('el editor de Acontecimientos gestiona el prelado y el estado del acto', async () => {

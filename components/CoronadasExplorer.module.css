@@ -293,13 +293,167 @@
   color: var(--cor-accent, #b01b32);
 }
 
-.edit {
+/* Cabecera del acto: rótulo y, con la sesión del Panel, el lápiz a la derecha. */
+.actHead {
   display: flex;
-  margin-top: 4px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
 }
 
-.edit:empty {
-  display: none;
+/* Lápiz de edición rápida (#coronadas-lapiz): redondo, discreto y con área
+   táctil de 40 px. Solo existe para quien tiene la sesión del Panel. */
+.pencil {
+  flex: none;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  margin: -8px -8px -8px 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--cor-link, #123a67);
+  background: transparent;
+  cursor: pointer;
+}
+
+.pencil span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--cor-line, #dce5ec);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(17, 35, 57, .08);
+}
+
+.pencil:hover span {
+  border-color: var(--coronada-primary);
+  color: var(--coronada-primary);
+}
+
+.pencil:focus-visible {
+  outline: 3px solid var(--cor-accent, #b01b32);
+  outline-offset: -2px;
+}
+
+/* Coronación que viene: la fecha es el dato principal. */
+.acts li.actFeatured {
+  gap: 6px;
+}
+
+.dateHero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 0 2px;
+}
+
+.dateTile {
+  flex: none;
+  display: grid;
+  width: 62px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--coronada-primary) 28%, #dce5ec);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(17, 35, 57, .1);
+  text-align: center;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.dateMonth {
+  padding: 4px 0 3px;
+  color: #fff;
+  background: var(--coronada-primary);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.dateDay {
+  padding: 6px 0 1px;
+  color: var(--cor-ink, #0f2742);
+  font-size: 26px;
+  letter-spacing: -.03em;
+}
+
+.dateYear {
+  padding: 0 0 6px;
+  color: var(--cor-muted, #5a6b7c);
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+
+.dateText {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dateText strong {
+  color: var(--cor-ink, #0f2742);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+
+.countdown {
+  justify-self: start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--coronada-dark);
+  background: color-mix(in srgb, var(--coronada-primary) 12%, #fff);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.dateStrong {
+  color: var(--cor-ink, #0f2742);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* En trámite: expediente abierto, coronación sin fecha. */
+.acts li.actProcess {
+  border-left-style: dashed;
+}
+
+.pending {
+  color: var(--cor-muted, #5a6b7c);
+  font-size: 13px;
+}
+
+.pending strong {
+  color: var(--cor-ink, #0f2742);
+  font-weight: 800;
+}
+
+.announce {
+  justify-self: start;
+  display: inline-flex;
+  min-height: 40px;
+  margin-top: 4px;
+  padding: 0 14px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid color-mix(in srgb, var(--coronada-primary) 35%, #dce5ec);
+  border-radius: 999px;
+  color: var(--cor-link, #123a67);
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.announce:focus-visible {
+  outline: 3px solid var(--cor-accent, #b01b32);
+  outline-offset: 2px;
 }
 
 .credit {
@@ -369,6 +523,23 @@
   .acts li {
     padding-left: 8px;
     font-size: 13px;
+  }
+
+  .dateHero {
+    gap: 10px;
+  }
+
+  .dateTile {
+    width: 54px;
+  }
+
+  .dateDay {
+    font-size: 22px;
+  }
+
+  .dateText strong,
+  .dateStrong {
+    font-size: 15px;
   }
 }
 

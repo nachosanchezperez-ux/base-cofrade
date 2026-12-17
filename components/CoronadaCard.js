@@ -1,10 +1,27 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import PanelEditLink from '@/components/PanelEditLink'
+import CoronationFrontEdit from '@/components/CoronationFrontEdit'
 import EntityVisualFallback from '@/components/EntityVisualFallback'
 import styles from './CoronadasExplorer.module.css'
 
-const ACT_STATUS_SUFFIX = { upcoming: ' · prevista', unconfirmed: ' · sin confirmar', postponed: ' · aplazada', suspended: ' · suspendida', cancelled: ' · cancelada' }
+const ACT_STATUS_SUFFIX = { unconfirmed: ' · sin confirmar', postponed: ' · aplazada', suspended: ' · suspendida', cancelled: ' · cancelada' }
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic']
+
+// Día, mes y año de una fecha completa (AAAA-MM-DD), sin depender de la zona
+// horaria del navegador. Con solo el año no hay hoja de calendario.
+function dateParts(date = '') {
+  const match = String(date).match(/^(\d{4})-(\d{2})-(\d{2})$/)
+  if (!match) return null
+  const month = MONTHS[Number(match[2]) - 1]
+  return month ? { day: String(Number(match[3])), month, year: match[1] } : null
+}
+
+function countdown(days) {
+  if (days === 0) return 'Es hoy'
+  if (days === 1) return 'Mañana'
+  if (days > 1) return `Faltan ${days.toLocaleString('es-ES')} días`
+  return ''
+}
 
 function isSvg(path = '') {
   return /\.svg(?:$|\?)/i.test(path)
@@ -85,7 +102,7 @@ export default function CoronadaCard({ item, priority = false, headingLevel = 3 
         <Visual item={item} priority={priority} />
         {item.year ? (
           <span className={styles.year}>
-            <small>{item.isUpcoming ? 'Prevista' : item.kindLabel === 'Coronada' ? 'Coronada' : item.kindLabel}</small>
+            <small>{item.isInProcess ? 'Expediente' : item.isUpcoming ? 'Prevista' : item.kindLabel === 'Coronada' ? 'Coronada' : item.kindLabel}</small>
             {item.year}
           </span>
         ) : null}
@@ -104,20 +121,48 @@ export default function CoronadaCard({ item, priority = false, headingLevel = 3 
           </p>
         ) : null}
         <ol className={styles.acts}>
-          {item.acts.map((act) => (
-            <li key={act.id}>
-              <span className={styles.actLabel}>{act.label}{ACT_STATUS_SUFFIX[act.status] || ''}</span>
-              {act.dateLabel ? <time dateTime={act.date || undefined}>{act.dateLabel}</time> : null}
-              <Officiants officiants={act.officiants} />
-              <Bands bands={act.bands} />
-              {act.id ? (
-                <span className={styles.edit}>
-                  <PanelEditLink href={`/panel/acontecimientos/${act.id}`} label="Editar en el Panel" tone="light" />
-                </span>
-              ) : null}
-            </li>
-          ))}
+          {item.acts.map((act) => {
+            const isProcess = act.kind === 'tramite'
+            // La fecha de la coronación que viene es el dato principal: hoja de
+            // calendario con los colores de la hermandad y cuenta atrás.
+            const tile = act.status === 'upcoming' ? dateParts(act.date) : null
+            const left = act.status === 'upcoming' ? countdown(act.daysLeft) : ''
+            const editName = `${act.label} · ${item.name}`
+            return (
+              <li key={act.id} className={tile ? styles.actFeatured : isProcess ? styles.actProcess : undefined}>
+                <div className={styles.actHead}>
+                  <span className={styles.actLabel}>{act.label}{act.status === 'upcoming' && !tile ? ' · prevista' : ACT_STATUS_SUFFIX[act.status] || ''}</span>
+                  {act.id ? <CoronationFrontEdit eventId={act.id} eventName={editName} /> : null}
+                </div>
+                {tile ? (
+                  <div className={styles.dateHero}>
+                    <time className={styles.dateTile} dateTime={act.date} aria-label={act.dateLabel}>
+                      <span className={styles.dateMonth}>{tile.month}</span>
+                      <span className={styles.dateDay}>{tile.day}</span>
+                      <span className={styles.dateYear}>{tile.year}</span>
+                    </time>
+                    <span className={styles.dateText}>
+                      <strong>{act.dateLabel}</strong>
+                      {left ? <span className={styles.countdown}>{left}</span> : null}
+                    </span>
+                  </div>
+                ) : act.status === 'upcoming' && act.dateLabel ? (
+                  <time className={styles.dateStrong} dateTime={act.date || undefined}>{act.dateLabel}</time>
+                ) : act.dateLabel ? (
+                  <time dateTime={act.date || undefined}>{act.dateLabel}</time>
+                ) : null}
+                {isProcess && item.isInProcess ? (
+                  <span className={styles.pending}>Fecha de la coronación: <strong>por anunciar</strong></span>
+                ) : null}
+                <Officiants officiants={act.officiants} />
+                <Bands bands={act.bands} />
+              </li>
+            )
+          })}
         </ol>
+        {item.isInProcess && item.acts.at(-1)?.id ? (
+          <CoronationFrontEdit mode="announce" eventId={item.acts.at(-1).id} eventName={item.name} />
+        ) : null}
         {item.photo?.credit ? <p className={styles.credit}>{item.photo.credit}</p> : null}
       </div>
     </article>
