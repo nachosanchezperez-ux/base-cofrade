@@ -109,6 +109,6 @@ test('directorio: lápiz del escudo en cada tarjeta, fuera del enlace y solo con
   assert.match(read('components/BrotherhoodPublicIndex.module.css'), /\.item \{ position: relative; \}/)
   const front = read('components/FrontPhotoEdit.js')
   assert.match(front, /const fillsGap = addsInGap \|\| placement === 'directory'/)
-  assert.match(front, /placement === 'directory' \? styles\.savedDirectory/)
+  assert.match(front, /directory: styles\.savedDirectory/)
   assert.match(read('components/FrontPhotoEdit.module.css'), /\.pencil\[data-placement="directory"\]/)
 })

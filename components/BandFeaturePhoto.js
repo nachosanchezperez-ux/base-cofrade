@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useState } from 'react'
 import EntityVisualFallback from '@/components/EntityVisualFallback'
+import FrontPhotoEdit from '@/components/FrontPhotoEdit'
 import styles from '@/app/bandas/bandas.module.css'
 
 export default function BandFeaturePhoto({
@@ -11,6 +12,8 @@ export default function BandFeaturePhoto({
   credit = '',
   name,
   logoPath = '',
+  // Lápiz de la foto con la sesión del Panel (#bandas-lapiz).
+  editSlug = '',
 }) {
   const [photoFailed, setPhotoFailed] = useState(false)
   const [logoFailed, setLogoFailed] = useState(false)
@@ -53,6 +56,7 @@ export default function BandFeaturePhoto({
         <strong>{name}</strong>
         {showPhoto && credit ? <small>{credit}</small> : null}
       </figcaption>
+      {editSlug ? <FrontPhotoEdit kind="bandPhoto" targetId={editSlug} targetName={name} hasPhoto={showPhoto} /> : null}
     </figure>
   )
 }

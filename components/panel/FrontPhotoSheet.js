@@ -28,6 +28,16 @@ import {
   prepareCrestPhotoUploadAction,
   saveCrestPhotoAction,
 } from '@/app/panel/(protected)/hermandades/foto-escudo-actions'
+import {
+  loadBandLogoAction,
+  loadBandPhotoAction,
+  prepareBandLogoUploadAction,
+  prepareBandPhotoUploadAction,
+  saveBandLogoAction,
+  saveBandPhotoAction,
+  saveBandPhotoCreditAction,
+} from '@/app/panel/(protected)/bandas/foto-banda-actions'
+import { BAND_LOGO_TYPES } from '@/lib/band-photo-upload'
 import { CREST_TYPES, crestSizeAdvice } from '@/lib/brotherhood-crest-upload'
 import { createClient as createBrowserSupabaseClient } from '@/lib/supabase/client'
 import { ACCEPTED, MAX_BYTES, Thumb, prepareFile, readImageSize } from './photo-sheet-helpers'
@@ -140,10 +150,44 @@ const KINDS = {
     empty: 'Sin escudo. La ficha muestra solo el color de la Hermandad.',
     reach: () => 'Sale en la cabecera de la ficha, el directorio, la Agenda y las igualás. Mejor PNG o SVG con fondo transparente y sin aire alrededor.',
   },
+  // Bandas (#bandas-lapiz): targetId es el slug de la Banda.
+  bandLogo: {
+    label: 'Logotipo de la Banda',
+    uploadLabel: 'Subir logotipo',
+    changeLabel: 'Cambiar logotipo',
+    idField: 'band_slug',
+    load: loadBandLogoAction,
+    prepare: prepareBandLogoUploadAction,
+    save: saveBandLogoAction,
+    presentations: false,
+    credit: false,
+    accepted: [...BAND_LOGO_TYPES.keys()],
+    formatError: 'El logotipo debe ser PNG, WEBP, JPG o SVG.',
+    keepOriginal: true,
+    advice: crestSizeAdvice,
+    aspect: () => '1 / 1',
+    empty: 'Sin logotipo. La ficha muestra las iniciales de la Banda.',
+    reach: () => 'Sale en la cabecera de la ficha, el directorio de Bandas, la Agenda y los acompañamientos. Mejor PNG o SVG con fondo transparente.',
+  },
+  bandPhoto: {
+    label: 'Foto de la Banda',
+    uploadLabel: 'Subir foto',
+    changeLabel: 'Cambiar foto',
+    idField: 'band_slug',
+    load: loadBandPhotoAction,
+    prepare: prepareBandPhotoUploadAction,
+    save: saveBandPhotoAction,
+    saveCredit: saveBandPhotoCreditAction,
+    presentations: false,
+    credit: true,
+    aspect: () => '4 / 5',
+    empty: 'Sin foto. La ficha muestra solo el texto de presentación.',
+    reach: () => 'Es la foto principal de la ficha («de un vistazo») y la que se comparte en redes. Mejor la formación completa, en vertical.',
+  },
 }
 
 // Fichas con imagen vertical y entera (fondo claro en la vista previa).
-const CONTAINED_KINDS = ['habit', 'crossGuide', 'piece', 'crest']
+const CONTAINED_KINDS = ['habit', 'crossGuide', 'piece', 'crest', 'bandLogo']
 
 export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName, onClose, onSaved }) {
   const config = KINDS[kind] || KINDS.outing
@@ -195,7 +239,7 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
     setPhase('Preparando la foto…')
     const prepared = config.keepOriginal ? { file: original, ...(await readImageSize(original)) } : await prepareFile(original)
     setPhase('')
-    if (prepared.file.size > MAX_BYTES) { setError(kind === 'crest' ? 'El escudo no puede superar 10 MB.' : 'La foto no puede superar 10 MB.'); return }
+    if (prepared.file.size > MAX_BYTES) { setError(kind === 'crest' ? 'El escudo no puede superar 10 MB.' : kind === 'bandLogo' ? 'El logotipo no puede superar 10 MB.' : 'La foto no puede superar 10 MB.'); return }
     setUpload({ ...prepared, url: URL.createObjectURL(prepared.file) })
     // Foto nueva, crédito nuevo: no se arrastra el de la foto anterior.
     if (config.saveCredit) setCredit('')

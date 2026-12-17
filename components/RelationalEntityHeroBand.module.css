@@ -76,6 +76,9 @@
   display: none;
 }
 
+/* Logotipo recién subido desde la web (#bandas-lapiz): tapa las iniciales. */
+.logoStage:has(> figure) > :first-child { visibility: hidden; }
+
 .logoFilterDefs {
   position: absolute;
   width: 0;

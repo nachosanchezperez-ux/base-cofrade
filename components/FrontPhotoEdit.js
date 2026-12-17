@@ -24,6 +24,10 @@ import styles from './FrontPhotoEdit.module.css'
 //                  escudo» claro sobre la cabecera oscura). En el directorio de
 //                  Hermandades, placement="directory": lápiz pequeño en la banda
 //                  del escudo de cada tarjeta, con escudo o sin él.
+//   kind="bandLogo" / "bandPhoto" → logotipo y foto principal de una Banda
+//                  (#bandas-lapiz); targetId es su slug. placement="bandLogo",
+//                  lápiz en el logotipo de la cabecera; placement="bandCard",
+//                  lápiz en la tarjeta del directorio de Bandas.
 //
 // Al guardar, la foto se ve al momento (#foto-front-al-momento): la página
 // cacheada se regenera en segundo plano y la primera recarga aún trae la
@@ -32,9 +36,16 @@ import styles from './FrontPhotoEdit.module.css'
 
 const FrontPhotoSheet = lazy(() => import('@/components/panel/FrontPhotoSheet'))
 
-const EMPTY_LABELS = { outing: 'Añadir foto', habit: 'Añadir dibujo o foto', crossGuide: 'Añadir foto', step: 'Añadir foto', piece: 'Añadir foto', crest: 'Añadir escudo' }
-const TARGET_LABELS = { outing: 'foto', habit: 'imagen de la túnica', crossGuide: 'foto de la Cruz de Guía', step: 'foto del paso', piece: 'foto de la pieza', crest: 'escudo' }
+const EMPTY_LABELS = { outing: 'Añadir foto', habit: 'Añadir dibujo o foto', crossGuide: 'Añadir foto', step: 'Añadir foto', piece: 'Añadir foto', crest: 'Añadir escudo', bandLogo: 'Añadir logotipo', bandPhoto: 'Añadir foto' }
+const TARGET_LABELS = { outing: 'foto', habit: 'imagen de la túnica', crossGuide: 'foto de la Cruz de Guía', step: 'foto del paso', piece: 'foto de la pieza', crest: 'escudo', bandLogo: 'logotipo', bandPhoto: 'foto de la Banda' }
 const SECOND_REFRESH_MS = 6000
+// Imagen recién subida en un hueco que no la tenía, según dónde va el lápiz.
+const SAVED_CLASSES = {
+  crestEmpty: styles.savedCrest,
+  directory: styles.savedDirectory,
+  bandLogo: styles.savedBandLogo,
+  bandCard: styles.savedBandCard,
+}
 
 // Sustituye la imagen ya pintada por el servidor (next/image: src y srcset).
 // Solo cuando la tarjeta tenía foto: sin ella, la primera imagen del bloque
@@ -58,6 +69,17 @@ function PencilIcon() {
   )
 }
 
+// Tarjeta del directorio de Bandas sin logotipo: el recién subido se pinta
+// encima del hueco de las iniciales, medido en ese momento.
+function mediaBox(anchor) {
+  const slot = anchor?.parentElement
+  const media = slot?.querySelector('[data-card-media]')
+  if (!slot || !media) return null
+  const outer = slot.getBoundingClientRect()
+  const inner = media.getBoundingClientRect()
+  return { top: inner.top - outer.top, left: inner.left - outer.left, width: inner.width, height: inner.height }
+}
+
 export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName = '', hasPhoto = false, placement = 'card' }) {
   const router = useRouter()
   const buttonRef = useRef(null)
@@ -77,7 +99,9 @@ export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName =
     // Solo cambió el crédito: la foto sigue en su sitio; basta con recargar.
     if (photo?.path && !photo.creditOnly) {
       // Con imagen previa se cambia en su sitio; sin ella, este bloque la pinta.
-      if (!(hasPhoto && swapRenderedImage(buttonRef.current, photo))) setSaved(photo)
+      if (!(hasPhoto && swapRenderedImage(buttonRef.current, photo))) {
+        setSaved(placement === 'bandCard' ? { ...photo, box: mediaBox(buttonRef.current) } : photo)
+      }
     }
     router.refresh()
     window.clearTimeout(timer.current)
@@ -86,7 +110,7 @@ export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName =
 
   // Hueco sin imagen ya rellenado: se pinta la nueva con su lápiz encima.
   const addsInGap = placement === 'empty' || placement === 'crestEmpty'
-  const fillsGap = addsInGap || placement === 'directory'
+  const fillsGap = addsInGap || placement === 'directory' || placement === 'bandLogo' || (placement === 'bandCard' && Boolean(saved?.box))
   const showSaved = Boolean(saved?.path) && fillsGap
   const label = `${hasPhoto || saved ? 'Cambiar' : 'Añadir'} ${TARGET_LABELS[kind] || 'foto'}: ${targetName}`
   const addButton = (addsInGap && !showSaved) || (placement === 'inline' && !saved)
@@ -99,7 +123,7 @@ export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName =
       ref={buttonRef}
       type="button"
       className={buttonClass}
-      data-placement={showSaved ? 'saved' : placement}
+      data-placement={showSaved && placement !== 'bandCard' ? 'saved' : placement}
       onClick={(event) => { event.preventDefault(); event.stopPropagation(); setOpen(true) }}
       aria-label={label}
       data-analytics-skip-entity="true"
@@ -118,8 +142,18 @@ export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName =
   // nueva, React la montaría otra vez y se volvería a abrir.
   return (
     <>
-      {showSaved ? (
-        <figure className={placement === 'crestEmpty' ? styles.savedCrest : placement === 'directory' ? styles.savedDirectory : styles.savedFigure} data-crest-saved={placement === 'crestEmpty' || placement === 'directory' || undefined}>
+      {showSaved && placement === 'bandCard' ? (
+        // Directorio de Bandas: la imagen va sobre el hueco del logotipo y el
+        // lápiz se queda en su esquina de la tarjeta.
+        <>
+          <figure className={styles.savedBandCard} data-crest-saved style={saved.box}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={saved.path} alt={saved.alt || ''} />
+          </figure>
+          {button}
+        </>
+      ) : showSaved ? (
+        <figure className={SAVED_CLASSES[placement] || styles.savedFigure} data-crest-saved={SAVED_CLASSES[placement] ? true : undefined}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={saved.path} alt={saved.alt || ''} />
           {button}

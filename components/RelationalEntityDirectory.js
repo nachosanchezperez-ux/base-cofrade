@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import BrotherhoodDirectoryCrestImage from './BrotherhoodDirectoryCrestImage'
 import EntityVisualFallback from './EntityVisualFallback'
+import FrontPhotoEdit from './FrontPhotoEdit'
 import { FollowBandStar } from './FollowStar'
 import contractStyles from './DirectoryCardContract.module.css'
 import enhancementStyles from './RelationalEntityDirectoryEnhancements.module.css'
@@ -126,7 +127,7 @@ function RelationalCardMedia({ item, isBand, mediaPath, presentationClass }) {
     || (isBand ? `Logotipo de ${item.name}` : [item.name, item.brotherhoodName].filter(Boolean).join(' · '))
 
   return (
-    <span className={`${enhancementStyles.media} ${contractStyles.media} ${isBand ? enhancementStyles.bandMedia : ''} ${presentationClass}`}>
+    <span className={`${enhancementStyles.media} ${contractStyles.media} ${isBand ? enhancementStyles.bandMedia : ''} ${presentationClass}`} data-card-media={isBand || undefined}>
       {hasMedia ? (
         shouldNormalizeBandLogo ? (
           <BrotherhoodDirectoryCrestImage
@@ -318,6 +319,8 @@ export default function RelationalEntityDirectory({
         <span className={enhancementStyles.followCorner}>
           <FollowBandStar slug={bandSlug} name={item.name} municipality={item.municipality || ''} />
         </span>
+        {/* Lápiz del logotipo con la sesión del Panel (#bandas-lapiz). */}
+        <FrontPhotoEdit kind="bandLogo" targetId={bandSlug} targetName={item.name} hasPhoto={Boolean(item.logoPath)} placement="bandCard" />
       </div>
     )
   }

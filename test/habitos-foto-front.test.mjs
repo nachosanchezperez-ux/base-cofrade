@@ -11,7 +11,7 @@ test('túnica: lápiz sobre la imagen y, sin imagen, botón que ocupa el hueco',
   assert.doesNotMatch(habit, /FrontPhotoSheet|'use client'/)
   assert.match(read('components/BrotherhoodChapterHabit.module.css'), /\.figure \{\n  position: relative;/)
   const front = read('components/FrontPhotoEdit.js')
-  assert.match(front, /EMPTY_LABELS = \{ outing: 'Añadir foto', habit: 'Añadir dibujo o foto', crossGuide: 'Añadir foto', step: 'Añadir foto', piece: 'Añadir foto'(?:, [a-z]+: '[^']+')* \}/)
+  assert.match(front, /EMPTY_LABELS = \{ outing: 'Añadir foto', habit: 'Añadir dibujo o foto', crossGuide: 'Añadir foto', step: 'Añadir foto', piece: 'Añadir foto'(?:, [a-zA-Z]+: '[^']+')* \}/)
   // Sin imagen (placement="empty"), el botón ocupa el hueco; con ella, el lápiz.
   assert.match(front, /const addsInGap = placement === 'empty' \|\| placement === 'crestEmpty'/)
   assert.match(front, /const addButton = \(addsInGap && !showSaved\) \|\| \(placement === 'inline' && !saved\)/)
@@ -48,7 +48,7 @@ test('la foto guardada se ve al momento y la página se pide otra vez al regener
   assert.match(front, /export function swapRenderedImage\(anchor, photo\)/)
   assert.match(front, /image\.removeAttribute\('srcset'\)/)
   // Solo se sustituye si la tarjeta tenía foto (si no, podría ser un escudo).
-  assert.match(front, /if \(!\(hasPhoto && swapRenderedImage\(buttonRef\.current, photo\)\)\) setSaved\(photo\)/)
+  assert.match(front, /if \(!\(hasPhoto && swapRenderedImage\(buttonRef\.current, photo\)\)\) \{\n\s+setSaved\(placement === 'bandCard' \? \{ \.\.\.photo, box: mediaBox\(buttonRef\.current\) \} : photo\)/)
   assert.match(front, /timer\.current = window\.setTimeout\(\(\) => router\.refresh\(\), SECOND_REFRESH_MS\)/)
   assert.match(front, /<figure className=\{[^}]*styles\.savedFigure\}/)
   assert.match(read('components/CrewFrontEdit.js'), /onSaved=\{\(\) => \{ router\.refresh\(\); window\.setTimeout\(\(\) => router\.refresh\(\), 6000\) \}\}/)
