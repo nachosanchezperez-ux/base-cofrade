@@ -78,6 +78,13 @@ where exists (select 1 from public.events where entity_id = 'c0261217-c0e1-4000-
   and not exists (select 1 from public.entity_relations r
                   where r.source_entity_id = 'c0261217-c0e1-4000-8000-000000000001' and r.target_entity_id = t.id and r.relation_type = 'involves');
 
+-- Un trigger deja en draft la relación si la imagen aún estaba en revisión al
+-- crearla (pasó en la primera aplicación): se publica de forma explícita.
+update public.entity_relations set status = 'published'
+where source_entity_id = 'c0261217-c0e1-4000-8000-000000000001'
+  and target_entity_id = 'c0261217-1a00-4000-8000-000000000001'
+  and relation_type = 'involves' and status = 'draft';
+
 with new_sources(name, url, source_type, author) as (values
   ('Se inicia el expediente para la coronación canónica de la Inmaculada de Morón', 'https://moroninformacion.es/destacado/se-inicia-el-expediente-para-la-coronacion-canonica-de-la-inmaculada-de-moron/', 'Prensa local', 'Morón Información'),
   ('La Inmaculada de Morón inicia el camino hacia su coronación canónica', 'https://www.elpespunte.es/cofrade/inmaculada-moron-inicia-camino-coronacion-canonica/20261207205751167062.html', 'Prensa cofrade', 'El Pespunte')
