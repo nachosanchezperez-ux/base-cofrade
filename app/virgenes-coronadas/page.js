@@ -109,7 +109,7 @@ export default async function VirgenesCoronadasPage() {
           <section className={styles.upcoming} aria-labelledby="camino-de-la-coronacion">
             <h2 id="camino-de-la-coronacion">Camino de la coronación</h2>
             <p className={styles.sectionNote}>
-              Imágenes que han iniciado el trámite para su coronación canónica. La fecha aún no está anunciada.
+              Imágenes que han iniciado el trámite para su coronación canónica o tienen convocado el cabildo que debe aprobarlo. La fecha de la coronación aún no está anunciada.
             </p>
             <div className={styles.upcomingList}>
               {inProcess.map((item) => <CoronadaCard key={item.id} item={compact(item)} />)}

@@ -71,7 +71,7 @@ export default function CoronationQuickSheet({ eventId, eventName = '', mode = '
   const types = useMemo(() => {
     const list = context?.types || []
     // Al anunciar se elige la coronación; el trámite no tiene sentido aquí.
-    return announce ? list.filter((type) => !/expediente/i.test(type)) : list
+    return announce ? list.filter((type) => !/expediente|cabildo/i.test(type)) : list
   }, [context, announce])
 
   const dirty = Boolean(fields && original) && (

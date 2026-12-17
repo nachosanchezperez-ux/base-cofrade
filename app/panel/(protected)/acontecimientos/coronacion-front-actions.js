@@ -7,7 +7,6 @@ import { EVENT_STATUS_LABELS } from '@/lib/panel/events'
 import { createClient } from '@/lib/supabase/server'
 import {
   CORONATION_EDITABLE_TYPES,
-  CORONATION_PROCESS_TYPE,
   classifyCoronation,
   isCoronationProcess,
 } from '@/lib/virgenes-coronadas'
@@ -235,7 +234,7 @@ async function saveEdit(supabase, user, formData) {
 async function saveAnnounce(supabase, user, formData) {
   const base = await loadEvent(supabase, formData.get('event_id'))
   const fields = normalizeFields(parseJson(formData, 'fields', {}))
-  if (fields.event_type === CORONATION_PROCESS_TYPE) throw new Error('Elige el tipo de coronación que se ha anunciado.')
+  if (isCoronationProcess({ event_type: fields.event_type })) throw new Error('Elige el tipo de coronación que se ha anunciado.')
   if (!fields.event_date && !fields.event_date_text) throw new Error('Indica la fecha anunciada (o al menos el año).')
   const relations = await loadRelations(supabase, base.entity.id)
   const image = relations.find((row) => row.relation_type === 'involves' && row.target.entity_type === 'image')?.target

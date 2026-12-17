@@ -279,3 +279,31 @@ test('la tarjeta destaca la fecha de la coronación prevista con hoja de calenda
   assert.match(page, /Camino de la coronación/)
   assert.match(page, /daysLeft: act\.daysLeft \?\? null/)
 })
+
+test('el cabildo convocado para aprobar la propuesta también abre el camino, rotulado como tal', async () => {
+  const { coronationProcessLabel } = await import('../lib/virgenes-coronadas.js')
+  const cabildo = { event_type: 'Cabildo de propuesta de coronación', name: 'Cabildo general extraordinario para aprobar la propuesta de coronación canónica de Santa María de Consolación', event_status: 'announced' }
+  assert.equal(classifyCoronation(cabildo), null)
+  assert.equal(isCoronationProcess(cabildo), true)
+  assert.equal(coronationProcessLabel(cabildo), 'Cabildo de la propuesta · convocado')
+  assert.equal(coronationProcessLabel({ ...cabildo, event_status: 'held' }), 'Cabildo de la propuesta')
+  assert.equal(coronationProcessLabel({ event_type: 'Inicio de expediente de coronación', event_status: 'held' }), 'Inicio del trámite')
+
+  const result = buildVirgenesCoronadas({
+    events: [{ entity_id: 'k1', ...cabildo, event_date: '2027-02-18', event_date_text: '18 de febrero de 2027' }],
+    links: new Map([['k1', { imageId: 'consolacion', officiants: [] }]]),
+    images: new Map([['consolacion', { name: 'Santa María de Consolación Madre de la Iglesia', slug: 'consolacion-sed', cover: null }]]),
+    today: '2026-12-17',
+  })
+  assert.deepEqual(result.inProcess.map((item) => item.id), ['consolacion'])
+  assert.equal(result.inProcess[0].acts[0].label, 'Cabildo de la propuesta · convocado')
+  assert.equal(result.stats.count, 0)
+  // Rechazada en cabildo (acto cancelado): sale del camino.
+  const rejected = buildVirgenesCoronadas({
+    events: [{ entity_id: 'k1', ...cabildo, event_status: 'cancelled', event_date: '2027-02-18' }],
+    links: new Map([['k1', { imageId: 'consolacion', officiants: [] }]]),
+    images: new Map([['consolacion', { name: 'Santa María de Consolación', slug: 'consolacion-sed', cover: null }]]),
+    today: '2026-12-17',
+  })
+  assert.equal(rejected.inProcess.length, 0)
+})
