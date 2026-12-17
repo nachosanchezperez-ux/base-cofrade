@@ -6,6 +6,7 @@ import {
   extraordinaryDateTile,
   extraordinaryKindBadge,
   extraordinaryTimeLine,
+  musicContextLabel,
   pickExtraordinaryPhoto,
 } from '../lib/extraordinary-visual.js'
 
@@ -63,4 +64,9 @@ test('la página usa el calendario visual y vuelve al directorio si sus extras f
   assert.match(visuals, /loadPublicRowsInBatches\(brotherhoodIds/)
   assert.match(visuals, /getPublishedEntityCoverMediaMap\(\[\.\.\.imageIds, \.\.\.brotherhoodIds\]/)
   assert.match(visuals, /loadPublicRowsInBatches\(bandIds/)
+})
+
+test('el tramo genérico de la música no se repite en cada banda', () => {
+  assert.equal(musicContextLabel('Acompañamiento musical'), '')
+  assert.equal(musicContextLabel('Paso de palio'), 'Paso de palio')
 })

@@ -14,6 +14,7 @@ import {
   extraordinaryDateTile,
   extraordinaryKindBadge,
   extraordinaryTimeLine,
+  musicContextLabel,
 } from '@/lib/extraordinary-visual'
 import {
   ANDALUSIAN_PROVINCES,
@@ -116,7 +117,7 @@ function MusicList({ bands }) {
       {bands.map((band, index) => (
         <li key={`${band.id || band.name}-${index}`}>
           {band.href ? <Link href={band.href} prefetch={false}>{band.name}</Link> : <span>{band.name}</span>}
-          {band.context ? <small>{band.context}</small> : null}
+          {musicContextLabel(band.context) ? <small>{musicContextLabel(band.context)}</small> : null}
         </li>
       ))}
     </ul>
