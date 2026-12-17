@@ -24,6 +24,10 @@ import styles from './FrontPhotoEdit.module.css'
 //                  escudo» claro sobre la cabecera oscura). En el directorio de
 //                  Hermandades, placement="directory": lápiz pequeño en la banda
 //                  del escudo de cada tarjeta, con escudo o sin él.
+//   kind="image" → foto de una imagen titular en las tarjetas de la Agenda y
+//                  de las rutas de besamanos (HC-AGENDA-LAPIZ-01); targetId es
+//                  la Imagen. placement="agenda": lápiz pequeño abajo a la
+//                  derecha de la miniatura; sin foto, la nueva llena el hueco.
 //   kind="bandLogo" / "bandPhoto" → logotipo y foto principal de una Banda
 //                  (#bandas-lapiz); targetId es su slug. placement="bandLogo",
 //                  lápiz en el logotipo de la cabecera; placement="bandCard",
@@ -36,8 +40,8 @@ import styles from './FrontPhotoEdit.module.css'
 
 const FrontPhotoSheet = lazy(() => import('@/components/panel/FrontPhotoSheet'))
 
-const EMPTY_LABELS = { outing: 'Añadir foto', habit: 'Añadir dibujo o foto', crossGuide: 'Añadir foto', step: 'Añadir foto', piece: 'Añadir foto', crest: 'Añadir escudo', bandLogo: 'Añadir logotipo', bandPhoto: 'Añadir foto' }
-const TARGET_LABELS = { outing: 'foto', habit: 'imagen de la túnica', crossGuide: 'foto de la Cruz de Guía', step: 'foto del paso', piece: 'foto de la pieza', crest: 'escudo', bandLogo: 'logotipo', bandPhoto: 'foto de la Banda' }
+const EMPTY_LABELS = { outing: 'Añadir foto', habit: 'Añadir dibujo o foto', crossGuide: 'Añadir foto', step: 'Añadir foto', piece: 'Añadir foto', image: 'Añadir foto', crest: 'Añadir escudo', bandLogo: 'Añadir logotipo', bandPhoto: 'Añadir foto' }
+const TARGET_LABELS = { outing: 'foto', habit: 'imagen de la túnica', crossGuide: 'foto de la Cruz de Guía', step: 'foto del paso', piece: 'foto de la pieza', image: 'foto de la imagen', crest: 'escudo', bandLogo: 'logotipo', bandPhoto: 'foto de la Banda' }
 const SECOND_REFRESH_MS = 6000
 // Imagen recién subida en un hueco que no la tenía, según dónde va el lápiz.
 const SAVED_CLASSES = {
@@ -45,6 +49,7 @@ const SAVED_CLASSES = {
   directory: styles.savedDirectory,
   bandLogo: styles.savedBandLogo,
   bandCard: styles.savedBandCard,
+  agenda: styles.savedAgenda,
 }
 
 // Sustituye la imagen ya pintada por el servidor (next/image: src y srcset).
@@ -110,7 +115,7 @@ export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName =
 
   // Hueco sin imagen ya rellenado: se pinta la nueva con su lápiz encima.
   const addsInGap = placement === 'empty' || placement === 'crestEmpty'
-  const fillsGap = addsInGap || placement === 'directory' || placement === 'bandLogo' || (placement === 'bandCard' && Boolean(saved?.box))
+  const fillsGap = addsInGap || placement === 'directory' || placement === 'bandLogo' || placement === 'agenda' || (placement === 'bandCard' && Boolean(saved?.box))
   const showSaved = Boolean(saved?.path) && fillsGap
   const label = `${hasPhoto || saved ? 'Cambiar' : 'Añadir'} ${TARGET_LABELS[kind] || 'foto'}: ${targetName}`
   const addButton = (addsInGap && !showSaved) || (placement === 'inline' && !saved)

@@ -154,10 +154,11 @@ test('foto de portada de paso e insignia: solo editores, sin redirecciones, nada
   assert.doesNotMatch(actions, /requirePanel(User|Editor)\(|redirect\(/)
   assert.equal((actions.match(/const auth = await panelEditor\(\)\n  if \(auth\.error\) return auth/g) || []).length, 3)
   assert.match(actions, /panelEditor\(\{ editing: false \}\)/)
-  assert.match(actions, /const TYPES = \{ step: 'Paso', heritage_asset: 'Pieza' \}/)
+  // HC-AGENDA-LAPIZ-01: también la imagen titular, desde la Agenda.
+  assert.match(actions, /const TYPES = \{ step: 'Paso', heritage_asset: 'Pieza', image: 'Imagen' \}/)
   assert.match(actions, /update\(\{ is_cover: false \}\)/)
   assert.match(actions, /assertStoredImageUpload\(/)
-  assert.match(actions, /source: 'front_cortejo_cover'/)
+  assert.match(actions, /'front_cortejo_cover'/)
   assert.match(actions, /revalidateTag\('public-holy-week-programme'/)
   const sheet = read('components/panel/FrontPhotoSheet.js')
   assert.match(sheet, /step: \{[\s\S]*?idField: 'entity_id',/)

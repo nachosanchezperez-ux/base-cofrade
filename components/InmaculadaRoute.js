@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import FrontPhotoEdit from '@/components/FrontPhotoEdit'
 import { FollowBrotherhoodStar } from '@/components/FollowStar'
 import { brotherhoodSlugFromHref } from '@/lib/followed-brotherhoods'
 import { MAPS_ROUTE_MAX_STOPS, mapsRouteUrl, routeTravelMode } from '@/lib/inmaculada-route'
@@ -29,12 +30,14 @@ function readSaved(year, routeKey) {
 function StopCard({ stop, selected, onToggle }) {
   return (
     <li className={styles.stop} data-selected={selected ? 'true' : undefined}>
-      <span className={styles.visual} aria-hidden="true">
+      <span className={styles.visual}>
         {stop.imagePath
           ? <Image src={stop.imagePath} alt="" fill sizes="64px" />
           : stop.crestPath
             ? <Image src={stop.crestPath} alt="" fill sizes="64px" className={styles.crest} />
-            : <span className={styles.initial}>{(stop.brotherhood || stop.displayTitle || stop.title).charAt(0)}</span>}
+            : <span className={styles.initial} aria-hidden="true">{(stop.brotherhood || stop.displayTitle || stop.title).charAt(0)}</span>}
+        {/* Lápiz de la foto de la imagen (HC-AGENDA-LAPIZ-01): solo con sesión del Panel. */}
+        {stop.photoEdit ? <FrontPhotoEdit kind="image" placement="agenda" targetId={stop.photoEdit.id} targetName={stop.photoEdit.name} hasPhoto={Boolean(stop.imagePath)} /> : null}
       </span>
       <span className={styles.body}>
         {stop.isMagno || stop.isExtraordinary ? <span className={styles.badge}>{stop.isMagno ? 'Besamanos Magno' : 'Extraordinario'}</span> : null}
