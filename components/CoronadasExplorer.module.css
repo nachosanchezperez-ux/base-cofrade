@@ -560,15 +560,9 @@
 }
 
 /* readability.css (#hc-app time > span) iguala todos los spans de un <time> al
-   tamaño de pie de foto: el día de la hoja de calendario debe mandar. */
+   tamaño de pie de foto. Mes y año se quedan así; el día debe mandar. */
 :global(#hc-app) .dateTile > .dateDay {
   font-size: 26px;
-  line-height: 1;
-}
-
-:global(#hc-app) .dateTile > .dateMonth,
-:global(#hc-app) .dateTile > .dateYear {
-  font-size: 11px;
   line-height: 1;
 }
 
