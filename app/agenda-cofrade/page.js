@@ -139,9 +139,8 @@ export default async function AgendaCofradePage({ searchParams } = {}) {
       {/* Los próximos actos como eventos (#agenda-google). */}
       {eventList ? <JsonLd data={eventList} /> : null}
 
-      {/* El título de la página sigue en el documento (buscadores y lectores de
-          pantalla), pero visualmente manda la cabecera azul del tablero del día:
-          así abre la maqueta A (HC-AGENDA-DIA-02). */}
+      {/* Migas y entrada siguen en el documento sin verse; el H1 va visible,
+          pequeño, sobre la cabecera azul (HC-AGENDA-DIA-02, HC-AGENDA-DIA-05). */}
       <header className={`${styles.hero} ${v4Styles.heroQuiet}`}>
         <div className="shell">
           <SiteBreadcrumb
@@ -152,7 +151,7 @@ export default async function AgendaCofradePage({ searchParams } = {}) {
             tone="dark"
             showAccent={false}
           />
-          <div className={styles.heroCopy}><span className={styles.eyebrow}>Qué ver · Qué sale · Dónde ir</span><h1>Agenda Cofrade de Sevilla y provincia</h1><p>Elige tu día. Encuentra tu próxima cita en Sevilla y su provincia.</p></div>
+          <div className={styles.heroCopy}><span className={styles.eyebrow}>Qué ver · Qué sale · Dónde ir</span><p>Elige tu día. Encuentra tu próxima cita en Sevilla y su provincia.</p></div>
         </div>
       </header>
 
@@ -161,6 +160,8 @@ export default async function AgendaCofradePage({ searchParams } = {}) {
       </div>
 
       <div className={`shell ${styles.content} ${v4Styles.contentV4}`}>
+        {/* H1 visible y discreto sobre la cabecera azul (HC-AGENDA-DIA-05). */}
+        <div className={v4Styles.pageTitle}><h1>Agenda Cofrade de Sevilla y provincia</h1></div>
         <AgendaCofradeDirectoryV4 key={stateKey} items={interactiveItems} today={today} initialNowIso={nowIso} defaultPeriod={defaultPeriod} {...initialState} />
         {/* Los accesos por fecha van tras la agenda: arriba ya están el día y la semana (HC-AGENDA-DIA-03). */}
         <div className={v4Styles.dateLinks}><AgendaTemporalNav /></div>
