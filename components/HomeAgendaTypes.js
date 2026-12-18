@@ -167,9 +167,15 @@ export default function HomeAgendaTypes({ types }) {
         {outings.length ? (
           <div className={styles.block}>
             <div className={styles.blockHead}><h3>Salidas procesionales</h3><Link href="/procesiones-de-gloria">Glorias →</Link></div>
-            {outings.map((day) => (day.mode === 'card'
-              ? <OutingCard key={day.date} day={day} card={day.cards[0]} />
-              : <OutingGrid key={day.date} day={day} />))}
+            {/* Carrusel horizontal, como los rosarios (18/12/2026): una tarjeta por
+                día; los días con varias salidas conservan su cuadro horario. */}
+            <ul className={`${styles.rail} ${styles.outingRail}`}>
+              {outings.map((day) => (
+                <li key={day.date} data-mode={day.mode}>
+                  {day.mode === 'card' ? <OutingCard day={day} card={day.cards[0]} /> : <OutingGrid day={day} />}
+                </li>
+              ))}
+            </ul>
           </div>
         ) : null}
 

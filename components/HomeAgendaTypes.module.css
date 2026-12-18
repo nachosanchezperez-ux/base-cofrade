@@ -136,3 +136,17 @@
    quedaban ~450 px de azul vacío y las igualás bajaban media pantalla). */
 .rail { align-items: flex-start; }
 .rail .rosary { height: auto; min-height: 168px; }
+
+/* Salidas procesionales en carrusel horizontal, como los rosarios (18/12/2026):
+   la portada ya no apila una tarjeta grande por día. Un día con varias salidas
+   conserva su cuadro horario, algo más ancho para que se lea. Si solo hay un
+   día, ocupa todo el ancho. */
+.outingRail > li[data-mode='grid'] { flex-basis: min(92%, 380px); }
+.outingRail > li:only-child { flex-basis: 100%; }
+.outingRail .outing { padding: 16px; gap: 8px; }
+.outingRail .outingTitle { font-size: 18px; line-height: 1.15; }
+.outingRail .grid { padding: 14px; }
+@media (min-width: 1024px) {
+  .outingRail > li[data-mode='grid'] { flex-basis: 380px; }
+  .outingRail > li:only-child { flex-basis: 100%; }
+}
