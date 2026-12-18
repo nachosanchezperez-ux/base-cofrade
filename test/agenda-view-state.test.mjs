@@ -20,13 +20,15 @@ test('la selección pública se escribe con los parámetros que ya lee la págin
     '?periodo=weekend&categoria=devotions&territorio=capital',
   )
   assert.equal(
-    agendaFilterSearch('', { period: 'today', territory: 'province', municipality: 'dos-hermanas' }),
-    '?periodo=today&territorio=province&municipio=dos-hermanas',
+    agendaFilterSearch('', { period: 'upcoming', territory: 'province', municipality: 'dos-hermanas' }),
+    '?periodo=upcoming&territorio=province&municipio=dos-hermanas',
   )
 })
 
 test('sin filtros la Agenda vuelve a ser /agenda-cofrade y se conservan otros parámetros', () => {
   assert.equal(agendaFilterSearch('?periodo=weekend&categoria=concerts', {}), '')
+  // HC-AGENDA-DIA-02: hoy es la vista por defecto; «Próximos» va en la URL.
+  assert.equal(agendaFilterSearch('?periodo=upcoming', { period: 'today' }), '')
   assert.equal(agendaFilterSearch('?utm_source=x&periodo=today', { period: 'tomorrow' }), '?utm_source=x&periodo=tomorrow')
   // El municipio solo tiene sentido dentro de «Municipios».
   assert.equal(agendaFilterSearch('?municipio=utrera', { territory: 'capital', municipality: 'utrera' }), '?territorio=capital')

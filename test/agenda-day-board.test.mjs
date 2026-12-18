@@ -97,3 +97,11 @@ test('de noche no hay destacado y otro día los grupos dicen «Por la…»', () 
 test('la tira de la semana empieza hoy', () => {
   assert.deepEqual(boardWeek('2026-12-17', 3).map((entry) => `${entry.weekday} ${entry.number}`), ['jueves 17', 'viernes 18', 'sábado 19'])
 })
+
+test('sin ?periodo abre en hoy; de noche, en el siguiente día con actos (HC-AGENDA-DIA-02)', async () => {
+  const { defaultAgendaPeriod } = await import('../lib/agenda-day-board.js')
+  assert.equal(defaultAgendaPeriod([{ date: '2026-12-15', endDate: '2026-12-20' }], '2026-12-18'), 'today')
+  assert.equal(defaultAgendaPeriod([{ date: '2026-12-19' }], '2026-12-18'), 'tomorrow')
+  assert.equal(defaultAgendaPeriod([{ date: '2026-12-21' }], '2026-12-18'), '2026-12-21')
+  assert.equal(defaultAgendaPeriod([{ date: '2027-01-06' }], '2026-12-18'), 'upcoming')
+})

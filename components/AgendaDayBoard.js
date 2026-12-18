@@ -17,7 +17,7 @@ function cap(text = '') {
   return text ? `${text.charAt(0).toUpperCase()}${text.slice(1)}` : ''
 }
 
-function ActVisual({ item, sizes, priority = false }) {
+export function ActVisual({ item, sizes, priority = false }) {
   const [failed, setFailed] = useState(false)
   const kind = failed ? (item.imageFallbackPath ? 'crest' : 'fallback') : item.imageKind
   const src = failed ? item.imageFallbackPath : item.imagePath
@@ -43,7 +43,7 @@ function ActVisual({ item, sizes, priority = false }) {
   )
 }
 
-function StatusTag({ entry, urgent }) {
+export function StatusTag({ entry, urgent }) {
   const open = entry.state.kind === 'open'
   const tone = urgent ? 'urgent' : open ? 'open' : 'later'
   const label = urgent ? `${URGENCY_LABELS[entry.urgency]} · ${entry.statusLabel.charAt(0).toLowerCase()}${entry.statusLabel.slice(1)}` : entry.statusLabel
@@ -162,15 +162,13 @@ export function AgendaDayHeader({ today, period, week, counts, onPeriod, periodD
   return (
     <div className={styles.header}>
       <div className={styles.headerTop}>
-        <div>
-          <p className={styles.kicker}>{kicker}</p>
-          <h2 id="agenda-v4-title" className={styles.headerTitle}>{title}</h2>
-        </div>
+        <p className={styles.kicker}>{kicker}</p>
         <div className={styles.headerLinks}>
-          <button type="button" aria-pressed={period === 'weekend'} onClick={() => onPeriod('weekend')}>Fin de semana<b>{counts.weekend}</b></button>
-          <button type="button" aria-pressed={period === 'upcoming'} onClick={() => onPeriod('upcoming')}>Próximos<b>{counts.upcoming}</b></button>
+          <button type="button" aria-pressed={period === 'weekend'} onClick={() => onPeriod('weekend')}>Fin de semana</button>
+          <button type="button" aria-pressed={period === 'upcoming'} onClick={() => onPeriod('upcoming')}>Próximos</button>
         </div>
       </div>
+      <h2 id="agenda-v4-title" className={styles.headerTitle}>{title}</h2>
       <nav className={styles.week} aria-label="Elegir día">
         {week.map((entry) => {
           const selected = entry.day === day
