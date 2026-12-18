@@ -90,7 +90,8 @@ test('las ramas nuevas ejecutan únicamente el baseline y las evoluciones de esq
     '20261208090000_temple_opening_hours.sql',
     '20261216090000_contributions_category_comunicado.sql',
     '20261216100000_contributions_privacy_hardening.sql',
-
+    '20261218074048_agenda_for_day.sql',
+    '20261218081941_drop_agenda_for_day.sql',
   ])
 })
 
