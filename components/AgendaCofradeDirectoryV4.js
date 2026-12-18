@@ -1187,7 +1187,7 @@ export default function AgendaCofradeDirectoryV4({
 
       {/* En el tablero del día el número de actos ya va en la semana: el resumen
           solo aparece con filtros, para poder limpiarlos (HC-AGENDA-DIA-02). */}
-      <div className={`${styles.resultSummary} ${mobileStyles.resultSummary}`} aria-live="polite" hidden={boardMode && !filtersActive && !mineOnly && !offerSavedFilter ? true : undefined}>
+      {boardMode && !filtersActive && !mineOnly && !offerSavedFilter ? null : <div className={`${styles.resultSummary} ${mobileStyles.resultSummary}`} aria-live="polite">
         <div>
           <strong>{filtered.length} {filtered.length === 1 ? 'acto' : 'actos'}</strong>
           <span>{selectedCategoryLabel} · {territoryLabel}</span>
@@ -1203,7 +1203,7 @@ export default function AgendaCofradeDirectoryV4({
             <button type="button" onClick={clearFilters}>Limpiar filtros</button>
           </div>
         ) : null}
-      </div>
+      </div>}
 
       {groups.length > 1 && !boardMode ? (
         <details className={mobileStyles.monthPicker}><summary>Ir a otro mes <span aria-hidden="true">⌄</span></summary>
