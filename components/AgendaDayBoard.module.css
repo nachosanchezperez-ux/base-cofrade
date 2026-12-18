@@ -1145,3 +1145,9 @@
     mask-image: none;
   }
 }
+
+/* Menos aire entre el filtro y el primer grupo del día. */
+.lead > section:first-child > .groupTitle,
+.board > .aside:first-child > section:first-child > .groupTitle {
+  margin-top: 12px;
+}
