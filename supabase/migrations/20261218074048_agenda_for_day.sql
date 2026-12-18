@@ -1,5 +1,5 @@
 -- Aplicada el 18/12/2026 desde la propuesta de agenda. La web no la usa: la Agenda
--- lee de lib/supabase/agenda-cofrade.js. Pendiente de retirar (drop_agenda_for_day).
+-- lee de lib/supabase/agenda-cofrade.js. Retirada en la migración siguiente (drop_agenda_for_day).
 
 -- Agenda del día: une cultos (cult_occurrences), convocatorias y conciertos (events)
 -- y salidas (outings) en una sola lista con lo que la pantalla necesita.
