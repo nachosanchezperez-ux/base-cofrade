@@ -29,3 +29,9 @@
   border: 0 !important;
 }
 .contentV4{padding-top:12px}
+
+/* Accesos por fecha tras la agenda (HC-AGENDA-DIA-03): sin barra fija. */
+.dateLinks{margin-top:40px}
+.dateLinks>nav{position:static;border:0;border-top:1px solid #e2ded5;background:none;backdrop-filter:none}
+.dateLinks>nav>div{width:auto;max-width:none;padding-left:0;padding-right:0}
+@media(max-width:720px){.dateLinks{display:none}}

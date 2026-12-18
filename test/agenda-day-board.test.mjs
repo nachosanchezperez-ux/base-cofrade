@@ -105,3 +105,11 @@ test('sin ?periodo abre en hoy; de noche, en el siguiente día con actos (HC-AGE
   assert.equal(defaultAgendaPeriod([{ date: '2026-12-21' }], '2026-12-18'), '2026-12-21')
   assert.equal(defaultAgendaPeriod([{ date: '2027-01-06' }], '2026-12-18'), 'upcoming')
 })
+
+test('escritorio: el tablero separa lo visual del horario sin cambiar el orden (HC-AGENDA-DIA-03)', async () => {
+  const source = (await import('node:fs')).readFileSync(new URL('../components/AgendaDayBoard.js', import.meta.url), 'utf8')
+  assert.match(source, /export function splitBoardGroups/)
+  const css = (await import('node:fs')).readFileSync(new URL('../components/AgendaDayBoard.module.css', import.meta.url), 'utf8')
+  assert.match(css, /\.board\[data-split='true'\] \{\s*display: grid;/)
+  assert.match(css, /grid-template-areas:\s*'kicker links'\s*'title week';/)
+})

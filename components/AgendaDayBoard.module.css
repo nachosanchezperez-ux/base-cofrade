@@ -750,3 +750,224 @@
   color: #5b6472 !important;
   font-weight: 600;
 }
+
+/* Escritorio (HC-AGENDA-DIA-03). La cabecera azul se queda en una franja:
+   el día a la izquierda y la semana a la derecha. El tablero va a dos
+   columnas cuando hay horario que leer aparte; si no, el destacado se pone
+   apaisado para no ocupar la pantalla entera. */
+@media (hover: hover) {
+  .hit:hover .text strong,
+  .row:hover .rowText strong {
+    color: #b01b32;
+  }
+
+  .hit .visual img {
+    transition: transform 0.35s ease;
+  }
+
+  .hit:hover .visual img.photo {
+    transform: scale(1.025);
+  }
+}
+
+@media (min-width: 1024px) {
+  .header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'kicker links'
+      'title week';
+    column-gap: 40px;
+    row-gap: 2px;
+    align-items: center;
+    padding: 16px 24px 14px;
+  }
+
+  .headerTop {
+    display: contents;
+  }
+
+  .header .kicker {
+    grid-area: kicker;
+  }
+
+  .headerLinks {
+    grid-area: links;
+    justify-self: end;
+    gap: 20px;
+  }
+
+  .headerLinks button {
+    font-size: 14px;
+  }
+
+  .header .headerTitle {
+    grid-area: title;
+    margin: 0;
+    font-size: 40px;
+  }
+
+  .week {
+    grid-area: week;
+    gap: 4px;
+    margin-top: 0;
+  }
+
+  .week button {
+    width: 50px;
+    min-height: 64px;
+    border-radius: 10px;
+  }
+
+  .week button:hover strong:not([data-selected='true']) {
+    background: rgb(255 255 255 / 0.12);
+  }
+
+  .tabs {
+    gap: 26px;
+  }
+
+  .tabs button {
+    font-size: 15px;
+  }
+
+  .tabs button:hover {
+    color: #112339;
+  }
+
+  .board[data-split='true'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  .board[data-split='true'] > .dayTitle {
+    grid-column: 1 / -1;
+  }
+
+  .lead,
+  .aside {
+    min-width: 0;
+  }
+
+  .aside {
+    padding-left: 24px;
+    border-left: 1px solid #e3ded5;
+  }
+
+  .aside .groupTitle {
+    font-size: 18px;
+  }
+
+  .aside .rowText strong {
+    font-size: 15px;
+  }
+
+  .hero .photo {
+    object-position: center 30%;
+  }
+
+  .hero .text strong {
+    font-size: 22px;
+    line-height: 1.15;
+  }
+
+  /* Sin columna de horario: destacado apaisado y cuatro tarjetas por fila. */
+  .board:not([data-split='true']) .hero .hit {
+    display: grid;
+    grid-template-columns: minmax(0, 56%) minmax(0, 1fr);
+    align-items: center;
+    gap: 28px;
+  }
+
+  .board:not([data-split='true']) .hero .frame {
+    aspect-ratio: 3 / 2;
+  }
+
+  .board:not([data-split='true']) .hero .text strong {
+    font-size: 28px;
+    letter-spacing: -0.02em;
+  }
+
+  .board:not([data-split='true']) .hero .text {
+    gap: 6px;
+  }
+
+  .board:not([data-split='true']) .hero .organizer,
+  .board:not([data-split='true']) .hero .subline {
+    font-size: 15px;
+  }
+
+  .board:not([data-split='true']) .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .board:not([data-split='true']) .rows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+
+  .board:not([data-split='true']) .rowItem:last-child {
+    border-bottom: 1px solid #e3ded5;
+  }
+
+  /* Ficha: foto fija a la izquierda y los datos a la derecha. */
+  .detail {
+    width: min(1040px, calc(100vw - 64px));
+    overflow-y: auto;
+  }
+
+  .sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    align-items: start;
+  }
+
+  .sheet > * {
+    grid-column: 2;
+  }
+
+  .sheet > .sheetHero {
+    position: sticky;
+    top: 0;
+    grid-column: 1;
+    grid-row: 1 / span 12;
+    height: min(calc(100dvh - 48px), 780px);
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  .sheetBand {
+    padding: 24px 28px;
+  }
+
+  .sheetBand h2 {
+    font-size: 30px;
+  }
+
+  .sheetActions,
+  .sheetMore,
+  .sheetOthers {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .sheetRows {
+    margin-left: 28px;
+    margin-right: 28px;
+  }
+
+  .sheetOthers .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .board[data-split='true'] {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    column-gap: 56px;
+  }
+}
