@@ -935,7 +935,7 @@
     top: 0;
     grid-column: 1;
     grid-row: 1 / span 12;
-    height: min(calc(100dvh - 48px), 780px);
+    height: calc(100dvh - 48px);
     max-height: none;
     aspect-ratio: auto;
   }
