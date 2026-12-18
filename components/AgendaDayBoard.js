@@ -1,0 +1,205 @@
+'use client'
+
+import Image from 'next/image'
+import { useState } from 'react'
+import AgendaFrontEdit from '@/components/AgendaFrontEdit'
+import { formatBoardTime, URGENCY_LABELS } from '@/lib/agenda-day-board'
+import styles from './AgendaDayBoard.module.css'
+
+// Tablero del día de la Agenda (HC-AGENDA-DIA-01): la imagen cuenta qué es cada
+// acto antes de leer nada. Foto (o cartel) → escudo → lámina con el tipo de
+// acto escrito en grande; nunca un hueco gris. El estado va sobre la imagen:
+// verde si está abierto, rojo si urge (solo hoy, último día), azul si es luego.
+// Al tocar un acto se abre su ficha completa (la misma tarjeta de siempre, con
+// compartir, calendario, hilo y recorrido): onOpen la pinta en un diálogo.
+
+function cap(text = '') {
+  return text ? `${text.charAt(0).toUpperCase()}${text.slice(1)}` : ''
+}
+
+function ActVisual({ item, sizes, priority = false }) {
+  const [failed, setFailed] = useState(false)
+  const kind = failed ? (item.imageFallbackPath ? 'crest' : 'fallback') : item.imageKind
+  const src = failed ? item.imageFallbackPath : item.imagePath
+  if (src && (kind === 'photo' || kind === 'poster')) {
+    return (
+      <span className={styles.visual} data-kind={kind}>
+        <Image src={src} alt={item.imageAlt || item.title} fill sizes={sizes} priority={priority} className={kind === 'poster' ? styles.poster : styles.photo} onError={() => setFailed(true)} />
+      </span>
+    )
+  }
+  if (src && kind === 'crest') {
+    return (
+      <span className={styles.visual} data-kind="crest">
+        <Image src={src} alt={item.imageAlt || ''} width={160} height={180} className={styles.crest} onError={() => setFailed(true)} />
+      </span>
+    )
+  }
+  return (
+    <span className={styles.visual} data-kind="plate">
+      <strong>{item.categoryLabel || 'Acto'}</strong>
+      {item.place ? <small>{item.place}</small> : null}
+    </span>
+  )
+}
+
+function StatusTag({ entry, urgent }) {
+  const open = entry.state.kind === 'open'
+  const tone = urgent ? 'urgent' : open ? 'open' : 'later'
+  const label = urgent ? `${URGENCY_LABELS[entry.urgency]} · ${entry.statusLabel.charAt(0).toLowerCase()}${entry.statusLabel.slice(1)}` : entry.statusLabel
+  return (
+    <span className={styles.status} data-tone={tone}>
+      {open && !urgent ? <i aria-hidden="true" /> : null}
+      {label}
+    </span>
+  )
+}
+
+function Subline({ entry, withOrganizer = false }) {
+  const { item } = entry
+  const urgency = entry.urgency ? URGENCY_LABELS[entry.urgency].toLowerCase() : ''
+  const parts = [withOrganizer ? item.organizer : '', item.place, entry.detailLabel].filter(Boolean)
+  return (
+    <span className={styles.subline}>
+      {parts.join(' · ')}
+      {urgency ? <>{parts.length ? ' · ' : ''}<b>{urgency}</b></> : null}
+    </span>
+  )
+}
+
+function Card({ entry, size, onOpen, isMine }) {
+  const { item } = entry
+  const hero = size === 'hero'
+  const urgent = hero && (entry.urgency === 'solo-hoy' || entry.urgency === 'ultimo-dia')
+  const plate = !(item.imagePath && item.imageKind !== 'fallback')
+  return (
+    <article className={hero ? styles.hero : styles.card} data-category={item.category}>
+      <button type="button" className={styles.hit} onClick={() => onOpen(item)} aria-label={`${item.title}. ${entry.statusLabel}`}>
+        <span className={styles.frame}>
+          <ActVisual item={item} sizes={hero ? '(max-width: 720px) 100vw, 680px' : '(max-width: 720px) 50vw, 340px'} priority={hero} />
+          {!plate ? <span className={styles.type}>{item.categoryLabel}</span> : null}
+          <StatusTag entry={entry} urgent={urgent} />
+        </span>
+        <span className={styles.text}>
+          <strong>{item.title}</strong>
+          {hero && item.organizer ? <span className={styles.organizer}>{item.organizer}</span> : null}
+          <Subline entry={entry} />
+          {isMine ? <span className={styles.mine}><span aria-hidden="true">★</span> Tu hermandad</span> : null}
+        </span>
+      </button>
+      <AgendaFrontEdit item={item} />
+    </article>
+  )
+}
+
+function Row({ entry, onOpen, muted }) {
+  const { item, state } = entry
+  const minutes = state.kind === 'open' ? state.until : state.kind === 'upcoming' ? state.at : state.sessions?.[0]?.start
+  const lead = state.kind === 'open'
+    ? (state.knownEnd ? 'hasta' : 'en curso')
+    : state.kind === 'upcoming' && state.reopens ? 'reabre' : state.kind === 'upcoming' && item.category === 'devotions' && /besaman|besapi/i.test(item.categoryLabel || '') ? 'abre' : ''
+  const crest = item.imageKind === 'crest' ? item.imagePath : item.imageFallbackPath
+  return (
+    <li className={styles.rowItem} data-muted={muted ? 'true' : undefined}>
+      <button type="button" className={styles.row} onClick={() => onOpen(item)}>
+        <span className={styles.time} data-open={state.kind === 'open' ? 'true' : undefined}>
+          <small>{lead}</small>
+          <strong>{minutes !== undefined && minutes !== null && !(state.kind === 'open' && !state.knownEnd) ? formatBoardTime(minutes) : '—'}</strong>
+        </span>
+        <span className={styles.rowText}>
+          <strong>{item.title}</strong>
+          <Subline entry={entry} />
+        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {crest ? <img className={styles.rowCrest} src={crest} alt="" loading="lazy" width="36" height="40" /> : null}
+      </button>
+      <AgendaFrontEdit item={item} placement="row" />
+    </li>
+  )
+}
+
+export function AgendaDayBoardSection({ board, title = '', onOpen, isMine = () => false }) {
+  if (!board.total) return null
+  return (
+    <div className={styles.board}>
+      {title ? <h3 className={styles.dayTitle}>{title}</h3> : null}
+      {board.featured ? (
+        <section aria-label="Destacado">
+          <h3 className={styles.groupTitle}>Destacado</h3>
+          <Card entry={board.featured} size="hero" onOpen={onOpen} isMine={isMine(board.featured.item)} />
+        </section>
+      ) : null}
+      {board.groups.map((group) => (
+        <section key={group.key} aria-label={group.title}>
+          <h3 className={styles.groupTitle} data-live={group.key === 'open' ? 'true' : undefined}>{group.key === 'open' ? <i aria-hidden="true" /> : null}{group.title}</h3>
+          {group.cards.length ? (
+            <div className={styles.grid}>
+              {group.cards.map((entry) => <Card key={entry.key} entry={entry} size="half" onOpen={onOpen} isMine={isMine(entry.item)} />)}
+            </div>
+          ) : null}
+          {group.rows.length ? (
+            <ul className={styles.rows}>
+              {group.rows.map((entry) => <Row key={entry.key} entry={entry} onOpen={onOpen} muted={group.key === 'ended'} />)}
+            </ul>
+          ) : null}
+        </section>
+      ))}
+    </div>
+  )
+}
+
+// Cabecera azul: el día elegido en grande, la semana con un punto en los días
+// con actos y, aparte, Fin de semana y Próximos.
+export function AgendaDayHeader({ today, period, week, counts, onPeriod, periodDates }) {
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(period) ? period : period === 'tomorrow' ? week[1]?.day : period === 'today' ? today : ''
+  const date = day ? new Date(`${day}T12:00:00Z`) : null
+  const format = (options) => new Intl.DateTimeFormat('es-ES', { ...options, timeZone: 'Europe/Madrid' }).format(date)
+  const kicker = date
+    ? [day === today ? 'Hoy' : day === week[1]?.day ? 'Mañana' : '', cap(format({ weekday: 'long' }))].filter(Boolean).join(' · ')
+    : period === 'weekend' ? `Fin de semana · ${periodDates.weekend}` : 'Todas las fechas'
+  const title = date ? format({ day: 'numeric', month: 'long' }) : period === 'weekend' ? 'Este fin de semana' : 'Próximos actos'
+  const choose = (value) => onPeriod(value === today ? 'today' : value === week[1]?.day ? 'tomorrow' : value)
+  return (
+    <div className={styles.header}>
+      <div className={styles.headerTop}>
+        <div>
+          <p className={styles.kicker}>{kicker}</p>
+          <h2 id="agenda-v4-title" className={styles.headerTitle}>{title}</h2>
+        </div>
+        <div className={styles.headerLinks}>
+          <button type="button" aria-pressed={period === 'weekend'} onClick={() => onPeriod('weekend')}>Fin de semana<b>{counts.weekend}</b></button>
+          <button type="button" aria-pressed={period === 'upcoming'} onClick={() => onPeriod('upcoming')}>Próximos<b>{counts.upcoming}</b></button>
+        </div>
+      </div>
+      <nav className={styles.week} aria-label="Elegir día">
+        {week.map((entry) => {
+          const selected = entry.day === day
+          const total = counts[entry.day] || 0
+          return (
+            <button type="button" key={entry.day} aria-pressed={selected} onClick={() => choose(entry.day)} aria-label={`${cap(entry.weekday)} ${entry.number}: ${total} ${total === 1 ? 'acto' : 'actos'}`}>
+              <small>{entry.weekday === 'miércoles' ? 'X' : entry.weekday.charAt(0).toUpperCase()}</small>
+              <strong data-selected={selected ? 'true' : undefined}>{entry.number}</strong>
+              <i aria-hidden="true" data-has={total ? 'true' : undefined} />
+            </button>
+          )
+        })}
+      </nav>
+    </div>
+  )
+}
+
+// Tipos de acto en pestañas; la elegida lleva un punto rojo debajo.
+export function AgendaKindTabs({ options, category, counts, onCategory }) {
+  return (
+    <nav className={styles.tabs} aria-label="Tipo de acto">
+      {[['all', 'Todo'], ...options].map(([value, label]) => (
+        <button type="button" key={value} data-category={value} aria-pressed={category === value} onClick={() => onCategory(value)} data-empty={value !== 'all' && !counts[value] ? 'true' : undefined}>
+          <span>{label}</span>
+          <i aria-hidden="true" />
+        </button>
+      ))}
+    </nav>
+  )
+}
+
+export { formatBoardTime }

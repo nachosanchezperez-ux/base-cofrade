@@ -23,10 +23,16 @@ const BUCKET = 'hilo-media'
 const UUID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 const FILE_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.(jpg|png|webp|gif|avif)$/i
 const PUBLIC_RIGHTS = ['owned', 'authorized', 'licensed', 'public_domain']
-const TYPES = { step: 'Paso', heritage_asset: 'Pieza', image: 'Imagen' }
+// event: cartel o foto de un concierto desde la Agenda (HC-AGENDA-LAPIZ-02).
+const TYPES = { step: 'Paso', heritage_asset: 'Pieza', image: 'Imagen', event: 'Acto' }
 // Pasos e imágenes llenan su hueco (recorte); las piezas se ven enteras.
 const COVER_TYPES = ['step', 'image']
-const fitFor = (entity) => (COVER_TYPES.includes(entity.entity_type) ? 'cover' : 'contain')
+const fitFor = (entity, presentation = '') => {
+  // Un concierto elige foto (recorte) o cartel (entero), como las salidas.
+  if (entity.entity_type === 'event') return presentation === 'contain' ? 'contain' : 'cover'
+  return COVER_TYPES.includes(entity.entity_type) ? 'cover' : 'contain'
+}
+const fromAgenda = (entity) => entity.entity_type === 'image' || entity.entity_type === 'event'
 
 function value(formData, name) {
   return String(formData.get(name) || '').trim()
@@ -39,6 +45,7 @@ function message(error) {
 function storageRoot(entity) {
   // Pasos: la misma carpeta que las fotos de igualás del Paso. Imágenes: la de
   // su multimedia en el Panel ({id de la imagen}/…).
+  if (entity.entity_type === 'event') return entity.id
   return COVER_TYPES.includes(entity.entity_type) ? entity.id : `patrimonio/${entity.id}`
 }
 
@@ -55,6 +62,9 @@ async function loadContext(supabase, entityId) {
   } else if (entity.data.entity_type === 'image') {
     const links = await supabase.from('brotherhood_images').select('brotherhood_entity_id').eq('image_entity_id', entityId)
     brotherhoodIds = (links.data || []).map((row) => row.brotherhood_entity_id)
+  } else if (entity.data.entity_type === 'event') {
+    const event = await supabase.from('events').select('brotherhood_entity_id').eq('entity_id', entityId).maybeSingle()
+    if (event.data?.brotherhood_entity_id) brotherhoodIds = [event.data.brotherhood_entity_id]
   } else {
     const piece = await supabase.from('heritage_assets').select('parent_entity_id').eq('entity_id', entityId).maybeSingle()
     if (piece.data?.parent_entity_id) brotherhoodIds = [piece.data.parent_entity_id]
@@ -62,14 +72,14 @@ async function loadContext(supabase, entityId) {
   const brotherhoods = brotherhoodIds.length
     ? (await supabase.from('entities').select('id, slug').in('id', brotherhoodIds)).data || []
     : []
-  const links = await supabase.from('entity_media').select('id, media_asset_id, relation_type, is_cover, sort_order').eq('entity_id', entityId)
+  const links = await supabase.from('entity_media').select('id, media_asset_id, relation_type, is_cover, sort_order, fit_mode').eq('entity_id', entityId)
   if (links.error) throw new Error(`No se pudo comprobar la foto actual: ${links.error.message}`)
   const usable = (links.data || []).filter((link) => !['hero', 'logo'].includes(link.relation_type)).sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
   const current = usable.find((link) => link.is_cover) || usable.find((link) => link.relation_type === 'cover') || usable[0] || null
   const asset = current
     ? (await supabase.from('media_assets').select('id, storage_path, alt_text, title, author_name, rights_status').eq('id', current.media_asset_id).in('rights_status', PUBLIC_RIGHTS).maybeSingle()).data
     : null
-  return { entity: entity.data, brotherhoods, links: links.data || [], asset: asset?.storage_path ? asset : null }
+  return { entity: entity.data, brotherhoods, links: links.data || [], asset: asset?.storage_path ? asset : null, currentFit: current?.fit_mode || '' }
 }
 
 function publicUrl(supabase, path) {
@@ -82,6 +92,7 @@ function refresh(context) {
   revalidateTag('public-holy-week-programme', { expire: 0 })
   for (const brotherhood of context.brotherhoods) if (brotherhood.slug) revalidatePath(`/hermandades/${brotherhood.slug}`)
   if (context.entity.entity_type === 'step' && context.entity.slug) revalidatePath(`/pasos/${context.entity.slug}`)
+  if (context.entity.entity_type === 'event') revalidateAgendaPhotos()
   if (context.entity.entity_type === 'image') {
     revalidateTag('public-image-detail', { expire: 0 })
     if (context.entity.slug) revalidatePath(`/imagenes/${context.entity.slug}`)
@@ -119,7 +130,7 @@ export async function loadEntityCoverPhotoAction(entityId) {
           path: publicUrl(supabase, context.asset.storage_path),
           alt: context.asset.alt_text || context.asset.title || context.entity.name,
           credit: normalizeCrossGuideCredit(context.asset.author_name),
-          fit: fitFor(context.entity),
+          fit: context.entity.entity_type === 'event' ? (context.currentFit === 'contain' ? 'contain' : 'cover') : fitFor(context.entity),
         } : null,
       },
     }
@@ -167,6 +178,7 @@ export async function saveEntityCoverPhotoAction(formData) {
 
     const credit = normalizeCrossGuideCredit(value(formData, 'credit'))
     const alt = (value(formData, 'alt_text') || context.entity.name).slice(0, 500)
+    const fit = fitFor(context.entity, value(formData, 'presentation'))
     const asset = await supabase.from('media_assets').insert({
       storage_path: storagePath,
       media_type: 'image',
@@ -192,8 +204,8 @@ export async function saveEntityCoverPhotoAction(formData) {
       relation_type: 'cover',
       sort_order: 0,
       is_cover: true,
-      fit_mode: fitFor(context.entity),
-      notes: context.entity.entity_type === 'image' ? 'Desde la Agenda' : 'Desde el cortejo de la ficha',
+      fit_mode: fit,
+      notes: fromAgenda(context.entity) ? 'Desde la Agenda' : 'Desde el cortejo de la ficha',
     }).select('id').single()
     if (insert.error) throw new Error(`No se pudo vincular la foto: ${insert.error.message}`)
     undo.insertedLinkId = insert.data.id
@@ -201,14 +213,16 @@ export async function saveEntityCoverPhotoAction(formData) {
     await audit(supabase, auth, context, {
       objectType: 'entity_media',
       objectId: insert.data.id,
-      summary: `Foto cambiada desde ${context.entity.entity_type === 'image' ? 'la Agenda' : 'el cortejo'}: ${context.entity.name}`,
-      changes: { source: context.entity.entity_type === 'image' ? 'front_agenda_image_cover' : 'front_cortejo_cover', media_asset_id: assetId, storage_path: storagePath, author_name: credit || null, previous_cover_link_ids: plan.previousCoverIds, file_type: fileType, file_size: fileSize },
+      summary: `Foto cambiada desde ${fromAgenda(context.entity) ? 'la Agenda' : 'el cortejo'}: ${context.entity.name}`,
+      changes: { source: context.entity.entity_type === 'image' ? 'front_agenda_image_cover' : context.entity.entity_type === 'event' ? 'front_agenda_event_cover' : 'front_cortejo_cover', media_asset_id: assetId, storage_path: storagePath, author_name: credit || null, previous_cover_link_ids: plan.previousCoverIds, file_type: fileType, file_size: fileSize },
     })
     try { refresh(context) } catch (error) { console.error('[Hilo Cofrade] Foto guardada, pero no se pudo revalidar toda la navegación', error) }
     return {
       saved: true,
-      photo: { path: publicUrl(supabase, storagePath), alt, credit, fit: fitFor(context.entity) },
-      message: context.entity.entity_type === 'image'
+      photo: { path: publicUrl(supabase, storagePath), alt, credit, fit },
+      message: context.entity.entity_type === 'event'
+        ? 'Guardado. Es la foto del acto en la Agenda y en la portada.'
+        : context.entity.entity_type === 'image'
         ? 'Foto guardada. Es la de la imagen en su ficha, en la Agenda y en las rutas de besamanos.'
         : 'Foto guardada. Es la misma en su ficha, en Patrimonio y en el programa.',
     }
@@ -243,8 +257,8 @@ export async function saveEntityCoverCreditAction(formData) {
     await audit(supabase, auth, context, {
       objectType: 'media_asset',
       objectId: context.asset.id,
-      summary: `Crédito de la foto cambiado desde ${context.entity.entity_type === 'image' ? 'la Agenda' : 'el cortejo'}: ${context.entity.name}`,
-      changes: { source: context.entity.entity_type === 'image' ? 'front_agenda_image_credit' : 'front_cortejo_credit', author_name: credit || null, previous: { author_name: previous } },
+      summary: `Crédito de la foto cambiado desde ${fromAgenda(context.entity) ? 'la Agenda' : 'el cortejo'}: ${context.entity.name}`,
+      changes: { source: context.entity.entity_type === 'image' ? 'front_agenda_image_credit' : context.entity.entity_type === 'event' ? 'front_agenda_event_credit' : 'front_cortejo_credit', author_name: credit || null, previous: { author_name: previous } },
     })
     try { refresh(context) } catch (error) { console.error('[Hilo Cofrade] Crédito guardado, pero no se pudo revalidar toda la navegación', error) }
     return { saved: true, credit, message: credit ? 'Crédito guardado.' : 'Crédito retirado.' }

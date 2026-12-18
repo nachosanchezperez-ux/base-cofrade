@@ -155,7 +155,8 @@ test('foto de portada de paso e insignia: solo editores, sin redirecciones, nada
   assert.equal((actions.match(/const auth = await panelEditor\(\)\n  if \(auth\.error\) return auth/g) || []).length, 3)
   assert.match(actions, /panelEditor\(\{ editing: false \}\)/)
   // HC-AGENDA-LAPIZ-01: también la imagen titular, desde la Agenda.
-  assert.match(actions, /const TYPES = \{ step: 'Paso', heritage_asset: 'Pieza', image: 'Imagen' \}/)
+  // HC-AGENDA-LAPIZ-02: y el cartel o la foto de un concierto.
+  assert.match(actions, /const TYPES = \{ step: 'Paso', heritage_asset: 'Pieza', image: 'Imagen', event: 'Acto' \}/)
   assert.match(actions, /update\(\{ is_cover: false \}\)/)
   assert.match(actions, /assertStoredImageUpload\(/)
   assert.match(actions, /'front_cortejo_cover'/)

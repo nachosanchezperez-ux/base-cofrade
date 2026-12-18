@@ -31,6 +31,12 @@ export async function generateMetadata({ searchParams } = {}) {
 
 function compactAgendaItem(item) {
   return {
+    // Identificadores para el lápiz del tablero del día (HC-AGENDA-LAPIZ-02):
+    // convocatoria, culto y Hermandad. No se pintan; solo los usa el editor.
+    id: item.id,
+    cultId: item.cultId || '',
+    brotherhoodId: item.brotherhoodId || '',
+    crestPath: item.crestPath || '',
     key: item.key,
     date: item.date,
     endDate: item.endDate,

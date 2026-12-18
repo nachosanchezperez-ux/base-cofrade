@@ -1,0 +1,128 @@
+/* Lápiz del tablero del día (HC-AGENDA-LAPIZ-02). Solo con la sesión del Panel. */
+.pencil {
+  position: absolute;
+  z-index: 3;
+  right: 8px;
+  top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #112339;
+  box-shadow: 0 1px 4px rgb(17 35 57 / 0.25);
+  cursor: pointer;
+}
+
+.pencil[data-placement='row'] {
+  position: static;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  box-shadow: none;
+  border: 1px solid #ddd7cd;
+}
+
+.pencil:focus-visible {
+  outline: 3px solid #b01b32;
+  outline-offset: 2px;
+}
+
+.note {
+  position: absolute;
+  z-index: 3;
+  right: 8px;
+  top: 50px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #1f6b4f;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.menu {
+  width: min(420px, calc(100vw - 24px));
+  margin: auto auto 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: #112339;
+  box-shadow: 0 12px 40px rgb(17 35 57 / 0.3);
+}
+
+.menu::backdrop {
+  background: rgb(17 35 57 / 0.45);
+}
+
+.menu header {
+  display: grid;
+  gap: 2px;
+  padding: 16px 18px 10px;
+}
+
+.menu header small {
+  color: #5b6472;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.menu header strong {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.menu ul {
+  margin: 0;
+  padding: 0 8px;
+  list-style: none;
+}
+
+.menu li button {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px;
+  border: 0;
+  border-top: 1px solid #ece8e2;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu li button span {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.menu li button small {
+  color: #5b6472;
+  font-size: 13px;
+}
+
+.menu li button:hover,
+.menu li button:focus-visible {
+  background: #f4f1ec;
+}
+
+.cancel {
+  display: block;
+  width: calc(100% - 16px);
+  min-height: 46px;
+  margin: 6px 8px 10px;
+  border: 1px solid #112339;
+  border-radius: 8px;
+  background: #fff;
+  color: #112339;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

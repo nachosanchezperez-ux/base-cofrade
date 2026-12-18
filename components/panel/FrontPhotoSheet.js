@@ -37,6 +37,12 @@ import {
   saveBandPhotoAction,
   saveBandPhotoCreditAction,
 } from '@/app/panel/(protected)/bandas/foto-banda-actions'
+import {
+  loadCultPhotoAction,
+  prepareCultPhotoUploadAction,
+  saveCultPhotoAction,
+  saveCultPhotoCreditAction,
+} from '@/app/panel/(protected)/agenda/foto-culto-actions'
 import { BAND_LOGO_TYPES } from '@/lib/band-photo-upload'
 import { CREST_TYPES, crestSizeAdvice } from '@/lib/brotherhood-crest-upload'
 import { createClient as createBrowserSupabaseClient } from '@/lib/supabase/client'
@@ -52,6 +58,9 @@ import styles from './CrewEventPhotoEditor.module.css'
 //                  (HC-CORTEJO-VISUAL-01); la misma que usan su ficha y Patrimonio.
 //   image → portada de una imagen titular desde la Agenda y las rutas de
 //           besamanos (HC-AGENDA-LAPIZ-01); la misma que su ficha.
+//   cult / event → foto o cartel propio de un culto (cult_media) o de un
+//           concierto (entity_media) desde la Agenda (HC-AGENDA-LAPIZ-02): va por
+//           delante de la foto de la imagen titular.
 //   crest → escudo de la Hermandad en la cabecera de su ficha (#escudos-front):
 //           PNG, WEBP o SVG tal cual, sin recomprimir, para no perder la
 //           transparencia.
@@ -133,6 +142,36 @@ const KINDS = {
     aspect: () => '1 / 1',
     empty: 'Sin foto. La Agenda muestra el escudo de la Hermandad o la inicial.',
     reach: () => 'Es la foto de la imagen: su ficha, la Agenda (en sus cultos sin foto propia) y las rutas de besamanos. Mejor con el rostro centrado; en la Agenda se ve cuadrada y pequeña.',
+  },
+  cult: {
+    label: 'Foto o cartel del culto',
+    uploadLabel: 'Subir foto o cartel',
+    changeLabel: 'Cambiar foto o cartel',
+    idField: 'cult_id',
+    load: loadCultPhotoAction,
+    prepare: prepareCultPhotoUploadAction,
+    save: saveCultPhotoAction,
+    saveCredit: saveCultPhotoCreditAction,
+    presentations: true,
+    credit: true,
+    aspect: (fit) => (fit === 'contain' ? '3 / 4' : '4 / 5'),
+    empty: 'Sin foto propia. La Agenda muestra la de la imagen titular o el escudo.',
+    reach: (fit) => (fit === 'contain' ? 'El cartel se ve entero, sin recortar, en la Agenda.' : 'Es la foto del culto en la Agenda y en la portada, por delante de la de la imagen.'),
+  },
+  event: {
+    label: 'Foto o cartel del acto',
+    uploadLabel: 'Subir foto o cartel',
+    changeLabel: 'Cambiar foto o cartel',
+    idField: 'entity_id',
+    load: loadEntityCoverPhotoAction,
+    prepare: prepareEntityCoverPhotoUploadAction,
+    save: saveEntityCoverPhotoAction,
+    saveCredit: saveEntityCoverCreditAction,
+    presentations: true,
+    credit: true,
+    aspect: (fit) => (fit === 'contain' ? '3 / 4' : '4 / 5'),
+    empty: 'Sin foto propia. La Agenda muestra el escudo o el logotipo.',
+    reach: (fit) => (fit === 'contain' ? 'El cartel se ve entero, sin recortar, en la Agenda.' : 'Es la foto del acto en la Agenda y en la portada.'),
   },
   piece: {
     label: 'Foto de la pieza',

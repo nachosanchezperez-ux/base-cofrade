@@ -34,3 +34,9 @@ test('los filtros válidos se respetan y aceptan valores repetidos', () => {
   assert.equal(state.initialTerritory, 'capital')
   assert.equal(state.stateKey, 'romeries:tomorrow:capital:')
 })
+
+test('HC-AGENDA-DIA-01: un día concreto de la semana es un periodo válido', () => {
+  assert.equal(agendaInitialStateFromParams(fromObject({ periodo: '2026-12-19' })).initialPeriod, '2026-12-19')
+  assert.equal(agendaInitialStateFromParams(fromObject({ periodo: '2026-02-30' })).initialPeriod, 'upcoming')
+  assert.equal(agendaInitialStateFromParams(fromObject({ periodo: '19-12-2026' })).initialPeriod, 'upcoming')
+})
