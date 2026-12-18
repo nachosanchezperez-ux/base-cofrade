@@ -62,7 +62,7 @@ export default async function ProvincialViaCrucisPage() {
   const pending = events.filter((event) => !event.confirmed)
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <section className={styles.hero}>
         <div className="shell">
           <div className={styles.heroCopy}>
@@ -87,6 +87,6 @@ export default async function ProvincialViaCrucisPage() {
           <Link href="/via-crucis-sevilla">Archivo histórico del Vía Crucis del Consejo de Sevilla capital</Link>
         </div>
       </div>
-    </main>
+    </div>
   )
 }
