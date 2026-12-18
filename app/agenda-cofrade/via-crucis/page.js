@@ -5,6 +5,7 @@ import AgendaCofradeNav from '@/components/AgendaCofradeNav'
 import { madridNow } from '@/lib/agenda-clock'
 import { socialMetadata } from '@/lib/seo'
 import { getAgendaCofradeSources } from '@/lib/supabase/agenda-cofrade'
+import { getKissingDevotions } from '@/lib/supabase/kissing-devotions'
 import { getGeneralPublicOutings } from '@/lib/supabase/general-public-outings'
 import { buildProvincialViaCrucis } from '@/lib/via-crucis-province'
 import styles from '../agenda-cofrade.module.css'
@@ -13,9 +14,12 @@ const path = '/agenda-cofrade/via-crucis'
 const title = 'Vía Crucis de la provincia de Sevilla'
 const description = 'Consulta los próximos vía crucis de las hermandades y consejos de la provincia de Sevilla, con fechas, lugares y horarios publicados.'
 const dateFormat = new Intl.DateTimeFormat('es-ES', { dateStyle: 'full', timeZone: 'Europe/Madrid' })
-const getOrdinaryViaCrucis = unstable_cache(
-  async (today) => getGeneralPublicOutings({ onlyViaCrucisFrom: today, throwOnError: true }),
-  ['hilo-cofrade-provincial-ordinary-via-crucis-v1'],
+const getMoreViaCrucis = unstable_cache(
+  async (today) => Promise.all([
+    getGeneralPublicOutings({ onlyViaCrucisFrom: today, throwOnError: true }),
+    getKissingDevotions({ onlyViaCrucisFrom: today, throwOnError: true }),
+  ]),
+  ['hilo-cofrade-provincial-outings-and-devotions-v1'],
   { revalidate: 300, tags: ['public-agenda'] },
 )
 
@@ -52,7 +56,7 @@ function EventList({ entries }) {
 export default async function ProvincialViaCrucisPage() {
   await connection()
   const { today } = madridNow()
-  const [{ extraordinary, devotions }, ordinary] = await Promise.all([getAgendaCofradeSources(), getOrdinaryViaCrucis(today)])
+  const [{ extraordinary }, [ordinary, devotions]] = await Promise.all([getAgendaCofradeSources(), getMoreViaCrucis(today)])
   const events = buildProvincialViaCrucis({ extraordinary, ordinary, devotions, today })
   const confirmed = events.filter((event) => event.confirmed)
   const pending = events.filter((event) => !event.confirmed)
