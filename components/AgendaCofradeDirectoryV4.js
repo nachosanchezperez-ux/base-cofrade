@@ -1187,7 +1187,23 @@ export default function AgendaCofradeDirectoryV4({
 
       {/* En el tablero del día el número de actos ya va en la semana: el resumen
           solo aparece con filtros, para poder limpiarlos (HC-AGENDA-DIA-02). */}
-      {boardMode && !filtersActive && !mineOnly && !offerSavedFilter ? null : <div className={`${styles.resultSummary} ${mobileStyles.resultSummary}`} aria-live="polite">
+      {/* En el tablero, una línea corta: el filtro puesto (con Limpiar) o el
+          acceso a tu último filtro, sin contador ni textos cortados (HC-AGENDA-DIA-04). */}
+      {boardMode && (filtersActive || mineOnly || offerSavedFilter) ? (
+        <div className={boardStyles.filterLine} aria-live="polite">
+          {category !== 'all' || territory !== 'all' || mineOnly ? (
+            <>
+              <span><strong>{filtered.length} {filtered.length === 1 ? 'acto' : 'actos'}</strong> · {[category !== 'all' ? selectedCategoryLabel : '', territory !== 'all' ? territoryLabel : '', mineOnly ? 'Mis hermandades' : ''].filter(Boolean).join(' · ')}</span>
+              <button type="button" onClick={clearFilters}>Limpiar</button>
+            </>
+          ) : offerSavedFilter ? (
+            <button type="button" className={boardStyles.savedChip} onClick={restoreSavedFilter} aria-label={`Volver a tu último filtro: ${savedFilterLabel}`}>
+              <span aria-hidden="true">↺</span> Tu último filtro: <strong>{savedFilterLabel}</strong>
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+      {boardMode ? null : <div className={`${styles.resultSummary} ${mobileStyles.resultSummary}`} aria-live="polite">
         <div>
           <strong>{filtered.length} {filtered.length === 1 ? 'acto' : 'actos'}</strong>
           <span>{selectedCategoryLabel} · {territoryLabel}</span>

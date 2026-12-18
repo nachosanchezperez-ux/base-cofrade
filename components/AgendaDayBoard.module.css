@@ -971,3 +971,177 @@
     column-gap: 56px;
   }
 }
+
+/* Ajustes de lectura en el móvil (HC-AGENDA-DIA-04): cabecera más compacta,
+   Fin de semana y Próximos como botones, escudos sobre fondo cálido y una
+   línea de filtro corta. */
+.header {
+  padding: 14px 16px 8px;
+}
+
+.headerTop {
+  min-height: 30px;
+}
+
+.header .kicker {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.headerLinks {
+  gap: 6px;
+}
+
+.headerLinks button {
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  color: #dfe5ee;
+  font-size: 13px;
+}
+
+.headerLinks button[aria-pressed='true'] {
+  border-color: #fff;
+  background: #fff;
+  color: #112339;
+}
+
+.header .headerTitle {
+  margin: 6px 0 0;
+  font-size: clamp(26px, 7vw, 30px);
+}
+
+.week {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.week button {
+  min-height: 58px;
+}
+
+.week button strong {
+  width: 32px;
+  height: 32px;
+  font-size: 15px;
+}
+
+.tabs {
+  -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+  mask-image: linear-gradient(to right, #000 82%, transparent);
+  padding-right: 48px;
+}
+
+.tabs button {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.visual[data-kind='crest'] {
+  padding-bottom: 26px;
+  border: 0;
+  background: #f1ece3;
+}
+
+.crest {
+  width: 54%;
+  max-height: 64%;
+  filter: drop-shadow(0 2px 6px rgb(17 35 57 / 0.12));
+}
+
+.hero .crest {
+  width: 34%;
+}
+
+.type {
+  box-shadow: 0 1px 3px rgb(17 35 57 / 0.12);
+}
+
+.card .text strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.card :global(button[aria-label^='Editar']),
+.hero :global(button[aria-label^='Editar']) {
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+}
+
+.filterLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 2px 0 0;
+  color: #5b6472;
+  font-size: 13px;
+}
+
+.filterLine strong {
+  color: #112339;
+}
+
+.filterLine > button {
+  flex: none;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #b01b32;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filterLine .savedChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #ddd7cd;
+  border-radius: 999px;
+  background: #fff;
+  color: #5b6472;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.filterLine .savedChip strong {
+  overflow: hidden;
+  color: #112339;
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 1024px) {
+  .header {
+    padding: 16px 24px 14px;
+  }
+
+  .header .headerTitle {
+    margin: 0;
+    font-size: 40px;
+  }
+
+  .week {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .tabs {
+    padding-right: 2px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
