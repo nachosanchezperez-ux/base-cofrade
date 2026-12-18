@@ -23,6 +23,12 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Vigía · certificación desde el estado real (solo lectura)
         run: node --import ./scripts/structured-ingest/register.mjs scripts/source-watch/qa-automation-06.mjs
+      - name: Resultados como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-automation-06
+          path: qa-automation-06
       - name: Guardar resultados en la rama temporal
         if: always()
         run: |
