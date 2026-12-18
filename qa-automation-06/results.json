@@ -1,0 +1,401 @@
+{
+  "today": "2026-12-18",
+  "runs": [
+    {
+      "label": "R1 · Simular (cursor 16)",
+      "summary": {
+        "job": "source-watch",
+        "version": 1,
+        "dryRun": true,
+        "durationMs": 45582,
+        "sources": {
+          "total": 48,
+          "reviewed": 16,
+          "ok": 13,
+          "withoutChannel": 2,
+          "unreachable": [
+            {
+              "origin": "https://rosariodesantiago.blogspot.com",
+              "status": 429
+            }
+          ],
+          "robots": 0
+        },
+        "items": {
+          "items": 46,
+          "sourcesChanged": 13,
+          "sourcesUnchanged": 0,
+          "withoutAct": 45
+        },
+        "proposals": {
+          "nueva": 0,
+          "rectificacion": 0,
+          "cancelacion": 0,
+          "duplicado": 12
+        },
+        "documents": [],
+        "skippedDocuments": 0,
+        "errors": [],
+        "requests": {
+          "web": 46,
+          "bytes": 2174767,
+          "supabase": 22
+        },
+        "cursor": 16,
+        "nextCursor": 32,
+        "checkpoint": 26,
+        "trigger": "cron",
+        "actor": "Automatización · Vigía de fuentes"
+      },
+      "newDocuments": 0
+    },
+    {
+      "label": "R2 · Ejecutar (cursor 16)",
+      "summary": {
+        "job": "source-watch",
+        "version": 1,
+        "dryRun": false,
+        "durationMs": 44198,
+        "sources": {
+          "total": 48,
+          "reviewed": 16,
+          "ok": 14,
+          "withoutChannel": 2,
+          "unreachable": [],
+          "robots": 0
+        },
+        "items": {
+          "items": 46,
+          "sourcesChanged": 14,
+          "sourcesUnchanged": 0,
+          "withoutAct": 45
+        },
+        "proposals": {
+          "nueva": 0,
+          "rectificacion": 0,
+          "cancelacion": 0,
+          "duplicado": 12
+        },
+        "documents": [],
+        "skippedDocuments": 0,
+        "errors": [],
+        "requests": {
+          "web": 47,
+          "bytes": 2610620,
+          "supabase": 22
+        },
+        "cursor": 16,
+        "nextCursor": 32,
+        "checkpoint": 27,
+        "trigger": "cron",
+        "actor": "Automatización · Vigía de fuentes"
+      },
+      "newDocuments": 0
+    },
+    {
+      "label": "R3 · Ejecutar (cursor 32)",
+      "summary": {
+        "job": "source-watch",
+        "version": 1,
+        "dryRun": false,
+        "durationMs": 31061,
+        "sources": {
+          "total": 48,
+          "reviewed": 16,
+          "ok": 11,
+          "withoutChannel": 3,
+          "unreachable": [
+            {
+              "origin": "https://www.amredencion.com",
+              "status": "timeout"
+            },
+            {
+              "origin": "https://www.hdadmontemayorsevilla.com",
+              "status": 500
+            }
+          ],
+          "robots": 0
+        },
+        "items": {
+          "items": 54,
+          "sourcesChanged": 11,
+          "sourcesUnchanged": 0,
+          "withoutAct": 48
+        },
+        "proposals": {
+          "nueva": 2,
+          "rectificacion": 0,
+          "cancelacion": 0,
+          "duplicado": 4
+        },
+        "documents": [
+          {
+            "id": "doc-2",
+            "origin": "https://www.hermandaddelamacarena.es",
+            "owner": "La Macarena",
+            "sha": "c51a8ec894c12ce8",
+            "records": 2,
+            "outcomes": [
+              "nueva",
+              "nueva"
+            ],
+            "proposalIds": [
+              "5a361cd173ef08c4",
+              "a5c8195c8eb1887a"
+            ]
+          }
+        ],
+        "skippedDocuments": 0,
+        "errors": [],
+        "requests": {
+          "web": 46,
+          "bytes": 764883,
+          "supabase": 29
+        },
+        "cursor": 32,
+        "nextCursor": 0,
+        "checkpoint": 38,
+        "trigger": "cron",
+        "actor": "Automatización · Vigía de fuentes"
+      },
+      "newDocuments": 1
+    },
+    {
+      "label": "R4 · Ejecutar (cursor 0, vuelta cerrada)",
+      "summary": {
+        "job": "source-watch",
+        "version": 1,
+        "dryRun": false,
+        "durationMs": 18344,
+        "sources": {
+          "total": 48,
+          "reviewed": 16,
+          "ok": 12,
+          "withoutChannel": 2,
+          "unreachable": [
+            {
+              "origin": "https://elrosariodesanlucar.com",
+              "status": "network"
+            },
+            {
+              "origin": "https://hdad-virgendelacabeza.blogspot.com",
+              "status": 429
+            }
+          ],
+          "robots": 0
+        },
+        "items": {
+          "items": 33,
+          "sourcesChanged": 0,
+          "sourcesUnchanged": 12,
+          "withoutAct": 0
+        },
+        "proposals": {
+          "nueva": 0,
+          "rectificacion": 0,
+          "cancelacion": 0,
+          "duplicado": 0
+        },
+        "documents": [],
+        "skippedDocuments": 0,
+        "errors": [],
+        "requests": {
+          "web": 41,
+          "bytes": 1018924,
+          "supabase": 1
+        },
+        "cursor": 0,
+        "nextCursor": 16,
+        "checkpoint": 38,
+        "trigger": "cron",
+        "actor": "Automatización · Vigía de fuentes"
+      },
+      "newDocuments": 0
+    },
+    {
+      "label": "R5 · Repetición forzada de las 48",
+      "summary": {
+        "job": "source-watch",
+        "version": 1,
+        "dryRun": true,
+        "durationMs": 93823,
+        "sources": {
+          "total": 48,
+          "reviewed": 48,
+          "ok": 37,
+          "withoutChannel": 7,
+          "unreachable": [
+            {
+              "origin": "https://www.amredencion.com",
+              "status": "timeout"
+            },
+            {
+              "origin": "https://www.hdadmontemayorsevilla.com",
+              "status": 500
+            },
+            {
+              "origin": "https://elrosariodesanlucar.com",
+              "status": "network"
+            },
+            {
+              "origin": "https://hermandaddelpilar.blogspot.com",
+              "status": 429
+            }
+          ],
+          "robots": 0
+        },
+        "items": {
+          "items": 133,
+          "sourcesChanged": 37,
+          "sourcesUnchanged": 0,
+          "withoutAct": 125
+        },
+        "proposals": {
+          "nueva": 0,
+          "rectificacion": 0,
+          "cancelacion": 0,
+          "duplicado": 26
+        },
+        "documents": [],
+        "skippedDocuments": 0,
+        "errors": [],
+        "requests": {
+          "web": 134,
+          "bytes": 4284001,
+          "supabase": 86
+        },
+        "cursor": 16,
+        "nextCursor": 16,
+        "checkpoint": 38,
+        "trigger": "cron",
+        "actor": "Automatización · Vigía de fuentes"
+      },
+      "newDocuments": 0
+    }
+  ],
+  "despojado": {
+    "channel": "wordpress",
+    "items": 5,
+    "proposals": 8,
+    "sameIds": 8,
+    "onlyPublished": [
+      "duplicado · Ya está en Hilo",
+      "duplicado · Ya está en Hilo",
+      "duplicado · Ya está en Hilo",
+      "duplicado · Ya está en Hilo",
+      "duplicado · Ya está en Hilo",
+      "duplicado · Ya está en Hilo",
+      "duplicado · Ya está en Hilo",
+      "nueva"
+    ],
+    "withProposals": [
+      "duplicado",
+      "duplicado",
+      "duplicado",
+      "duplicado",
+      "duplicado",
+      "duplicado",
+      "duplicado",
+      "duplicado"
+    ],
+    "engine": [
+      {
+        "status": "duplicate",
+        "duplicates": [
+          "Igualá del paso de misterio · Jesús Despojado · 2027-01-08"
+        ]
+      },
+      {
+        "status": "duplicate",
+        "duplicates": [
+          "Igualá del paso de palio · Jesús Despojado · 2027-01-15"
+        ]
+      },
+      {
+        "status": "duplicate",
+        "duplicates": [
+          "Primer ensayo del paso de misterio · Jesús Despojado · 2027-02-21",
+          "Tercer ensayo y mudá del paso de palio · Jesús Despojado · 2027-02-21 (otro Paso)"
+        ]
+      },
+      {
+        "status": "duplicate",
+        "duplicates": [
+          "Segundo ensayo del paso de misterio · Jesús Despojado · 2027-02-28"
+        ]
+      },
+      {
+        "status": "duplicate",
+        "duplicates": [
+          "Tercer ensayo del paso de misterio · Jesús Despojado · 2027-03-07"
+        ]
+      },
+      {
+        "status": "duplicate",
+        "duplicates": [
+          "Primer ensayo del paso de palio · Jesús Despojado · 2027-01-24"
+        ]
+      },
+      {
+        "status": "duplicate",
+        "duplicates": [
+          "Segundo ensayo del paso de palio · Jesús Despojado · 2027-01-31"
+        ]
+      },
+      {
+        "status": "possible",
+        "duplicates": [
+          "Primer ensayo del paso de misterio · Jesús Despojado · 2027-02-21 (Ensayo)",
+          "Tercer ensayo y mudá del paso de palio · Jesús Despojado · 2027-02-21 (Ensayo)"
+        ]
+      }
+    ],
+    "records": [
+      "iguala 2027-01-08 21:00 Paso de Misterio",
+      "iguala 2027-01-15 21:00 Paso de Palio",
+      "ensayo 2027-02-21 09:00 Paso de Misterio",
+      "ensayo 2027-02-28 09:00 Paso de Misterio",
+      "ensayo 2027-03-07 09:00 Paso de Misterio",
+      "ensayo 2027-01-24 09:30 Paso de Palio",
+      "ensayo 2027-01-31 09:30 Paso de Palio",
+      "muda 2027-02-21  Paso de Palio"
+    ],
+    "supabase": 36,
+    "reviewError": null
+  },
+  "proposals": [
+    {
+      "title": "Vigía · La Macarena",
+      "source": "https://www.hermandaddelamacarena.es/2026/12/devoto-besamanos-a-maria-santisima-de-la-esperanza-2",
+      "outcomes": [
+        "nueva",
+        "nueva"
+      ],
+      "excludedByDefault": [
+        "0",
+        "1"
+      ],
+      "records": [
+        {
+          "kind": "culto",
+          "subtype": "",
+          "date": "2026-12-21",
+          "time": "14:00",
+          "confidence": "",
+          "notes": "Detectado por el vigía de fuentes en «La Hermandad de la Macarena presenta el Anuario Esperanza Nuestra 2026 , inaugurando una renovada cuarta época editorial». · Tipo deducido solo del texto, no del título",
+          "evidence": "por la Plaza de la Virgen de la Esperanza— y a partir del 21 de diciembre en la oficina de atención al hermano , en el siguiente horario: Mañanas: de 9:00 a 14:00 horas. Tardes: de 17:00 a 21:00 horas. 📸 Ale Ochoa"
+        },
+        {
+          "kind": "procesion",
+          "subtype": "",
+          "date": "2026-12-18",
+          "time": "",
+          "confidence": "",
+          "notes": "Detectado por el vigía de fuentes en «Misa de acción de gracias de la Asociación de enfermos y trasplantados de Sevilla y Huelva». · Tipo deducido solo del texto, no del título · Sin hora legible",
+          "evidence": "donaciones de sangre que se celebrará este próximo viernes 18 de diciembre en la casa hermandad. 📸 Carmen Domínguez Torres “Meli”"
+        }
+      ]
+    }
+  ],
+  "sources": 48
+}
