@@ -19,7 +19,7 @@ test('A3 · resumen operativo: solo pendientes reales, cada uno con su enlace', 
   assert.deepEqual(items.map((item) => item.key), ['aportaciones', 'vigia', 'ingesta', 'auto-source-watch'])
   assert.equal(items[0].tone, 'alerta')
   assert.match(items[0].note, /hace 9 días/)
-  assert.equal(items[1].href, '/panel/datos/ingestion/estructurada')
+  assert.equal(items[1].href, '/panel/datos/automatizaciones#propuestas-vigia')
   assert.match(items[2].note, /hace 86 días/)
   assert.equal(items[3].label, 'Vigía de fuentes: falló')
   assert.equal(items[3].note, '522 de Supabase')
