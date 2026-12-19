@@ -29,7 +29,7 @@ export default function SourceWatchRunner() {
       <strong>{state.mode === 'real' ? 'Ejecución registrada' : 'Simulación (sin escribir nada)'}</strong>
       <ul style={{ margin: '8px 0 0', paddingLeft: 18 }}>
         <li>{s.sources.reviewed} de {s.sources.total} webs · {s.sources.ok} con canal · {s.sources.unreachable.length} inaccesibles · {Math.round(s.durationMs / 1000)} s</li>
-        <li>{s.items.items} publicaciones · {s.items.sourcesChanged} webs con cambios · {s.items.sourcesUnchanged} sin cambios desde la última vuelta</li>
+        <li>{s.items.items} publicaciones · {s.items.sourcesChanged} webs con cambios · {s.items.sourcesUnchanged} sin cambios desde la última vuelta{s.items.doubtful ? ` · ${s.items.doubtful} detecciones dudosas sin proponer` : ''}</li>
         <li>{Object.entries(LABELS).map(([key, label]) => `${s.proposals[key]} ${label}`).join(' · ')}</li>
         <li>{s.documents.length} {s.documents.length === 1 ? 'propuesta' : 'propuestas'} a revisión{s.skippedDocuments ? ` · ${s.skippedDocuments} ya preparadas antes` : ''}</li>
         {s.errors.length ? <li>Avisos: {s.errors.slice(0, 4).join(' · ')}</li> : null}
