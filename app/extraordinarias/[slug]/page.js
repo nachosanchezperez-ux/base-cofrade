@@ -274,21 +274,20 @@ export default async function ExtraordinaryDetailPage({ params }) {
     ...(item.heroImagePath ? { primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(item.heroImagePath) } } : {}),
   }
   const eventOrganizer = extraordinaryEventOrganizer(item)
-  const schemaItem = item.confirmation === 'pending' ? { ...item, isUpcoming: false, departureTime: '', returnTime: '' } : item
   const eventJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Event',
     '@id': `${canonicalUrl}#event`,
     url: canonicalUrl,
     name: `${item.outingType}: ${item.title}`,
-    startDate: madridDateTime(item.date, schemaItem.departureTime),
-    ...(item.returnDate || schemaItem.returnTime ? {
-      endDate: madridDateTime(item.returnDate || item.date, schemaItem.returnTime),
+    startDate: madridDateTime(item.date, item.departureTime),
+    ...(item.returnDate || item.returnTime ? {
+      endDate: madridDateTime(item.returnDate || item.date, item.returnTime),
     } : {}),
     description: item.reason || item.description || pageDescription,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     ...(previousEventStartDate(item) ? { previousStartDate: previousEventStartDate(item) } : {}),
-    ...(schemaEventStatus(schemaItem) ? { eventStatus: schemaEventStatus(schemaItem) } : {}),
+    ...(schemaEventStatus(item) ? { eventStatus: schemaEventStatus(item) } : {}),
     ...(item.heroImagePath ? { image: [absoluteUrl(item.heroImagePath)] } : {}),
     ...(eventOrganizer.name ? {
       organizer: organizationJsonLdRef({
