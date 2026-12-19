@@ -13,3 +13,31 @@
   .desktopNavigation{display:none}
   .contentV4{padding-top:14px}
 }
+
+/* HC-AGENDA-DIA-02: cabecera de la página fuera de la vista; la cabecera azul del
+   tablero del día es la que se ve arriba. */
+.heroQuiet {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.contentV4{padding-top:12px}
+
+/* Accesos por fecha tras la agenda (HC-AGENDA-DIA-03): sin barra fija. */
+.dateLinks{margin-top:40px}
+.dateLinks>nav{position:static;border:0;border-top:1px solid #e2ded5;background:none;backdrop-filter:none}
+.dateLinks>nav>div{width:auto;max-width:none;padding-left:0;padding-right:0}
+@media(max-width:720px){.dateLinks{display:none}}
+
+/* H1 visible y discreto (HC-AGENDA-DIA-05): una línea sobre la cabecera azul. */
+.pageTitle{margin:0 0 8px}
+/* La escala global de títulos (#hc-app, app/typography.css) usa ids: hace falta !important. */
+.pageTitle h1{margin:0!important;color:#112339;font-size:15px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none}
+@media(min-width:1024px){.pageTitle{margin-bottom:10px}.pageTitle h1{font-size:16px!important}}

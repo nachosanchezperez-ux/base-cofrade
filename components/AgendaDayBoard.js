@@ -17,7 +17,7 @@ function cap(text = '') {
   return text ? `${text.charAt(0).toUpperCase()}${text.slice(1)}` : ''
 }
 
-function ActVisual({ item, sizes, priority = false }) {
+export function ActVisual({ item, sizes, priority = false }) {
   const [failed, setFailed] = useState(false)
   const kind = failed ? (item.imageFallbackPath ? 'crest' : 'fallback') : item.imageKind
   const src = failed ? item.imageFallbackPath : item.imagePath
@@ -43,7 +43,7 @@ function ActVisual({ item, sizes, priority = false }) {
   )
 }
 
-function StatusTag({ entry, urgent }) {
+export function StatusTag({ entry, urgent }) {
   const open = entry.state.kind === 'open'
   const tone = urgent ? 'urgent' : open ? 'open' : 'later'
   const label = urgent ? `${URGENCY_LABELS[entry.urgency]} · ${entry.statusLabel.charAt(0).toLowerCase()}${entry.statusLabel.slice(1)}` : entry.statusLabel
@@ -76,7 +76,7 @@ function Card({ entry, size, onOpen, isMine }) {
     <article className={hero ? styles.hero : styles.card} data-category={item.category}>
       <button type="button" className={styles.hit} onClick={() => onOpen(item)} aria-label={`${item.title}. ${entry.statusLabel}`}>
         <span className={styles.frame}>
-          <ActVisual item={item} sizes={hero ? '(max-width: 720px) 100vw, 680px' : '(max-width: 720px) 50vw, 340px'} priority={hero} />
+          <ActVisual item={item} sizes={hero ? '(max-width: 720px) 100vw, 720px' : '(max-width: 720px) 50vw, 260px'} priority={hero} />
           {!plate ? <span className={styles.type}>{item.categoryLabel}</span> : null}
           <StatusTag entry={entry} urgent={urgent} />
         </span>
@@ -118,32 +118,58 @@ function Row({ entry, onOpen, muted }) {
   )
 }
 
+// En escritorio el tablero va a dos columnas: a la izquierda lo que se ve
+// (destacado y tarjetas, con las filas de su grupo); a la derecha, el resto
+// del día como horario. El orden del HTML no cambia, así que el móvil lo
+// sigue leyendo de arriba abajo igual que antes.
+export function splitBoardGroups(groups = []) {
+  let last = -1
+  groups.forEach((group, index) => { if (group.cards.length) last = index })
+  return { lead: groups.slice(0, last + 1), aside: groups.slice(last + 1) }
+}
+
+function Group({ group, onOpen, isMine }) {
+  return (
+    <section aria-label={group.title}>
+      <h3 className={styles.groupTitle} data-live={group.key === 'open' ? 'true' : undefined}>{group.key === 'open' ? <i aria-hidden="true" /> : null}{group.title}</h3>
+      {group.cards.length ? (
+        <div className={styles.grid}>
+          {group.cards.map((entry) => <Card key={entry.key} entry={entry} size="half" onOpen={onOpen} isMine={isMine(entry.item)} />)}
+        </div>
+      ) : null}
+      {group.rows.length ? (
+        <ul className={styles.rows}>
+          {group.rows.map((entry) => <Row key={entry.key} entry={entry} onOpen={onOpen} muted={group.key === 'ended'} />)}
+        </ul>
+      ) : null}
+    </section>
+  )
+}
+
 export function AgendaDayBoardSection({ board, title = '', onOpen, isMine = () => false }) {
   if (!board.total) return null
+  const { lead, aside } = splitBoardGroups(board.groups)
+  const hasLead = Boolean(board.featured || lead.length)
+  const split = hasLead && aside.length > 0
   return (
-    <div className={styles.board}>
+    <div className={styles.board} data-split={split ? 'true' : undefined}>
       {title ? <h3 className={styles.dayTitle}>{title}</h3> : null}
-      {board.featured ? (
-        <section aria-label="Destacado">
-          <h3 className={styles.groupTitle}>Destacado</h3>
-          <Card entry={board.featured} size="hero" onOpen={onOpen} isMine={isMine(board.featured.item)} />
-        </section>
+      {hasLead ? (
+        <div className={styles.lead}>
+          {board.featured ? (
+            <section aria-label="Destacado">
+              <h3 className={styles.groupTitle}>Destacado</h3>
+              <Card entry={board.featured} size="hero" onOpen={onOpen} isMine={isMine(board.featured.item)} />
+            </section>
+          ) : null}
+          {lead.map((group) => <Group key={group.key} group={group} onOpen={onOpen} isMine={isMine} />)}
+        </div>
       ) : null}
-      {board.groups.map((group) => (
-        <section key={group.key} aria-label={group.title}>
-          <h3 className={styles.groupTitle} data-live={group.key === 'open' ? 'true' : undefined}>{group.key === 'open' ? <i aria-hidden="true" /> : null}{group.title}</h3>
-          {group.cards.length ? (
-            <div className={styles.grid}>
-              {group.cards.map((entry) => <Card key={entry.key} entry={entry} size="half" onOpen={onOpen} isMine={isMine(entry.item)} />)}
-            </div>
-          ) : null}
-          {group.rows.length ? (
-            <ul className={styles.rows}>
-              {group.rows.map((entry) => <Row key={entry.key} entry={entry} onOpen={onOpen} muted={group.key === 'ended'} />)}
-            </ul>
-          ) : null}
-        </section>
-      ))}
+      {aside.length ? (
+        <div className={styles.aside}>
+          {aside.map((group) => <Group key={group.key} group={group} onOpen={onOpen} isMine={isMine} />)}
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -162,15 +188,13 @@ export function AgendaDayHeader({ today, period, week, counts, onPeriod, periodD
   return (
     <div className={styles.header}>
       <div className={styles.headerTop}>
-        <div>
-          <p className={styles.kicker}>{kicker}</p>
-          <h2 id="agenda-v4-title" className={styles.headerTitle}>{title}</h2>
-        </div>
+        <p className={styles.kicker}>{kicker}</p>
         <div className={styles.headerLinks}>
-          <button type="button" aria-pressed={period === 'weekend'} onClick={() => onPeriod('weekend')}>Fin de semana<b>{counts.weekend}</b></button>
-          <button type="button" aria-pressed={period === 'upcoming'} onClick={() => onPeriod('upcoming')}>Próximos<b>{counts.upcoming}</b></button>
+          <button type="button" aria-pressed={period === 'weekend'} onClick={() => onPeriod('weekend')}>Fin de semana</button>
+          <button type="button" aria-pressed={period === 'upcoming'} onClick={() => onPeriod('upcoming')}>Próximos</button>
         </div>
       </div>
+      <h2 id="agenda-v4-title" className={styles.headerTitle}>{title}</h2>
       <nav className={styles.week} aria-label="Elegir día">
         {week.map((entry) => {
           const selected = entry.day === day
