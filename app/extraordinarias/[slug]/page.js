@@ -1,3 +1,4 @@
+import { extraordinaryEventOrganizer } from '@/lib/agenda-event-jsonld'
 import EventScheduleNotice from '@/components/EventScheduleNotice'
 import { previousEventStartDate } from '@/lib/event-schedule-change'
 import { agendaEventPerformers, agendaEventSeoDescription, agendaEventSeoTitle, hasPublishedRoute } from '@/lib/agenda-event-seo'
@@ -272,26 +273,28 @@ export default async function ExtraordinaryDetailPage({ params }) {
     ...(item.date ? { mainEntity: { '@id': `${canonicalUrl}#event` } } : {}),
     ...(item.heroImagePath ? { primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(item.heroImagePath) } } : {}),
   }
+  const eventOrganizer = extraordinaryEventOrganizer(item)
+  const schemaItem = item.confirmation === 'pending' ? { ...item, isUpcoming: false, departureTime: '', returnTime: '' } : item
   const eventJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Event',
     '@id': `${canonicalUrl}#event`,
     url: canonicalUrl,
     name: `${item.outingType}: ${item.title}`,
-    startDate: madridDateTime(item.date, item.departureTime),
-    ...(item.returnDate || item.returnTime ? {
-      endDate: madridDateTime(item.returnDate || item.date, item.returnTime),
+    startDate: madridDateTime(item.date, schemaItem.departureTime),
+    ...(item.returnDate || schemaItem.returnTime ? {
+      endDate: madridDateTime(item.returnDate || item.date, schemaItem.returnTime),
     } : {}),
     description: item.reason || item.description || pageDescription,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     ...(previousEventStartDate(item) ? { previousStartDate: previousEventStartDate(item) } : {}),
-    ...(schemaEventStatus(item) ? { eventStatus: schemaEventStatus(item) } : {}),
+    ...(schemaEventStatus(schemaItem) ? { eventStatus: schemaEventStatus(schemaItem) } : {}),
     ...(item.heroImagePath ? { image: [absoluteUrl(item.heroImagePath)] } : {}),
-    ...(item.brotherhoodName ? {
+    ...(eventOrganizer.name ? {
       organizer: organizationJsonLdRef({
-      name: item.brotherhoodName,
-      path: item.brotherhoodHref ? item.brotherhoodHref : '',
-    }),
+        name: eventOrganizer.name,
+        path: eventOrganizer.href,
+      }),
     } : {}),
     ...(agendaEventPerformers(item.music).length ? { performer: agendaEventPerformers(item.music) } : {}),
     mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
