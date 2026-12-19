@@ -11,8 +11,8 @@ import styles from './AgendaTemporalLanding.module.css'
 // Con pocas citas no hay nada que filtrar: la lista va directamente tras el periodo.
 const FILTERS_FROM = 4
 
-const PERIOD_LABEL = { today: 'Hoy', tomorrow: 'Mañana', weekend: 'Fin de semana', advent: 'Adviento y Navidad', rosaries: 'Rosarios', besamanos: 'Besamanos' }
-const PERIOD_PHRASE = { today: 'hoy', tomorrow: 'mañana', weekend: 'este fin de semana', advent: 'este Adviento todavía' }
+const PERIOD_LABEL = { today: 'Hoy', tomorrow: 'Mañana', weekend: 'Fin de semana', advent: 'Adviento y Navidad', cuaresma: 'Cuaresma', rosaries: 'Rosarios y traslados', besamanos: 'Besamanos' }
+const PERIOD_PHRASE = { today: 'hoy', tomorrow: 'mañana', weekend: 'este fin de semana', advent: 'este Adviento todavía', cuaresma: 'la próxima Cuaresma' }
 const OTHER_PERIODS = [
   { key: 'today', href: '/agenda-cofrade/hoy', label: 'Ver hoy' },
   { key: 'tomorrow', href: '/agenda-cofrade/manana', label: 'Ver mañana' },

@@ -13,7 +13,7 @@ test('el calendario público ofrece filtros relacionales, próximas citas e hist
     source('lib/supabase/crew-events.js'),
   ])
 
-  assert.match(page, /Calendario de Igualás y Ensayos/)
+  assert.match(page, /Igualás y ensayos de costaleros en Sevilla/)
   assert.match(directory, /Próximas/)
   assert.match(directory, /Histórico/)
   for (const filter of ['Hermandad', 'Paso', 'Capataz', 'Localidad', 'Tipo']) {
@@ -23,7 +23,7 @@ test('el calendario público ofrece filtros relacionales, próximas citas e hist
   assert.doesNotMatch(loader, /@\/lib\/supabase\/server/)
   assert.match(loader, /\.eq\('event_category', 'crew_call'\)/)
   assert.match(loader, /municipality\?\.province !== 'Sevilla'/)
-  assert.match(page, /export const metadata = \{\n  title,\n  description/)
+  assert.match(page, /export async function generateMetadata\(\)[\s\S]*?return \{\n    title,\n    description/)
 })
 
 test('las fichas de convocatoria usan título SEO específico con fecha y localidad sin duplicar la marca', async () => {

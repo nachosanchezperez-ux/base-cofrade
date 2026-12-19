@@ -175,7 +175,7 @@ export default function AgendaTemporalEventList({ landing }) {
         <AgendaClockRefresh />
         <header className={styles.header}>
           <div>
-            <span>{landing.shortLabel || (landing.period === 'today' ? 'Hoy' : landing.period === 'tomorrow' ? 'Mañana' : 'Fin de semana')}</span>
+            <span>{landing.shortLabel || (landing.period === 'cuaresma' ? 'Cuaresma' : landing.period === 'advent' ? 'Adviento' : landing.period === 'today' ? 'Hoy' : landing.period === 'tomorrow' ? 'Mañana' : 'Fin de semana')}</span>
             <h2 id="agenda-periodo-title">{landing.listHeading || 'Todos los actos cofrades'}</h2>
           </div>
           <strong>{count} {count === 1 ? 'acto' : 'actos'}</strong>
@@ -183,14 +183,14 @@ export default function AgendaTemporalEventList({ landing }) {
         {/* Toda la agenda del periodo en un mensaje, para grupos de WhatsApp. */}
         {periodShare ? (
           <div className={styles.periodShare}>
-            <span>{landing.shortLabel ? `Pásala a tu grupo: los próximos ${landing.shortLabel.toLocaleLowerCase('es')}` : landing.period === 'weekend' ? 'Pásala a tu grupo: la agenda del fin de semana' : landing.period === 'tomorrow' ? 'Pásala a tu grupo: la agenda de mañana' : 'Pásala a tu grupo: la agenda de hoy'}</span>
+            <span>{landing.period === 'cuaresma' ? 'Pásala a tu grupo: la agenda de Cuaresma' : landing.period === 'advent' ? 'Pásala a tu grupo: la agenda de Adviento' : landing.shortLabel ? `Pásala a tu grupo: los próximos ${landing.shortLabel.toLocaleLowerCase('es')}` : landing.period === 'weekend' ? 'Pásala a tu grupo: la agenda del fin de semana' : landing.period === 'tomorrow' ? 'Pásala a tu grupo: la agenda de mañana' : 'Pásala a tu grupo: la agenda de hoy'}</span>
             <ShareActions className={styles.periodShareFull} share={periodShare} contentType="agenda_period" analytics={{ agenda_period: landing.period, items_count: count }} />
             <ShareActions className={styles.periodShareIcons} compact iconsOnly share={periodShare} contentType="agenda_period" analytics={{ agenda_period: landing.period, items_count: count }} />
           </div>
         ) : null}
 
         <AgendaFollowedInPeriod
-          periodLabel={landing.period === 'weekend' ? 'este fin de semana' : landing.period === 'tomorrow' ? 'mañana' : 'hoy'}
+          periodLabel={landing.period === 'cuaresma' ? 'esta Cuaresma' : landing.period === 'advent' ? 'este Adviento' : landing.period === 'weekend' ? 'este fin de semana' : landing.period === 'tomorrow' ? 'mañana' : 'hoy'}
           items={[...new Map(landing.items.map((item) => [item.key || item.displayKey, {
             key: item.displayKey || item.key,
             title: item.title,
