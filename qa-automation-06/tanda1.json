@@ -1,0 +1,419 @@
+{
+  "today": "2026-12-21",
+  "total": 70,
+  "tanda": 22,
+  "rows": [
+    {
+      "origin": "https://esperanzadetriana.es",
+      "owner": "Esperanza de Triana",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 0,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 2662,
+      "records": []
+    },
+    {
+      "origin": "https://hermandad-estrella.org",
+      "owner": "Hermandad de la Estrella",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 10,
+      "proposals": 1,
+      "outcomes": [
+        "duplicado"
+      ],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 5807,
+      "records": [
+        {
+          "kind": "iguala",
+          "sub": "iguala",
+          "date": "2027-01-10",
+          "time": "",
+          "conf": "media",
+          "outcome": "duplicado",
+          "reason": "Ya está en Hilo",
+          "title": "Igualá de costaleros para el Domingo de Ramos 2027"
+        }
+      ]
+    },
+    {
+      "origin": "https://hermandadbuenfin.es",
+      "owner": "Hermandad del Buen Fin",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 1,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 2472,
+      "records": []
+    },
+    {
+      "origin": "https://hermandaddelamilagrosa.es",
+      "owner": "La Milagrosa",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 8,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 1943,
+      "records": []
+    },
+    {
+      "origin": "https://hermandaddelased.org",
+      "owner": "Hermandad de la Sed",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 5,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 4024,
+      "records": []
+    },
+    {
+      "origin": "https://hermandaddelcachorro.org",
+      "owner": "Hermandad del Cachorro",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 12,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 5710,
+      "records": []
+    },
+    {
+      "origin": "https://hermandaddelosdolores.org",
+      "owner": "Torreblanca",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 8,
+      "proposals": 2,
+      "outcomes": [
+        "nueva",
+        "duplicado"
+      ],
+      "documents": 0,
+      "doubtful": 1,
+      "ms": 4849,
+      "records": [
+        {
+          "kind": "concierto",
+          "sub": "concierto",
+          "date": "2027-01-02",
+          "time": "",
+          "conf": "baja",
+          "outcome": "nueva",
+          "reason": "",
+          "title": "Programación Navideña 2026"
+        },
+        {
+          "kind": "iguala",
+          "sub": "ensayo",
+          "date": "2027-01-23",
+          "time": "",
+          "conf": "baja",
+          "outcome": "duplicado",
+          "reason": "Ya está en Hilo",
+          "title": "Calendario de ensayos Hermanos Costaleros 2027"
+        }
+      ]
+    },
+    {
+      "origin": "https://hermandaddelosestudiantes.es",
+      "owner": "Hermandad de los Estudiantes",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 7,
+      "proposals": 2,
+      "outcomes": [
+        "nueva",
+        "nueva"
+      ],
+      "documents": 0,
+      "doubtful": 2,
+      "ms": 2036,
+      "records": [
+        {
+          "kind": "culto",
+          "sub": "Quinario",
+          "date": "2027-02-23",
+          "time": "",
+          "conf": "baja",
+          "outcome": "nueva",
+          "reason": "Bloqueada: falta resolver una entidad",
+          "title": "El Cristo de la Buena Muerte ya se encuentra en el Museo de Bellas Artes"
+        },
+        {
+          "kind": "concierto",
+          "sub": "presentacion",
+          "date": "2027-01-19",
+          "time": "",
+          "conf": "baja",
+          "outcome": "nueva",
+          "reason": "",
+          "title": "María de los Reyes Delgado, pregonera universitaria de 2027; Javier Buzón pintará el carte"
+        }
+      ]
+    },
+    {
+      "origin": "https://hermandaddemontesion.com",
+      "owner": "Hermandad de Monte-Sión",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 8,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 1841,
+      "records": []
+    },
+    {
+      "origin": "https://hermandadsanroque.com",
+      "owner": "Hermandad de San Roque de Sevilla",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 3,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 3668,
+      "records": []
+    },
+    {
+      "origin": "https://lanzada.org",
+      "owner": "Hermandad de la Sagrada Lanzada",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 6,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 1706,
+      "records": []
+    },
+    {
+      "origin": "https://laquintaangustia.org",
+      "owner": "La Quinta Angustia",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 0,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 1661,
+      "records": []
+    },
+    {
+      "origin": "https://trescaidas.org",
+      "owner": "Hermandad de San Isidoro",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 1,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 1833,
+      "records": []
+    },
+    {
+      "origin": "https://veracruzsevilla.org",
+      "owner": "Hermandad de la Vera+Cruz",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 15,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 782,
+      "records": []
+    },
+    {
+      "origin": "https://www.amargura.org",
+      "owner": "Hermandad de la Amargura",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 15,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 987,
+      "records": []
+    },
+    {
+      "origin": "https://www.gran-poder.es",
+      "owner": "Hermandad del Gran Poder",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 14,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 2784,
+      "records": []
+    },
+    {
+      "origin": "https://www.hermandaddeelsilencio.org",
+      "owner": "El Silencio",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 3,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 5166,
+      "records": []
+    },
+    {
+      "origin": "https://www.hermandaddelapaz.org",
+      "owner": "Hermandad de la Paz",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 4,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 3291,
+      "records": []
+    },
+    {
+      "origin": "https://www.hermandaddelaresurreccion.com",
+      "owner": "La Resurrección",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 15,
+      "proposals": 3,
+      "outcomes": [
+        "duplicado",
+        "duplicado",
+        "duplicado"
+      ],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 3881,
+      "records": [
+        {
+          "kind": "iguala",
+          "sub": "iguala",
+          "date": "2027-01-24",
+          "time": "11:00",
+          "conf": "alta",
+          "outcome": "duplicado",
+          "reason": "Ya está en Hilo",
+          "title": "Igualá y ensayos de costaleros 2027"
+        },
+        {
+          "kind": "iguala",
+          "sub": "ensayo",
+          "date": "2027-01-30",
+          "time": "21:00",
+          "conf": "alta",
+          "outcome": "duplicado",
+          "reason": "Ya está en Hilo",
+          "title": "Igualá y ensayos de costaleros 2027"
+        },
+        {
+          "kind": "iguala",
+          "sub": "ensayo",
+          "date": "2027-02-06",
+          "time": "21:00",
+          "conf": "alta",
+          "outcome": "duplicado",
+          "reason": "Ya está en Hilo",
+          "title": "Igualá y ensayos de costaleros 2027"
+        }
+      ]
+    },
+    {
+      "origin": "https://www.hermandaddepasion.org",
+      "owner": "Pasión",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 15,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 1686,
+      "records": []
+    },
+    {
+      "origin": "https://www.hermandaddesanbernardo.com",
+      "owner": "Hermandad de San Bernardo",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 1,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 1805,
+      "records": []
+    },
+    {
+      "origin": "https://www.hermandadmisericordia.com",
+      "owner": "Hermandad de la Santa Caridad y Misericordia de Arahal",
+      "status": "ok",
+      "channel": "wordpress",
+      "items": 14,
+      "proposals": 0,
+      "outcomes": [],
+      "documents": 0,
+      "doubtful": 0,
+      "ms": 2136,
+      "records": []
+    }
+  ],
+  "ms": 62733,
+  "requests": {
+    "requests": 44,
+    "bytes": 1461772,
+    "hosts": {
+      "esperanzadetriana.es": 2,
+      "hermandad-estrella.org": 2,
+      "hermandadbuenfin.es": 2,
+      "hermandaddelamilagrosa.es": 2,
+      "hermandaddelased.org": 2,
+      "hermandaddelcachorro.org": 2,
+      "hermandaddelosdolores.org": 2,
+      "hermandaddelosestudiantes.es": 2,
+      "hermandaddemontesion.com": 2,
+      "hermandadsanroque.com": 2,
+      "lanzada.org": 2,
+      "laquintaangustia.org": 2,
+      "trescaidas.org": 2,
+      "veracruzsevilla.org": 2,
+      "www.amargura.org": 2,
+      "www.gran-poder.es": 2,
+      "www.hermandaddeelsilencio.org": 2,
+      "www.hermandaddelapaz.org": 2,
+      "www.hermandaddelaresurreccion.com": 2,
+      "www.hermandaddepasion.org": 2,
+      "www.hermandaddesanbernardo.com": 2,
+      "www.hermandadmisericordia.com": 2
+    }
+  },
+  "supabase": 75
+}
