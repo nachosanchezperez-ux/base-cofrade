@@ -190,7 +190,7 @@ for (const [file, name] of [
 
 test('el sitemap usa namespace v3 para no servir familias anteriores al lastmod de hubs', async () => {
   const source = await readFile(new URL('../app/sitemap.js', import.meta.url), 'utf8');
-  assert.match(source, /hilo-cofrade-public-sitemap-family-v3/);
+  assert.match(source, /hilo-cofrade-public-sitemap-family-v4/);
   assert.doesNotMatch(source, /hilo-cofrade-public-sitemap-family-v1/);
 });
 

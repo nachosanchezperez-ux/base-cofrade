@@ -507,7 +507,7 @@ async function buildPublicSitemapSegmentEntries(segment) {
 // (Hermandad del Prado, 14/10/2026) aunque la ruta se regenerase cada 15.
 const getCachedPublicSitemapSegmentEntries = unstable_cache(
   buildPublicSitemapSegmentEntries,
-  ['hilo-cofrade-public-sitemap-family-v3'],
+  ['hilo-cofrade-public-sitemap-family-v4'],
   { revalidate: 900, tags: ['seo-sitemap'] }
 );
 
