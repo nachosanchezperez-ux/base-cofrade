@@ -1,3 +1,4 @@
+import { extraordinaryEventOrganizer } from '@/lib/agenda-event-jsonld'
 import EventScheduleNotice from '@/components/EventScheduleNotice'
 import { previousEventStartDate } from '@/lib/event-schedule-change'
 import { agendaEventPerformers, agendaEventSeoDescription, agendaEventSeoTitle, hasPublishedRoute } from '@/lib/agenda-event-seo'
@@ -272,6 +273,7 @@ export default async function ExtraordinaryDetailPage({ params }) {
     ...(item.date ? { mainEntity: { '@id': `${canonicalUrl}#event` } } : {}),
     ...(item.heroImagePath ? { primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(item.heroImagePath) } } : {}),
   }
+  const eventOrganizer = extraordinaryEventOrganizer(item)
   const eventJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Event',
@@ -287,11 +289,11 @@ export default async function ExtraordinaryDetailPage({ params }) {
     ...(previousEventStartDate(item) ? { previousStartDate: previousEventStartDate(item) } : {}),
     ...(schemaEventStatus(item) ? { eventStatus: schemaEventStatus(item) } : {}),
     ...(item.heroImagePath ? { image: [absoluteUrl(item.heroImagePath)] } : {}),
-    ...(item.brotherhoodName ? {
+    ...(eventOrganizer.name ? {
       organizer: organizationJsonLdRef({
-      name: item.brotherhoodName,
-      path: item.brotherhoodHref ? item.brotherhoodHref : '',
-    }),
+        name: eventOrganizer.name,
+        path: eventOrganizer.href,
+      }),
     } : {}),
     ...(agendaEventPerformers(item.music).length ? { performer: agendaEventPerformers(item.music) } : {}),
     mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },

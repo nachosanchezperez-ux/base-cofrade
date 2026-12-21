@@ -5,6 +5,8 @@ import { STRUCTURED_MODEL_NAME } from '@/lib/ingest/structured/contract'
 import { GITHUB_ONLY_JOBS, ageLabel, groupRunsByJob } from '@/lib/panel/automations'
 import styles from '@/app/panel/panel.module.css'
 import SourceWatchRunner from './SourceWatchRunner'
+import WatchDocuments from './WatchDocuments'
+import { splitWatchDocuments } from '@/lib/panel/source-watch-documents'
 
 // HC-AUTOMATION-02 · Automatizaciones: solo lecturas (audit_log, Ingesta, Importar).
 export const metadata = { title: 'Automatizaciones · Panel' }
@@ -39,14 +41,18 @@ function RunLine({ run }) {
 export default async function AutomationsPage() {
   const user = await requirePanelUser()
   const supabase = await createClient()
-  const [runs, pendingDocs, openBatches] = await Promise.all([
+  const [runs, watchDocs, openBatches] = await Promise.all([
     supabase.from('audit_log').select('id, created_at, summary, actor_label, changed_fields').eq('object_type', 'automation_run').order('created_at', { ascending: false }).limit(60),
-    supabase.from('document_imports').select('id', { count: 'exact', head: true }).eq('model_name', STRUCTURED_MODEL_NAME).eq('status', 'review').eq('analysis->document->>origin', 'vigia'),
+    // Sin `input_text` ni registros: solo lo que se muestra en la lista.
+    supabase.from('document_imports').select('id, status, source_title, created_at, vigia:analysis->vigia, src:analysis->document->source, applied:application_summary->applied_count').eq('model_name', STRUCTURED_MODEL_NAME).eq('analysis->document->>origin', 'vigia').order('created_at', { ascending: false }).limit(40),
     supabase.from('bulk_imports').select('id', { count: 'exact', head: true }).in('status', ['staging', 'ready']).eq('metadata->>origin', 'vigia'),
   ])
   must(runs, 'No se pudo leer el historial de ejecuciones')
   const jobs = groupRunsByJob(runs.data || [])
-  const pending = { 'source-watch': pendingDocs.count ?? 0 }
+  must(watchDocs, 'No se pudieron leer las propuestas del vigía')
+  const documents = splitWatchDocuments(watchDocs.data || [])
+  const pending = { 'source-watch': documents.open.length }
+  const canEdit = ['admin', 'editor'].includes(user.role)
 
   return <div className={styles.pageWrap}>
     <header className={styles.pageHeader}>
@@ -72,6 +78,11 @@ export default async function AutomationsPage() {
       <SourceWatchRunner />
     </section> : null}
 
+    <section className={styles.editorSection} id="propuestas-vigia" aria-labelledby="watch-docs-title">
+      <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Revisión</span><h2 id="watch-docs-title">Propuestas del vigía</h2></div><p>Revisar abre la propuesta en Ingesta estructurada para aprobarla y prepararla. Descartar la cierra sin borrar nada; el vigía no vuelve a proponer esas citas.</p></div>
+      <WatchDocuments open={documents.open} closed={documents.closed} canEdit={canEdit} />
+    </section>
+
     {jobs.map((job) => <section key={job.job} className={styles.editorSection}>
       <div className={styles.sectionHeading}>
         <div><span className={styles.eyebrow}>{job.where}</span><h2>{job.label}</h2></div>
@@ -79,7 +90,7 @@ export default async function AutomationsPage() {
       </div>
       <div className={styles.panelCard}><div className={styles.moduleList}>
         {job.runs.length ? job.runs.map((run) => <RunLine key={run.id} run={run} />) : <div><span>Todavía no hay ninguna ejecución registrada.</span></div>}
-        {job.pendingHref ? <div><span>{job.job === 'source-watch' ? `${pending['source-watch']} propuestas del vigía esperan revisión` : 'Aportaciones en revisión'}</span><Link className={styles.rowLink} href={job.pendingHref}>Abrir <span>→</span></Link></div> : null}
+        {job.pendingHref ? <div><span>{job.job === 'source-watch' ? `${pending['source-watch']} propuestas del vigía esperan revisión` : 'Aportaciones en revisión'}</span><Link className={styles.rowLink} href={job.job === 'source-watch' ? '#propuestas-vigia' : job.pendingHref}>Abrir <span>→</span></Link></div> : null}
       </div></div>
     </section>)}
 

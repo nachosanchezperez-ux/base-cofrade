@@ -102,12 +102,13 @@ function Row({ entry, onOpen, muted }) {
   return (
     <li className={styles.rowItem} data-muted={muted ? 'true' : undefined}>
       <button type="button" className={styles.row} onClick={() => onOpen(item)}>
-        <span className={styles.time} data-open={state.kind === 'open' ? 'true' : undefined}>
+        {state.kind !== 'relative' ? <span className={styles.time} data-open={state.kind === 'open' ? 'true' : undefined}>
           <small>{lead}</small>
           <strong>{minutes !== undefined && minutes !== null && !(state.kind === 'open' && !state.knownEnd) ? formatBoardTime(minutes) : '—'}</strong>
-        </span>
+        </span> : null}
         <span className={styles.rowText}>
           <strong>{item.title}</strong>
+          {state.kind === 'relative' ? <span className={styles.subline}>{entry.statusLabel}</span> : null}
           <Subline entry={entry} />
         </span>
         {/* eslint-disable-next-line @next/next/no-img-element */}

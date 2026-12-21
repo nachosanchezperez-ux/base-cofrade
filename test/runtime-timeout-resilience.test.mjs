@@ -110,8 +110,8 @@ test('los directorios patrimoniales comparten caché y pueden propagar fallos a 
   const stepRoute = await read('app/pasos/localidad/[localidad]/page.js')
 
   assert.match(source, /unstable_cache/)
-  assert.match(source, /public-images-directory-v2/)
-  assert.match(source, /public-steps-directory-v2/)
+  assert.match(source, /public-images-directory-v4/)
+  assert.match(source, /public-steps-directory-v3/)
   assert.match(source, /throwOnError/)
   assert.match(source, /if \(isMissingPublicSupabaseConfig\(error\)\) return \[\]/)
   assert.match(publicErrors, /export function isMissingPublicSupabaseConfig/)

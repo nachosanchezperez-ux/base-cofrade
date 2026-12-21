@@ -12,7 +12,7 @@ import { breadcrumbJsonLd, collectionPageJsonLd, pageTitle } from '@/lib/seo'
 import { isStandaloneExtraordinaryPath } from '@/lib/agenda-event-url-policy'
 import { extraordinarySeoCopy, madridYear } from '@/lib/seo-calendar'
 import { plural, pluralWord } from '@/lib/plural'
-import { agendaEventListJsonLd } from '@/lib/agenda-event-jsonld'
+import { agendaEventListJsonLd, extraordinaryEventOrganizer } from '@/lib/agenda-event-jsonld'
 import { extraordinaryCalendarYear } from '@/lib/extraordinary-andalucia'
 import { daysUntil, madridDateKey } from '@/lib/relative-day'
 
@@ -66,11 +66,11 @@ function upcomingEventsJsonLd(items, name) {
       municipality: item.municipality,
       region: item.province,
       place: item.origin,
-      organizer: item.brotherhoodName,
-      organizerHref: item.brotherhoodHref,
-      summary: item.reason,
+      schemaOrganizer: extraordinaryEventOrganizer(item),
+      summary: item.reason || item.description,
       eventStatus: item.eventStatus,
       scheduleChange: item.scheduleChange,
+      isUpcoming: item.confirmation !== 'pending' && item.isUpcoming,
       isPast: !item.isUpcoming,
     })), { name, url: '/extraordinarias', limit: 40 })
 }
