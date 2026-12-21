@@ -27,7 +27,8 @@ function Piece({ piece }) {
     piece.origen && piece.origen.trim() !== piece.contexto?.trim() ? ['Origen y evolución', piece.origen] : null,
   ].filter(Boolean)
   const hasMore = piece.bendicion || piece.procedencia || piece.agentes?.length || story.length || technical.length
-  return <li className={styles.piece}>
+  // Ancla #pieza-… para que el cortejo (insignias) enlace a la pieza.
+  return <li className={styles.piece} id={piece.slug ? `pieza-${piece.slug}` : undefined}>
     {piece.imagen?.src ? <figure className={styles.thumb}>
       <Image src={piece.imagen.src} alt={piece.imagen.alt || piece.nombre} fill sizes="(max-width: 899px) 84px, 112px" />
     </figure> : null}

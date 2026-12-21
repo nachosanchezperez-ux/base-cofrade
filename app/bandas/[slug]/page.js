@@ -13,6 +13,7 @@ import { EntityChapter, EntityChapters, chapterNavItems } from '@/components/Ent
 import EntityLastUpdated from '@/components/EntityLastUpdated'
 import BandDiscographySection from '@/components/bands/BandDiscographySection'
 import BandFeaturePhoto from '@/components/BandFeaturePhoto'
+import FrontPhotoEdit from '@/components/FrontPhotoEdit'
 import MusicalRepertoiresSection from '@/components/MusicalRepertoiresSection'
 import ContextAgendaSection from '@/components/ContextAgendaSection'
 import HistoricalAccompanimentsRail from './HistoricalAccompanimentsRail'
@@ -338,6 +339,8 @@ export default async function BandDetailPage({ params }) {
           crestSrc: band.logoPath,
           crestAlt: `Logotipo de ${band.popularName}`,
           initials: band.popularName.slice(0, 2).toUpperCase(),
+          // Lápiz del logotipo con la sesión del Panel (#bandas-lapiz).
+          editSlug: band.slug,
         }}
       />
 
@@ -354,6 +357,7 @@ export default async function BandDetailPage({ params }) {
               credit={band.heroImageCredit}
               name={band.popularName}
               logoPath={band.logoPath}
+              editSlug={band.slug}
             /> : null}
             <div className={styles.overviewCopy}>
               <div className={styles.sectionHeading}>
@@ -361,6 +365,8 @@ export default async function BandDetailPage({ params }) {
                 <EntityLastUpdated value={band.updatedAt} />
               </div>
               {bandDescription ? <p>{bandDescription}</p> : null}
+              {/* Sin foto principal: «Añadir foto» solo con la sesión del Panel. */}
+              {band.heroImagePath ? null : <FrontPhotoEdit kind="bandPhoto" targetId={band.slug} targetName={band.popularName} placement="inline" />}
               {publicText(band.headquarters) && band.headquarters !== band.municipality ? (
                 <p className={styles.overviewFact}><span>Sede y local de ensayo</span> {band.headquarters}</p>
               ) : null}
@@ -591,7 +597,16 @@ export default async function BandDetailPage({ params }) {
 
       <OfficialLinks links={band.interestLinks} />
       <SourcesBlock sources={band.sources} />
-      <ContributeToEntity path={`/bandas/${band.slug}`} name={band.popularName} entityLabel="esta banda" />
+      <ContributeToEntity
+        path={`/bandas/${band.slug}`}
+        name={band.popularName}
+        entityLabel="esta banda"
+        actions={[
+          { label: 'Contrato, estreno o repertorio', category: 'musica' },
+          { label: 'Corregir un dato', category: 'correccion' },
+          { label: 'Enviar fotos', category: 'documentos' },
+        ]}
+      />
       </EntityChapter> : null}
       </EntityChapters>
     </div>

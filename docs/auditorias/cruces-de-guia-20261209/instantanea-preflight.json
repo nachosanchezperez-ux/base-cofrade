@@ -1,0 +1,762 @@
+{
+  "source_links": [],
+  "entities": [
+    {
+      "id": "3a000000-0000-0000-0000-000000000006",
+      "slug": "cayetano-gonzalez",
+      "name": "Cayetano González",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "75667214-b7e2-4997-8ee5-0b68bb7dfbc7",
+      "slug": "hermandad-de-la-o",
+      "name": "Hermandad de La O",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "3d52172b-4433-44ea-8621-fc2eca05e90f",
+      "slug": "manolo-y-antonio-doradores",
+      "name": "Manolo y Antonio Doradores",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "067f795c-8edb-493d-a794-70a86ece8fd4",
+      "slug": "antonio-martin-fernandez",
+      "name": "Antonio Martín Fernández",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "2d3a4242-c44f-4ec3-a239-aa01bd7af3c4",
+      "slug": "orfebreria-villarreal",
+      "name": "Orfebrería Villarreal",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "5bbe416c-95b8-4f19-9d25-b5f199f2cdf0",
+      "slug": "banda-cornetas-tambores-sagrada-columna-azotes-las-cigarreras",
+      "name": "Banda de Cornetas y Tambores Sagrada Columna y Azotes",
+      "status": "published",
+      "entity_type": "band"
+    },
+    {
+      "id": "206cf962-fd63-4fae-ad0d-9454554283d8",
+      "slug": "san-benito",
+      "name": "Hermandad de San Benito",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "60fbff45-0869-4811-b196-7323b95e53ce",
+      "slug": "hermandad-del-gran-poder-sevilla",
+      "name": "Hermandad del Gran Poder",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "c42e47a0-8609-4923-a215-67ae51ac3107",
+      "slug": "francisco-antonio-ruiz-gijon",
+      "name": "Francisco Antonio Ruiz Gijón",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "9c7c9ef6-1ced-45ff-b87c-1f461a091904",
+      "slug": "alejandro-marmolejo",
+      "name": "Alejandro Marmolejo",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "947590f0-b8f5-4056-8914-90c833819d18",
+      "slug": "hermandad-monte-sion-sevilla",
+      "name": "Hermandad de Monte-Sión",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "cccc5f4d-a960-49e2-a94b-7c878c661244",
+      "slug": "cruz-guia-san-esteban",
+      "name": "Cruz de Guía de San Esteban",
+      "status": "published",
+      "entity_type": "heritage_asset"
+    },
+    {
+      "id": "61cecd36-4482-4ac2-b9e0-96fb1d2cc037",
+      "slug": "cruz-guia-jesus-despojado-2024",
+      "name": "Cruz de Guía de Jesús Despojado",
+      "status": "published",
+      "entity_type": "heritage_asset"
+    },
+    {
+      "id": "60f1fb0e-89d6-47cf-aa87-c09a918e3128",
+      "slug": "manuel-seco-velasco",
+      "name": "Manuel Seco Velasco",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "ac38cae6-a014-4a34-a5f4-492f4e2b32cb",
+      "slug": "manuel-guzman-bejarano",
+      "name": "Manuel Guzmán Bejarano",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "1418a8f7-f57e-492e-90dc-76ec93e4d502",
+      "slug": "manuel-calvo-camacho",
+      "name": "Manuel Calvo Camacho",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "4f928676-80b1-4fc6-bbd1-76c0f12f06fa",
+      "slug": "cruz-guia-sed-sevilla",
+      "name": "Cruz de Guía de La Sed",
+      "status": "published",
+      "entity_type": "heritage_asset"
+    },
+    {
+      "id": "451a6ad7-80eb-4c79-9ffd-db3f8f932f71",
+      "slug": "instituto-andaluz-patrimonio-historico",
+      "name": "Instituto Andaluz del Patrimonio Histórico",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "c4d5e8c5-0613-44c0-ae2b-776c5cd69cf9",
+      "slug": "agrupacion-musical-juvenil-virgen-de-los-reyes-sevilla",
+      "name": "Agrupación Musical Juvenil Virgen de los Reyes",
+      "status": "published",
+      "entity_type": "band"
+    },
+    {
+      "id": "44ad7fd3-dc0b-4f71-ad65-67c42b37c07c",
+      "slug": "luis-sanchez-jimenez-dorador",
+      "name": "Luis Sánchez Jiménez",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "98349fb9-1d8c-46de-88ff-a0a284747fc2",
+      "slug": "cruz-guia-las-aguas",
+      "name": "Cruz de Guía de Las Aguas",
+      "status": "published",
+      "entity_type": "heritage_asset"
+    },
+    {
+      "id": "44015bc5-ae06-4010-a2df-e4ba5d1b5d32",
+      "slug": "artesania-hermanos-gonzalez",
+      "name": "Artesanía Hermanos González",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "63061429-f344-46ef-9c2a-f649496c671d",
+      "slug": "jesus-dominguez-orfebre",
+      "name": "Jesús Domínguez",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "a6b5855c-5fc7-47d7-8e60-9a2d8e7f3e9e",
+      "slug": "orfebreria-triana",
+      "name": "Orfebrería Triana",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "b1581405-02f6-4680-81ac-c7c1c9272d6b",
+      "slug": "cruz-guia-hermandad-trinidad-sevilla",
+      "name": "Cruz de Guía de la Hermandad de la Trinidad",
+      "status": "published",
+      "entity_type": "heritage_asset"
+    },
+    {
+      "id": "4ba5e53d-4251-4f12-b5ed-1631a5ad4997",
+      "slug": "cruz-guia-carreteria-1700",
+      "name": "Cruz de Guía de La Carretería",
+      "status": "published",
+      "entity_type": "heritage_asset"
+    },
+    {
+      "id": "1ae1b9c5-6db6-4106-a3dd-31c2a343335b",
+      "slug": "cruz-guia-penas-san-vicente",
+      "name": "Cruz de guía de Las Penas de San Vicente",
+      "status": "published",
+      "entity_type": "heritage_asset"
+    },
+    {
+      "id": "4994d166-adcc-4a52-84ec-61473540ed82",
+      "slug": "la-resurreccion",
+      "name": "La Resurrección",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "9f3636a3-6b3e-4a63-9cd2-2f08383158f3",
+      "slug": "agrupacion-musical-juvenil-santa-maria-magdalena-arahal",
+      "name": "Agrupación Musical Juvenil Santa María Magdalena de Arahal",
+      "status": "draft",
+      "entity_type": "band"
+    },
+    {
+      "id": "c0160800-8000-4000-8000-000000000010",
+      "slug": "cruz-de-guia-de-san-gonzalo-san-gonzalo",
+      "name": "Cruz de guía de San Gonzalo",
+      "status": "published",
+      "entity_type": "heritage_asset"
+    },
+    {
+      "id": "5e17de35-b32a-429a-a348-850a6794cb93",
+      "slug": "santa-cruz-jerusalen-silencio",
+      "name": "Santa Cruz en Jerusalén",
+      "status": "published",
+      "entity_type": "heritage_asset"
+    },
+    {
+      "id": "b2000000-0000-0000-0000-000000000001",
+      "slug": "hermandad-de-las-cigarreras",
+      "name": "Hermandad de Las Cigarreras",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "00dc20d4-b0f2-4ceb-a16f-b8d0d37d2fb6",
+      "slug": "vera-cruz-alcala-del-rio",
+      "name": "Hermandad de la Vera-Cruz de Alcalá del Río",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "47209727-3e34-4d0f-91a9-9005388b2420",
+      "slug": "francisco-verdugo-tallista",
+      "name": "Francisco Verdugo",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "05c7d9b0-06e0-46fb-94ec-1b2aaebb86cc",
+      "slug": "vera-cruz-sevilla",
+      "name": "Hermandad de la Vera+Cruz",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "218bf3a6-9e00-4691-8306-bd86627a5d19",
+      "slug": "agrupacion-musical-maria-santisima-de-las-angustias-coronada",
+      "name": "Los Gitanos Juvenil",
+      "status": "published",
+      "entity_type": "band"
+    },
+    {
+      "id": "985fce33-efbf-4943-88f8-cf8196ec5cc0",
+      "slug": "cruz-guia-buen-fin-sevilla",
+      "name": "Cruz de Guía del Buen Fin",
+      "status": "published",
+      "entity_type": "heritage_asset"
+    },
+    {
+      "id": "959d0b76-a32a-4c27-8930-56670f7ff7c6",
+      "slug": "hiniesta-cruz-de-guia-de-la-hiniesta",
+      "name": "Cruz de Guía de la Hiniesta",
+      "status": "published",
+      "entity_type": "heritage_asset"
+    },
+    {
+      "id": "7ef7b631-014d-4cac-8952-368558edac1a",
+      "slug": "soledad-cruz-de-guia-de-la-soledad",
+      "name": "Cruz de Guía de la Soledad",
+      "status": "published",
+      "entity_type": "heritage_asset"
+    },
+    {
+      "id": "c0b5681b-152b-47c2-89c5-a2bb96bb36f4",
+      "slug": "san-jose-obrero-sevilla",
+      "name": "San José Obrero",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "2a7c6722-f973-4a29-8201-d82ca2d62ebd",
+      "slug": "amargura-alcala-guadaira",
+      "name": "Hermandad de la Amargura de Alcalá de Guadaíra",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "a4220000-0000-0000-0000-000000000001",
+      "slug": "hermandad-de-pino-montano",
+      "name": "Hermandad de Pino Montano",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "ba7de89e-2e31-436a-9dbf-060d76bf0877",
+      "slug": "pasion-cofrade",
+      "name": "Pasión Cofrade",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "0978bcd8-f990-4e5a-b3db-32e60f50466d",
+      "slug": "hermandad-jesus-despojado-sevilla",
+      "name": "Jesús Despojado",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "76eebd4c-3364-4744-9b12-2f4f37331e83",
+      "slug": "hermandad-de-la-exaltacion-sevilla",
+      "name": "La Exaltación",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "7520e2c5-93b7-41c3-a396-615a2e99653e",
+      "slug": "manuel-mazuecos",
+      "name": "Manuel Mazuecos",
+      "status": "published",
+      "entity_type": "agent"
+    },
+    {
+      "id": "f3f06e37-23cd-4ab4-8129-21c9f8acadd3",
+      "slug": "hermandad-esperanza-de-triana-sevilla",
+      "name": "Esperanza de Triana",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "aae6486d-3c23-4ffe-a7b3-17d737233155",
+      "slug": "hermandad-de-la-amargura",
+      "name": "Hermandad de la Amargura",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "ab27122c-a4c6-4f3f-bfbd-1055356f8a7e",
+      "slug": "siete-palabras-cruz-guia",
+      "name": "Cruz de guía · Siete Palabras",
+      "status": "published",
+      "entity_type": "heritage_asset"
+    },
+    {
+      "id": "fca6ffda-bf99-436d-9a04-6de87d764670",
+      "slug": "hermandad-del-cachorro",
+      "name": "Hermandad del Cachorro",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "a4220000-0000-0000-0000-000000000003",
+      "slug": "hermandad-de-la-paz",
+      "name": "Hermandad de la Paz",
+      "status": "published",
+      "entity_type": "brotherhood"
+    },
+    {
+      "id": "61bc9d3c-73ad-41e8-96b9-44056c223823",
+      "slug": "agrupacion-musical-juvenil-maria-santisima-rocio-sevilla",
+      "name": "Agrupación Musical Juvenil María Santísima del Rocío",
+      "status": "published",
+      "entity_type": "band"
+    },
+    {
+      "id": "75800453-5027-4e6a-91b9-911a4420d886",
+      "slug": "bct-san-juan-evangelista-triana",
+      "name": "Banda de Cornetas y Tambores San Juan Evangelista de Triana",
+      "status": "published",
+      "entity_type": "band"
+    },
+    {
+      "id": "2b62f5ad-d418-4cf7-819c-86e4023b9952",
+      "slug": "bct-jesus-nazareno-sevilla",
+      "name": "Banda de Cornetas y Tambores Jesús Nazareno de Sevilla",
+      "status": "published",
+      "entity_type": "band"
+    },
+    {
+      "id": "ae28d873-487d-4dc0-a541-de95ebceb786",
+      "slug": "bct-juvenil-centuria-romana-macarena",
+      "name": "Banda de Cornetas y Tambores Juvenil de la Centuria Romana Macarena",
+      "status": "published",
+      "entity_type": "band"
+    },
+    {
+      "id": "b3db0b38-3fe1-42fd-8caf-b4ec6de3a504",
+      "slug": "cruz-de-guia-macarena",
+      "name": "Cruz de Guía de la Macarena",
+      "status": "published",
+      "entity_type": "heritage_asset"
+    }
+  ],
+  "music_accompaniment_periods": [
+    {
+      "id": "e023abb5-5dc4-4e02-8c2a-321b92dca891",
+      "brotherhood_entity_id": "c6100000-0000-4000-8000-000000000008",
+      "band_entity_id": "c6000000-0000-4000-8000-000000000002",
+      "position": "Cruz de Guía · sección juvenil",
+      "year_from": 2026,
+      "year_to": null
+    },
+    {
+      "id": "8a71eb86-8674-4a02-b406-765cb5959423",
+      "brotherhood_entity_id": "a4220000-0000-0000-0000-000000000001",
+      "band_entity_id": "543613d9-cae7-4430-a4c9-d3160f0fc358",
+      "position": "Cruz de Guía · sección juvenil",
+      "year_from": 2010,
+      "year_to": null
+    },
+    {
+      "id": "525f8c35-9157-4f69-8179-d639cf7c27de",
+      "brotherhood_entity_id": "a4220000-0000-0000-0000-000000000003",
+      "band_entity_id": "543613d9-cae7-4430-a4c9-d3160f0fc358",
+      "position": "Cruz de Guía · sección juvenil",
+      "year_from": 2026,
+      "year_to": null
+    },
+    {
+      "id": "78afda1b-c942-4725-b93f-2bf2c9fc9e4b",
+      "brotherhood_entity_id": "c6100000-0000-4000-8000-000000000003",
+      "band_entity_id": "543613d9-cae7-4430-a4c9-d3160f0fc358",
+      "position": "Cruz de Guía · sección juvenil",
+      "year_from": null,
+      "year_to": null
+    },
+    {
+      "id": "cc8f78ed-ab78-4926-b15f-ca5d6e0dc7d3",
+      "brotherhood_entity_id": "4e4034ab-f8f6-46dd-a458-26314edfd510",
+      "band_entity_id": "543613d9-cae7-4430-a4c9-d3160f0fc358",
+      "position": "Cruz de Guía · sección juvenil",
+      "year_from": 2023,
+      "year_to": null
+    },
+    {
+      "id": "25408b4f-f434-4b1d-9e67-8a98ae93200a",
+      "brotherhood_entity_id": "dc7f2757-ed02-4cd6-a0e0-ef112d5b6515",
+      "band_entity_id": "543613d9-cae7-4430-a4c9-d3160f0fc358",
+      "position": "Cruz de Guía · sección juvenil",
+      "year_from": 2019,
+      "year_to": null
+    }
+  ],
+  "outing_music_positions": [
+    {
+      "id": "520872df-00b9-364e-0d15-f8f5b97090f1",
+      "outing_id": "dee3a1c9-3da8-402a-bc74-d5e954818324",
+      "sequence_no": 1,
+      "position_code": "cross_guide"
+    }
+  ],
+  "sources": [
+    {
+      "id": "6693dcd6-5f65-4ad6-a107-802509a12b27",
+      "url": "https://www.hermandades-de-sevilla.org/semanasanta/ls_san_gonzalo.html",
+      "created_at": "2026-08-23 18:19:27.472743+00"
+    },
+    {
+      "id": "18e8e08a-2e92-40a7-835b-bace82d12ede",
+      "url": "https://www.hermandades-de-sevilla.org/semanasanta/madrug_la_macarena.html",
+      "created_at": "2026-08-22 10:22:21.705131+00"
+    },
+    {
+      "id": "cb7cfcee-523f-48e9-bbe9-94f964a0e342",
+      "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/",
+      "created_at": "2026-09-02 11:50:47.75792+00"
+    },
+    {
+      "id": "298e22cd-bd9f-44b2-bc68-08485445afec",
+      "url": "https://www.hermandades-de-sevilla.org/semanasanta/madrug_la_macarena.html",
+      "created_at": "2026-09-02 11:53:32.919645+00"
+    },
+    {
+      "id": "55083df9-d813-4cf0-87bf-edd58862c817",
+      "url": "https://veracruzsevilla.org/hermandad/reglas/titulo-iii-de-los-cultos-y-la-espiritualidad/",
+      "created_at": "2026-09-14 08:26:41.104542+00"
+    },
+    {
+      "id": "64288517-7b12-4495-a8d9-3c9034b680ba",
+      "url": "https://files.qualifio.com/library/prisa_noticias/emails/emisoras%202026/radio%20sevilla_%20cruz%20de%20guia%202026.pdf",
+      "created_at": "2026-09-14 08:26:41.104542+00"
+    },
+    {
+      "id": "6b5440b2-004c-4ece-a9fb-dad20cf70428",
+      "url": "https://hermandadbuenfin.es/cortejo/",
+      "created_at": "2026-09-14 10:59:38.695894+00"
+    },
+    {
+      "id": "b5b287e5-afce-41f4-aa72-f12c520c7bff",
+      "url": "https://www.hermandades-de-sevilla.org/semanasanta/js_columna_y_azotes.html",
+      "created_at": "2026-09-14 15:35:34.753518+00"
+    },
+    {
+      "id": "0e284b89-42ef-45d0-818f-e83545327e80",
+      "url": "https://siete-palabras.com/enseres/",
+      "created_at": "2026-10-25 22:02:51.293111+00"
+    },
+    {
+      "id": "ce3765f1-6e5e-4034-9f0d-ae57441651ec",
+      "url": "https://hermandadbuenfin.es/cortejo/",
+      "created_at": "2026-12-06 21:30:57.96303+00"
+    },
+    {
+      "id": "43fd083f-8f8e-47f8-a758-90601cc0a6f3",
+      "url": "https://cofradiasweb.wordpress.com/cortejo-de-la-macarena/",
+      "created_at": "2026-12-09 16:52:52.831662+00"
+    }
+  ],
+  "agents": [],
+  "heritage_interventions": [
+    {
+      "id": "0d888a60-b3f5-40bd-96db-aa7c852aa5f3",
+      "target_entity_id": "98349fb9-1d8c-46de-88ff-a0a284747fc2",
+      "agent_entity_id": "37232fa5-07f8-4481-949c-78056afd6948",
+      "discipline": "Orfebrería",
+      "intervention_type": "enrichment"
+    }
+  ],
+  "outing_music_assignments": [
+    {
+      "id": "06eb2ea1-c835-4349-84df-052e62893e78",
+      "music_position_id": "c997d3ad-04b1-475a-ae65-f29d1eb91045",
+      "band_entity_id": "5bbe416c-95b8-4f19-9d25-b5f199f2cdf0",
+      "sequence_no": 1
+    },
+    {
+      "id": "f410cc9c-ddfa-4be0-8990-305de49022c8",
+      "music_position_id": "456ad724-cff0-4339-8c6f-2d5a514fd348",
+      "band_entity_id": "c4d5e8c5-0613-44c0-ae2b-776c5cd69cf9",
+      "sequence_no": 2
+    },
+    {
+      "id": "81d25750-4f5f-4924-bdf0-bbbb3e33df51",
+      "music_position_id": "456ad724-cff0-4339-8c6f-2d5a514fd348",
+      "band_entity_id": "c6000000-0000-4000-8000-000000000002",
+      "sequence_no": 1
+    },
+    {
+      "id": "321843a9-a693-4b48-9f7d-c6b818c5e5fa",
+      "music_position_id": "235ae75f-7edd-48a8-a056-3aaa089ae133",
+      "band_entity_id": "c4d5e8c5-0613-44c0-ae2b-776c5cd69cf9",
+      "sequence_no": 1
+    },
+    {
+      "id": "a0a97df5-d52a-5007-8236-69cd29088a9d",
+      "music_position_id": "a6f12986-2c7f-5e9e-997f-2195b9a793fc",
+      "band_entity_id": "31d1e0bc-0047-457f-86b5-756d4d0d2a3b",
+      "sequence_no": 1
+    },
+    {
+      "id": "b676464a-4a10-9220-0a29-fab035970d04",
+      "music_position_id": "bd7d7d7e-5bbe-98f6-90e9-37f21e265f04",
+      "band_entity_id": "218bf3a6-9e00-4691-8306-bd86627a5d19",
+      "sequence_no": 1
+    },
+    {
+      "id": "685df6b8-d961-12f3-b819-137b17717449",
+      "music_position_id": "520872df-00b9-364e-0d15-f8f5b97090f1",
+      "band_entity_id": "c6000000-0000-4000-8000-000000000002",
+      "sequence_no": 1
+    },
+    {
+      "id": "2ab26117-ab5a-6fdb-14e5-c4af52900b4e",
+      "music_position_id": "f6f7b48e-541c-357d-5669-92c05842505e",
+      "band_entity_id": "543613d9-cae7-4430-a4c9-d3160f0fc358",
+      "sequence_no": 1
+    }
+  ],
+  "heritage_assets": [
+    {
+      "entity_id": "61cecd36-4482-4ac2-b9e0-96fb1d2cc037",
+      "asset_type": "Insignia",
+      "parent_entity_id": "0978bcd8-f990-4e5a-b3db-32e60f50466d",
+      "is_current": true
+    },
+    {
+      "entity_id": "c0160800-8000-4000-8000-000000000010",
+      "asset_type": "Insignia",
+      "parent_entity_id": "c1000000-0000-0000-0000-000000000003",
+      "is_current": true
+    },
+    {
+      "entity_id": "4f928676-80b1-4fc6-bbd1-76c0f12f06fa",
+      "asset_type": "Cruz de Guía",
+      "parent_entity_id": "7a576010-348d-4ec1-a253-00ec9849dcd8",
+      "is_current": true
+    },
+    {
+      "entity_id": "cccc5f4d-a960-49e2-a94b-7c878c661244",
+      "asset_type": "Cruz de Guía",
+      "parent_entity_id": "36b4d5c1-f7bb-4025-a09a-948e0d5d188f",
+      "is_current": true
+    },
+    {
+      "entity_id": "98349fb9-1d8c-46de-88ff-a0a284747fc2",
+      "asset_type": "Cruz de Guía",
+      "parent_entity_id": "dc7f2757-ed02-4cd6-a0e0-ef112d5b6515",
+      "is_current": true
+    },
+    {
+      "entity_id": "b1581405-02f6-4680-81ac-c7c1c9272d6b",
+      "asset_type": "Cruz de Guía",
+      "parent_entity_id": "c1000000-0000-0000-0000-000000000008",
+      "is_current": true
+    },
+    {
+      "entity_id": "4ba5e53d-4251-4f12-b5ed-1631a5ad4997",
+      "asset_type": "Insignia",
+      "parent_entity_id": "c1000000-0000-0000-0000-000000000007",
+      "is_current": true
+    },
+    {
+      "entity_id": "1ae1b9c5-6db6-4106-a3dd-31c2a343335b",
+      "asset_type": "Cruz de guía",
+      "parent_entity_id": "fa4d9209-21e4-4a75-ad30-57892de21dfa",
+      "is_current": true
+    },
+    {
+      "entity_id": "ab27122c-a4c6-4f3f-bfbd-1055356f8a7e",
+      "asset_type": "Enser",
+      "parent_entity_id": "5aa62413-8a21-4aa0-ac94-a281435ef306",
+      "is_current": true
+    },
+    {
+      "entity_id": "5e17de35-b32a-429a-a348-850a6794cb93",
+      "asset_type": "Cruz titular",
+      "parent_entity_id": "f94f1ab8-b8e9-4a94-ace4-a0b6c6c1c4e5",
+      "is_current": true
+    },
+    {
+      "entity_id": "985fce33-efbf-4943-88f8-cf8196ec5cc0",
+      "asset_type": "Insignia procesional",
+      "parent_entity_id": "4e4034ab-f8f6-46dd-a458-26314edfd510",
+      "is_current": true
+    },
+    {
+      "entity_id": "959d0b76-a32a-4c27-8930-56670f7ff7c6",
+      "asset_type": "Insignia procesional",
+      "parent_entity_id": "c6100000-0000-4000-8000-000000000008",
+      "is_current": true
+    },
+    {
+      "entity_id": "7ef7b631-014d-4cac-8952-368558edac1a",
+      "asset_type": "Insignia procesional",
+      "parent_entity_id": "09d2a6f8-d498-4881-a549-468c5e0793fe",
+      "is_current": true
+    },
+    {
+      "entity_id": "b3db0b38-3fe1-42fd-8caf-b4ec6de3a504",
+      "asset_type": "Cruz de Guía",
+      "parent_entity_id": "9da8a301-5014-4783-b143-88261934f22b",
+      "is_current": true
+    }
+  ],
+  "outings": [
+    {
+      "id": "195e7c51-4e9d-4a1e-a653-2a264b26b33c",
+      "title": "Estación de Penitencia del Jueves Santo 2026",
+      "status": "published",
+      "outing_date": "2026-04-02"
+    },
+    {
+      "id": "8cc774dc-62c8-4757-af33-1e62c5d60147",
+      "title": "La Sed · Estación de Penitencia 2026",
+      "status": "published",
+      "outing_date": "2026-04-01"
+    },
+    {
+      "id": "647d7025-7c18-4528-8224-63e0e4d9388d",
+      "title": "Santa Genoveva · Estación de Penitencia 2026",
+      "status": "published",
+      "outing_date": "2026-03-30"
+    },
+    {
+      "id": "d5c987fe-552e-4a80-82d2-27f04fdb0bf8",
+      "title": "La Candelaria · Estación de Penitencia 2026",
+      "status": "published",
+      "outing_date": "2026-03-31"
+    },
+    {
+      "id": "c0160800-b000-4000-8000-000000000001",
+      "title": "Estación de Penitencia · Lunes Santo 2026",
+      "status": "published",
+      "outing_date": "2026-03-30"
+    },
+    {
+      "id": "86eb12f5-d12a-42f8-b803-860df12ad426",
+      "title": "La Milagrosa · Estación de Penitencia 2026",
+      "status": "published",
+      "outing_date": "2026-03-28"
+    },
+    {
+      "id": "3850c8a8-b3d1-4e85-ac9b-26c2f6e078fc",
+      "title": "Esperanza de Triana · Estación de Penitencia 2026",
+      "status": "published",
+      "outing_date": "2026-04-03"
+    },
+    {
+      "id": "5f49d2a6-495e-4284-b90b-407fc1862284",
+      "title": "Torreblanca · Estación de Penitencia 2026",
+      "status": "published",
+      "outing_date": "2026-03-28"
+    },
+    {
+      "id": "2b0e4465-cf02-4f51-8155-1c13a7617d2a",
+      "title": "El Buen Fin · Estación de Penitencia 2026",
+      "status": "published",
+      "outing_date": "2026-04-01"
+    },
+    {
+      "id": "441a9f2b-019b-4afd-82b9-29f03d35aa84",
+      "title": "Estación de penitencia del Domingo de Ramos 2026",
+      "status": "published",
+      "outing_date": "2026-03-29"
+    },
+    {
+      "id": "ef206835-3c75-4979-a4cb-c4c1ff8416de",
+      "title": "Los Gitanos · Estación de Penitencia 2026",
+      "status": "published",
+      "outing_date": "2026-04-03"
+    },
+    {
+      "id": "58c0afcc-8702-4626-8e9a-8f58c699ba61",
+      "title": "Estación de penitencia · Domingo de Ramos 2026",
+      "status": "published",
+      "outing_date": "2026-03-29"
+    },
+    {
+      "id": "7a98961d-da9b-4db7-82bc-daf2c857c4f1",
+      "title": "Estación de penitencia de la Sagrada Lanzada 2026",
+      "status": "published",
+      "outing_date": "2026-04-01"
+    },
+    {
+      "id": "17000000-0000-0000-0000-000000000001",
+      "title": "Estación de Penitencia 2026",
+      "status": "published",
+      "outing_date": "2026-04-01"
+    },
+    {
+      "id": "932a91ef-3585-4aca-b0d9-18d0b4125501",
+      "title": "La Redención · Estación de Penitencia 2026",
+      "status": "published",
+      "outing_date": "2026-03-30"
+    },
+    {
+      "id": "f6068289-635b-4f60-aa59-cb27151b7312",
+      "title": "Las Aguas · Estación de Penitencia 2026",
+      "status": "published",
+      "outing_date": "2026-03-30"
+    },
+    {
+      "id": "a4a9579a-f0de-4c35-b47c-b46dc579e469",
+      "title": "La Macarena · Estación de Penitencia 2026",
+      "status": "published",
+      "outing_date": "2026-04-03"
+    }
+  ]
+}

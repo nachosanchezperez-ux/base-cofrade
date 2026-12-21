@@ -1,0 +1,4990 @@
+[
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "historical_context": "El diseño toma como antecedente una cruz de Juan Manuel Rodríguez Ojeda."
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "b3db0b38-3fe1-42fd-8caf-b4ec6de3a504"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "488fad8a-6bf8-5389-8976-85f337f671b8",
+      "discipline": "Orfebrería",
+      "intervention_type": "Ejecución",
+      "element_name": "Orfebrería",
+      "status": "draft",
+      "date_from_text": "1955"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "b3db0b38-3fe1-42fd-8caf-b4ec6de3a504"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "60f1fb0e-89d6-47cf-aa87-c09a918e3128"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "14d6d2f0-4c99-53de-b32e-42aaf30ffe0f",
+      "scope": "Patrimonio",
+      "notes": "Macarena · Ejecución · Orfebrería"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://cofradiasweb.wordpress.com/cortejo-de-la-macarena/"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "488fad8a-6bf8-5389-8976-85f337f671b8"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "a51287a3-d543-5c3c-872b-287f35f9c3bd",
+      "name": "Manuel Romero Roldán",
+      "slug": "manuel-romero-roldan",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "person"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "a51287a3-d543-5c3c-872b-287f35f9c3bd"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "6495341e-9dc0-5319-86c5-331ad0db8392",
+      "scope": "Patrimonio",
+      "notes": "Diseño · Diseño de la cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://cofradiasweb.wordpress.com/cortejo-de-la-macarena/"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "a51287a3-d543-5c3c-872b-287f35f9c3bd"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "79c7a802-a3a1-561f-a970-53e9e1e0b67c",
+      "discipline": "Diseño de la cruz",
+      "intervention_type": "Diseño",
+      "element_name": "Diseño de la cruz",
+      "status": "draft",
+      "date_from_text": "1955"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "b3db0b38-3fe1-42fd-8caf-b4ec6de3a504"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "a51287a3-d543-5c3c-872b-287f35f9c3bd"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "ea622aa6-f527-5283-9a00-91819b86decc",
+      "scope": "Patrimonio",
+      "notes": "Macarena · Diseño · Diseño de la cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://cofradiasweb.wordpress.com/cortejo-de-la-macarena/"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "79c7a802-a3a1-561f-a970-53e9e1e0b67c"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "58bd4bc9-f17d-5084-b294-e6e7d7a809e0",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · La O",
+      "slug": "cruz-de-guia-hermandad-de-la-o",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "El escudo ocupa la cartela del crucero. Los casquetes y las ráfagas pertenecen al trabajo de orfebrería.",
+      "date_from_text": "1903 (estreno en 1904)",
+      "materials": "Cedro, palo de rosa, ébano y metal plateado",
+      "technique": "Chapado, cincelado y repujado",
+      "historical_context": "La orfebrería combinaba originalmente superficies doradas y plateadas.",
+      "provenance_text": "Donación de José María de Rojas y Ezpeleta, marqués de Alventos.",
+      "is_current": true,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "58bd4bc9-f17d-5084-b294-e6e7d7a809e0"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "75667214-b7e2-4997-8ee5-0b68bb7dfbc7"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "1764ecda-1a51-51c8-9164-0552b657879b",
+      "name": "Cruz de guía · La O · hermandaddelao.es",
+      "url": "https://www.hermandaddelao.es/patrimonio-insignias-cruz-de-guia",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "hermandaddelao.es",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "21256c28-72b6-571d-ab22-263e4715dffd",
+      "scope": "Patrimonio",
+      "notes": "La O · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelao.es/patrimonio-insignias-cruz-de-guia"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "58bd4bc9-f17d-5084-b294-e6e7d7a809e0"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "28cb6bde-abaf-5d75-a780-f1c882bda4be",
+      "name": "Joaquín Ferreira",
+      "slug": "joaquin-ferreira",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "person"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "28cb6bde-abaf-5d75-a780-f1c882bda4be"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "84baf2a6-86d2-5889-85c4-7ee3db9764ec",
+      "scope": "Patrimonio",
+      "notes": "Ejecución · Madera"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelao.es/patrimonio-insignias-cruz-de-guia"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "28cb6bde-abaf-5d75-a780-f1c882bda4be"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "689123f4-f8be-505d-96ab-c18b980c1372",
+      "discipline": "Madera",
+      "intervention_type": "Ejecución",
+      "element_name": "Madera",
+      "status": "draft",
+      "date_from_text": "1903"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "58bd4bc9-f17d-5084-b294-e6e7d7a809e0"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "28cb6bde-abaf-5d75-a780-f1c882bda4be"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "9f4e584b-2ba9-517c-980f-bf8ffe7c24e6",
+      "scope": "Patrimonio",
+      "notes": "La O · Ejecución · Madera"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelao.es/patrimonio-insignias-cruz-de-guia"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "689123f4-f8be-505d-96ab-c18b980c1372"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "9c2c355b-f732-5ea5-b093-d5a075179479",
+      "name": "Manuel Seco Imberg",
+      "slug": "manuel-seco-imberg",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "person"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "9c2c355b-f732-5ea5-b093-d5a075179479"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "07f3b755-7905-50de-b7da-d82f027f39f3",
+      "scope": "Patrimonio",
+      "notes": "Ejecución · Orfebrería"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelao.es/patrimonio-insignias-cruz-de-guia"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "9c2c355b-f732-5ea5-b093-d5a075179479"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "8321ccda-1076-5d34-9a14-f1c074705db0",
+      "discipline": "Orfebrería",
+      "intervention_type": "Ejecución",
+      "element_name": "Orfebrería",
+      "status": "draft",
+      "date_from_text": "1903"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "58bd4bc9-f17d-5084-b294-e6e7d7a809e0"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "9c2c355b-f732-5ea5-b093-d5a075179479"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "bf9d89c7-5bf9-59e8-baf0-71b8f31026f8",
+      "scope": "Patrimonio",
+      "notes": "La O · Ejecución · Orfebrería"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelao.es/patrimonio-insignias-cruz-de-guia"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "8321ccda-1076-5d34-9a14-f1c074705db0"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Las cartelas representan instrumentos de la Pasión y los dolores de María.",
+      "date_from_text": "Bendecida en 2024",
+      "materials": "Cedro de Brasil, oro fino y pintura al óleo",
+      "technique": "Talla, pintura al óleo, dorado y orfebrería",
+      "historical_context": "La insignia anterior, procedente de Santa Genoveva, se conserva en las dependencias de la hermandad.",
+      "blessing_date": "2024-02-20"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "61cecd36-4482-4ac2-b9e0-96fb1d2cc037"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "e2ab6f79-3cc3-5c61-9d0b-c32a802289b7",
+      "name": "Cruz de guía · Jesús Despojado · jesusdespojado.org",
+      "url": "https://jesusdespojado.org/insignias",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "jesusdespojado.org",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "a8771805-c2aa-59a3-9a6d-a6ffe29266a2",
+      "scope": "Patrimonio",
+      "notes": "Jesús Despojado · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://jesusdespojado.org/insignias"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "61cecd36-4482-4ac2-b9e0-96fb1d2cc037"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "3fdb7ee6-4a2e-552c-a88b-7cc5261c7bec",
+      "name": "Cruz de guía · Jesús Despojado · artesacro.org",
+      "url": "https://www.artesacro.org/Noticia/Ver/154773/asi-es-nueva-cruz-guia-hermandad-ntro-padre-jesus-despojado",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "artesacro.org",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "63b05c75-8481-56f5-bf34-eaa0273321cd",
+      "scope": "Patrimonio",
+      "notes": "Jesús Despojado · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.artesacro.org/Noticia/Ver/154773/asi-es-nueva-cruz-guia-hermandad-ntro-padre-jesus-despojado"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "61cecd36-4482-4ac2-b9e0-96fb1d2cc037"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "04393cfc-3119-5178-990f-b67887876753",
+      "discipline": "Diseño y talla",
+      "intervention_type": "Diseño y ejecución",
+      "element_name": "Diseño y talla",
+      "status": "draft",
+      "date_from_text": "2024"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "61cecd36-4482-4ac2-b9e0-96fb1d2cc037"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "47209727-3e34-4d0f-91a9-9005388b2420"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "82d93615-b1ea-593e-9920-c59755502590",
+      "scope": "Patrimonio",
+      "notes": "Jesús Despojado · Diseño y ejecución · Diseño y talla"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.artesacro.org/Noticia/Ver/154773/asi-es-nueva-cruz-guia-hermandad-ntro-padre-jesus-despojado"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "04393cfc-3119-5178-990f-b67887876753"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "0158c773-3466-56f3-95a6-d4924f08d6fa",
+      "discipline": "Pintura de cartelas",
+      "intervention_type": "Ejecución",
+      "element_name": "Pintura de cartelas",
+      "status": "draft",
+      "date_from_text": "2024"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "61cecd36-4482-4ac2-b9e0-96fb1d2cc037"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "7520e2c5-93b7-41c3-a396-615a2e99653e"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "7d55e55c-ef72-5dbc-b0a8-0726861fd2bd",
+      "scope": "Patrimonio",
+      "notes": "Jesús Despojado · Ejecución · Pintura de cartelas"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://jesusdespojado.org/insignias"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "0158c773-3466-56f3-95a6-d4924f08d6fa"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "dae5afe8-c3e2-5f6e-9f47-917176e010b7",
+      "discipline": "Dorado",
+      "intervention_type": "Ejecución",
+      "element_name": "Dorado",
+      "status": "draft",
+      "date_from_text": "2024"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "61cecd36-4482-4ac2-b9e0-96fb1d2cc037"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "44015bc5-ae06-4010-a2df-e4ba5d1b5d32"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "5047c00e-8666-5bee-9d20-f7bde0582c4f",
+      "scope": "Patrimonio",
+      "notes": "Jesús Despojado · Ejecución · Dorado"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://jesusdespojado.org/insignias"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "dae5afe8-c3e2-5f6e-9f47-917176e010b7"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "a7e3e1ef-1871-5ed4-a6c0-ab3ce6b16db7",
+      "discipline": "Orfebrería",
+      "intervention_type": "Ejecución",
+      "element_name": "Orfebrería",
+      "status": "draft",
+      "date_from_text": "2024"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "61cecd36-4482-4ac2-b9e0-96fb1d2cc037"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "9c7c9ef6-1ced-45ff-b87c-1f461a091904"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "1f0a155f-17ed-5190-a581-be651150f7cb",
+      "scope": "Patrimonio",
+      "notes": "Jesús Despojado · Ejecución · Orfebrería"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://jesusdespojado.org/insignias"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "a7e3e1ef-1871-5ed4-a6c0-ab3ce6b16db7"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Las ráfagas se estrenaron en 1981. La ornamentación metálica se completó en 1983. Lleva el escudo en el centro y pináculos en los extremos."
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "4f928676-80b1-4fc6-bbd1-76c0f12f06fa"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "deeb191a-3e3a-508b-9dad-a075f06830bf",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · La Amargura",
+      "slug": "cruz-de-guia-hermandad-de-la-amargura",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Los medallones de las cantoneras reúnen signos de la Pasión. La cruz de Malta del centro procede del senatus.",
+      "date_from_text": "1941",
+      "materials": "Madera teñida de negro y plata",
+      "technique": "Orfebrería sobre madera y cincelado",
+      "historical_context": "Sustituyó a una obra semejante del mismo artífice, perdida en 1936.",
+      "dimensions_text": "280 × 148 cm",
+      "is_current": true,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "deeb191a-3e3a-508b-9dad-a075f06830bf"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "aae6486d-3c23-4ffe-a7b3-17d737233155"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "e3a1321b-6a3a-5027-a4db-02596c58a2b6",
+      "name": "Cruz de guía · Amargura · amargura.org",
+      "url": "https://www.amargura.org/cruz-de-guia-2",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "amargura.org",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "3725302c-0fae-56c3-916b-3b19d05513b4",
+      "scope": "Patrimonio",
+      "notes": "Amargura · Cotejo documental. La hermandad fecha la pieza en 1941. El Consejo menciona un diseño de 1951. Se conserva la datación de la ficha monográfica. Jaime Rodríguez firma las fotografías de esa página."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.amargura.org/cruz-de-guia-2"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "deeb191a-3e3a-508b-9dad-a075f06830bf"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "72134481-3723-54b7-8ab1-5e0303140905",
+      "discipline": "Cruz",
+      "intervention_type": "Ejecución",
+      "element_name": "Cruz",
+      "status": "draft",
+      "date_from_text": "1941"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "deeb191a-3e3a-508b-9dad-a075f06830bf"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "3a000000-0000-0000-0000-000000000006"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "204a590c-9b1a-5a79-b858-7d0d602c1010",
+      "scope": "Patrimonio",
+      "notes": "Amargura · Ejecución · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.amargura.org/cruz-de-guia-2"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "72134481-3723-54b7-8ab1-5e0303140905"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "0658d011-43b1-5762-994b-b2dd28f28b01",
+      "discipline": "Madera",
+      "intervention_type": "Restauración",
+      "element_name": "Madera",
+      "status": "draft",
+      "date_from_text": "1980"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "deeb191a-3e3a-508b-9dad-a075f06830bf"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "1418a8f7-f57e-492e-90dc-76ec93e4d502"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "3cc9afb2-4c57-5c91-a1bc-7e8dfaade3b2",
+      "scope": "Patrimonio",
+      "notes": "Amargura · Restauración · Madera"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.amargura.org/cruz-de-guia-2"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "0658d011-43b1-5762-994b-b2dd28f28b01"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "cc37c7a2-93c2-5827-a36e-49f9dda273e5",
+      "name": "Antonio Cruz Huerta",
+      "slug": "antonio-cruz-huerta",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "person"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "cc37c7a2-93c2-5827-a36e-49f9dda273e5"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "2f60809b-d7b4-5906-a7e8-3ea51c4b1743",
+      "scope": "Patrimonio",
+      "notes": "Restauración · Plata"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.amargura.org/cruz-de-guia-2"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "cc37c7a2-93c2-5827-a36e-49f9dda273e5"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "4402a6d9-f532-53b8-af8d-37b4538487e9",
+      "discipline": "Plata",
+      "intervention_type": "Restauración",
+      "element_name": "Plata",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "deeb191a-3e3a-508b-9dad-a075f06830bf"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "cc37c7a2-93c2-5827-a36e-49f9dda273e5"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "9641f498-23c5-50ff-a95a-74a13d9bad18",
+      "scope": "Patrimonio",
+      "notes": "Amargura · Restauración · Plata"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.amargura.org/cruz-de-guia-2"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "4402a6d9-f532-53b8-af8d-37b4538487e9"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "300d8a67-17b1-51b3-b1aa-72bd868e6b18",
+      "name": "Manuel Frías",
+      "slug": "manuel-frias",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "person"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "300d8a67-17b1-51b3-b1aa-72bd868e6b18"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "526db08f-db93-5d07-b986-55b848bd3e3d",
+      "scope": "Patrimonio",
+      "notes": "Restauración · Plata"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.amargura.org/cruz-de-guia-2"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "300d8a67-17b1-51b3-b1aa-72bd868e6b18"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "30cd051a-6694-509a-a3eb-99ddcd123326",
+      "discipline": "Plata",
+      "intervention_type": "Restauración",
+      "element_name": "Plata",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "deeb191a-3e3a-508b-9dad-a075f06830bf"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "300d8a67-17b1-51b3-b1aa-72bd868e6b18"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "39634e5a-d7bd-52fb-9c6a-61a0b775b462",
+      "scope": "Patrimonio",
+      "notes": "Amargura · Restauración · Plata"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.amargura.org/cruz-de-guia-2"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "30cd051a-6694-509a-a3eb-99ddcd123326"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "15bef793-7c8e-528c-9a5f-9a994bf5d1cc",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · Gran Poder",
+      "slug": "cruz-de-guia-hermandad-del-gran-poder-sevilla",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Cruz barroca con los atributos de la Pasión. El expediente del IAPH incluye el diagnóstico y la memoria final de la intervención de 2012.",
+      "date_from_text": "Finales del siglo XVII",
+      "materials": "Madera policromada",
+      "technique": "Talla y policromía",
+      "historical_context": "La memoria del IAPH cita una referencia en 1715 y el inventario conservado de 1716.",
+      "is_current": true,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "15bef793-7c8e-528c-9a5f-9a994bf5d1cc"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "60fbff45-0869-4811-b196-7323b95e53ce"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "96c667fb-8947-5efd-8d30-c31aebcbaf4f",
+      "name": "Cruz de guía · Gran Poder · hermandades-de-sevilla.org",
+      "url": "https://www.hermandades-de-sevilla.org/semanasanta/madrug_el_gran_poder.html",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "hermandades-de-sevilla.org",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "f4f6b561-c3c8-558e-8e63-25e077d2ec61",
+      "scope": "Patrimonio",
+      "notes": "Gran Poder · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandades-de-sevilla.org/semanasanta/madrug_el_gran_poder.html"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "15bef793-7c8e-528c-9a5f-9a994bf5d1cc"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "5286188a-0565-56c6-898d-e9986c132eeb",
+      "name": "Cruz de guía · Gran Poder · repositorio.iaph.es",
+      "url": "https://repositorio.iaph.es/handle/11532/330487",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "repositorio.iaph.es",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "101ef4f7-6848-5fbb-aac8-00215e5bc903",
+      "scope": "Patrimonio",
+      "notes": "Gran Poder · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://repositorio.iaph.es/handle/11532/330487"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "15bef793-7c8e-528c-9a5f-9a994bf5d1cc"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "901d7fd0-4f7b-5705-ab21-ab51df7d1fe6",
+      "name": "Cruz de guía · Gran Poder · repositorio.iaph.es",
+      "url": "https://repositorio.iaph.es/handle/11532/330498",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "repositorio.iaph.es",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "6b232489-8233-58f9-89fe-906dcb020627",
+      "scope": "Patrimonio",
+      "notes": "Gran Poder · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://repositorio.iaph.es/handle/11532/330498"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "15bef793-7c8e-528c-9a5f-9a994bf5d1cc"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "cf22e233-a2ae-5014-a35c-b3647f0d1b72",
+      "discipline": "Talla",
+      "intervention_type": "Ejecución",
+      "element_name": "Talla",
+      "status": "draft",
+      "date_from_text": "Finales del siglo XVII"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "15bef793-7c8e-528c-9a5f-9a994bf5d1cc"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "c42e47a0-8609-4923-a215-67ae51ac3107"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "94a47c03-9e19-51e0-bd10-3a743b9ee524",
+      "scope": "Patrimonio",
+      "notes": "Gran Poder · Ejecución · Talla"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandades-de-sevilla.org/semanasanta/madrug_el_gran_poder.html"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "cf22e233-a2ae-5014-a35c-b3647f0d1b72"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "a14be4dd-a041-540d-96ca-1f35513e2199",
+      "discipline": "Intervención documentada en memoria final",
+      "intervention_type": "Restauración",
+      "element_name": "Intervención documentada en memoria final",
+      "status": "draft",
+      "date_from_text": "2012"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "15bef793-7c8e-528c-9a5f-9a994bf5d1cc"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "451a6ad7-80eb-4c79-9ffd-db3f8f932f71"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "dd872d47-6f99-5b93-ad02-a0b605422b23",
+      "scope": "Patrimonio",
+      "notes": "Gran Poder · Restauración · Intervención documentada en memoria final"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://repositorio.iaph.es/handle/11532/330487"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "a14be4dd-a041-540d-96ca-1f35513e2199"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "f470b0e7-d0b2-569b-95fb-dfb01757f960",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · Esperanza de Triana",
+      "slug": "cruz-de-guia-hermandad-esperanza-de-triana-sevilla",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Lleva el escudo en el cruce de los brazos. Las figuras de los extremos y las asas acompañan la cartela calada del INRI.",
+      "date_from_text": "1954",
+      "materials": "Plata y plata sobredorada",
+      "technique": "Repujado por ambas caras y calado",
+      "is_current": true,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "f470b0e7-d0b2-569b-95fb-dfb01757f960"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "f3f06e37-23cd-4ab4-8129-21c9f8acadd3"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "320ccae9-df2d-5bee-a92f-dee86b6b1edb",
+      "name": "Cruz de guía · Esperanza de Triana · esperanzadetriana.es",
+      "url": "https://esperanzadetriana.es/insignias-de-la-cofradia",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "esperanzadetriana.es",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "12d5345a-99a9-5ff1-8871-9e275ad23b45",
+      "scope": "Patrimonio",
+      "notes": "Esperanza de Triana · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://esperanzadetriana.es/insignias-de-la-cofradia"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "f470b0e7-d0b2-569b-95fb-dfb01757f960"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "b54d677c-3949-5dd1-b270-52b45dca23d9",
+      "discipline": "Orfebrería",
+      "intervention_type": "Ejecución",
+      "element_name": "Orfebrería",
+      "status": "draft",
+      "date_from_text": "1954"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "f470b0e7-d0b2-569b-95fb-dfb01757f960"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "63061429-f344-46ef-9c2a-f649496c671d"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "1f12d2ca-05d9-545c-a8ad-b979fa843bf3",
+      "scope": "Patrimonio",
+      "notes": "Esperanza de Triana · Ejecución · Orfebrería"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://esperanzadetriana.es/insignias-de-la-cofradia"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "b54d677c-3949-5dd1-b270-52b45dca23d9"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "d337c8e3-abe8-5099-9d4c-ce74880ebfa3",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de Guía · la Paz",
+      "slug": "cruz-de-guia-la-paz",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "El taller de Joaquín Antúnez trabajó la decoración metálica. El escudo se incorporó al enriquecerse la pieza en 1981.",
+      "date_from_text": "Hacia 1940",
+      "materials": "Madera, latón y plata",
+      "technique": "Talla, ensamblaje, repujado, cincelado y fundición",
+      "historical_context": "El cabildo acordó el encargo de la cruz primitiva el 2 de marzo de 1940.",
+      "dimensions_text": "267 × 142 × 4 cm",
+      "is_current": true,
+      "asset_type": "Insignia"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "d337c8e3-abe8-5099-9d4c-ce74880ebfa3"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "a4220000-0000-0000-0000-000000000003"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "4fa2c36a-a81a-55f3-8741-11d73bac892e",
+      "name": "Cruz de guía · La Paz · hermandaddelapaz.org",
+      "url": "https://www.hermandaddelapaz.org/wp-content/uploads/2026/02/BOLETIN-PAZ-2026-2.pdf",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "hermandaddelapaz.org",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "8bc6a789-6e60-54e8-b989-4e4f5776ffb1",
+      "scope": "Patrimonio",
+      "notes": "La Paz · Cotejo documental. Boletín de 2026, pp. 52–53. Misma pieza propuesta en HC-PATRIMONIO-01."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelapaz.org/wp-content/uploads/2026/02/BOLETIN-PAZ-2026-2.pdf"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "d337c8e3-abe8-5099-9d4c-ce74880ebfa3"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "d3ed6f25-3849-52be-b2b8-09b52e6362be",
+      "name": "Cruz de guía · La Paz · hermandaddelapaz.org",
+      "url": "https://www.hermandaddelapaz.org/insignias",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "hermandaddelapaz.org",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "78f695d2-c033-595d-8dfb-bc12f304fa0c",
+      "scope": "Patrimonio",
+      "notes": "La Paz · Cotejo documental. Boletín de 2026, pp. 52–53. Misma pieza propuesta en HC-PATRIMONIO-01."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelapaz.org/insignias"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "d337c8e3-abe8-5099-9d4c-ce74880ebfa3"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "35844114-ca6f-5880-aeb7-9b35135fef13",
+      "name": "Talleres de Joaquín Antúnez",
+      "slug": "talleres-de-joaquin-antunez",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "workshop"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "35844114-ca6f-5880-aeb7-9b35135fef13"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "ae25a3f1-7e51-5898-9a56-66b288515f0d",
+      "scope": "Patrimonio",
+      "notes": "Ejecución · Decoración metálica"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelapaz.org/wp-content/uploads/2026/02/BOLETIN-PAZ-2026-2.pdf"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "35844114-ca6f-5880-aeb7-9b35135fef13"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "eb2d0fbd-2e46-51fd-81f9-73d38063af2d",
+      "discipline": "Decoración metálica",
+      "intervention_type": "Ejecución",
+      "element_name": "Decoración metálica",
+      "status": "draft",
+      "date_from_text": "Hacia 1940"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "d337c8e3-abe8-5099-9d4c-ce74880ebfa3"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "35844114-ca6f-5880-aeb7-9b35135fef13"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "06dcdcba-288e-52f8-ad85-2f010b84916d",
+      "scope": "Patrimonio",
+      "notes": "La Paz · Ejecución · Decoración metálica"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelapaz.org/wp-content/uploads/2026/02/BOLETIN-PAZ-2026-2.pdf"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "eb2d0fbd-2e46-51fd-81f9-73d38063af2d"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "b967b977-8c89-587d-89fb-47ac71773a5f",
+      "name": "Talleres Metalop",
+      "slug": "talleres-metalop",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "workshop"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "b967b977-8c89-587d-89fb-47ac71773a5f"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "c2f66cee-0191-5c47-863b-112a9bfcbe6b",
+      "scope": "Patrimonio",
+      "notes": "Restauración · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelapaz.org/wp-content/uploads/2026/02/BOLETIN-PAZ-2026-2.pdf"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "b967b977-8c89-587d-89fb-47ac71773a5f"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "84e5d0db-2ed7-5a39-83e1-1be3d95164f4",
+      "discipline": "Cruz",
+      "intervention_type": "Restauración",
+      "element_name": "Cruz",
+      "status": "draft",
+      "date_from_text": "1958"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "d337c8e3-abe8-5099-9d4c-ce74880ebfa3"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "b967b977-8c89-587d-89fb-47ac71773a5f"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "bd850409-0aaf-5add-a510-1cbc920278ff",
+      "scope": "Patrimonio",
+      "notes": "La Paz · Restauración · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelapaz.org/wp-content/uploads/2026/02/BOLETIN-PAZ-2026-2.pdf"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "84e5d0db-2ed7-5a39-83e1-1be3d95164f4"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "3e1af412-d888-5f43-b5bc-982fecf23ba5",
+      "discipline": "Escudo y otros elementos",
+      "intervention_type": "Enriquecimiento",
+      "element_name": "Escudo y otros elementos",
+      "status": "draft",
+      "date_from_text": "1981"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "d337c8e3-abe8-5099-9d4c-ce74880ebfa3"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "a6b5855c-5fc7-47d7-8e60-9a2d8e7f3e9e"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "09a07602-e6a0-501a-8ed0-52b31a5e7828",
+      "scope": "Patrimonio",
+      "notes": "La Paz · Enriquecimiento · Escudo y otros elementos"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelapaz.org/wp-content/uploads/2026/02/BOLETIN-PAZ-2026-2.pdf"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "3e1af412-d888-5f43-b5bc-982fecf23ba5"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "d1c48105-f70c-567e-9548-d2263df6046a",
+      "name": "Orfebrería Santa María",
+      "slug": "orfebreria-santa-maria",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "workshop"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "d1c48105-f70c-567e-9548-d2263df6046a"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "7f1df8c2-0da3-53d0-863a-ac7a44e933cc",
+      "scope": "Patrimonio",
+      "notes": "Renovación · Estructura"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelapaz.org/wp-content/uploads/2026/02/BOLETIN-PAZ-2026-2.pdf"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "d1c48105-f70c-567e-9548-d2263df6046a"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "f39d87ff-50b6-531d-a465-e4c99ce4618d",
+      "discipline": "Estructura",
+      "intervention_type": "Renovación",
+      "element_name": "Estructura",
+      "status": "draft",
+      "date_from_text": "2018"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "d337c8e3-abe8-5099-9d4c-ce74880ebfa3"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "d1c48105-f70c-567e-9548-d2263df6046a"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "1babf2d0-aa5e-5266-8a07-d8a044141f54",
+      "scope": "Patrimonio",
+      "notes": "La Paz · Renovación · Estructura"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelapaz.org/wp-content/uploads/2026/02/BOLETIN-PAZ-2026-2.pdf"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "f39d87ff-50b6-531d-a465-e4c99ce4618d"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "8d520783-366d-5f23-8b4d-ee60f5ab76db",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · La Exaltación",
+      "slug": "cruz-de-guia-hermandad-de-la-exaltacion-sevilla",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Cruz anónima con atributos de la Pasión. El interior fue liso hasta que Miguel García Camacho lo talló en la década de 1950.",
+      "date_from_text": "Anterior a 1702",
+      "materials": "Madera y oro fino",
+      "technique": "Talla, dorado y estofado",
+      "historical_context": "La cruz dejó de procesionar por su estado antes de la restauración de 1973.",
+      "is_current": true,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "8d520783-366d-5f23-8b4d-ee60f5ab76db"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "76eebd4c-3364-4744-9b12-2f4f37331e83"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "0063885a-7765-5d66-ac76-d2c52f5f8849",
+      "name": "Cruz de guía · Exaltación · laexaltacion.org",
+      "url": "https://www.laexaltacion.org/insignias-de-la-cofradia",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "laexaltacion.org",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "64fd552f-80d1-5d2e-8aff-243e5eb7371b",
+      "scope": "Patrimonio",
+      "notes": "Exaltación · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.laexaltacion.org/insignias-de-la-cofradia"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "8d520783-366d-5f23-8b4d-ee60f5ab76db"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "c9652777-ebf4-528d-9970-05ddbe5de18b",
+      "name": "Miguel García Camacho",
+      "slug": "miguel-garcia-camacho",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "person"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "c9652777-ebf4-528d-9970-05ddbe5de18b"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "88fb21a8-8932-51e8-828b-4ff73b5cb5e6",
+      "scope": "Patrimonio",
+      "notes": "Reforma · Talla interior"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.laexaltacion.org/insignias-de-la-cofradia"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "c9652777-ebf4-528d-9970-05ddbe5de18b"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "3f7b93ee-b8da-5e0b-a5b0-c7a217f09a2d",
+      "discipline": "Talla interior",
+      "intervention_type": "Reforma",
+      "element_name": "Talla interior",
+      "status": "draft",
+      "date_from_text": "Década de 1950"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "8d520783-366d-5f23-8b4d-ee60f5ab76db"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "c9652777-ebf4-528d-9970-05ddbe5de18b"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "7ca7699f-d338-535f-a9a0-7df51dc1d492",
+      "scope": "Patrimonio",
+      "notes": "Exaltación · Reforma · Talla interior"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.laexaltacion.org/insignias-de-la-cofradia"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "3f7b93ee-b8da-5e0b-a5b0-c7a217f09a2d"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "4ec309af-a779-5a7e-bc97-cf33448a200b",
+      "discipline": "Cruz completa",
+      "intervention_type": "Restauración",
+      "element_name": "Cruz completa",
+      "status": "draft",
+      "date_from_text": "1973"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "8d520783-366d-5f23-8b4d-ee60f5ab76db"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ac38cae6-a014-4a34-a5f4-492f4e2b32cb"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "04f1f9b0-9964-56cb-9040-1f5fbdf5bfa1",
+      "scope": "Patrimonio",
+      "notes": "Exaltación · Restauración · Cruz completa"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.laexaltacion.org/insignias-de-la-cofradia"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "4ec309af-a779-5a7e-bc97-cf33448a200b"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "468d021d-351a-5217-b24f-6795f68eee84",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · La Resurrección",
+      "slug": "cruz-de-guia-la-resurreccion",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "La decoración vegetal enmarca dos medallones con el escudo y el monograma JHS.",
+      "materials": "Apliques de plata de ley",
+      "technique": "Dorado y orfebrería",
+      "historical_context": "El catálogo de la hermandad sitúa la hechura en 1973 y el Consejo en 1977. Artesanía Arosa la doró en 1982 y restauró en 1999.",
+      "provenance_text": "Donación de José Martínez, autor de la pieza.",
+      "is_current": true,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "468d021d-351a-5217-b24f-6795f68eee84"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "4994d166-adcc-4a52-84ec-61473540ed82"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "cf2ba1dc-c179-5853-8a6d-a8882c65f2c5",
+      "name": "Cruz de guía · Resurrección · hermandaddelaresurreccion.com",
+      "url": "https://www.hermandaddelaresurreccion.com/wp-content/uploads/2022/01/Catalogo-Luz-de-Luz-Resurreccion.pdf",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "hermandaddelaresurreccion.com",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "16f21e4c-8c66-5e88-a0e5-42b2480ec255",
+      "scope": "Patrimonio",
+      "notes": "Resurrección · Cotejo documental. El catálogo Luz de Luz fecha la ejecución en 1973. El Consejo indica 1977. Se suspende el campo de datación hasta conciliar ambas fuentes."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaresurreccion.com/wp-content/uploads/2022/01/Catalogo-Luz-de-Luz-Resurreccion.pdf"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "468d021d-351a-5217-b24f-6795f68eee84"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "f9652508-d818-5993-996d-d6bf57a4a2fb",
+      "name": "Cruz de guía · Resurrección · hermandades-de-sevilla.org",
+      "url": "https://www.hermandades-de-sevilla.org/semanasanta/dr_resucitado.html",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "hermandades-de-sevilla.org",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "5f5b8463-bde7-5ccf-9b83-2a9fc5334a6b",
+      "scope": "Patrimonio",
+      "notes": "Resurrección · Cotejo documental. El catálogo Luz de Luz fecha la ejecución en 1973. El Consejo indica 1977. Se suspende el campo de datación hasta conciliar ambas fuentes."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandades-de-sevilla.org/semanasanta/dr_resucitado.html"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "468d021d-351a-5217-b24f-6795f68eee84"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "ff7ca65f-e2a4-52de-9ec7-cf3d12eddbd0",
+      "name": "José Martínez Martínez",
+      "slug": "jose-martinez-martinez",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "person"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ff7ca65f-e2a4-52de-9ec7-cf3d12eddbd0"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "8a4b2f55-fd6e-58da-9276-3ae067f8274d",
+      "scope": "Patrimonio",
+      "notes": "Ejecución · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaresurreccion.com/wp-content/uploads/2022/01/Catalogo-Luz-de-Luz-Resurreccion.pdf"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ff7ca65f-e2a4-52de-9ec7-cf3d12eddbd0"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "00dac105-4e57-5aad-8be8-5c73c7fe9b95",
+      "discipline": "Cruz",
+      "intervention_type": "Ejecución",
+      "element_name": "Cruz",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "468d021d-351a-5217-b24f-6795f68eee84"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ff7ca65f-e2a4-52de-9ec7-cf3d12eddbd0"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "fd72ce76-ae84-5d2a-9351-e5274208f04f",
+      "scope": "Patrimonio",
+      "notes": "Resurrección · Ejecución · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaresurreccion.com/wp-content/uploads/2022/01/Catalogo-Luz-de-Luz-Resurreccion.pdf"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "00dac105-4e57-5aad-8be8-5c73c7fe9b95"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "9d649ffb-899d-5b44-a128-eb3fc76e712b",
+      "name": "Artesanía Arosa",
+      "slug": "artesania-arosa",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "workshop"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "9d649ffb-899d-5b44-a128-eb3fc76e712b"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "8b7e6daa-4a7c-5d53-93ef-334e275beba3",
+      "scope": "Patrimonio",
+      "notes": "Dorado · Dorado posterior"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaresurreccion.com/wp-content/uploads/2022/01/Catalogo-Luz-de-Luz-Resurreccion.pdf"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "9d649ffb-899d-5b44-a128-eb3fc76e712b"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "c29ca78b-4b87-5d4f-93aa-a312378eb96c",
+      "discipline": "Dorado posterior",
+      "intervention_type": "Dorado",
+      "element_name": "Dorado posterior",
+      "status": "draft",
+      "date_from_text": "1982"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "468d021d-351a-5217-b24f-6795f68eee84"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "9d649ffb-899d-5b44-a128-eb3fc76e712b"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "a65927ae-553d-5df1-bbc8-4d91e4beb8ac",
+      "scope": "Patrimonio",
+      "notes": "Resurrección · Dorado · Dorado posterior"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaresurreccion.com/wp-content/uploads/2022/01/Catalogo-Luz-de-Luz-Resurreccion.pdf"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "c29ca78b-4b87-5d4f-93aa-a312378eb96c"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "d768af49-9698-55ea-8567-6d6b1ddd0c69",
+      "discipline": "Apliques de plata",
+      "intervention_type": "Ejecución",
+      "element_name": "Apliques de plata",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "468d021d-351a-5217-b24f-6795f68eee84"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "63061429-f344-46ef-9c2a-f649496c671d"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "865e4aca-241d-5db5-bf60-8d4dc9fefa6d",
+      "scope": "Patrimonio",
+      "notes": "Resurrección · Ejecución · Apliques de plata"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaresurreccion.com/wp-content/uploads/2022/01/Catalogo-Luz-de-Luz-Resurreccion.pdf"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "d768af49-9698-55ea-8567-6d6b1ddd0c69"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "91766776-b114-57cd-ab03-b38e90c57f9e",
+      "discipline": "Cruz",
+      "intervention_type": "Restauración",
+      "element_name": "Cruz",
+      "status": "draft",
+      "date_from_text": "1999"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "468d021d-351a-5217-b24f-6795f68eee84"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "9d649ffb-899d-5b44-a128-eb3fc76e712b"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "d0b73ad2-a45a-5c38-aeab-d1a379872b83",
+      "scope": "Patrimonio",
+      "notes": "Resurrección · Restauración · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaresurreccion.com/wp-content/uploads/2022/01/Catalogo-Luz-de-Luz-Resurreccion.pdf"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "91766776-b114-57cd-ab03-b38e90c57f9e"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Una hornacina contiene una representación de la Hiniesta Gloriosa.",
+      "date_from_text": "1963",
+      "materials": "Caobilla y metal plateado",
+      "technique": "Aplicación de ornamentos metálicos"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "959d0b76-a32a-4c27-8930-56670f7ff7c6"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Cruz atribuida a Manuel Gutiérrez Reyes-Cano. Ángel de la Feria la amplió y doró en 1991.",
+      "date_from_text": "1873",
+      "materials": "Madera dorada",
+      "technique": "Dorado"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ab27122c-a4c6-4f3f-bfbd-1055356f8a7e"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "b88f7bf7-74de-5de9-bcd8-4fc90b8cf2fd",
+      "name": "Ángel de la Feria",
+      "slug": "angel-de-la-feria",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "person"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "b88f7bf7-74de-5de9-bcd8-4fc90b8cf2fd"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "4a6ea130-7722-59fc-9383-ff222b9c5107",
+      "scope": "Patrimonio",
+      "notes": "Ampliación y dorado · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://siete-palabras.com/enseres/"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "b88f7bf7-74de-5de9-bcd8-4fc90b8cf2fd"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "28d6d3e4-facf-5746-9690-f79d2ff9e4b8",
+      "discipline": "Cruz",
+      "intervention_type": "Ampliación y dorado",
+      "element_name": "Cruz",
+      "status": "draft",
+      "date_from_text": "1991"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ab27122c-a4c6-4f3f-bfbd-1055356f8a7e"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "b88f7bf7-74de-5de9-bcd8-4fc90b8cf2fd"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "a3823b72-5b07-5840-8b13-f6cbcc11d339",
+      "scope": "Patrimonio",
+      "notes": "Siete Palabras · Ampliación y dorado · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://siete-palabras.com/enseres/"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "28d6d3e4-facf-5746-9690-f79d2ff9e4b8"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "El escudo grabado ocupa la cruceta y las placas de plata se combinan con ornamentación vegetal."
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "4ba5e53d-4251-4f12-b5ed-1631a5ad4997"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "La cruz de Enrique Cortés Miura recibió en 1992 un fileteado de plata en Orfebrería Triana."
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "b1581405-02f6-4680-81ac-c7c1c9272d6b"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "La cruz procesional reproduce la fundacional. La hermandad conserva la original para el culto.",
+      "date_from_text": "En uso desde 1947",
+      "materials": "Sándalo y plata",
+      "technique": "Repujado y cincelado"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "7ef7b631-014d-4cac-8952-368558edac1a"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "La cruz lleva el escudo en el crucero. El taller de García Armenta añadió la plata en 1965. Los faroles se hicieron en 1966.",
+      "date_from_text": "1891",
+      "materials": "Madera oscura y plata",
+      "technique": "Repujado"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "98349fb9-1d8c-46de-88ff-a0a284747fc2"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "0d888a60-b3f5-40bd-96db-aa7c852aa5f3",
+      "date_from_text": "1965"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Los óvalos del anverso representan evangelistas y atributos de la Pasión. Los del reverso recogen motivos de la letanía lauretana.",
+      "technique": "Ebanistería, talla, dorado y orfebrería",
+      "dimensions_text": "2,71 × 1,58 m. Altura con INRI de 2,93 m."
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "1ae1b9c5-6db6-4106-a3dd-31c2a343335b"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "0fe0aa9d-57ba-5bfc-9d0d-5f59430416b9",
+      "name": "Cruz de guía · Las Penas · hermandaddelaspenas.es",
+      "url": "https://www.hermandaddelaspenas.es/insignias",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "hermandaddelaspenas.es",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "0fb7d5e2-61d8-5a88-aa2f-8598911ebc67",
+      "scope": "Patrimonio",
+      "notes": "Las Penas · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaspenas.es/insignias"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "1ae1b9c5-6db6-4106-a3dd-31c2a343335b"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "b41448a2-cef9-5741-978e-35175c24e247",
+      "name": "Juan Carrero Rodríguez",
+      "slug": "juan-carrero-rodriguez",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "person"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "b41448a2-cef9-5741-978e-35175c24e247"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "a5e50961-4390-57cb-9932-4527050357ad",
+      "scope": "Patrimonio",
+      "notes": "Diseño · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaspenas.es/insignias"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "b41448a2-cef9-5741-978e-35175c24e247"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "d5b20be6-d9fd-5a84-a0c6-1818e4bb19fa",
+      "discipline": "Cruz",
+      "intervention_type": "Diseño",
+      "element_name": "Cruz",
+      "status": "draft",
+      "date_from_text": "1966"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "1ae1b9c5-6db6-4106-a3dd-31c2a343335b"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "b41448a2-cef9-5741-978e-35175c24e247"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "2bff3acd-6182-55f0-90b9-92ad08079587",
+      "scope": "Patrimonio",
+      "notes": "Las Penas · Diseño · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaspenas.es/insignias"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "d5b20be6-d9fd-5a84-a0c6-1818e4bb19fa"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "ed1aa039-ee22-53b2-8454-bf71bd7f5a11",
+      "name": "Antonio Vega Sánchez",
+      "slug": "antonio-vega-sanchez",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "person"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ed1aa039-ee22-53b2-8454-bf71bd7f5a11"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "d2524823-7507-582a-80d6-f22260d06e6a",
+      "scope": "Patrimonio",
+      "notes": "Ejecución · Talla"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaspenas.es/insignias"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ed1aa039-ee22-53b2-8454-bf71bd7f5a11"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "61889b54-8459-52f5-adc6-ef6a48a7faf1",
+      "discipline": "Talla",
+      "intervention_type": "Ejecución",
+      "element_name": "Talla",
+      "status": "draft",
+      "date_from_text": "1966"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "1ae1b9c5-6db6-4106-a3dd-31c2a343335b"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ed1aa039-ee22-53b2-8454-bf71bd7f5a11"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "d8b47acc-d5c3-53ed-84cb-be4716d68130",
+      "scope": "Patrimonio",
+      "notes": "Las Penas · Ejecución · Talla"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaspenas.es/insignias"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "61889b54-8459-52f5-adc6-ef6a48a7faf1"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "055d3ab5-c543-56ef-9b73-bad8d40a16f6",
+      "name": "José Lunar Martínez",
+      "slug": "jose-lunar-martinez",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "person"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "055d3ab5-c543-56ef-9b73-bad8d40a16f6"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "67901be1-0742-5bde-9be6-1b7bc63ed60d",
+      "scope": "Patrimonio",
+      "notes": "Ejecución · Ebanistería"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaspenas.es/insignias"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "055d3ab5-c543-56ef-9b73-bad8d40a16f6"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "351fdd92-607a-5530-9cdf-0da86bb8fe54",
+      "discipline": "Ebanistería",
+      "intervention_type": "Ejecución",
+      "element_name": "Ebanistería",
+      "status": "draft",
+      "date_from_text": "1966"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "1ae1b9c5-6db6-4106-a3dd-31c2a343335b"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "055d3ab5-c543-56ef-9b73-bad8d40a16f6"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "be4a7679-d5c4-55f1-85e9-153475b9c505",
+      "scope": "Patrimonio",
+      "notes": "Las Penas · Ejecución · Ebanistería"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaspenas.es/insignias"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "351fdd92-607a-5530-9cdf-0da86bb8fe54"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "caeaf510-3e3a-5e57-9e23-6a278f801d62",
+      "discipline": "Dorado",
+      "intervention_type": "Ejecución",
+      "element_name": "Dorado",
+      "status": "draft",
+      "date_from_text": "1966"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "1ae1b9c5-6db6-4106-a3dd-31c2a343335b"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "44ad7fd3-dc0b-4f71-ad65-67c42b37c07c"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "869674cc-20f2-51c3-9bc8-0dc017a3cf5c",
+      "scope": "Patrimonio",
+      "notes": "Las Penas · Ejecución · Dorado"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaspenas.es/insignias"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "caeaf510-3e3a-5e57-9e23-6a278f801d62"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "558d00b4-332f-55cf-9f9a-b63879e82e53",
+      "discipline": "Orfebrería",
+      "intervention_type": "Ejecución",
+      "element_name": "Orfebrería",
+      "status": "draft",
+      "date_from_text": "1966"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "1ae1b9c5-6db6-4106-a3dd-31c2a343335b"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "63061429-f344-46ef-9c2a-f649496c671d"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "45cc771d-52ff-5d13-8938-83f59b4ffc60",
+      "scope": "Patrimonio",
+      "notes": "Las Penas · Ejecución · Orfebrería"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaspenas.es/insignias"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "558d00b4-332f-55cf-9f9a-b63879e82e53"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "451c2e29-7958-5a79-82fc-651ed3a4a662",
+      "discipline": "Cruz",
+      "intervention_type": "Restauración",
+      "element_name": "Cruz",
+      "status": "draft",
+      "date_from_text": "2018"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "1ae1b9c5-6db6-4106-a3dd-31c2a343335b"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "3d52172b-4433-44ea-8621-fc2eca05e90f"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "9c38bf10-64b1-5642-acf6-2ab35ec7fdef",
+      "scope": "Patrimonio",
+      "notes": "Las Penas · Restauración · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelaspenas.es/insignias"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "451c2e29-7958-5a79-82fc-651ed3a4a662"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "La insignia se conserva desde la primera salida de la hermandad. Manuel Rivero Carrera ejecutó la cruz y Manuel Seco Velasco realizó la orfebrería."
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "cccc5f4d-a960-49e2-a94b-7c878c661244"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "La obra de Orfebrería Triana incorpora la madera que Manuel Casana realizó para la cruz anterior."
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "c0160800-8000-4000-8000-000000000010"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "6fd8cdf0-6fa3-5b0f-a131-a711060e20c7",
+      "name": "Manuel Casana",
+      "slug": "manuel-casana",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "person"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "6fd8cdf0-6fa3-5b0f-a131-a711060e20c7"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "bc997757-4480-5564-b4b7-0c1f4a3d64f5",
+      "scope": "Patrimonio",
+      "notes": "Ejecución · Madera reutilizada"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandades-de-sevilla.org/semanasanta/ls_san_gonzalo.html"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "6fd8cdf0-6fa3-5b0f-a131-a711060e20c7"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "335ae3c0-9356-5e73-b2ab-e653b3aadef7",
+      "discipline": "Madera reutilizada",
+      "intervention_type": "Ejecución",
+      "element_name": "Madera reutilizada",
+      "status": "draft",
+      "date_from_text": "1946"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "c0160800-8000-4000-8000-000000000010"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "6fd8cdf0-6fa3-5b0f-a131-a711060e20c7"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "c0739a1e-3178-5b08-8419-41df0e7e118a",
+      "scope": "Patrimonio",
+      "notes": "San Gonzalo · Ejecución · Madera reutilizada"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandades-de-sevilla.org/semanasanta/ls_san_gonzalo.html"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "335ae3c0-9356-5e73-b2ab-e653b3aadef7"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "702ddad9-42fc-50d5-ba80-5abe97bcae42",
+      "discipline": "Orfebrería",
+      "intervention_type": "Ejecución",
+      "element_name": "Orfebrería",
+      "status": "draft",
+      "date_from_text": "2008"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "c0160800-8000-4000-8000-000000000010"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "a6b5855c-5fc7-47d7-8e60-9a2d8e7f3e9e"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "70efcebe-c39e-5589-85cc-85387f153d5e",
+      "scope": "Patrimonio",
+      "notes": "San Gonzalo · Ejecución · Orfebrería"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandades-de-sevilla.org/semanasanta/ls_san_gonzalo.html"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "702ddad9-42fc-50d5-ba80-5abe97bcae42"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Los apliques de plata son de Seco Velasco. El crucero lleva la insignia corporativa.",
+      "date_from_text": "1968 (apliques)",
+      "materials": "Caoba maciza y plata de ley",
+      "technique": "Aplicación de orfebrería sobre madera"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "985fce33-efbf-4943-88f8-cf8196ec5cc0"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "bf817668-5b79-5f8f-9292-7906331515d6",
+      "discipline": "Apliques de plata",
+      "intervention_type": "Ejecución",
+      "element_name": "Apliques de plata",
+      "status": "draft",
+      "date_from_text": "1968"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "985fce33-efbf-4943-88f8-cf8196ec5cc0"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "60f1fb0e-89d6-47cf-aa87-c09a918e3128"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "7568126e-f662-502e-abee-5bcb994ab16b",
+      "scope": "Patrimonio",
+      "notes": "Buen Fin · Ejecución · Apliques de plata"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://hermandadbuenfin.es/cortejo/"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "bf817668-5b79-5f8f-9292-7906331515d6"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "889b211b-e3c7-5932-a207-8a07e6b4d7f6",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · San Benito",
+      "slug": "cruz-de-guia-san-benito",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Los acantos rodean el escudo sostenido por dos querubines. El reverso lleva el monograma de Jesús.",
+      "date_from_text": "Estreno en 1962",
+      "materials": "Cedro",
+      "technique": "Talla, policromía y dorado",
+      "historical_context": "Reemplazó a la cruz utilizada desde 1928.",
+      "is_current": true,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "889b211b-e3c7-5932-a207-8a07e6b4d7f6"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "206cf962-fd63-4fae-ad0d-9454554283d8"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "61cfa015-32fd-53bc-92a7-047afbd61abb",
+      "name": "Cruz de guía · San Benito · hermandaddesanbenito.net",
+      "url": "https://hermandaddesanbenito.net/cruz-de-guia",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "hermandaddesanbenito.net",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "87730cb4-4f2f-5e8c-952d-aa24affde8bc",
+      "scope": "Patrimonio",
+      "notes": "San Benito · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://hermandaddesanbenito.net/cruz-de-guia"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "889b211b-e3c7-5932-a207-8a07e6b4d7f6"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "40aa6856-d5d3-53c4-9b9c-59b9ac2e2efa",
+      "discipline": "Talla",
+      "intervention_type": "Ejecución",
+      "element_name": "Talla",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "889b211b-e3c7-5932-a207-8a07e6b4d7f6"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "067f795c-8edb-493d-a794-70a86ece8fd4"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "7fb77e23-4061-5491-8ad8-cb5b78967084",
+      "scope": "Patrimonio",
+      "notes": "San Benito · Ejecución · Talla"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://hermandaddesanbenito.net/cruz-de-guia"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "40aa6856-d5d3-53c4-9b9c-59b9ac2e2efa"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "62c4f167-891d-533c-b563-f75ceb336b57",
+      "discipline": "Dorado actual",
+      "intervention_type": "Dorado",
+      "element_name": "Dorado actual",
+      "status": "draft",
+      "date_from_text": "2018"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "889b211b-e3c7-5932-a207-8a07e6b4d7f6"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "3d52172b-4433-44ea-8621-fc2eca05e90f"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "d1ae8ea7-b15a-5fa9-b04a-b769a8ae074c",
+      "scope": "Patrimonio",
+      "notes": "San Benito · Dorado · Dorado actual"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://hermandaddesanbenito.net/cruz-de-guia"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "62c4f167-891d-533c-b563-f75ceb336b57"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "a03407b5-e7d0-5f5d-95f3-43f8222186af",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · San José Obrero",
+      "slug": "cruz-de-guia-san-jose-obrero-sevilla",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "El taller Pasión Cofrade hizo las guarniciones del cuerpo de ébano y el INRI calado.",
+      "date_from_text": "Estreno en 2010",
+      "materials": "Ébano y guarniciones metálicas",
+      "technique": "Orfebrería calada",
+      "is_current": true,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "a03407b5-e7d0-5f5d-95f3-43f8222186af"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "c0b5681b-152b-47c2-89c5-a2bb96bb36f4"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "cc299b7f-3794-5916-b9e2-b5b3af42d68a",
+      "name": "Cruz de guía · San José Obrero · hermandadsanjoseobrero.es",
+      "url": "https://hermandadsanjoseobrero.es/insignias",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "hermandadsanjoseobrero.es",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "fe4cecb5-006a-50cd-b96f-68ce4dc27472",
+      "scope": "Patrimonio",
+      "notes": "San José Obrero · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://hermandadsanjoseobrero.es/insignias"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "a03407b5-e7d0-5f5d-95f3-43f8222186af"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "f24231fa-a43d-5639-80dd-d4177fa60e43",
+      "discipline": "Orfebrería",
+      "intervention_type": "Ejecución",
+      "element_name": "Orfebrería",
+      "status": "draft",
+      "date_from_text": "2010"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "a03407b5-e7d0-5f5d-95f3-43f8222186af"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ba7de89e-2e31-436a-9dbf-060d76bf0877"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "9b6597d6-f1c1-5a23-9274-781c7858d645",
+      "scope": "Patrimonio",
+      "notes": "San José Obrero · Ejecución · Orfebrería"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://hermandadsanjoseobrero.es/insignias"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "f24231fa-a43d-5639-80dd-d4177fa60e43"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "La Santa Cruz en Jerusalén, titular de la archicofradía, abre la estación. Cuatro pequeñas cruces de plata ocupan los ángulos del crucero.",
+      "date_from_text": "Estreno en 1804",
+      "materials": "Madera barnizada y plata",
+      "technique": "Barnizado y orfebrería",
+      "asset_type": "Cruz de Guía",
+      "usage_text": "Titular de la archicofradía y cruz que abre la estación de penitencia."
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "5e17de35-b32a-429a-a348-850a6794cb93"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "bed28ba8-0d99-5239-a115-66b0bedf3abf",
+      "name": "Cruz de guía · El Silencio · parroquiamairenadelalcor.org",
+      "url": "https://www.parroquiamairenadelalcor.org/SEMANA_SANTA_2019/VIACRUCIS_Sevilla_2013.pdf",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "parroquiamairenadelalcor.org",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "ebe36fd1-c32e-59b0-b010-bf78dbd46fd3",
+      "scope": "Patrimonio",
+      "notes": "El Silencio · Cotejo documental. Documento del Vía Crucis, p. 103. Reutilizar la entidad Santa Cruz en Jerusalén con su nombre y su función de titular. El tipo canónico «Cruz de Guía» permite reconocerla en el cortejo."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.parroquiamairenadelalcor.org/SEMANA_SANTA_2019/VIACRUCIS_Sevilla_2013.pdf"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "5e17de35-b32a-429a-a348-850a6794cb93"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "cbd5456b-31eb-5f0f-876f-d4570da6882f",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · Vera+Cruz",
+      "slug": "cruz-de-guia-vera-cruz-sevilla",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "En el centro de la cruz se venera una reliquia del Lignum Crucis. La inscripción invita a tomar la cruz y seguir a Cristo.",
+      "materials": "Madera negra",
+      "is_current": true,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "cbd5456b-31eb-5f0f-876f-d4570da6882f"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "05c7d9b0-06e0-46fb-94ec-1b2aaebb86cc"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "daa86ad8-47c9-5aeb-b7d9-88a1717aaf61",
+      "scope": "Patrimonio",
+      "notes": "Vera Cruz · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://veracruzsevilla.org/hermandad/reglas/titulo-iii-de-los-cultos-y-la-espiritualidad/"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "cbd5456b-31eb-5f0f-876f-d4570da6882f"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "203c51c7-f78a-571e-89c9-cc6af9e0b94a",
+      "name": "Cruz de guía · Vera Cruz · veracruzsevilla.org",
+      "url": "https://veracruzsevilla.org/cofradia/cortejo",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "veracruzsevilla.org",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "a4c493aa-f483-5197-bacf-039baf3b0c8f",
+      "scope": "Patrimonio",
+      "notes": "Vera Cruz · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://veracruzsevilla.org/cofradia/cortejo"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "cbd5456b-31eb-5f0f-876f-d4570da6882f"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "f7f9d983-1017-5803-a77f-00f2d3b72176",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · Pino Montano",
+      "slug": "cruz-de-guia-hermandad-de-pino-montano",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "La insignia abre el cortejo acompañada por dos faroles, según las ordenanzas de gobierno.",
+      "is_current": true,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "f7f9d983-1017-5803-a77f-00f2d3b72176"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "a4220000-0000-0000-0000-000000000001"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "d1dc4212-ea99-50c9-b799-46dcf3f3e0b5",
+      "name": "Cruz de guía · Pino Montano · hermandadpinomontano.es",
+      "url": "https://hermandadpinomontano.es/reglas/REGLAMENTO-REGIMEN-INTERNO-DEFINITIVO.pdf",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "hermandadpinomontano.es",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "0892a542-6979-5dd2-b5f7-21304d8bb9b2",
+      "scope": "Patrimonio",
+      "notes": "Pino Montano · Cotejo documental. La fuente acredita la función. Autoría, materiales y fecha pendientes."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://hermandadpinomontano.es/reglas/REGLAMENTO-REGIMEN-INTERNO-DEFINITIVO.pdf"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "f7f9d983-1017-5803-a77f-00f2d3b72176"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "25da6d06-127e-599c-8b3f-53950e25f212",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · Cachorro",
+      "slug": "cruz-de-guia-cachorro",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "La ficha de enseres atribuye a Rafael Román la cruz de carey con labores de plata.",
+      "date_from_text": "1917",
+      "materials": "Carey, plata de ley y metal plateado",
+      "technique": "Incrustación y aplicación de metal",
+      "is_current": true,
+      "asset_type": "Insignia"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "25da6d06-127e-599c-8b3f-53950e25f212"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "fca6ffda-bf99-436d-9a04-6de87d764670"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "b899a575-3da6-51eb-86a8-d225ebcfc1aa",
+      "name": "Cruz de guía · El Cachorro · hermandaddelcachorro.org",
+      "url": "https://hermandaddelcachorro.org/enseres",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "hermandaddelcachorro.org",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "ccc063cc-e20f-516f-a526-079d7b199efd",
+      "scope": "Patrimonio",
+      "notes": "El Cachorro · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://hermandaddelcachorro.org/enseres"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "25da6d06-127e-599c-8b3f-53950e25f212"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "f815f38e-cefb-5e4f-8bdf-2cc073bdde1b",
+      "name": "Rafael Román",
+      "slug": "rafael-roman",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "person"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "f815f38e-cefb-5e4f-8bdf-2cc073bdde1b"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "20896854-911d-562f-8a28-b30e698763a7",
+      "scope": "Patrimonio",
+      "notes": "Ejecución · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://hermandaddelcachorro.org/enseres"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "f815f38e-cefb-5e4f-8bdf-2cc073bdde1b"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "05bbfe63-fede-5032-93cf-500cf298311b",
+      "discipline": "Cruz",
+      "intervention_type": "Ejecución",
+      "element_name": "Cruz",
+      "status": "draft",
+      "date_from_text": "1917"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "25da6d06-127e-599c-8b3f-53950e25f212"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "f815f38e-cefb-5e4f-8bdf-2cc073bdde1b"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "e57e99e6-88ae-5af4-9832-583d736bb421",
+      "scope": "Patrimonio",
+      "notes": "El Cachorro · Ejecución · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://hermandaddelcachorro.org/enseres"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "05bbfe63-fede-5032-93cf-500cf298311b"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "63396946-2157-548b-95f5-df23aa01cac2",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · Monte-Sión",
+      "slug": "cruz-de-guia-hermandad-monte-sion-sevilla",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "La madera oscura contrasta con los cantos de plata y el escudo del crucero.",
+      "date_from_text": "Década de 1960 (donación), 1973 (orfebrería)",
+      "materials": "Maderas nobles, plata y plata sobredorada",
+      "technique": "Talla, barnizado, repujado y cincelado",
+      "historical_context": "El cortejo sustituyó la manguilla por una cruz en 1814.",
+      "provenance_text": "Donación de Francisco Fagundo Ginés.",
+      "is_current": true,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "63396946-2157-548b-95f5-df23aa01cac2"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "947590f0-b8f5-4056-8914-90c833819d18"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "1c66a1bf-61bf-52f8-9212-71d73ec867dd",
+      "name": "Cruz de guía · Monte-Sión · hermandaddemontesion.com",
+      "url": "https://hermandaddemontesion.com/insignias",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "hermandaddemontesion.com",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "e03615c8-0e34-51bf-bdb5-15be14748fe8",
+      "scope": "Patrimonio",
+      "notes": "Monte-Sión · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://hermandaddemontesion.com/insignias"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "63396946-2157-548b-95f5-df23aa01cac2"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "d229c131-52a3-591f-83c9-c2ff319d7c68",
+      "discipline": "Orfebrería",
+      "intervention_type": "Enriquecimiento",
+      "element_name": "Orfebrería",
+      "status": "draft",
+      "date_from_text": "1973"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "63396946-2157-548b-95f5-df23aa01cac2"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "63061429-f344-46ef-9c2a-f649496c671d"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "b66d706d-6079-5cc6-8c43-97fcf4086ed7",
+      "scope": "Patrimonio",
+      "notes": "Monte-Sión · Enriquecimiento · Orfebrería"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://hermandaddemontesion.com/insignias"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "d229c131-52a3-591f-83c9-c2ff319d7c68"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "64a2b1e3-ae0e-5ea3-9987-4c7baa995747",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · Las Cigarreras",
+      "slug": "cruz-de-guia-hermandad-de-las-cigarreras",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "El Consejo describe una cruz dorada con piezas de plata realizada por el Taller de Cruz.",
+      "materials": "Plata",
+      "technique": "Dorado",
+      "is_current": true,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "64a2b1e3-ae0e-5ea3-9987-4c7baa995747"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "b2000000-0000-0000-0000-000000000001"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "14e12c51-2b2a-5bd6-8d3d-8689c425e730",
+      "scope": "Patrimonio",
+      "notes": "Las Cigarreras · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandades-de-sevilla.org/semanasanta/js_columna_y_azotes.html"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "64a2b1e3-ae0e-5ea3-9987-4c7baa995747"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "4d8f35e1-e070-502b-9674-dd1b7d33cdd4",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía histórica · La O",
+      "slug": "cruz-de-guia-historica-hermandad-de-la-o",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Obra anónima con roleos vegetales y cabezas de ángeles alrededor del escudo.",
+      "date_from_text": "Siglo XIX",
+      "materials": "Madera",
+      "technique": "Talla, calado y dorado",
+      "historical_context": "La datación en 1846 es una hipótesis de la hermandad. Recibió tratamientos de conservación en la Facultad de Bellas Artes de Sevilla.",
+      "is_current": false,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "4d8f35e1-e070-502b-9674-dd1b7d33cdd4"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "75667214-b7e2-4997-8ee5-0b68bb7dfbc7"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "b1526023-f900-538d-81e9-164d22ac6dc6",
+      "scope": "Patrimonio",
+      "notes": "La O · histórica · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandaddelao.es/patrimonio-insignias-cruz-de-guia"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "4d8f35e1-e070-502b-9674-dd1b7d33cdd4"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "df5b279f-8b9a-53b8-bc69-26cd5adbc001",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía histórica · Jesús Despojado",
+      "slug": "cruz-de-guia-historica-hermandad-jesus-despojado-sevilla",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Antonio Martín Fernández hizo la cruz. Juan Antonio Camacho Vega ejecutó la parte posterior.",
+      "date_from_text": "1958",
+      "technique": "Talla",
+      "historical_context": "La usó Jesús Despojado después de su reorganización de los años setenta. Actualmente se expone en sus dependencias.",
+      "provenance_text": "Perteneció a Santa Genoveva.",
+      "is_current": false,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "df5b279f-8b9a-53b8-bc69-26cd5adbc001"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "0978bcd8-f990-4e5a-b3db-32e60f50466d"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "6cf17f1e-ff06-549d-b283-47de7f3b936b",
+      "scope": "Patrimonio",
+      "notes": "Jesús Despojado · histórica · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://jesusdespojado.org/insignias"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "df5b279f-8b9a-53b8-bc69-26cd5adbc001"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "7fd4fe9a-669c-5cb1-9e62-6d73f4b228f0",
+      "discipline": "Cruz",
+      "intervention_type": "Ejecución",
+      "element_name": "Cruz",
+      "status": "draft",
+      "date_from_text": "1958"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "df5b279f-8b9a-53b8-bc69-26cd5adbc001"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "067f795c-8edb-493d-a794-70a86ece8fd4"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "c97efe8e-f06c-57ff-af83-8e18cdf4ecea",
+      "scope": "Patrimonio",
+      "notes": "Jesús Despojado · histórica · Ejecución · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://jesusdespojado.org/insignias"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "7fd4fe9a-669c-5cb1-9e62-6d73f4b228f0"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "7af00074-1dd9-58b8-a7ac-348e4ee5ab9c",
+      "name": "Juan Antonio Camacho Vega",
+      "slug": "juan-antonio-camacho-vega",
+      "entity_type": "agent",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "agents",
+    "operation": "upsert",
+    "data": {
+      "agent_kind": "person"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "7af00074-1dd9-58b8-a7ac-348e4ee5ab9c"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "f4c1f993-4992-5a5d-a487-55e9980616fa",
+      "scope": "Patrimonio",
+      "notes": "Ejecución · Parte posterior"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://jesusdespojado.org/insignias"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "7af00074-1dd9-58b8-a7ac-348e4ee5ab9c"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "8e84a26a-aa5c-52c6-857e-3ed503adaa3e",
+      "discipline": "Parte posterior",
+      "intervention_type": "Ejecución",
+      "element_name": "Parte posterior",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "df5b279f-8b9a-53b8-bc69-26cd5adbc001"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "7af00074-1dd9-58b8-a7ac-348e4ee5ab9c"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "7e09e826-64c8-57b7-acd5-6b5f48d00c4c",
+      "scope": "Patrimonio",
+      "notes": "Jesús Despojado · histórica · Ejecución · Parte posterior"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://jesusdespojado.org/insignias"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "8e84a26a-aa5c-52c6-857e-3ed503adaa3e"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "8d204aab-0901-5300-b3e1-928a712dbf6a",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía histórica · La Amargura",
+      "slug": "cruz-de-guia-historica-hermandad-de-la-amargura",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Cruz del mismo autor y características semejantes a la que la sustituyó en 1941. Desapareció en 1936.",
+      "date_from_text": "Anterior a 1936",
+      "is_current": false,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "8d204aab-0901-5300-b3e1-928a712dbf6a"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "aae6486d-3c23-4ffe-a7b3-17d737233155"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "56b5cbb5-37d2-5507-9064-7826371c7b25",
+      "scope": "Patrimonio",
+      "notes": "Amargura · histórica · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.amargura.org/cruz-de-guia-2"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "8d204aab-0901-5300-b3e1-928a712dbf6a"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "b56b85cc-f65f-5872-ba55-c87cd8e9ece9",
+      "discipline": "Cruz",
+      "intervention_type": "Ejecución",
+      "element_name": "Cruz",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "8d204aab-0901-5300-b3e1-928a712dbf6a"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "3a000000-0000-0000-0000-000000000006"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "5120d70d-7e98-5206-adc6-4d90d500c205",
+      "scope": "Patrimonio",
+      "notes": "Amargura · histórica · Ejecución · Cruz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.amargura.org/cruz-de-guia-2"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "b56b85cc-f65f-5872-ba55-c87cd8e9ece9"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "25cc48ce-b147-5037-b5e1-d61158933582",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía histórica · San Benito",
+      "slug": "cruz-de-guia-historica-san-benito",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Cruz de composición más sencilla que la estrenada en 1962. Se conserva en la casa de hermandad.",
+      "date_from_text": "En uso desde 1928",
+      "is_current": false,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "25cc48ce-b147-5037-b5e1-d61158933582"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "206cf962-fd63-4fae-ad0d-9454554283d8"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "9e7fe06e-c50c-535e-99e3-57fff078b442",
+      "scope": "Patrimonio",
+      "notes": "San Benito · histórica · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://hermandaddesanbenito.net/cruz-de-guia"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "25cc48ce-b147-5037-b5e1-d61158933582"
+        }
+      }
+    }
+  }
+]

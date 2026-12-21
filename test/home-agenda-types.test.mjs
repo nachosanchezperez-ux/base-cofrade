@@ -129,3 +129,12 @@ test('rosarios y salidas llevan la foto del acto o del titular y el escudo de la
   assert.match(component, /<Photo photo=\{card\.photo\} \/>/)
   assert.match(component, /band\.logoPath/)
 })
+
+test('desde el 9 no se anuncia la ruta de Inmaculada si solo quedan otros besamanos', () => {
+  const other = item({ id: 'otro', category: 'devotions', categoryLabel: 'Besamanos', title: 'Besamanos de Santa Lucía', date: '2026-12-13' })
+  const clock = new Date('2026-12-11T20:20:00Z')
+  const input = { items: [other], today: '2026-12-11', now: clock }
+  assert.equal(buildHomeAgendaTypes(input).kissing.routeHref, '')
+  const pending = { ...other, title: 'Besamanos de la Inmaculada' }
+  assert.equal(buildHomeAgendaTypes({ ...input, items: [pending] }).kissing.routeHref, '/agenda-cofrade/besamanos-inmaculada')
+})

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getPublishedBrotherhoodCrestPathBySlug } from '@/lib/supabase/brotherhood-public-authority';
 import BrotherhoodDirectoryCrestImage from './BrotherhoodDirectoryCrestImage';
 import EntityVisualFallback from './EntityVisualFallback';
+import FrontPhotoEdit from './FrontPhotoEdit';
 import HeroTopRow from './HeroTopRow';
 import RelationalEntityHeroMedia from './RelationalEntityHeroMedia';
 import SiteBreadcrumb from './SiteBreadcrumb';
@@ -78,7 +79,8 @@ function isOpaqueRasterLogo(src = '') {
   return path.endsWith('.jpg') || path.endsWith('.jpeg');
 }
 
-function BandIdentity({ src, alt }) {
+// editSlug: lápiz del logotipo con la sesión del Panel (#bandas-lapiz).
+function BandIdentity({ src, alt, editSlug = '', name = '' }) {
   const opaqueRaster = isOpaqueRasterLogo(src);
   const removeLightRasterBackground = opaqueRaster;
 
@@ -120,6 +122,7 @@ function BandIdentity({ src, alt }) {
         ) : (
           <EntityVisualFallback className={bandStyles.initials} />
         )}
+        {editSlug ? <FrontPhotoEdit kind="bandLogo" targetId={editSlug} targetName={name} hasPhoto={Boolean(src)} placement="bandLogo" /> : null}
       </div>
     </div>
   );
@@ -175,6 +178,8 @@ export default async function RelationalEntityHero({
       <BandIdentity
         src={media.crestSrc}
         alt={media.crestAlt}
+        editSlug={media.editSlug}
+        name={title}
       />
       {heading}
     </div>

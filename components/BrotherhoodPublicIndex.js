@@ -3,7 +3,9 @@
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import BrotherhoodDirectoryCrestImage from '@/components/BrotherhoodDirectoryCrestImage'
-import { directorySecondaryLabel, directorySlug, displayName } from '@/lib/brotherhood-directory'
+import FrontPhotoEdit from '@/components/FrontPhotoEdit'
+import { FollowBrotherhoodStar, FollowMunicipalityPill } from '@/components/FollowStar'
+import { directorySecondaryLabel, directorySlug, displayName, localityLabel } from '@/lib/brotherhood-directory'
 import { groupBrotherhoodsByLocality } from '@/lib/brotherhood-public-index'
 import { CALENDAR_VIEWS, calendarSelection, calendarSections, localityAnchor } from '@/lib/brotherhood-locality-calendar'
 import styles from './BrotherhoodPublicIndex.module.css'
@@ -19,13 +21,17 @@ const LOCALITY_FILTERS = [
 // Tarjeta del directorio (24/11/2026): escudo grande sobre el color de la
 // Hermandad (o azul marino si no consta) y nombre debajo. Sin escudo, sus
 // iniciales en ese color: nunca un hueco vacío.
+// Con la sesión del Panel, un lápiz en la banda del escudo permite subirlo o
+// cambiarlo sin entrar en la ficha (#escudos-directorio). Va fuera del enlace.
 function BrotherhoodRow({ item, showCrest }) {
   const secondary = directorySecondaryLabel(item)
   const name = displayName(item)
+  // En la tarjeta y en el <li>: el escudo recién subido usa el mismo color.
+  const cardColor = item.color ? { '--hc-card-color': item.color } : undefined
   return (
-    <li>
+    <li className={styles.item} style={cardColor}>
       <Link href={`/hermandades/${item.slug}`} prefetch={false} className={styles.row}
-        style={item.color ? { '--hc-card-color': item.color } : undefined} data-color={item.color ? 'own' : 'hilo'}>
+        style={cardColor} data-color={item.color ? 'own' : 'hilo'}>
         <span className={styles.crest} aria-hidden="true">
           {item.escudoPath ? (
             showCrest ? <BrotherhoodDirectoryCrestImage src={item.escudoPath} alt="" width={56} height={66}
@@ -36,6 +42,9 @@ function BrotherhoodRow({ item, showCrest }) {
         </span>
         <span className={styles.copy}><strong>{name}</strong>{secondary ? <span>{secondary}</span> : null}</span>
       </Link>
+      {showCrest ? <FrontPhotoEdit kind="crest" targetId={item.id} targetName={name} hasPhoto={Boolean(item.escudoPath)} placement="directory" /> : null}
+      {/* Mi Hilo: seguir sin entrar en la ficha (fuera del enlace, a la izquierda; el lápiz va a la derecha). */}
+      <FollowBrotherhoodStar slug={item.slug} name={name} municipality={localityLabel(item)} />
     </li>
   )
 }
@@ -104,6 +113,7 @@ function LocalityCalendar({ group, navigation, expand }) {
         {/* Cada localidad con fichas indexables enlaza su guía cofrade (página principal
             de la localidad), también las que no llegan al mínimo para tener listado propio. */}
         {hasGuide ? <Link href={`/agenda-cofrade/localidad/${group.slug}`} prefetch={false} className={styles.localityLink}>Guía cofrade de {name}: agenda, bandas, imágenes y pasos <span aria-hidden="true">→</span></Link> : null}
+        {hasGuide ? <div className={styles.localityFollow}><FollowMunicipalityPill slug={group.slug} name={name} /></div> : null}
       </div>
     </details>
   )

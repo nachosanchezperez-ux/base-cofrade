@@ -34,7 +34,9 @@ test('Agenda expone rosarios como categoría, en sitemap y en fichas SEO propias
   assert.match(sitemap, /getRosaryOutings/)
   assert.match(sitemap, /\/agenda-cofrade/)
   assert.match(directory, /\['rosaries', 'Rosarios públicos'\]/)
-  assert.match(directory, /data-category=\{value\}/)
+  // Desde HC-AGENDA-DIA-01 los tipos van en las pestañas del tablero del día.
+  assert.match(read('components/AgendaDayBoard.js'), /data-category=\{value\}/)
+  assert.match(directory, /<AgendaKindTabs options=\{categoryOptions\}/)
   assert.match(detail, /'@type': 'Event'/)
   assert.match(detail, /const \{ slug \} = await params/)
 })

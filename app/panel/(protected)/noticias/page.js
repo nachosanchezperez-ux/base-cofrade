@@ -51,7 +51,7 @@ export default async function PanelNewsPage({ searchParams }) {
         ))}</div> : <p className={styles.emptyText}>No hay noticias que coincidan con este filtro.</p>}
       </section>
 
-      {canEdit ? <section className={styles.editorSection}>
+      {canEdit ? <section className={styles.editorSection} id="crear">
         <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Nueva noticia</span><h2>Crear noticia</h2></div><p>Se crea como borrador. Después podrás añadir las fichas relacionadas y las fuentes, y publicarla.</p></div>
         <form action={createNewsAction} className={`${styles.panelCard} ${styles.editorForm}`}>
           <div className={styles.formGrid}>

@@ -95,16 +95,22 @@ export default function BrotherhoodChaptersLayout({
   // lectura (sin tarjetas anidadas). En una Gloria vive dentro de Patrimonio.
   // Quién acompaña hoy (Cruz de Guía y pasos): el resumen musical de la
   // Hermandad; el detalle por paso sigue en Cortejo/Procesión.
-  const bandsToday = currentBands.length ? <div className={`shell ${styles.bandsToday}`}>
-    <h3 className={styles.bandsTodayTitle}>Acompañan hoy</h3>
-    <ul>{currentBands.map((band) => <li key={band.key} className={styles.bandToday}>
+  const bandsByProcession = new Map()
+  for (const band of currentBands) {
+    const group = band.procession || ''
+    if (!bandsByProcession.has(group)) bandsByProcession.set(group, [])
+    bandsByProcession.get(group).push(band)
+  }
+  const bandsToday = [...bandsByProcession].map(([procession, bands]) => <section key={procession} className={`shell ${styles.bandsToday}`}>
+    <h3 className={styles.bandsTodayTitle}>{procession || 'Acompañan hoy'}</h3>
+    <ul>{bands.map((band) => <li key={band.key} className={styles.bandToday}>
       <BandCrestBadge logoPath={band.logo?.logoPath} background={band.logo?.background} size={48} />
       <span className={styles.bandTodayText}>
         {band.bandaSlug ? <a href={`/bandas/${band.bandaSlug}`}>{band.banda}</a> : <strong>{band.banda}</strong>}
         {band.where.length ? <span>{band.where.join(' · ')}</span> : null}
       </span>
     </li>)}</ul>
-  </div> : null
+  </section>)
 
   const music = <div id="musica" className={styles.flow}>
     {bandsToday}
@@ -117,7 +123,7 @@ export default function BrotherhoodChaptersLayout({
   // Vida de hermandad: se llega desde Inicio; el detalle sigue en el HTML.
   const lifeLinks = [
     h.cultos?.length ? { title: 'Cultos', count: plural(h.cultos.length, 'culto', 'cultos'), body: slots.cults } : null,
-    isPenitencia && h.salidas?.length ? { title: 'Salidas · ediciones y archivo', count: plural(h.salidas.length, 'salida', 'salidas'), body: slots.outings, id: 'archivo-salidas' } : null,
+    isPenitencia && h.salidas?.length ? { title: 'Salidas · ediciones y archivo', count: plural(slots.outingsCount ?? h.salidas.length, 'salida', 'salidas'), body: slots.outings, id: 'archivo-salidas' } : null,
     hasCrew ? { title: 'Igualás y ensayos', body: slots.crew } : null,
   ].filter(Boolean)
 
@@ -185,7 +191,7 @@ export default function BrotherhoodChaptersLayout({
       {!isPenitencia && (slots.outingFeature ? slots.outingsCount : h.salidas?.length) ? <Supplement>
         <Disclosure
           title={slots.outingFeature ? 'Otras salidas' : 'La salida · horario y recorrido'}
-          count={plural(slots.outingFeature ? slots.outingsCount : h.salidas.length, 'salida', 'salidas')}
+          count={plural(slots.outingsCount ?? h.salidas.length, 'salida', 'salidas')}
           id="archivo-salidas"
         >{slots.outings}</Disclosure>
       </Supplement> : null}
@@ -210,6 +216,7 @@ export default function BrotherhoodChaptersLayout({
 
     {render('historia', <>
       {streetHost === 'historia' ? streetStory : null}
+      {isPenitencia && streetHost === 'historia' ? slots.habit : null}
       {slots.history}
       {/* Las curiosidades viven en «En la calle» (sin repetirlas aquí). */}
       {(h.viaCrucisCofradias?.length || h.participacionesConsejo?.length) ? <Supplement>

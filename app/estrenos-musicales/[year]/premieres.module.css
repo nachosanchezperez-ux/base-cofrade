@@ -1,0 +1,53 @@
+.page { background: #f5f2ec; color: #17202a; min-height: 100vh; }
+.hero { background: radial-gradient(circle at 85% 20%, #5b523a55, transparent 40%), linear-gradient(135deg,#102943,#08131f); color: white; }
+.heroInner { padding-top: 24px; padding-bottom: 32px; }
+.kicker { color: #e0b778; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; font-size: .75rem; margin: 32px 0 8px; }
+.hero h1 { font-size: clamp(2.1rem, 5vw, 3.75rem); line-height: 1.1; margin: 0 0 12px; letter-spacing: -.035em; }
+.hero h1 + p { max-width: 700px; color: #e1e6ec; line-height: 1.6; margin-bottom: 24px; }
+.metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 680px; margin: 0; border-top: 1px solid #ffffff36; }
+.metrics div { padding: 14px 12px 0 0; }
+.metrics dd { margin: 0; font-size: clamp(1.5rem,4vw,2.25rem); font-weight: 800; line-height: 1.1; }
+.metrics dt { font-size: .79rem; line-height: 1.35; color: #d3dae2; margin-top: 6px; }
+.directory { padding-top: 24px; padding-bottom: 64px; }
+.years { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.years a { border: 1px solid #d5cec2; padding: 10px 18px; border-radius: 999px; background: white; font-weight: 700; color: #153b69; }
+.years a[aria-current] { color: white; background: #153b69; border-color: #153b69; }
+.finder { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; padding: 18px; border: 1px solid #dfd9cf; border-radius: 16px; background: white; }
+.finder label { display: grid; gap: 5px; min-width: 0; }
+.finder label span { font-size: .82rem; font-weight: 700; color: #33465a; }
+.finder input,.finder select { min-width: 0; width: 100%; min-height: 44px; padding: 9px; font: inherit; font-size: .92rem; color: #17202a; border: 1px solid #c8c9ca; border-radius: 9px; background: white; }
+.search { grid-column: 1/-1; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; grid-column: 1/-1; }
+.actions button { border: 0; padding: 12px 22px; background: #153b69; color: white; border-radius: 9px; font: inherit; font-weight: 700; cursor: pointer; }
+.actions a,.related a,.empty a { color: #153b69; text-decoration: none; font-weight: 700; }
+.resultCount { color: #4a5661; margin: 20px 0 12px; font-size: .9rem; }
+.month { margin: 24px 0 32px; }
+.month h2 { font-size: 1.45rem; color: #153b69; margin-bottom: 12px; }
+.month h2::first-letter { text-transform: uppercase; }
+.cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.card { display: flex; flex-direction: column; min-width: 0; gap: 12px; padding: 16px; border: 1px solid #e0d9ce; border-radius: 14px; background: white; overflow-wrap: anywhere; }
+.band { display: flex; align-items: center; gap: 10px; }
+.band > div { min-width: 0; display: grid; gap: 3px; }
+.band > div a { font-size: .86rem; font-weight: 700; color: #153b69; }
+.band > div span { font-size: .76rem; color: #56616b; }
+.cardBody { flex: 1; }
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.badges span { font-size: .72rem; color: #233e59; border-radius: 6px; padding: 4px 7px; background: #edf2f7; }
+.card h3 { margin: 0 0 5px; line-height: 1.25; font-size: 1.22rem; }
+.card h3 a,.authors a,.details a { color: #153b69; font-weight: 650; }
+.authors { margin: 0 0 10px; color: #32465c; font-size: .91rem; }
+.details { margin: 5px 0; color: #495762; font-size: .84rem; line-height: 1.5; }
+.cardFoot { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; padding-top: 10px; border-top: 1px solid #ede8df; color: #42586c; font-size: .83rem; }
+.cardFoot a { text-decoration: none; }
+.cardFoot .video { color: #153b69; font-weight: 750; }
+.empty { padding: 28px; border: 1px solid #ddd6cb; border-radius: 12px; background: white; }
+.empty h2 { font-size: 1.2rem; }
+.note { max-width: 780px; color: #4a5661; font-size: .84rem; line-height: 1.6; }
+.related { display: flex; gap: 18px; flex-wrap: wrap; padding-top: 16px; }
+.page a:focus-visible,.page input:focus-visible,.page select:focus-visible,.page button:focus-visible { outline: 3px solid #b88029; outline-offset: 3px; }
+@media (max-width: 770px) { .finder { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 14px; } .cards { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .finder { gap: 9px; } .heroInner { padding-top: 18px; } .metrics dt { font-size: .73rem; } .card { padding: 13px; } }
+
+.page a:hover { color: #966120; }
+
+@media (max-width: 350px) { .finder { grid-template-columns: 1fr; } }

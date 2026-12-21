@@ -169,3 +169,79 @@ test('la hora textual de un culto de varios días no elimina su intervalo de fec
   assert.ok(lines.includes('DTEND;VALUE=DATE:20261116'))
   assert.ok(lines.some((line) => line.startsWith('DESCRIPTION:') && line.includes('20:00')))
 })
+
+const barzola = {
+  key: 'devotions:dba71afb-0e1f-4e07-b101-02c18cc0f1ad',
+  category: 'devotions',
+  categoryLabel: 'Besamanos',
+  title: 'Besamanos a Santa María de la Encarnación Dolorosa',
+  date: '2026-12-17',
+  endDate: '2026-12-20',
+  timeText: '11:00',
+  summary: 'Interrumpido durante la misa: jueves, viernes y sábado a las 19:00; domingo a las 12:30.',
+  daySchedules: [
+    { celebrationDate: '2026-12-20', timeText: '11:00–14:00 y 17:00–21:00' },
+    { celebrationDate: '2026-12-19', timeText: '11:00–21:00', startTime: '11:00' },
+    { celebrationDate: '2026-12-17', timeText: '11:00–14:00 y 17:00–21:00' },
+    { celebrationDate: '2026-12-18', timeText: '11:00–21:00' },
+  ],
+}
+
+test('la descarga de la Barzola muestra cada jornada y conserva un único evento y UID', () => {
+  const serialized = buildAgendaCalendar({ items: [barzola], now }).replace(/\r\n /g, '')
+  const description = serialized.split('\r\n').find((line) => line.startsWith('DESCRIPTION:'))
+  assert.ok(description.includes([
+    '17/12/2026: 11:00–14:00 y 17:00–21:00',
+    '18/12/2026: 11:00–21:00',
+    '19/12/2026: 11:00–21:00',
+    '20/12/2026: 11:00–14:00 y 17:00–21:00',
+  ].join('\\n')))
+  assert.ok(!description.includes('\\n11:00\\n'))
+  assert.ok(description.includes('Interrumpido durante la misa'))
+  assert.equal(serialized.match(/BEGIN:VEVENT/g).length, 1)
+  assert.ok(serialized.includes('UID:acto-devotions-dba71afb-0e1f-4e07-b101-02c18cc0f1ad@hilocofrade.es\r\n'))
+  assert.ok(serialized.includes('DTSTART;VALUE=DATE:20261217\r\nDTEND;VALUE=DATE:20261221\r\n'))
+})
+
+test('el calendario de Lebrija no convierte la eucaristía en apertura y respeta el texto de clausura', () => {
+  const item = {
+    ...barzola,
+    title: 'Besamanos de los Dolores de Lebrija',
+    date: '2026-12-18',
+    timeText: 'Tras la misa de las 19:30 h',
+    summary: 'El domingo la eucaristía es a las 10:30 h.',
+    daySchedules: [
+      { celebrationDate: '2026-12-18', timeText: 'Tras la misa de las 19:30 h' },
+      { celebrationDate: '2026-12-19', timeText: '12:00–14:00 y 17:00–20:00 h', startTime: '12:00' },
+      { celebrationDate: '2026-12-20', timeText: 'Clausura a las 19:00 h; apertura no indicada' },
+    ],
+  }
+  const lines = agendaItemVEvent(item, { now })
+  const description = lines.find((line) => line.startsWith('DESCRIPTION:'))
+  assert.ok(description.includes('18/12/2026: Tras la misa de las 19:30 h'))
+  assert.ok(description.includes('19/12/2026: 12:00–14:00 y 17:00–20:00 h'))
+  assert.ok(description.includes('20/12/2026: Clausura a las 19:00 h\\; apertura no indicada'))
+  assert.ok(!description.includes('20/12/2026: 10:30'))
+  assert.ok(lines.includes('DTSTART;VALUE=DATE:20261218'))
+  assert.ok(lines.includes('DTEND;VALUE=DATE:20261221'))
+})
+
+test('usa una hora estructurada si falta el texto y no inventa horas para los días vacíos', () => {
+  const item = { ...barzola, daySchedules: [
+    { celebrationDate: '2026-12-18', startTime: '11:00' },
+    { celebrationDate: '2026-12-19' },
+    { celebrationDate: '2026-12-20', startTime: '25:30' },
+    { celebrationDate: '2026-12-21', startTime: '11:00' },
+  ] }
+  const description = agendaItemVEvent(item, { now }).find((line) => line.startsWith('DESCRIPTION:'))
+  assert.ok(description.includes('18/12/2026: 11:00'))
+  for (const day of [19, 20, 21]) assert.ok(!description.includes(day + '/12/2026:'))
+  assert.deepEqual(
+    agendaItemVEvent({ ...outing, daySchedules: item.daySchedules }, { now }),
+    agendaItemVEvent(outing, { now }),
+  )
+  const cancelled = agendaItemVEvent({ ...barzola, isCancelled: true }, { now })
+  const withoutDescription = (lines) => lines.filter((line) => !line.startsWith('DESCRIPTION:'))
+  assert.deepEqual(withoutDescription(cancelled), withoutDescription(agendaItemVEvent({ ...barzola, isCancelled: true, daySchedules: [] }, { now })))
+  assert.ok(cancelled.includes('STATUS:CANCELLED'))
+})

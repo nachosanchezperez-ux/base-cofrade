@@ -28,6 +28,9 @@ const STATE_LABELS = {
   new: 'No existe',
 }
 
+// HC-AUTOMATION-02 · Clases del vigía de fuentes.
+const CHANGE_LABELS = { rectificacion: 'Rectificación', cancelacion: 'Cancelación' }
+
 export default function StructuredReview({ id, canEdit, status, sourceUrl, bulkImportId, blockedBatch, counts, certification, recordsInBatch, items, initialDecisions }) {
   const router = useRouter()
   const [decisions, setDecisions] = useState(initialDecisions)
@@ -139,6 +142,8 @@ export default function StructuredReview({ id, canEdit, status, sourceUrl, bulkI
             })}
           </div> : null}
 
+          {item.change ? <p className={local.maybe}>{CHANGE_LABELS[item.change] || item.change}: actualiza el acto existente; no lo incorpores como acto nuevo.</p> : null}
+          {item.confidence ? <p className={local.soft}>Detectado por el vigía · confianza {item.confidence}</p> : null}
           {item.blocking.map((message) => <p key={message} className={local.blocking}>{message}</p>)}
           {item.duplicates.map((duplicate) => <p key={`${duplicate.table}-${duplicate.id}-${duplicate.label}`} className={duplicate.level === 'duplicate' ? local.dupe : local.maybe}>
             {duplicate.level === 'duplicate' ? 'Ya registrado: ' : 'Parecido: '}

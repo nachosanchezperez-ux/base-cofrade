@@ -1,5 +1,6 @@
 import { connection } from 'next/server'
 import Link from 'next/link'
+import ContributeToEntity from '@/components/ContributeToEntity'
 import BandDirectoryFacets from '@/components/BandDirectoryFacets'
 import DirectoryIntroLink from '@/components/DirectoryIntroLink'
 import JsonLd from '@/components/JsonLd'
@@ -62,7 +63,7 @@ export default async function BandasPage({ searchParams } = {}) {
         <p className="page-lead">
           Formaciones conectadas con hermandades, pasos, salidas, responsables y patrimonio musical. Explora el archivo de{' '}
           <DirectoryIntroLink href="/marchas">marchas procesionales</DirectoryIntroLink>{' '}
-          y el directorio de <DirectoryIntroLink href="/autores">autores y oficios</DirectoryIntroLink>.
+          el directorio de <DirectoryIntroLink href="/autores">autores y oficios</DirectoryIntroLink> y los <DirectoryIntroLink href="/estrenos-musicales">estrenos musicales de Andalucía</DirectoryIntroLink>.
         </p>
         <p>
           <Link className="button button-ghost" href="/acompanamientos-musicales" style={{ fontSize: '16px', gap: '10px' }}>
@@ -76,6 +77,11 @@ export default async function BandasPage({ searchParams } = {}) {
           kind="band"
           initialTypeSlug={initialTypeSlug}
           initialMunicipalitySlug={initialMunicipalitySlug}
+        />
+        <ContributeToEntity
+          className=""
+          lead={<><strong>¿Conoces un cambio de banda, una renovación o un estreno?</strong> Cuéntanoslo con la fuente y lo sumamos.</>}
+          actions={[{ label: 'Aportar un dato musical', category: 'musica' }]}
         />
       </div>
     </section>

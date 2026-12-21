@@ -26,8 +26,11 @@ test('igualás: al cliente solo viaja lo que se pinta o se filtra', () => {
   assert.deepEqual(compactCrewEventForClient({ id: 'b' }).steps, [])
 })
 
-test('igualás: la página pasa las convocatorias compactas', () => {
-  assert.match(read('app/igualas-y-ensayos/page.js'), /events=\{events\.map\(compactCrewEventForClient\)\}/)
+test('igualás: la página pasa las convocatorias compactas y solo la primera parte (HC-MOBILE-AGENDA-01)', () => {
+  const page = read('app/igualas-y-ensayos/page.js')
+  assert.match(page, /crewDirectoryInitialView\(events\.map\(compactCrewEventForClient\)/)
+  assert.match(page, /events=\{initialView\.events\} summary=\{initialView\.summary\} dataUrl="\/api\/igualas-y-ensayos"/)
+  assert.match(read('app/api/igualas-y-ensayos/route.js'), /events\.map\(compactCrewEventForClient\)/)
 })
 
 test('escudos y miniaturas de las listas sin el srcset de 16 anchos', () => {

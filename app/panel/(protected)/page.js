@@ -3,6 +3,10 @@ import { requirePanelUser } from '@/lib/panel/auth'
 import { getPanelDashboard } from '@/lib/panel/data'
 import { getPanelDashboardGroups } from '@/lib/panel/navigation'
 import { getAgendaPhotoGaps } from '@/lib/panel/agenda-photo-gaps'
+import { getEditorialPendingCount } from '@/lib/editorial/inbox-data'
+import { INBOX_PATH } from '@/lib/editorial/inbox-labels'
+import { createClient } from '@/lib/supabase/server'
+import { getOperationalSummary } from '@/lib/panel/operational-summary'
 import styles from '@/app/panel/panel.module.css'
 import accessStyles from '@/components/panel/PanelDashboardAccess.module.css'
 import gapStyles from '@/components/panel/AgendaPhotoGaps.module.css'
@@ -18,6 +22,14 @@ export const metadata = { title: 'Panel de control' }
 export default async function PanelDashboardPage() {
   const [user, dashboard, photoGaps] = await Promise.all([requirePanelUser(), getPanelDashboard(), getAgendaPhotoGaps({ days: 15 })])
   const canEdit = ['admin', 'editor'].includes(user.role)
+  const supabase = canEdit ? await createClient() : null
+  const [editorial, operational] = canEdit
+    ? await Promise.all([
+        getEditorialPendingCount(supabase).catch(() => null),
+        // HC-AUTOMATION-03: pendientes reales fuera de la Bandeja (si falla, no se muestra).
+        getOperationalSummary(supabase).catch(() => null),
+      ])
+    : [null, null]
   const total = Object.values(dashboard.entities).reduce((sum, value) => sum + value, 0)
   const accessGroups = getPanelDashboardGroups(user.role)
 
@@ -26,6 +38,31 @@ export default async function PanelDashboardPage() {
       <header className={styles.pageHeader}>
         <div><span className={styles.eyebrow}>Panel de control</span><h1>Hola, {user.name.split(' ')[0]}</h1><p>Una visión clara del archivo y del trabajo editorial pendiente.</p></div>
       </header>
+
+      {editorial ? (
+        <Link className={styles.editorialInboxCard} href={INBOX_PATH} data-editorial-pending={editorial.pending}>
+          <strong>{editorial.pending}</strong>
+          <span>
+            <b>{editorial.pending === 1 ? 'Novedad pendiente' : 'Novedades pendientes'} en la Bandeja editorial</b>
+            <small>{editorial.batches} lote{editorial.batches === 1 ? '' : 's'} sin aplicar · aprobar, editar, rechazar o aplazar{editorial.approximate ? ' · cifra aproximada hasta abrir la Bandeja' : ''}</small>
+          </span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      ) : null}
+
+      {operational?.length ? (
+        <section className={styles.panelCard} aria-labelledby="panel-today-title" data-operational-pending={operational.length}>
+          <div className={styles.cardHeading}><div><span className={styles.eyebrow}>Hoy</span><h2 id="panel-today-title">Pendiente de revisión</h2></div></div>
+          <div className={styles.moduleList}>
+            {operational.map((item) => (
+              <Link key={item.key} href={item.href} data-tone={item.tone}>
+                <span><strong>{item.count} · {item.label}</strong><small style={{ display: 'block', marginTop: 3, color: item.tone === 'alerta' ? 'var(--panel-red)' : undefined }}>{item.note}</small></span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className={accessStyles.accessSection} aria-labelledby="panel-direct-access-title">
         <div className={accessStyles.accessHeading}>

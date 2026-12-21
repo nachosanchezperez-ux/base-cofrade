@@ -126,7 +126,8 @@ test('Igualás de una Hermandad no escanea todos los lugares', () => {
   const loader = read('lib/supabase/crew-events.js')
 
   assert.match(loader, /const placeIds = \[\.\.\.new Set\(events\.map/)
-  assert.match(loader, /\.from\('places'\)[\s\S]*\.in\('id', placeIds\)/)
+  // Sigue filtrando por los lugares de las convocatorias, ahora por tandas (URL corta).
+  assert.match(loader, /loadPublicRowsInBatches\(\s*placeIds,[\s\S]*?\.from\('places'\)[\s\S]*?\.in\('id', batch\)/)
   assert.match(loader, /const \[stepLinks, agentLinks\] = await Promise\.all/)
   assert.doesNotMatch(loader, /await supabase\.from\('places'\)\.select\('id, name, municipality_id'\),/)
 })
@@ -137,7 +138,8 @@ test('Hermandades evita consultas duplicadas de censo, actividad anual y guantes
   const loader = read('lib/supabase/brotherhoods.js')
 
   assert.doesNotMatch(page, /BrotherhoodHabitGloves/)
-  assert.match(page, /habitFields\(item\)/)
+  assert.match(page, /habitsWithFields\(h\.habitos \|\| \[\]\)/)
+  assert.match(read('lib/brotherhood-habits.js'), /habitFields\(habit\)/)
   assert.match(read('lib/brotherhood-ficha-content.js'), /\['guantes', 'Guantes'\]/)
   assert.match(loader, /gloves_color/)
   assert.match(loader, /members_count, members_count_kind/)

@@ -53,6 +53,15 @@ function getComponents() {
       '@/components/BrotherhoodDirectoryCrestImage': function UnexpectedCrest() {
         throw new Error('SSR fixtures do not exercise images; verify crests in browser QA')
       },
+      // Lápiz del escudo (#escudos-directorio): en el servidor no pinta nada; solo
+      // aparece en el navegador con la sesión del Panel. Igual que aquí.
+      '@/components/FrontPhotoEdit': function FrontPhotoEdit() { return null },
+      // Estrella de Mi Hilo (15/12/2026): en el servidor sale sin pulsar (lo
+      // seguido vive en el navegador). Fuera del enlace de la tarjeta.
+      '@/components/FollowStar': {
+        FollowBrotherhoodStar: ({ name }) => createElement('button', { type: 'button', 'aria-pressed': false, 'aria-label': `Seguir ${name}` }),
+        FollowMunicipalityPill: ({ name }) => createElement('button', { type: 'button', 'aria-pressed': false }, `Seguir ${name}`),
+      },
     }
     const index = await compileComponent('components/BrotherhoodPublicIndex.js', dependencies)
     return compileComponent('components/HermandadesDirectoryV4.js', {

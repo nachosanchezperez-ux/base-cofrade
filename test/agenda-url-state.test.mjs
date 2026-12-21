@@ -13,17 +13,17 @@ export async function resolve(specifier, context, next) {
 const { agendaInitialStateFromParams } = await import('../lib/agenda-cofrade-url-state.js')
 const fromObject = (params) => (name) => params[name]
 
-test('sin parámetros, la Agenda muestra todo lo próximo', () => {
+test('sin parámetros, la Agenda abre en el tablero de hoy (HC-AGENDA-DIA-02)', () => {
   assert.deepEqual(agendaInitialStateFromParams(fromObject({})), {
-    initialCategory: 'all', initialPeriod: 'upcoming', initialTerritory: 'all', initialMunicipality: '',
-    stateKey: 'all:upcoming:all:',
+    initialCategory: 'all', initialPeriod: 'today', initialTerritory: 'all', initialMunicipality: '',
+    stateKey: 'all:today:all:',
   })
 })
 
 test('valores no admitidos vuelven al valor por defecto', () => {
   const state = agendaInitialStateFromParams(fromObject({ categoria: 'archive', periodo: 'ayer', territorio: 'marte' }))
   assert.equal(state.initialCategory, 'all')
-  assert.equal(state.initialPeriod, 'upcoming')
+  assert.equal(state.initialPeriod, 'today')
   assert.equal(state.initialTerritory, 'all')
 })
 
@@ -33,4 +33,11 @@ test('los filtros válidos se respetan y aceptan valores repetidos', () => {
   assert.equal(state.initialPeriod, 'tomorrow')
   assert.equal(state.initialTerritory, 'capital')
   assert.equal(state.stateKey, 'romeries:tomorrow:capital:')
+})
+
+test('HC-AGENDA-DIA-01: un día concreto de la semana es un periodo válido', () => {
+  assert.equal(agendaInitialStateFromParams(fromObject({ periodo: '2026-12-19' })).initialPeriod, '2026-12-19')
+  assert.equal(agendaInitialStateFromParams(fromObject({ periodo: '2026-02-30' })).initialPeriod, 'today')
+  assert.equal(agendaInitialStateFromParams(fromObject({ periodo: '19-12-2026' })).initialPeriod, 'today')
+  assert.equal(agendaInitialStateFromParams(fromObject({ periodo: 'upcoming' })).initialPeriod, 'upcoming')
 })

@@ -1,0 +1,59 @@
+/* Estrella de seguir en los directorios: 32 px (objetivo táctil ≥ 24 px),
+   blanca sobre la banda del escudo o la imagen; granate al seguir. */
+.corner,
+.inline,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(17, 35, 57, .18);
+  background: rgba(255, 255, 255, .94);
+  color: #112339;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.corner {
+  position: absolute;
+  top: 10px;
+  left: 8px;
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(13, 41, 73, .12);
+}
+
+.inline {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 999px;
+}
+
+.pill {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.corner[aria-pressed='true'],
+.inline[aria-pressed='true'],
+.pill[aria-pressed='true'] {
+  border-color: #9f1730;
+  background: #9f1730;
+  color: #fff;
+}
+
+.corner:focus-visible,
+.inline:focus-visible,
+.pill:focus-visible {
+  outline: 3px solid #9f1730;
+  outline-offset: 2px;
+}

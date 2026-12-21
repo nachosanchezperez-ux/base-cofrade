@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import useFollowedBrotherhoods from '@/components/useFollowedBrotherhoods'
+import { trackEvent } from '@/lib/analytics/client'
 import styles from './AgendaFollowedInPeriod.module.css'
 
 // «Tus hermandades» en Hoy, Mañana y Fin de semana (#agenda-mi-agenda): las
@@ -26,7 +27,9 @@ export default function AgendaFollowedInPeriod({ items = [], periodLabel = 'este
           ))}
         </ul>
       ) : <p>Ninguna de las que sigues tiene actos {periodLabel}.</p>}
-      <Link className={styles.more} href="/agenda-cofrade?mis=1">Todas sus citas y su calendario <span aria-hidden="true">→</span></Link>
+      {/* Mi Hilo reúne todo lo que se sigue (hermandades, bandas y localidades)
+          con su calendario: es el destino natural de «ver todas». */}
+      <Link className={styles.more} href="/mi-hilo" onClick={() => trackEvent('mi_hilo_entry', { placement: 'agenda_periodo' })}>Todas sus citas y su calendario, en Mi Hilo <span aria-hidden="true">→</span></Link>
     </section>
   )
 }

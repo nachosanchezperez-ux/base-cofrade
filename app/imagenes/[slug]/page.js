@@ -26,6 +26,7 @@ import {
   breadcrumbJsonLd,
   contextualEntitySeoTitle,
   entityHeadingContext,
+  entitySocialImages,
   pageTitle,
   seoDescription,
 } from '@/lib/seo';
@@ -76,9 +77,13 @@ export async function generateMetadata({ params }) {
     sources: imagen.fuentes || [],
     publicValues: imagen,
   });
-  const socialImage = coverMedia?.path
-    ? [{ url: coverMedia.path, alt: coverMedia.alt || `Fotografía de ${imagen.nombre}` }]
-    : undefined;
+  // Sin foto de portada: tarjeta de su Hermandad o, en último caso, la general.
+  const socialImage = entitySocialImages({
+    coverPath: coverMedia?.path,
+    coverAlt: coverMedia?.alt || `Fotografía de ${imagen.nombre}`,
+    brotherhoodSlug: hermandad?.slug,
+    brotherhoodName: hermandad?.nombrePopular,
+  });
 
   return {
     title,
@@ -90,12 +95,13 @@ export async function generateMetadata({ params }) {
       title: pageTitle(title),
       description,
       url: canonical,
-      ...(socialImage ? { images: socialImage } : {}),
+      images: socialImage,
     },
     twitter: {
+      card: 'summary_large_image',
       title: pageTitle(title),
       description,
-      ...(socialImage ? { images: socialImage } : {}),
+      images: socialImage,
     },
   };
 }

@@ -88,7 +88,10 @@ test('las ramas nuevas ejecutan únicamente el baseline y las evoluciones de esq
     '20261203130000_extraordinary_outings_andalucia.sql',
     '20261207130000_contributions_categories_payload.sql',
     '20261208090000_temple_opening_hours.sql',
-
+    '20261216090000_contributions_category_comunicado.sql',
+    '20261216100000_contributions_privacy_hardening.sql',
+    '20261218074048_agenda_for_day.sql',
+    '20261218081941_drop_agenda_for_day.sql',
   ])
 })
 
@@ -165,9 +168,11 @@ test('el DML posterior al baseline permanece íntegro y fuera de la cadena ejecu
     .filter((file) => file.endsWith('.sql'))
     .sort()
 
-  assert.equal(archived.length, 173)
+  assert.equal(archived.length, 175)
   assert.equal(archived[0], '20260831074355_publica_tres_igualas_septiembre_2026.sql')
-  assert.equal(archived.at(-1), '20261123090000_publica_cruceta_caridad_baratillo_carmen_salteras_2026.sql')
+  assert.equal(archived.at(-1), '20261217110000_cabildo_coronacion_consolacion_sed.sql')
+  assert.ok(archived.includes('20261217100000_coronaciones_en_tramite.sql'))
+  assert.ok(archived.includes('20261123090000_publica_cruceta_caridad_baratillo_carmen_salteras_2026.sql'))
   assert.ok(archived.includes('20261107220000_coronaciones_anunciadas_2026_2028.sql'))
   assert.ok(archived.includes('20261107230000_coronaciones_ajustes_publicacion.sql'))
   assert.ok(archived.includes('20261115190000_coronacion_sangre_huevar_2024.sql'))

@@ -3,8 +3,9 @@ import Link from 'next/link'
 import { cuaresmaSeason } from '@/lib/cuaresma-season'
 import CrewEventDirectory from '@/components/CrewEventDirectory'
 import { compactCrewEventForClient } from '@/lib/crew-event-client'
-import { madridDateKey } from '@/lib/crew-directory-view'
+import { crewDirectoryInitialView, madridDateKey } from '@/lib/crew-directory-view'
 import AgendaCofradeNav from '@/components/AgendaCofradeNav'
+import ContributeToEntity from '@/components/ContributeToEntity'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbJsonLd, collectionPageJsonLd, pageTitle } from '@/lib/seo'
 import { getCrewEventDirectoryWithPhotos } from '@/lib/supabase/public-directory-cache'
@@ -36,6 +37,8 @@ export default async function CrewEventsPage() {
   const title = calendarTitle()
   const events = await getCrewEventDirectoryWithPhotos()
   const upcoming = events.filter((item) => item.isUpcoming)
+  const today = madridDateKey()
+  const initialView = crewDirectoryInitialView(events.map(compactCrewEventForClient), { today })
   const brotherhoodCount = new Set(events.map((item) => item.brotherhoodId)).size
   const stepCount = new Set(events.flatMap((item) => item.steps.map((step) => step.id))).size
   const directoryJsonLd = collectionPageJsonLd({
@@ -67,7 +70,14 @@ export default async function CrewEventsPage() {
       <AgendaCofradeNav activeSection="crew" />
 
       <div className="shell">
-        <CrewEventDirectory events={events.map(compactCrewEventForClient)} today={madridDateKey()} />
+        {/* Carga progresiva (HC-MOBILE-AGENDA-01): solo lo que se ve al abrir y
+            un resumen; el resto lo pide el navegador al filtrar o abrir un mes. */}
+        <CrewEventDirectory events={initialView.events} summary={initialView.summary} dataUrl="/api/igualas-y-ensayos" today={today} />
+        <ContributeToEntity
+          className=""
+          lead={<><strong>¿Falta una igualá o ha cambiado un ensayo?</strong> Envíanosla con el cartel o el enlace al anuncio y la sumamos al calendario.</>}
+          actions={[{ label: 'Enviar una igualá o ensayo', category: 'igualas' }]}
+        />
 
         <p><Link href="/agenda-cofrade/cuaresma">Consulta también el calendario de cultos de Cuaresma →</Link></p>
         <section className={styles.scope} aria-labelledby="que-incluye-calendario-costaleros">

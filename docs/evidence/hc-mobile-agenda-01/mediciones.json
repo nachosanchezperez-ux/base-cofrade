@@ -1,0 +1,163 @@
+{
+ "antes": {
+  "note": "Producción (main 9041d8a), 09/12/2026 ~14:55 CET, panel del navegador integrado de la app de escritorio, viewport 390x844 con emulación móvil, sin limitación de red ni CPU, 3 cargas por página.",
+  "igualas": [
+   {
+    "lcp": 280,
+    "cls": 0,
+    "ttfb": 216,
+    "req": 49,
+    "htmlKB": 803,
+    "gzKB": 100,
+    "flightKB": 573,
+    "nodes": 1971,
+    "height": 14089
+   },
+   {
+    "lcp": 276,
+    "cls": 0,
+    "ttfb": 198,
+    "req": 49
+   },
+   {
+    "lcp": 440,
+    "cls": 0,
+    "ttfb": 277,
+    "req": 49
+   }
+  ],
+  "agenda": [
+   {
+    "lcp": 508,
+    "cls": 0,
+    "tbt": 0,
+    "ttfb": 141,
+    "req": 56,
+    "img": 6,
+    "htmlKB": 534,
+    "gzKB": 55,
+    "flightKB": 273,
+    "nodes": 2299,
+    "height": 9686
+   },
+   {
+    "lcp": 484,
+    "cls": 0,
+    "tbt": 0,
+    "ttfb": 128,
+    "req": 57
+   },
+   {
+    "lcp": 532,
+    "cls": 0,
+    "tbt": 0,
+    "ttfb": 173,
+    "req": 57
+   }
+  ],
+  "home": [
+   {
+    "lcp": 472,
+    "cls": 0,
+    "tbt": 0,
+    "ttfb": 410,
+    "req": 58,
+    "htmlKB": 207,
+    "gzKB": 31,
+    "flightKB": 111,
+    "nodes": 1141,
+    "height": 8731
+   },
+   {
+    "lcp": 404,
+    "cls": 0,
+    "tbt": 0,
+    "ttfb": 332,
+    "req": 64
+   },
+   {
+    "lcp": 384,
+    "cls": 0,
+    "tbt": 0,
+    "ttfb": 310,
+    "req": 67
+   }
+  ]
+ },
+ "despues": {
+  "note": "Preview de la PR (6a19ae0, base-cofrade-hwrw1pjya), 09/12/2026 ~15:20 CET, mismo panel, viewport 390x844, sin limitación; peticiones sin contar la barra de Vercel de las previews.",
+  "igualas": [
+   {
+    "lcp": 1552,
+    "ttfb": 1325,
+    "cold": true,
+    "req": 51,
+    "htmlKB": 390,
+    "gzKB": 53,
+    "flightKB": 157,
+    "nodes": 1739,
+    "height": 13930,
+    "bg": "4085ms/41KB"
+   },
+   {
+    "lcp": 264,
+    "ttfb": 197,
+    "req": 51,
+    "bg": "2781ms/40KB"
+   },
+   {
+    "lcp": 216,
+    "ttfb": 152,
+    "req": 51,
+    "bg": "2726ms/40KB"
+   }
+  ],
+  "agenda": [
+   {
+    "lcp": 628,
+    "ttfb": 113,
+    "req": 55,
+    "img": 3,
+    "htmlKB": 537,
+    "gzKB": 57,
+    "flightKB": 280,
+    "nodes": 2264,
+    "height": 9624
+   },
+   {
+    "lcp": 468,
+    "ttfb": 103,
+    "req": 55
+   },
+   {
+    "lcp": 472,
+    "ttfb": 102,
+    "req": 55
+   }
+  ],
+  "home": [
+   {
+    "lcp": 304,
+    "ttfb": 230,
+    "req": 58,
+    "htmlKB": 201,
+    "gzKB": 31,
+    "flightKB": 107,
+    "nodes": 1082,
+    "height": 8502
+   },
+   {
+    "lcp": 284,
+    "ttfb": 227,
+    "req": 58
+   },
+   {
+    "lcp": 436,
+    "ttfb": 370,
+    "req": 58
+   }
+  ],
+  "cls_all": 0,
+  "tbt_all": 0
+ }
+}

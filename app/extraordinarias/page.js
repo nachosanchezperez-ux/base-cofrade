@@ -7,13 +7,14 @@ import styles from '@/components/ExtraordinaryDirectory.module.css'
 import seoStyles from '@/components/ExtraordinarySeo.module.css'
 import introStyles from '@/components/CalendarIntro.module.css'
 import JsonLd from '@/components/JsonLd'
-import { getExtraordinaryDirectory } from '@/lib/supabase/public-directory-cache'
+import { getExtraordinaryCalendar, getExtraordinaryDirectory } from '@/lib/supabase/public-directory-cache'
 import { breadcrumbJsonLd, collectionPageJsonLd, pageTitle } from '@/lib/seo'
 import { isStandaloneExtraordinaryPath } from '@/lib/agenda-event-url-policy'
 import { extraordinarySeoCopy, madridYear } from '@/lib/seo-calendar'
 import { plural, pluralWord } from '@/lib/plural'
-import { agendaEventListJsonLd } from '@/lib/agenda-event-jsonld'
+import { agendaEventListJsonLd, extraordinaryEventOrganizer } from '@/lib/agenda-event-jsonld'
 import { extraordinaryCalendarYear } from '@/lib/extraordinary-andalucia'
+import { daysUntil, madridDateKey } from '@/lib/relative-day'
 
 export const revalidate = 300
 
@@ -65,11 +66,11 @@ function upcomingEventsJsonLd(items, name) {
       municipality: item.municipality,
       region: item.province,
       place: item.origin,
-      organizer: item.brotherhoodName,
-      organizerHref: item.brotherhoodHref,
-      summary: item.reason,
+      schemaOrganizer: extraordinaryEventOrganizer(item),
+      summary: item.reason || item.description,
       eventStatus: item.eventStatus,
       scheduleChange: item.scheduleChange,
+      isUpcoming: item.confirmation !== 'pending' && item.isUpcoming,
       isPast: !item.isUpcoming,
     })), { name, url: '/extraordinarias', limit: 40 })
 }
@@ -89,7 +90,20 @@ export default async function ExtraordinariasPage() {
   await connection()
   const currentYear = calendarYear()
   const { title, description } = extraordinarySeoCopy(currentYear)
-  const outings = await getExtraordinaryDirectory({ region: 'andalucia' })
+  // Calendario visual (foto, colores y bandas enlazadas); si sus extras fallan,
+  // el mismo calendario sin ellos.
+  const today = madridDateKey()
+  const outings = (await getExtraordinaryCalendar()
+    .catch((error) => {
+      console.error('[Hilo Cofrade] Calendario visual de extraordinarias no disponible', {
+        error: error instanceof Error ? error.message : String(error),
+      })
+      return getExtraordinaryDirectory({ region: 'andalucia' })
+    }))
+    .map((item) => ({
+      ...item,
+      daysLeft: item.isUpcoming && item.datePrecision === 'day' ? daysUntil(item.date, today) : null,
+    }))
   const visibleOutings = outings.filter((item) => !item.isCancelled)
   const upcomingOutings = visibleOutings.filter((item) => item.isUpcoming)
   const upcomingCount = upcomingOutings.length

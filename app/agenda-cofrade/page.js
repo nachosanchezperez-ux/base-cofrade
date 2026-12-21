@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { connection } from 'next/server'
+import { defaultAgendaPeriod } from '@/lib/agenda-day-board'
 import AgendaCofradeDirectoryV4 from '@/components/AgendaCofradeDirectoryV4'
 import AgendaCofradeNav from '@/components/AgendaCofradeNav'
 import AgendaTemporalNav from '@/components/AgendaTemporalNav'
@@ -31,6 +32,12 @@ export async function generateMetadata({ searchParams } = {}) {
 
 function compactAgendaItem(item) {
   return {
+    // Identificadores para el lápiz del tablero del día (HC-AGENDA-LAPIZ-02):
+    // convocatoria, culto y Hermandad. No se pintan; solo los usa el editor.
+    id: item.id,
+    cultId: item.cultId || '',
+    brotherhoodId: item.brotherhoodId || '',
+    crestPath: item.crestPath || '',
     key: item.key,
     date: item.date,
     endDate: item.endDate,
@@ -70,6 +77,8 @@ function compactAgendaItem(item) {
     imageAlt: item.imageAlt,
     // Crédito de la foto (acto o titular); el escudo no lleva.
     imageCredit: item.photo?.credit || '',
+    // Origen de la foto (acto o titular): decide el lápiz de la imagen (HC-AGENDA-LAPIZ-01).
+    imageSource: item.photo?.source || '',
     relatedBrotherhoodHref: item.relatedBrotherhoodHref,
     relatedBrotherhoodName: item.relatedBrotherhoodName,
     repertoireText: item.repertoireText,
@@ -118,6 +127,10 @@ export default async function AgendaCofradePage({ searchParams } = {}) {
   // repetía el listado completo, que viajaba dos veces en el HTML (~310 KB, 15/10/2026).
   const params = (await searchParams) || {}
   const { stateKey, ...initialState } = agendaInitialStateFromParams((name) => params[name])
+  // Sin ?periodo, hoy; de noche, cuando ya no queda nada, el siguiente día con
+  // actos (HC-AGENDA-DIA-02). El navegador recibe ese mismo valor por defecto.
+  const defaultPeriod = defaultAgendaPeriod(upcoming, today)
+  if (!params.periodo) initialState.initialPeriod = defaultPeriod
 
   return (
     <div className={styles.page}>
@@ -126,7 +139,9 @@ export default async function AgendaCofradePage({ searchParams } = {}) {
       {/* Los próximos actos como eventos (#agenda-google). */}
       {eventList ? <JsonLd data={eventList} /> : null}
 
-      <header className={styles.hero}>
+      {/* Migas y entrada siguen en el documento sin verse; el H1 va visible,
+          pequeño, sobre la cabecera azul (HC-AGENDA-DIA-02, HC-AGENDA-DIA-05). */}
+      <header className={`${styles.hero} ${v4Styles.heroQuiet}`}>
         <div className="shell">
           <SiteBreadcrumb
             items={[
@@ -136,17 +151,20 @@ export default async function AgendaCofradePage({ searchParams } = {}) {
             tone="dark"
             showAccent={false}
           />
-          <div className={styles.heroCopy}><span className={styles.eyebrow}>Qué ver · Qué sale · Dónde ir</span><h1>Agenda Cofrade de Sevilla y provincia</h1><p>Elige tu día. Encuentra tu próxima cita en Sevilla y su provincia.</p></div>
+          <div className={styles.heroCopy}><span className={styles.eyebrow}>Qué ver · Qué sale · Dónde ir</span><p>Elige tu día. Encuentra tu próxima cita en Sevilla y su provincia.</p></div>
         </div>
       </header>
 
       <div className={v4Styles.desktopNavigation}>
       <AgendaCofradeNav />
-      <AgendaTemporalNav />
       </div>
 
       <div className={`shell ${styles.content} ${v4Styles.contentV4}`}>
-        <AgendaCofradeDirectoryV4 key={stateKey} items={interactiveItems} today={today} initialNowIso={nowIso} {...initialState} />
+        {/* H1 visible y discreto sobre la cabecera azul (HC-AGENDA-DIA-05). */}
+        <div className={v4Styles.pageTitle}><h1>Agenda Cofrade de Sevilla y provincia</h1></div>
+        <AgendaCofradeDirectoryV4 key={stateKey} items={interactiveItems} today={today} initialNowIso={nowIso} defaultPeriod={defaultPeriod} {...initialState} />
+        {/* Los accesos por fecha van tras la agenda: arriba ya están el día y la semana (HC-AGENDA-DIA-03). */}
+        <div className={v4Styles.dateLinks}><AgendaTemporalNav /></div>
         <section className={styles.relatedCalendar} aria-labelledby="calendar-cuadrillas"><div><span>Calendario especializado</span><h2 id="calendar-cuadrillas">Igualás y ensayos</h2><p>Las convocatorias de cuadrillas quedan en un espacio propio, conectado con sus Hermandades y separado de la agenda de interés general.</p></div><Link href="/igualas-y-ensayos">Ver próximas convocatorias <span>→</span></Link></section>
         <nav className={styles.relatedLinks} aria-label="Explorar contenidos relacionados"><span>Seguir explorando</span><Link href="/hermandades">Hermandades</Link><Link href="/bandas">Bandas</Link><Link href="/procesiones-de-gloria">Calendario de Glorias</Link><Link href="/extraordinarias">Calendario de extraordinarias</Link>{contributionReadiness().enabled ? <Link href="/colabora/acto">¿Falta un acto? Envíalo</Link> : null}</nav>
         <section className={styles.seoCopy} aria-labelledby="agenda-sevilla"><span>Agenda actualizada</span><h2 id="agenda-sevilla">Qué ver hoy y este fin de semana en la Sevilla cofrade</h2><p>{seoDescription('Hilo Cofrade reúne únicamente los próximos actos públicos de Sevilla capital y sus municipios en una cronología común. Procesiones, romerías, traslados, rosarios, besamanos, besapiés y conciertos permanecen conectados con sus calendarios, Bandas y Hermandades.')}</p></section>

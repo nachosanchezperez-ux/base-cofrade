@@ -1,0 +1,354 @@
+[
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "e28538c3-7df4-5a8e-91b5-81998bbed319",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · Vera-Cruz",
+      "slug": "cruz-de-guia-vera-cruz-alcala-del-rio",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "La plata recubre dos travesaños de madera. La decoración incluye flores, querubines y una cartela con el INRI a doble cara.",
+      "date_from_text": "1968",
+      "materials": "Madera y plata de ley",
+      "technique": "Cincelado y bajorrelieve",
+      "historical_context": "Obtuvo en 1968 el primer premio de orfebrería sevillana. La anterior, de madera sobredorada, quedó para los traslados del quinario.",
+      "is_current": true,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "e28538c3-7df4-5a8e-91b5-81998bbed319"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "00dc20d4-b0f2-4ceb-a16f-b8d0d37d2fb6"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "9b3f85c0-f2eb-5464-9eb4-23b25262de5e",
+      "name": "Cruz de guía · Vera-Cruz de Alcalá del Río · web.vera-cruz.org",
+      "url": "https://web.vera-cruz.org/sites/default/files/anuario2018_baja_0.pdf",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "web.vera-cruz.org",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "0bd4a048-9a83-5852-aeaf-892575ca0949",
+      "scope": "Patrimonio",
+      "notes": "Vera-Cruz de Alcalá del Río · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://web.vera-cruz.org/sites/default/files/anuario2018_baja_0.pdf"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "e28538c3-7df4-5a8e-91b5-81998bbed319"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "9a68cfde-bddd-539d-9d0b-0c51b946ef5f",
+      "name": "Cruz de guía · Vera-Cruz de Alcalá del Río · web.vera-cruz.org",
+      "url": "https://web.vera-cruz.org/museo",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "web.vera-cruz.org",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "c777e012-130f-5d70-abf3-a024aca589dd",
+      "scope": "Patrimonio",
+      "notes": "Vera-Cruz de Alcalá del Río · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://web.vera-cruz.org/museo"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "e28538c3-7df4-5a8e-91b5-81998bbed319"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "3c5ed9f7-d665-5782-97bf-66e29289f7af",
+      "discipline": "Orfebrería",
+      "intervention_type": "Ejecución",
+      "element_name": "Orfebrería",
+      "status": "draft",
+      "date_from_text": "1968"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "e28538c3-7df4-5a8e-91b5-81998bbed319"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "2d3a4242-c44f-4ec3-a239-aa01bd7af3c4"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "505b4cc6-f1b0-53be-91a0-ef889cdda7a0",
+      "scope": "Patrimonio",
+      "notes": "Vera-Cruz de Alcalá del Río · Ejecución · Orfebrería"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://web.vera-cruz.org/sites/default/files/anuario2018_baja_0.pdf"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "3c5ed9f7-d665-5782-97bf-66e29289f7af"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "57510ca4-ff28-5010-af23-b17048b0d108",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía · La Amargura",
+      "slug": "cruz-de-guia-amargura-alcala-guadaira",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Seco Velasco añadió la orfebrería a la cruz del ebanista Medina.",
+      "date_from_text": "Hacia 1920 (datación propuesta)",
+      "technique": "Ebanistería y orfebrería",
+      "provenance_text": "Medina la donó en 1941. Procedía de la extinguida prohermandad local de la Oración en el Huerto.",
+      "is_current": true,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "57510ca4-ff28-5010-af23-b17048b0d108"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "2a7c6722-f973-4a29-8201-d82ca2d62ebd"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "dbc206e6-acfe-5491-a02c-f43841cb6968",
+      "name": "Cruz de guía · Amargura de Alcalá de Guadaíra · amoryamargura.org",
+      "url": "https://www.amoryamargura.org/insignias",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "amoryamargura.org",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "94bd4dcf-4033-529a-98f8-f02c24bb3798",
+      "scope": "Patrimonio",
+      "notes": "Amargura de Alcalá de Guadaíra · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.amoryamargura.org/insignias"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "57510ca4-ff28-5010-af23-b17048b0d108"
+        }
+      }
+    }
+  },
+  {
+    "table": "heritage_interventions",
+    "operation": "upsert",
+    "data": {
+      "id": "f635f924-3672-50ca-aef3-e3fb18b5ef07",
+      "discipline": "Cantoneras, rayos y escudo",
+      "intervention_type": "Enriquecimiento",
+      "element_name": "Cantoneras, rayos y escudo",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "target_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "57510ca4-ff28-5010-af23-b17048b0d108"
+        }
+      },
+      "agent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "60f1fb0e-89d6-47cf-aa87-c09a918e3128"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "3afef16c-968c-536f-af0a-141f821d036d",
+      "scope": "Patrimonio",
+      "notes": "Amargura de Alcalá de Guadaíra · Enriquecimiento · Cantoneras, rayos y escudo"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.amoryamargura.org/insignias"
+        }
+      },
+      "intervention_id": {
+        "table": "heritage_interventions",
+        "match": {
+          "id": "f635f924-3672-50ca-aef3-e3fb18b5ef07"
+        }
+      }
+    }
+  },
+  {
+    "table": "entities",
+    "operation": "upsert",
+    "data": {
+      "id": "c15e7a5d-b15e-54a9-815c-140d01e5145a",
+      "entity_type": "heritage_asset",
+      "name": "Cruz de guía histórica · Vera-Cruz",
+      "slug": "cruz-de-guia-historica-vera-cruz-alcala-del-rio",
+      "status": "draft"
+    },
+    "on_conflict": "id"
+  },
+  {
+    "table": "heritage_assets",
+    "operation": "upsert",
+    "data": {
+      "description": "Cruz que abría la estación de penitencia antes de 1968. Tras el estreno de la cruz de plata quedó destinada a los traslados del quinario.",
+      "date_from_text": "Anterior a 1968",
+      "materials": "Madera, pan de oro y plata",
+      "technique": "Dorado",
+      "historical_context": "El anuario documenta además otra cruz verde de principios del siglo XIX, decorada con símbolos de la Pasión.",
+      "is_current": false,
+      "asset_type": "Cruz de Guía"
+    },
+    "on_conflict": "entity_id",
+    "refs": {
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "c15e7a5d-b15e-54a9-815c-140d01e5145a"
+        }
+      },
+      "parent_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "00dc20d4-b0f2-4ceb-a16f-b8d0d37d2fb6"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "14c17e6e-4399-52e7-aec7-2f4f2496f0f1",
+      "scope": "Patrimonio",
+      "notes": "Vera-Cruz de Alcalá del Río · traslados · Identificación y ficha de la pieza."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://web.vera-cruz.org/sites/default/files/anuario2018_baja_0.pdf"
+        }
+      },
+      "entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "c15e7a5d-b15e-54a9-815c-140d01e5145a"
+        }
+      }
+    }
+  }
+]

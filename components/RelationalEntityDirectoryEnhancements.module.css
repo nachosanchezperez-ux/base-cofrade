@@ -469,3 +469,8 @@
   outline: 3px solid #b71f37;
   outline-offset: 3px;
 }
+
+/* Mi Hilo (15/12/2026): estrella de seguir en la tarjeta de banda, arriba a la
+   derecha (la flecha va centrada); fuera del enlace. */
+.followSlot { position: relative; display: grid; min-width: 0; }
+.followCorner > button { top: 10px; right: 10px; left: auto; }

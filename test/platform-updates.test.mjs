@@ -95,8 +95,16 @@ test('el feed mezcla fuentes, conserva orden cronológico y no supera diez aviso
     rootEntityId: `band-${index}`,
     dateTime: new Date(now.getTime() - (index + 2) * 3600000).toISOString(),
   }))
-  const items = buildPlatformUpdates({ discoveryThreads: threads, musicChanges: [music()], limit: 50, now })
+  const items = buildPlatformUpdates({ discoveryThreads: threads, musicChanges: [music()], now })
   assert.equal(items.length, 10)
+  // Mi Hilo pide más (hasta 40); nunca por encima de ese tope.
+  assert.equal(buildPlatformUpdates({ discoveryThreads: threads, musicChanges: [music()], limit: 50, now }).length, 15)
+  const many = Array.from({ length: 60 }, (_, index) => discovery({
+    id: `band-many-${index}:discography`,
+    rootEntityId: `band-many-${index}`,
+    dateTime: new Date(now.getTime() - (index + 2) * 3600000).toISOString(),
+  }))
+  assert.equal(buildPlatformUpdates({ discoveryThreads: many, limit: 50, now }).length, 40)
   assert.equal(items[0].id, 'music-change:incoming-2027')
   assert.equal(items[1].dateVerb, 'Actualizado')
   assert.ok(items.every((item, index) => !index || item.dateTime <= items[index - 1].dateTime))
@@ -181,4 +189,29 @@ test('las fechas relativas siguen el calendario de Madrid, incluso en los cambio
   assert.equal(platformUpdateDateLabel('2026-10-24T22:30:00Z', '2026-10-26T00:15:00Z'), 'Ayer')
   assert.equal(platformUpdateDateLabel('2026-03-28T22:30:00Z', '2026-03-29T22:15:00Z'), '28 mar')
   assert.equal(platformUpdateDateLabel('2025-12-31T23:30:00Z', '2026-01-01T01:00:00Z'), 'Hoy')
+})
+
+test('las igualás nuevas enlazan a la convocatoria original una única vez', () => {
+  const crew = {
+    id: 'ig-1', slug: 'iguala-misterio-2027', title: 'Igualá del misterio',
+    status: 'published', eventType: 'iguala', eventStatus: 'announced',
+    eventDate: '2027-01-17', startTime: '10:00:00', municipality: 'Sevilla',
+    brotherhoodName: 'Hermandad', brotherhoodSlug: 'hermandad', brotherhoodEntityId: 'h-1',
+    createdAt: '2026-10-06T05:30:00Z',
+  }
+  const [item, duplicate] = buildPlatformUpdates({ crewCalls: [crew, crew], now })
+  assert.equal(duplicate, undefined)
+  assert.equal(item.activityKind, 'crew_call')
+  assert.equal(item.href, '/igualas-y-ensayos/iguala-misterio-2027')
+  assert.equal(item.dateLabel, 'Hoy')
+  assert.equal(item.follow.brotherhood, 'hermandad')
+  assert.match(item.summary, /17 de enero de 2027/)
+  assert.match(item.summary, /10:00/)
+  const [photoChange] = buildPlatformUpdates({ crewCalls: [{ ...crew, updatedAt: '2026-10-06T05:55:00Z', photo: '/new.png' }], now })
+  assert.equal(photoChange.revisionKey, item.revisionKey)
+  for (const patch of [
+    { status: 'draft' }, { eventType: 'ensayo' }, { eventStatus: 'suspended' },
+    { eventDate: '2026-10-05' }, { eventDate: '2026-10-06', startTime: '07:00:00' },
+    { createdAt: '2026-10-07T05:30:00Z' },
+  ]) assert.deepEqual(buildPlatformUpdates({ crewCalls: [{ ...crew, ...patch }], now }), [])
 })

@@ -69,3 +69,8 @@
 .compact { margin-top: 4px; }
 .compact .button { border-color: #c9d3dc; box-shadow: none; background: #fff; color: #17283a; min-height: 44px; }
 .compact .hint { color: #5f6e7a; font-size: 12px; }
+/* Activo sobre fondo claro (Agenda y guía municipal): sin esta regla, el blanco
+   de .compact .button ganaba a .active y la estrella blanca no se veía
+   (detectado el 15/12/2026, HC-MI-HILO-RETENTION-01). */
+.compact .active { border-color: #9f1730; background: #9f1730; color: #fff; }
+.compact .active:hover { background: #86132a; }

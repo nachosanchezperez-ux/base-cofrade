@@ -41,6 +41,35 @@ async function loadHabit(supabase, habitId) {
   return { habit: habit.data, brotherhood: brotherhood.data }
 }
 
+// Solo editores: los borradores nunca viajan en la ficha pública ni en su caché.
+// Leemos los registros ya creados, sin insertar ni inventar un hábito.
+export async function listHabitPhotoTargetsAction(brotherhoodId) {
+  const auth = await panelEditor()
+  if (auth.error) return auth
+  try {
+    if (!UUID_PATTERN.test(String(brotherhoodId || ''))) throw new Error('Hermandad no válida.')
+    const supabase = await createClient()
+    const entity = await supabase.from('entities').select('id').eq('id', brotherhoodId).eq('entity_type', 'brotherhood').maybeSingle()
+    if (entity.error || !entity.data) throw new Error('No se pudo cargar la Hermandad.')
+    const result = await supabase.from('brotherhood_habits')
+      .select('id, name, status, image_path, image_alt')
+      .eq('brotherhood_entity_id', brotherhoodId)
+      .neq('status', 'archived')
+      .order('sort_order')
+      .order('name')
+    if (result.error) throw new Error('No se pudieron cargar los hábitos.')
+    return { habits: (result.data || []).map((habit) => ({
+      id: habit.id,
+      name: habit.name,
+      status: habit.status,
+      image: resolveHiloMediaReference(supabase, habit.image_path) || '',
+      alt: habit.image_alt || '',
+    })) }
+  } catch (error) {
+    return { error: message(error) }
+  }
+}
+
 function storageRoot({ habit }) {
   return `habitos/${habit.brotherhood_entity_id}/${habit.id}`
 }
@@ -55,7 +84,7 @@ export async function loadHabitPhotoAction(habitId) {
     return {
       context: {
         canEdit: auth.canEdit,
-        target: { id: habit.id, title: habit.name, subtitle: brotherhood.name },
+        target: { id: habit.id, title: habit.name, subtitle: brotherhood.name, status: habit.status, panelHref: `/panel/hermandades/${brotherhood.id}/habito#habit-${habit.id}` },
         hero: path ? { path, alt: habit.image_alt || '', credit: '', fit: 'contain' } : null,
       },
     }
@@ -144,7 +173,7 @@ export async function saveHabitPhotoAction(formData) {
     return {
       saved: true,
       photo: { path: supabase.storage.from(BUCKET).getPublicUrl(storagePath).data.publicUrl, alt: payload.image_alt, credit: '', fit: 'contain' },
-      message: 'Imagen guardada en la túnica.',
+      message: habit.status === 'published' ? 'Imagen guardada en la túnica.' : 'Imagen guardada en el hábito. Se mantiene su estado editorial y no se publica automáticamente.',
     }
   } catch (error) {
     if (cleanupPath) await supabase.storage.from(BUCKET).remove([cleanupPath])

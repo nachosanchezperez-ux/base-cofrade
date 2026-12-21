@@ -4,7 +4,7 @@ import HomeInmaculada from '@/components/HomeInmaculada'
 import HomeAgendaNow from '@/components/HomeAgendaNow'
 import HomeCrewCalls from '@/components/HomeCrewCalls'
 import HomeAgendaTypes from '@/components/HomeAgendaTypes'
-import { withoutHighlightedOutings } from '@/lib/home-agenda-types'
+import { withoutAgendaKeys, withoutHighlightedOutings } from '@/lib/home-agenda-types'
 import HomeDiscover from '@/components/HomeDiscover'
 import HomeUpdatesLink from '@/components/HomeUpdatesLink'
 import HomeTodayV2 from '@/components/HomeTodayV2'
@@ -14,7 +14,7 @@ import HomeSeason2027 from '@/components/HomeSeason2027'
 import HomeMusicChanges from '@/components/HomeMusicChanges'
 import HomeReleases from '@/components/HomeReleases'
 import { buildHomeArchiveFigures } from '@/lib/home-archive'
-import { buildHomeAgendaNow, homeLiveFocus, selectHomeFeaturedOuting } from '@/lib/home-agenda-now'
+import { buildHomeAgendaNow, homeAgendaVisibleKeys, homeLiveFocus, selectHomeFeaturedOuting } from '@/lib/home-agenda-now'
 import styles from '@/app/home.module.css'
 import liveStyles from './HomeExtraordinaryLive.module.css'
 import polishStyles from './HomeResponsivePolish.module.css'
@@ -89,7 +89,9 @@ export default function HomePageV2({
       ) : null}
 
       {/* Portada v2 (29/11/2026): salidas, besamanos, rosarios y conciertos, cada uno con su forma. */}
-      <HomeAgendaTypes types={withoutHighlightedOutings(agendaTypes, new Set(highlights.map((item) => item.outing?.id).filter(Boolean)))} />
+      {/* Una tarjeta por acto (HC-MOBILE-AGENDA-01): lo que ya se ve en «Agenda
+          cofrade» al abrir la portada no se repite en los bloques por tipo. */}
+      <HomeAgendaTypes types={withoutAgendaKeys(withoutHighlightedOutings(agendaTypes, new Set(highlights.map((item) => item.outing?.id).filter(Boolean))), homeAgendaVisibleKeys(agendaNow))} />
 
       <HomeCrewCalls calls={crewCalls} />
 

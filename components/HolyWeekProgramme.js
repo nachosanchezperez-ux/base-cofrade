@@ -29,6 +29,7 @@ import {
   municipalityFacets,
   municipalityOf,
   municipalityQuery,
+  relatedProgrammeItems,
   timesStatus,
   whatsAppUrl,
 } from '@/lib/holy-week-programme-app'
@@ -81,25 +82,28 @@ function BandBadge({ band, size = 32 }) {
 // portada que su ficha. Sin foto no se pinta hueco.
 function StepPhoto({ photo, size = 64, className }) {
   if (!photo?.src) return null
-  return <span className={className} style={{ '--photo-size': `${size}px` }}>
+  // La Cruz de Guía se ve entera, sin recortar (como en la ficha).
+  return <span className={className} data-contain={photo.contain ? 'true' : undefined} style={{ '--photo-size': `${size}px` }}>
     <Image src={photo.src} alt="" width={size} height={size} sizes={`${size}px`} loading="lazy" style={{ objectPosition: photo.focus || '50% 50%' }} />
   </span>
 }
 
 // Horario de la tarjeta: confirmado de 2027 (macizo) o referencia de 2026 (con borde).
 function TimeChip({ item, day }) {
+  const routeOfficial = item.routeSource === 'oficial' && item.timesSource !== 'oficial'
+  const routeChip = routeOfficial ? <span className={styles.timeChip} data-tone="oficial"><em>Recorrido 2027</em></span> : null
   const status = timesStatus(item)
   if (!item.departure) {
     const pending = item.uncertainDay ? 'Madrugada o Viernes · hora por confirmar' : (day.order === 'salida' ? 'Hora de salida por confirmar' : 'Hora por confirmar')
-    return <span className={styles.timeChip} data-tone="pending">{pending}</span>
+    return <><span className={styles.timeChip} data-tone="pending">{pending}</span>{routeChip}</>
   }
-  return <span className={styles.timeChip} data-tone={status.tone}>
+  return <><span className={styles.timeChip} data-tone={status.tone}>
     <span>
       <span className={styles.srOnly}>Salida </span><strong>{item.departure}</strong>
       {item.arrival ? <><span aria-hidden="true"> → </span><span className={styles.srOnly}>, entrada </span><strong>{item.arrival}</strong></> : null}
     </span>
-    <em>{status.label}</em>
-  </span>
+    <em>{routeOfficial ? `Horario · ${status.label}` : status.label}</em>
+  </span>{routeChip}</>
 }
 
 function canShareNatively() {
@@ -207,7 +211,45 @@ function itemMeta(item) {
   ].filter(Boolean).join(' · ')
 }
 
-function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, hidden = false }) {
+// Hábito de nazareno tal como está subido a la ficha: su imagen, que lleva a
+// su cromo (#tunica-<id>). Con varios, cada uno con su nombre debajo.
+function HabitFigure({ habit, named = false }) {
+  return <Link href={habit.href} className={styles.habit} aria-label={habit.name ? `Hábito de nazareno: ${habit.name}` : 'Hábito de nazareno'}>
+    <span className={styles.habitFigure}>
+      <Image src={habit.imagenPath} alt={habit.imagenAlt} width={64} height={96} sizes="64px" loading="lazy" />
+    </span>
+    {named && habit.name ? <span className={styles.habitName}>{habit.name}</span> : null}
+  </Link>
+}
+
+function RelatedProgramme({ days, day, item, onRelated }) {
+  const { sameDay, sameMunicipality, municipality } = relatedProgrammeItems(days, day, item)
+  const sections = [
+    { label: 'En la misma jornada', items: sameDay, showDay: false },
+    { label: `Más en ${municipality.name}`, items: sameMunicipality, showDay: true },
+  ].filter((section) => section.items.length)
+  if (!sections.length) return null
+  return <nav className={styles.related} aria-label="Seguir por el Programa de Mano">
+    <h4>Seguir en el programa</h4>
+    {sections.map((section) => <div key={section.label}>
+      <p>{section.label}</p>
+      <ul className={styles.relatedLinks}>
+        {section.items.map(({ day: targetDay, item: target }) => <li key={`${targetDay.id}--${target.key}`}>
+          <Link href={itemShareUrl(targetDay.id, target, '')} prefetch={false} onClick={(event) => {
+            if (targetDay.id !== day.id || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+            event.preventDefault()
+            onRelated(targetDay.id, target)
+          }}>
+            <span>{section.showDay ? targetDay.name : municipalityOf(target).name}</span>
+            <strong>{target.name}</strong>
+          </Link>
+        </li>)}
+      </ul>
+    </div>)}
+  </nav>
+}
+
+function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, days, onRelated, hidden = false }) {
   const panelId = `panel-${day.id}--${item.key}`
   const accent = item.color || 'var(--hc-navy, #112339)'
   const hasTimes = item.departure && !item.legs.length
@@ -235,6 +277,17 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
 
     <div id={panelId} className={styles.panel} hidden={!open}>
       {open ? <>
+      {/* Cómo reconocerla en la calle: el escudo (lleva a su ficha) y los
+          hábitos de sus nazarenos tal como están subidos a la ficha. */}
+      {item.habits?.length ? <div className={styles.identity}>
+        <Link href={item.href} className={styles.identityCrest} aria-label={`Escudo de ${item.name}: ver su ficha`}>
+          <Crest item={item} size={56} />
+        </Link>
+        <div className={styles.identityHabits}>
+          {item.habits.map((habit) => <HabitFigure key={habit.id} habit={habit} named={item.habits.length > 1} />)}
+        </div>
+      </div> : null}
+
       {hasTimes ? <div className={styles.block}>
         <div className={styles.blockHead}>
           <h4>Horario</h4>
@@ -255,6 +308,11 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
             <div className={styles.stepBody}>
               <div>
                 {step.href ? <Link href={step.href} className={styles.stepTitle}>{step.title}</Link> : <span className={styles.stepTitle}>{step.title}</span>}
+                {/* HC-CORTEJO-VISUAL-01: la pieza de la Cruz de Guía (autor de la
+                    pieza) y las insignias documentadas, como en la ficha. */}
+                {step.meta ? <span className={styles.stepMeta}>{step.meta}</span> : null}
+                {step.kind === 'insignias' ? <span className={styles.stepMeta}>{step.names.join(' · ')}</span> : null}
+                {step.note ? <span className={styles.silent}>{step.note}</span> : null}
                 {step.silent && !step.bands.length ? <span className={styles.silent}>Sin acompañamiento musical</span> : null}
                 {step.bands.length ? <div className={styles.bands}>
                   {step.bands.map((band) => <button key={band.slug} type="button" className={styles.band} onClick={() => onPull(band.name)}>
@@ -266,7 +324,10 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
                   </button>)}
                 </div> : null}
               </div>
-              <StepPhoto photo={step.photo} size={72} className={styles.stepPhoto} />
+              <span className={styles.stepAside}>
+                <StepPhoto photo={step.photo} size={72} className={styles.stepPhoto} />
+                {step.credit && step.photo ? <small className={styles.stepCredit}>Foto: {step.credit}</small> : null}
+              </span>
             </div>
           </li>)}
         </ol>
@@ -292,6 +353,7 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
           onDone={(method) => trackEvent('programme_share', { share_target: 'hermandad', share_method: method, day: day.id })}
         />
       </div>
+      {open ? <RelatedProgramme days={days} day={day} item={item} onRelated={onRelated} /> : null}
     </div>
   </li>
 }
@@ -494,7 +556,15 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
   }
 
   function follow(item) {
-    writeFollowed(toggleFollowed(followed, { slug: item.slug, name: item.parentName || item.name, municipality: municipalityOf(item).name }))
+    const isFollowing = followedSlugs.has(item.slug)
+    const brotherhood = { slug: item.slug, name: item.parentName || item.name, municipality: municipalityOf(item).name }
+    writeFollowed(toggleFollowed(followed, brotherhood))
+    // Mismo evento que «Seguir hermandad» (Mi Hilo): el favorito es el mismo.
+    trackEvent(isFollowing ? 'unfollow_brotherhood' : 'follow_brotherhood', {
+      brotherhood_name: brotherhood.name,
+      municipality: brotherhood.municipality,
+      placement: 'programa_de_mano',
+    })
   }
 
   const badge = day ? dayBadge(day) : null
@@ -578,6 +648,8 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
             </button>
           </li>)}
         </ul> : <p className={styles.noResults}>Aún no has marcado ninguna. Abre una cofradía y toca la estrella para añadirla.</p>}
+        {/* Las mismas estrellas alimentan Mi Hilo: una sola línea, solo si hay algo marcado. */}
+        {mine.length ? <p className={styles.mineMore}><Link href="/mi-hilo" onClick={() => trackEvent('mi_hilo_entry', { placement: 'programa_de_mano' })}>Sus cultos y citas de todo el año, en Mi Hilo <span aria-hidden="true">→</span></Link></p> : null}
       </section>
 
       {day ? <section id={day.id} className={styles.day} hidden={showMine} aria-labelledby={`${day.id}-titulo`}>
@@ -667,6 +739,14 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
                 onToggle={() => setOpenKey(openKey === key ? '' : key)}
                 followed={followedSlugs.has(item.slug)}
                 onFollow={() => follow(item)}
+                days={days}
+                onRelated={(dayId, target) => {
+                  // La apertura manual no añade un hash. Guarda la salida de origen
+                  // en la entrada actual para que Atrás restaure esta tarjeta.
+                  window.history.replaceState(window.history.state, '', itemShareUrl(day.id, item, ''))
+                  window.history.pushState(null, '', itemShareUrl(dayId, target, ''))
+                  goTo(dayId, target)
+                }}
                 onPull={(text) => { setQuery(text); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
               />
             })}

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildInmaculadaRoute, homeInmaculadaRoute, inmaculadaWindow, mapsRouteUrl, mapsSearchUrl, MAPS_ROUTE_MAX_STOPS } from '../lib/inmaculada-route.js'
+import { buildInmaculadaRoute, homeInmaculadaHighlight, homeInmaculadaRoute, inmaculadaWindow, mapsRouteUrl, mapsSearchUrl, MAPS_ROUTE_MAX_STOPS, routeTravelMode } from '../lib/inmaculada-route.js'
 
 const item = (id, date, extra = {}) => ({
   id, category: 'devotions', categoryLabel: 'Besamanos', title: `Besamanos ${id}`, organizer: `Hdad. ${id}`, organizerHref: `/hermandades/${id}`,
@@ -45,6 +45,18 @@ test('enlaces de Google Maps: lugar y ruta a pie con un máximo de paradas', () 
   assert.equal(mapsRouteUrl([]), '')
 })
 
+test('la ruta pasa a ir en coche cuando junta varias localidades', () => {
+  const sevilla = [{ place: 'Capilla de los Marineros', municipality: 'Sevilla' }, { place: 'Basílica de la Macarena', municipality: '' }]
+  assert.equal(routeTravelMode(sevilla), 'walking')
+  const mixed = [...sevilla, { place: 'Hermanas de la Cruz', municipality: 'Estepa' }]
+  assert.equal(routeTravelMode(mixed), 'driving')
+  assert.equal(new URL(mapsRouteUrl(mixed)).searchParams.get('travelmode'), 'driving')
+  assert.equal(routeTravelMode([{ place: 'Vera-Cruz', municipality: 'Marchena' }, { place: 'San Juan', municipality: 'marchena' }]), 'walking')
+  const beyond = [...Array.from({ length: MAPS_ROUTE_MAX_STOPS }, (_, i) => ({ place: `T${i}`, municipality: 'Sevilla' })), { place: 'Lejos', municipality: 'Écija' }]
+  assert.equal(routeTravelMode(beyond), 'walking')
+  assert.equal(routeTravelMode([]), 'walking')
+})
+
 test('el acceso de la portada solo aparece en temporada y con besamanos', () => {
   const items = [item('a', '2026-12-08')]
   assert.equal(homeInmaculadaRoute(items, '2026-11-29').total, 1)
@@ -79,4 +91,15 @@ test('las tarjetas no repiten «Besamanos»: muestran la imagen', async () => {
   assert.equal(kissingStopTitle('Besamanos'), 'Besamanos')
   assert.equal(routeProcessionTitle('Procesión de la Inmaculada · Lebrija · 2026'), 'Procesión de la Inmaculada · Lebrija')
   assert.equal(routeProcessionTitle('Procesión de la Pura y Limpia del Postigo 2026'), 'Procesión de la Pura y Limpia del Postigo')
+})
+
+test('la portada no mantiene la Inmaculada tras la fiesta con besamanos ajenos', () => {
+  const unrelated = item('otro', '2026-12-13')
+  const expired = item('inmaculada', '2026-12-08')
+  assert.equal(homeInmaculadaHighlight([unrelated, expired], '2026-12-11'), null)
+  assert.equal(buildInmaculadaRoute([unrelated, expired], '2026-12-11').total, 2)
+  const pending = item('pura-y-limpia', '2026-12-12', { title: 'Besamanos de la Pura y Limpia' })
+  const highlight = homeInmaculadaHighlight([unrelated, expired, pending], '2026-12-11')
+  assert.equal(highlight.counts.kissing, 1)
+  assert.equal(highlight.kissing[0].date, '2026-12-12')
 })

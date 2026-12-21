@@ -1,0 +1,309 @@
+[
+  {
+    "table": "music_accompaniment_periods",
+    "operation": "upsert",
+    "data": {
+      "id": "e023abb5-5dc4-4e02-8c2a-321b92dca891"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "9f3636a3-6b3e-4a63-9cd2-2f08383158f3"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "f7145105-1a69-56d4-bed6-2708c22662bb",
+      "scope": "Acompañamiento musical",
+      "notes": "Identidad específica de la sección juvenil en la ida de 2026."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://files.qualifio.com/library/prisa_noticias/emails/emisoras%202026/radio%20sevilla_%20cruz%20de%20guia%202026.pdf"
+        }
+      },
+      "music_accompaniment_period_id": {
+        "table": "music_accompaniment_periods",
+        "match": {
+          "id": "e023abb5-5dc4-4e02-8c2a-321b92dca891"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "685df6b8-d961-12f3-b819-137b17717449",
+      "participation_mode": "segment",
+      "segment_start_label": "Ida",
+      "segment_end_label": "Carrera oficial"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "9f3636a3-6b3e-4a63-9cd2-2f08383158f3"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "d21c3712-18d0-5576-b655-3342dd588fad",
+      "scope": "Acompañamiento musical",
+      "notes": "Tramo de ida de la estación de 2026."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://files.qualifio.com/library/prisa_noticias/emails/emisoras%202026/radio%20sevilla_%20cruz%20de%20guia%202026.pdf"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "685df6b8-d961-12f3-b819-137b17717449"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "2006801f-4048-53f9-9f8f-558ad046aceb",
+      "scope": "Acompañamiento musical",
+      "notes": "Tramo de ida de la estación de 2026."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "685df6b8-d961-12f3-b819-137b17717449"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "91dc6353-58e6-53e6-9e3a-2f5598d6c73b",
+      "participation_mode": "segment",
+      "sequence_no": 2,
+      "segment_start_label": "Vuelta",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "520872df-00b9-364e-0d15-f8f5b97090f1"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "218bf3a6-9e00-4691-8306-bd86627a5d19"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "0669af54-516f-59f2-b068-db7105ccb62c",
+      "scope": "Acompañamiento musical",
+      "notes": "Tramo de vuelta de la estación de 2026."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://files.qualifio.com/library/prisa_noticias/emails/emisoras%202026/radio%20sevilla_%20cruz%20de%20guia%202026.pdf"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "91dc6353-58e6-53e6-9e3a-2f5598d6c73b"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "b7222660-dcfb-57d4-977e-6e652e8a0df9",
+      "scope": "Acompañamiento musical",
+      "notes": "Tramo de vuelta de la estación de 2026."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "91dc6353-58e6-53e6-9e3a-2f5598d6c73b"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "81d25750-4f5f-4924-bdf0-bbbb3e33df51",
+      "participation_mode": "segment",
+      "segment_start_label": "Ida"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "9f3636a3-6b3e-4a63-9cd2-2f08383158f3"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "1cc7d7cc-07dd-56db-8917-97eeef8bcb02",
+      "name": "Acompañamiento de la cruz de guía en 2026 · cope.es",
+      "url": "https://www.cope.es/uploads/files/2026/03/31/COPE_2026.pdf",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "cope.es",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "b33aa637-6455-5335-bc36-520431606f97",
+      "scope": "Acompañamiento musical",
+      "notes": "Tramo de ida de la estación de 2026."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.cope.es/uploads/files/2026/03/31/COPE_2026.pdf"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "81d25750-4f5f-4924-bdf0-bbbb3e33df51"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "b5083af6-90c2-56fa-aaf9-391b480a2c4e",
+      "scope": "Acompañamiento musical",
+      "notes": "Tramo de ida de la estación de 2026."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "81d25750-4f5f-4924-bdf0-bbbb3e33df51"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "d72c5501-a6d9-597d-ab13-5ab21ace4f39",
+      "scope": "Acompañamiento musical",
+      "notes": "Tramo de vuelta de la estación de 2026."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.cope.es/uploads/files/2026/03/31/COPE_2026.pdf"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "f410cc9c-ddfa-4be0-8990-305de49022c8"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "10631f9c-0298-5354-aff0-b3819cc77440",
+      "scope": "Acompañamiento musical",
+      "notes": "Tramo de vuelta de la estación de 2026."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "f410cc9c-ddfa-4be0-8990-305de49022c8"
+        }
+      }
+    }
+  }
+]

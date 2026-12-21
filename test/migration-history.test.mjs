@@ -45,6 +45,11 @@ const EXECUTABLE_SCHEMA_MIGRATIONS = [
   "20261203130000_extraordinary_outings_andalucia.sql",
   "20261207130000_contributions_categories_payload.sql",
   "20261208090000_temple_opening_hours.sql",
+  "20261216090000_contributions_category_comunicado.sql",
+  "20261216100000_contributions_privacy_hardening.sql",
+  // Aplicada desde la propuesta de agenda (18/12/2026); la web no la usa.
+  "20261218074048_agenda_for_day.sql",
+  "20261218081941_drop_agenda_for_day.sql",
 
 ];
 

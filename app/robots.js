@@ -29,6 +29,7 @@ export default function robots() {
       absoluteUrl('/sitemaps/marchas.xml'),
       absoluteUrl('/sitemaps/autores.xml'),
       absoluteUrl('/sitemaps/crucetas.xml'),
+      absoluteUrl('/sitemaps/estrenos.xml'),
       absoluteUrl('/sitemaps/agenda.xml'),
     ],
     host: SITE_URL,

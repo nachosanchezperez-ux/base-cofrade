@@ -283,6 +283,46 @@
   font-size: 11px;
 }
 
+/* HC-EDITORIAL-INBOX-01: acceso con contador a la Bandeja editorial. */
+.editorialInboxCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid rgb(23 25 29 / 14%);
+  border-radius: 16px;
+  background: #fff;
+  color: #17191d;
+  text-decoration: none;
+}
+
+.editorialInboxCard > strong {
+  min-width: 46px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #f2c14e;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.editorialInboxCard > span:nth-child(2) {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.editorialInboxCard b {
+  font-size: .92rem;
+}
+
+.editorialInboxCard small {
+  color: #6b727b;
+  font-size: .74rem;
+}
+
 .metricGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -364,6 +404,20 @@
 }
 
 .moduleList > div:last-child { border-bottom: 0; }
+/* HC-AUTOMATION-03: filas enlazadas (pendientes de hoy en la portada del Panel). */
+.moduleList > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf1f5;
+  color: inherit;
+  text-decoration: none;
+}
+.moduleList > a:last-child { border-bottom: 0; }
+.moduleList > a strong { font-size: 16px; }
 .moduleList span { color: var(--panel-muted); font-size: 13px; }
 .moduleList strong { color: var(--panel-blue); font-size: 18px; }
 

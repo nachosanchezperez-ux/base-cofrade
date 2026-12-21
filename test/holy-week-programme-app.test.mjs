@@ -14,6 +14,7 @@ import {
   itemShareUrl,
   itemsForMunicipality,
   municipalityFacets,
+  relatedProgrammeItems,
   pairProvinceOutings,
   programmeDayIdForOuting,
   programmeSchedule,
@@ -294,4 +295,56 @@ test('cada componente usado en el programa de mano está importado', () => {
     ])
     for (const name of used) assert.ok(declared.has(name), `${file}: <${name}> sin importar ni declarar`)
   }
+})
+
+// ─── Escudo y hábitos de los nazarenos (08/12/2026) ────────────────────────
+// Decisión de Nacho: el programa coge directamente los hábitos subidos a la
+// ficha (su imagen), sin textos generados ni colocación por paso.
+
+test('los hábitos son los subidos a la ficha: su imagen y su cromo', async () => {
+  const { programmeHabits } = await import('../lib/holy-week-programme-app.js')
+  const rows = [
+    { id: 'h1', name: 'Cortejo del Cristo', image_path: 'https://example.org/cristo.png', image_alt: 'Nazareno del Cristo' },
+    { id: 'h2', name: 'Cortejo del paso de palio', image_path: 'https://example.org/palio.png' },
+    { id: 'h3', name: 'Hábito de penitente', image_path: '' },
+  ]
+  const habits = programmeHabits({ rows, slug: 'la-x' })
+  assert.deepEqual(habits.map((habit) => habit.id), ['h1', 'h2'])
+  assert.deepEqual(habits.map((habit) => habit.name), ['Cristo', 'Palio'])
+  assert.equal(habits[0].href, '/hermandades/la-x#tunica-h1')
+  assert.equal(habits[0].imagenAlt, 'Nazareno del Cristo')
+  assert.equal(habits[0].summary, undefined)
+})
+
+test('nombres de hábito: uno genérico va sin rótulo; las variantes con el suyo', async () => {
+  const { programmeHabits } = await import('../lib/holy-week-programme-app.js')
+  const rows = [
+    { id: 'a', name: 'Hábito de nazareno', image_path: 'x' },
+    { id: 'b', name: 'De manigüetero', image_path: 'y' },
+    { id: 'c', name: 'Hábito de nazareno con capa', image_path: 'z' },
+  ]
+  assert.deepEqual(programmeHabits({ rows, slug: 's' }).map((habit) => habit.name), ['', 'Manigüetero', 'Con capa'])
+  assert.deepEqual(programmeHabits({ rows: [], slug: 's' }), [])
+})
+
+test('la interfaz: escudo a la ficha y cada hábito subido a su cromo, sin textos', () => {
+  const component = read('components/HolyWeekProgramme.js')
+  assert.match(component, /aria-label=\{`Escudo de \$\{item\.name\}: ver su ficha`\}/)
+  assert.match(component, /<HabitFigure key=\{habit\.id\} habit=\{habit\}/)
+  assert.doesNotMatch(component, /habit\.summary|step\.habits/)
+  const loader = read('lib/supabase/holy-week-programme.js')
+  assert.match(loader, /from\('brotherhood_habits'\)[^\n]*\.eq\('status', 'published'\)\.not\('image_path', 'is', null\)/)
+})
+
+test('seguir en el programa enlaza jornada y municipio sin repetir una hermandad', () => {
+  const item = (key, slug, municipalitySlug) => ({ key, slug, scope: 'provincia', municipalitySlug, municipality: municipalitySlug })
+  const algaba = item('jesus', 'jesus-algaba', 'la-algaba')
+  const dolores = item('dolores', 'dolores-lebrija', 'lebrija')
+  const soledad = item('soledad', 'soledad-algaba', 'la-algaba')
+  const madruga = { id: 'madrugada', provinceItems: [algaba, dolores] }
+  const viernes = { id: 'viernes-santo', provinceItems: [soledad, { ...algaba, key: 'jesus-tarde' }] }
+  const result = relatedProgrammeItems([madruga, viernes], madruga, algaba)
+  assert.deepEqual(result.sameDay.map(({ item }) => item.key), ['dolores'])
+  assert.deepEqual(result.sameMunicipality.map(({ item }) => item.key), ['soledad'])
+  assert.equal(relatedProgrammeItems([madruga], madruga, dolores).sameMunicipality.length, 0)
 })

@@ -7,6 +7,7 @@ import { redirect } from 'next/navigation'
 import { CREW_EVENT_TYPE_LABELS } from '@/lib/crew-events'
 import { crewScheduleChange } from '@/lib/crew-quick-edit'
 import { requirePanelEditor } from '@/lib/panel/auth'
+import { linkContributionToObject } from '@/lib/panel/contribution-links'
 import { createClient } from '@/lib/supabase/server'
 
 const UUID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
@@ -122,6 +123,12 @@ export async function createCrewEventAction(formData) {
     throw new Error(`No se pudo crear la convocatoria: ${result.error.message}`)
   }
   await audit(supabase, user, { action_type: 'create', object_type: 'crew_event', object_id: id, entity_id: id, summary: `Convocatoria creada: ${name}`, changed_fields: { entity, event } })
+  // Alta desde una aportación de Colabora: queda incorporada y vinculada.
+  const contributionId = value(formData, 'contribution_id')
+  if (contributionId) {
+    await linkContributionToObject(supabase, user, contributionId, { type: 'crew_event', id, summary: `Incorporada como convocatoria: ${name}.` })
+    revalidatePath('/panel/aportaciones')
+  }
   await refreshCrewEvent(supabase, id, [event.brotherhood_entity_id])
   redirectEditor(id, 'created')
 }

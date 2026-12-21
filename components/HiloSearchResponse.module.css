@@ -94,3 +94,45 @@
     border-radius: 12px;
   }
 }
+
+.foremenFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  align-items: flex-end;
+  margin-block: .75rem;
+}
+
+.foremenFilters label {
+  display: grid;
+  gap: .2rem;
+  max-width: 100%;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.foremenFilters select,
+.foremenFilters button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .3rem .6rem;
+  border: 1px solid currentColor;
+  border-radius: .45rem;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+}
+
+.foremenFilters button,
+.foremenDay summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.foremenDay {
+  border-top: 1px solid var(--line, #d2dbe4);
+}
+
+.foremenDay summary {
+  padding: .7rem .2rem;
+}

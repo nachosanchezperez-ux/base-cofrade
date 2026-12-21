@@ -1,10 +1,12 @@
 'use client'
 
+import { eventScheduleChange } from '@/lib/event-schedule-change'
 import { agendaScheduleDateLabel } from '@/lib/agenda-schedule-steps'
 import EventScheduleNotice from '@/components/EventScheduleNotice'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { agendaRelativeDayLabel, readSavedAgendaFilter, sameAgendaFilter, savedAgendaFilterLabel, writeSavedAgendaFilter } from '@/lib/agenda-saved-filter'
 import { agendaLocationMatches, agendaMunicipalityOptions } from '@/lib/agenda-cofrade-location'
 import { getProcessionLiveState } from '@/lib/procession-live-status'
 import { isAgendaItemOver } from '@/lib/agenda-clock'
@@ -15,6 +17,8 @@ import { agendaItemShare, agendaItemSharePath } from '@/lib/share'
 import { agendaInitialStateFromParams } from '@/lib/agenda-cofrade-url-state'
 import { AGENDA_VIEW_STATE_KEY, agendaFilterSearch, agendaHashAfterFilterChange, agendaRestoreScrollTop, readAgendaView, serializeAgendaView } from '@/lib/agenda-view-state'
 import AgendaEventThread from '@/components/AgendaEventThread'
+import FrontPhotoEdit from '@/components/FrontPhotoEdit'
+import { agendaPhotoEditTarget } from '@/lib/agenda-event-photo'
 import ShareActions from '@/components/ShareActions'
 import HomeDiscoverIcon from '@/components/HomeDiscoverIcon'
 import useFollowedBrotherhoods from '@/components/useFollowedBrotherhoods'
@@ -31,6 +35,11 @@ import routeStyles from './AgendaCofradeDirectoryV4Routes.module.css'
 import visualStyles from './AgendaCofradeDirectoryV4Visuals.module.css'
 import mobileStyles from './AgendaCofradeDirectoryMobile.module.css'
 import { agendaJointPart, agendaJointSummary, groupAgendaDays, isPasacallesJoint, pasacallesProgramme } from '@/lib/agenda-day-groups'
+import { ActVisual, AgendaDayBoardSection, AgendaDayHeader, AgendaKindTabs, StatusTag } from '@/components/AgendaDayBoard'
+import AgendaFrontEdit from '@/components/AgendaFrontEdit'
+import { boardEntry, boardWeek, buildAgendaDayBoard } from '@/lib/agenda-day-board'
+import { isAgendaDayPeriod } from '@/lib/agenda-cofrade-url-state'
+import boardStyles from './AgendaDayBoard.module.css'
 
 const AGENDA_TYPE = 'agenda_cofrade'
 
@@ -73,6 +82,8 @@ function weekendRange(today) {
 function belongsToPeriod(item, period, today) {
   if (!item.isUpcoming || item.isCancelled) return false
   if (period === 'today') return item.date <= today && (item.endDate || item.date) >= today
+  // Un día de la tira de la semana (HC-AGENDA-DIA-01).
+  if (isAgendaDayPeriod(period)) return Boolean(item.date) && item.date <= period && (item.endDate || item.date) >= period
   if (period === 'tomorrow') {
     const tomorrow = addDays(today, 1)
     return Boolean(item.date) && item.date <= tomorrow && (item.endDate || item.date) >= tomorrow
@@ -86,6 +97,7 @@ function belongsToPeriod(item, period, today) {
 
 function periodDisplayDate(item, period, today) {
   if (period === 'today') return today
+  if (isAgendaDayPeriod(period)) return period
   if (period === 'tomorrow') return addDays(today, 1)
   if (period === 'weekend') {
     const [start, end] = weekendRange(today)
@@ -158,12 +170,17 @@ function EventVisual({ item }) {
   const [src, setSrc] = useState(item.imagePath || fallback)
   const [kind, setKind] = useState(item.imageKind || (src ? 'crest' : 'fallback'))
   const emptyVisual = visualFallbacks[item.category] || { icon: 'agenda', label: 'Acto' }
+  // Lápiz de la foto de la imagen titular (HC-AGENDA-LAPIZ-01): solo con la
+  // sesión del Panel; el público no ve ni descarga nada más.
+  const edit = agendaPhotoEditTarget(item)
+  const pencil = edit ? <FrontPhotoEdit kind="image" placement="agenda" targetId={edit.id} targetName={edit.name} hasPhoto={edit.hasPhoto} /> : null
 
   if (!src) {
     return (
-      <div className={`${styles.cardVisual} ${visualStyles.visualContainer} ${mobileStyles.visual} ${visualStyles.fallbackFrame}`} aria-hidden="true">
-        <span className={visualStyles.fallbackMark}><HomeDiscoverIcon name={emptyVisual.icon} /></span>
-        <small>{emptyVisual.label}</small>
+      <div className={`${styles.cardVisual} ${visualStyles.visualContainer} ${mobileStyles.visual} ${visualStyles.fallbackFrame}`}>
+        <span className={visualStyles.fallbackMark} aria-hidden="true"><HomeDiscoverIcon name={emptyVisual.icon} /></span>
+        <small aria-hidden="true">{emptyVisual.label}</small>
+        {pencil}
       </div>
     )
   }
@@ -193,6 +210,7 @@ function EventVisual({ item }) {
         className={kind === 'photo' ? styles.cardPhoto : styles.cardCrest}
         onError={handleError}
       />
+      {pencil}
     </div>
   )
 }
@@ -431,7 +449,8 @@ export default function AgendaCofradeDirectoryV4({
   items,
   today,
   initialCategory = 'all',
-  initialPeriod = 'upcoming',
+  initialPeriod = 'today',
+  defaultPeriod = 'today',
   initialTerritory = 'all',
   initialMunicipality = '',
   initialNowIso = '',
@@ -453,6 +472,19 @@ export default function AgendaCofradeDirectoryV4({
   useEffect(() => {
     try { if (new URLSearchParams(window.location.search).get('mis') === '1') setMineOnly(true) } catch {}
   }, [])
+
+  // Último lugar y tipo elegidos (HC-MOBILE-AGENDA-01): se guardan en este
+  // navegador y se ofrecen con un toque al volver; no se aplican solos.
+  const [savedFilter, setSavedFilter] = useState(null)
+  useEffect(() => {
+    try { setSavedFilter(readSavedAgendaFilter(window.localStorage)) } catch {}
+  }, [])
+  useEffect(() => {
+    try {
+      const saved = writeSavedAgendaFilter(window.localStorage, { category, territory, municipality })
+      if (saved) setSavedFilter(saved)
+    } catch {}
+  }, [category, territory, municipality])
 
   // La URL refleja la selección pública (#1264): Atrás, Adelante, la recarga y un
   // enlace compartido la conservan. Sin entradas nuevas en el historial.
@@ -529,14 +561,15 @@ export default function AgendaCofradeDirectoryV4({
   [liveNow, upcomingItems, period, today, category, territory, municipality]
   )
 
+  const week = useMemo(() => boardWeek(today), [today])
   const periodCounts = useMemo(() => Object.fromEntries(
-    ['today', 'tomorrow', 'weekend', 'upcoming'].map((value) => [
+    ['today', 'tomorrow', 'weekend', 'upcoming', ...week.map((entry) => entry.day)].map((value) => [
       value,
       upcomingItems.filter((item) => belongsToPeriod(item, value, today)
         && (category === 'all' || item.category === category)
         && agendaLocationMatches(item, territory, municipality)).length,
     ])
-  ), [upcomingItems, today, category, territory, municipality])
+  ), [upcomingItems, today, week, category, territory, municipality])
 
   const categoryCounts = useMemo(() => Object.fromEntries(categoryOptions.map(([value]) => [
     value,
@@ -564,6 +597,38 @@ export default function AgendaCofradeDirectoryV4({
   [category, upcomingItems, municipality, period, territory, today, mineOnly, followedSlugs])
 
   const groups = useMemo(() => groupByMonth(filtered), [filtered])
+
+  // Tablero del día (HC-AGENDA-DIA-01): Hoy, Mañana, un día de la semana o el
+  // fin de semana (un tablero por día). «Próximos» sigue siendo la lista por meses.
+  const boardMode = period !== 'upcoming'
+  const boards = useMemo(() => {
+    if (!boardMode) return []
+    const [weekendStart, weekendEnd] = weekendRange(today)
+    const days = period === 'weekend'
+      ? [weekendStart, weekendEnd].filter((day, index, list) => list.indexOf(day) === index && day >= today)
+      : [period === 'today' ? today : period === 'tomorrow' ? addDays(today, 1) : period]
+    return days.map((day, index) => ({
+      day,
+      board: buildAgendaDayBoard(
+        filtered.filter((item) => belongsToPeriod(item, day, today)).map((item) => withAgendaTemporalDay(item, day)),
+        { day, now: liveNow, withFeatured: index === 0 }
+      ),
+    }))
+  }, [boardMode, filtered, liveNow, period, today])
+
+  // Ficha completa de un acto del tablero: la misma tarjeta de siempre, abierta.
+  const detailRef = useRef(null)
+  const [detailItem, setDetailItem] = useState(null)
+  const openBoardItem = useCallback((item) => {
+    setDetailItem(item)
+    trackAgendaEventOpen(item)
+  }, [])
+  useEffect(() => {
+    if (!detailItem) return
+    const dialog = detailRef.current
+    if (dialog && !dialog.open) dialog.showModal()
+    if (dialog) dialog.scrollTop = 0
+  }, [detailItem])
   const [visibleCount, setVisibleCount] = useState(AGENDA_PAGE_SIZE)
   // Al cambiar de filtro se vuelve a la primera tanda; no al montar ni cuando el
   // cambio lo provoca la restauración de la vista al volver.
@@ -621,6 +686,9 @@ export default function AgendaCofradeDirectoryV4({
       view = readAgendaView(window.history.state, AGENDA_PAGE_SIZE)
       const params = new URLSearchParams(window.location.search)
       fromUrl = agendaInitialStateFromParams((name) => params.get(name))
+      // Sin ?periodo manda el valor por defecto que eligió el servidor (hoy, o el
+      // siguiente día con actos de noche): HC-AGENDA-DIA-02.
+      if (!params.has('periodo')) fromUrl = { ...fromUrl, initialPeriod: defaultPeriod }
       misInUrl = params.get('mis') === '1'
     } catch {}
     // Al volver, el router puede reutilizar la página tal como se pintó la primera
@@ -731,7 +799,8 @@ export default function AgendaCofradeDirectoryV4({
                         <span>{displayDateInfo.month}</span>
                         {displayDateInfo.year && String(displayDateInfo.year) !== currentYear ? <small>{displayDateInfo.year}</small> : null}
                       </time>
-                      <div className={`${styles.cardBody} ${mobileStyles.cardBody}`}><EventScheduleNotice item={item} />
+                      <div className={`${styles.cardBody} ${mobileStyles.cardBody}`}>
+                        {eventScheduleChange(item).status !== 'rescheduled' ? <EventScheduleNotice item={item} /> : null}
                         {isOutingEvent(item) && !item.timeText ? (
                           <div className={mobileStyles.outingTimes}>
                             <div><span>Salida</span><strong>{item.startTime || scheduleTimeHint(item.schedule, 'departure') || 'Por confirmar'}</strong><small>{schedulePrecision(item.schedule, 'departure')}</small></div>
@@ -786,6 +855,99 @@ export default function AgendaCofradeDirectoryV4({
                       <EventVisual item={item} />
                     </article>
                     )
+  }
+
+  // Ficha de un acto del tablero (maqueta C, HC-AGENDA-DIA-02): la foto manda;
+  // debajo, una franja azul con el nombre, los botones de siempre (calendario,
+  // WhatsApp, compartir) y Cuándo · Dónde · Hermandad. Lo demás de la tarjeta
+  // —horarios por día, música, recorrido, hilo, seguir— sigue más abajo.
+  function renderBoardDetail(item) {
+    const day = item.temporalDate || (period === 'tomorrow' ? addDays(today, 1) : isAgendaDayPeriod(period) ? period : today)
+    const entry = boardEntry(item, day, liveNow)
+    const urgent = entry.urgency === 'solo-hoy' || entry.urgency === 'ultimo-dia'
+    const dayInfo = agendaTemporalDateInfo(day)
+    const dayLabel = day === today ? 'Hoy' : day === addDays(today, 1) ? 'Mañana' : dayInfo.weekdayLabel
+    const timeText = item.timeText || (item.startTime ? `${item.startTime}${item.endTime ? `–${item.endTime}` : ''} h` : '')
+    const directions = agendaDirectionsHref(item.place, item.municipality)
+    const sameDay = boards.find((entryBoard) => entryBoard.day === day)?.board
+    const others = sameDay
+      ? [sameDay.featured, ...sameDay.groups.flatMap((group) => [...group.cards, ...group.rows])]
+          .filter((other) => other && other.key !== item.key && other.item.category === item.category)
+          .sort((a, b) => Number(Boolean(b.item.imagePath)) - Number(Boolean(a.item.imagePath)))
+          .slice(0, 2)
+      : []
+    return (
+      <article className={boardStyles.sheet} data-category={item.category}>
+        <div className={boardStyles.sheetHero}>
+          <ActVisual item={item} sizes="(max-width: 720px) 100vw, 680px" priority />
+          <span className={boardStyles.sheetTags}>
+            <span className={boardStyles.sheetType}>{item.categoryLabel}</span>
+            <StatusTag entry={entry} urgent={urgent} />
+          </span>
+          <AgendaFrontEdit item={item} />
+        </div>
+        <div className={boardStyles.sheetBand}>
+          {item.organizer ? <p>{item.organizer}</p> : null}
+          <h2>{item.title}</h2>
+          {isMine(item) ? <small><span aria-hidden="true">★</span> Tu hermandad</small> : null}
+        </div>
+        <div className={boardStyles.sheetActions}>
+          <ShareActions compact calendarFirst share={agendaItemShare(item)} contentType="agenda" analytics={{ event_type: item.category, municipality: item.municipality }} calendarHref={item.date ? `/calendario/acto/${agendaEventAnchor(item)}.ics` : ''} />
+        </div>
+        {eventScheduleChange(item).status !== 'announced' ? <EventScheduleNotice item={item} /> : null}
+        <dl className={boardStyles.sheetRows}>
+          <div>
+            <dt>Cuándo</dt>
+            <dd><strong>{dayLabel}{timeText ? `, ${timeText}` : ''}</strong><span>{item.endDate && item.endDate !== item.date ? `Del ${shortDate(item.date)} al ${shortDate(item.endDate)}` : dayInfo.weekdayLabel}{entry.urgency ? <b> · {entry.urgency === 'solo-hoy' ? 'solo este día' : entry.urgency === 'ultimo-dia' ? 'último día' : 'mañana es el último día'}</b> : null}</span></dd>
+          </div>
+          <div>
+            <dt>Dónde</dt>
+            <dd><strong>{item.place || item.municipality || 'Por confirmar'}</strong>{item.place && item.municipality ? <span>{item.municipality}</span> : null}</dd>
+            {directions ? <a href={directions} target="_blank" rel="noreferrer">Cómo llegar</a> : null}
+          </div>
+          {item.organizer ? (
+            <div>
+              <dt>{item.category === 'concerts' ? 'Organiza' : 'Hermandad'}</dt>
+              <dd><strong>{item.organizer}</strong></dd>
+              {item.organizerHref ? <Link href={item.organizerHref}>Abrir</Link> : null}
+            </div>
+          ) : null}
+        </dl>
+        <div className={`${boardStyles.sheetMore} ${mobileStyles.eventDetailBody}`}>
+          {item.daySchedules?.length > 1 ? (
+            <section className={mobileStyles.daySchedules} aria-label="Horarios por día">
+              <h5>Horarios por día</h5>
+              {item.daySchedules.map((scheduleDay, index) => (
+                <p key={`${scheduleDay.celebrationDate}-${index}`}><time dateTime={scheduleDay.celebrationDate}>{agendaTemporalDateInfo(scheduleDay.celebrationDate).weekdayLabel}</time><strong>{scheduleDay.timeText || (scheduleDay.startTime ? `${scheduleDay.startTime}${scheduleDay.endTime ? `–${scheduleDay.endTime}` : ''} h` : 'Por confirmar')}</strong></p>
+              ))}
+            </section>
+          ) : null}
+          {item.schedule?.length ? <section className={mobileStyles.eventTimetable}><h5>Horarios del acto</h5>{item.schedule.map((row) => <div key={row.id}><strong>{row.time || row.timeText || 'Por confirmar'}</strong><span>{row.label}<small>{agendaScheduleDateLabel(row, item)}</small>{row.notes ? <small>{row.notes}</small> : null}</span></div>)}</section> : null}
+          {item.music?.length ? <section className={mobileStyles.eventMusic}><h5>Acompañamiento musical</h5>{item.music.map((band, index) => <p key={band.id || index}>{band.href ? <Link href={band.href}>{band.name}</Link> : <strong>{band.name}</strong>}{band.context ? <small>{band.context}</small> : null}</p>)}</section> : null}
+          {item.summary && item.summary !== item.routeText ? <p>{item.summary}</p> : null}
+          {item.imageCredit ? <p className={mobileStyles.photoCredit}>{item.imageKind === 'poster' ? item.imageCredit.replace(/^Fotografía/, 'Cartel') : item.imageCredit}</p> : null}
+          {item.routeText && ['processions', 'transfers', 'rosaries', 'romeries'].includes(item.category) ? <EventRoute item={item} inline /> : null}
+          {item.category === 'concerts' ? <ConcertRepertoire item={item} inline /> : null}
+          <a href={`#${agendaEventAnchor(item)}`}>Enlace a este acto</a>
+          <AgendaEventThread item={item} includeMunicipality />
+          <EventFollow item={item} />
+          <EventActions item={item} />
+        </div>
+        {others.length ? (
+          <section className={boardStyles.sheetOthers} aria-label={`Otros actos de ${item.categoryLabel?.toLowerCase() || 'este tipo'}`}>
+            <h3>{item.category === 'devotions' ? 'Otros cultos y besamanos' : `Más ${item.categoryLabel?.toLowerCase() || 'actos'}`} {day === today ? 'hoy' : 'ese día'}</h3>
+            <div className={boardStyles.grid}>
+              {others.map((other) => (
+                <button type="button" key={other.key} className={boardStyles.hit} onClick={() => setDetailItem(other.item)}>
+                  <span className={boardStyles.frame}><ActVisual item={other.item} sizes="(max-width: 720px) 50vw, 300px" /><StatusTag entry={other} urgent={false} /></span>
+                  <span className={boardStyles.text}><strong>{other.item.title}</strong><span className={boardStyles.subline}>{other.item.place}</span></span>
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : null}
+      </article>
+    )
   }
 
   // Actos conjuntos (#agenda-por-dia): una tarjeta con lo común y, desplegadas,
@@ -845,6 +1007,13 @@ export default function AgendaCofradeDirectoryV4({
     ? 'Todos los tipos'
     : categoryOptions.find(([value]) => value === category)?.[1]
   const selectedMunicipalityLabel = municipalityOptions.find((option) => option.slug === municipality)?.label || ''
+  const savedFilterLabel = savedAgendaFilterLabel(savedFilter, {
+    categoryLabel: (value) => categoryOptions.find(([key]) => key === value)?.[1] || '',
+    municipalityLabel: (value) => municipalityOptions.find((option) => option.slug === value)?.label || '',
+  })
+  const filtersActive = category !== 'all' || territory !== 'all'
+  const offerSavedFilter = Boolean(savedFilterLabel) && !filtersActive && !mineOnly
+    && !sameAgendaFilter(savedFilter, { category, territory, municipality })
   const territoryLabel = territory === 'all'
     ? 'Sevilla y provincia'
     : territory === 'capital'
@@ -855,6 +1024,13 @@ export default function AgendaCofradeDirectoryV4({
   const shortDate = (value) => new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', timeZone: 'Europe/Madrid' }).format(new Date(`${value}T12:00:00Z`))
   const periodDates = { today: shortDate(today), tomorrow: shortDate(addDays(today, 1)), weekend: weekendStart.slice(0, 7) === weekendEnd.slice(0, 7) ? `${Number(weekendStart.slice(8))}–${shortDate(weekendEnd)}` : `${shortDate(weekendStart)} – ${shortDate(weekendEnd)}`, upcoming: 'Todas las fechas' }
   const clearFilters = () => { setCategory('all'); setTerritory('all'); setMunicipality(''); setMineOnly(false) }
+  const restoreSavedFilter = () => {
+    if (!savedFilter) return
+    setCategory(savedFilter.category)
+    setTerritory(savedFilter.territory)
+    setMunicipality(savedFilter.municipality)
+    trackEvent('agenda_filter', { filter_type: 'filtro_guardado', filter_value: savedFilterLabel || 'recuperado', agenda_type: AGENDA_TYPE })
+  }
   const mineCount = upcomingItems.filter((item) => belongsToPeriod(item, period, today) && isMine(item)).length
   const toggleMine = () => {
     const next = !mineOnly
@@ -903,45 +1079,21 @@ export default function AgendaCofradeDirectoryV4({
 
   return (
     <section id="agenda" className={`${styles.directory} ${mobileStyles.directory}`} aria-labelledby="agenda-v4-title">
-      <div className={`${styles.sectionHead} ${mobileStyles.sectionHead}`}>
-        <div>
-          <span>Sevilla y provincia</span>
-          <h2 id="agenda-v4-title">Agenda de actos</h2>
-          {items.some((item) => item.isPostponed || item.isCancelled) ? <details>
-            <summary>Cambios de convocatoria y cancelaciones</summary>
-            {items.filter((item) => item.isPostponed || item.isCancelled).map((item) => <div key={item.key}>
-              <strong>{item.title}</strong><EventScheduleNotice item={item} />
-              {item.href ? <Link href={item.href}>Ver información del acto</Link> : null}
-            </div>)}
-          </details> : null}
-        </div>
-        <p>Solo mostramos lo que está por venir. Elige cuándo, qué tipo de acto y dónde para localizar una cita de un vistazo.</p>
-      </div>
+      {/* Cabecera azul con la semana (HC-AGENDA-DIA-01): el día en grande, un
+          punto en los días con actos y, aparte, Fin de semana y Próximos. */}
+      <AgendaDayHeader today={today} period={period} week={week} counts={periodCounts} onPeriod={choosePeriod} periodDates={periodDates} />
+      {items.some((item) => item.isPostponed || item.isCancelled) ? <details className={`${styles.sectionHead} ${mobileStyles.sectionHead}`}>
+        <summary>Cambios de convocatoria y cancelaciones</summary>
+        {items.filter((item) => item.isPostponed || item.isCancelled).map((item) => <div key={item.key}>
+          <strong>{item.title}</strong><EventScheduleNotice item={item} />
+          {item.href ? <Link href={item.href}>Ver información del acto</Link> : null}
+        </div>)}
+      </details> : null}
+      <AgendaKindTabs options={categoryOptions} category={category} counts={categoryCounts} onCategory={(value) => (value === 'all' ? (category !== 'all' ? chooseCategory(category) : null) : chooseCategory(value))} />
 
-        <div className={`${styles.controlBlock} ${mobileStyles.whenControls}`}>
-          <span className={`${styles.controlLabel} ${mobileStyles.whenLabel}`}>Cuándo</span>
-          <div className={`${styles.periodGrid} ${mobileStyles.periodGrid}`} aria-label="Cuándo consultar la agenda">
-            {[
-              ['today', 'Hoy'],
-              ['tomorrow', 'Mañana'],
-              ['weekend', 'Fin de semana'],
-              ['upcoming', 'Próximos'],
-            ].map(([value, label]) => (
-              <button
-                type="button"
-                className={period === value ? styles.controlActive : ''}
-                aria-pressed={period === value}
-                onClick={() => choosePeriod(value)}
-                key={value}
-              >
-                <span>{label}<small>{periodDates[value]}</small></span><strong>{periodCounts[value]}</strong>
-              </button>
-            ))}
-          </div>
-        </div>
-
-      <details className={mobileStyles.filters}>
-        <summary><span>Filtrar por lugar y tipo</span><small>{category !== 'all' || territory !== 'all' ? 'Activos' : ''} <b aria-hidden="true">+</b></small></summary>
+      <details className={`${mobileStyles.filters} ${boardMode ? boardStyles.placeFilter : ''}`}>
+        {/* Con filtros, el resumen dice cuáles («Utrera · Besamanos»), sin abrirlo. */}
+        <summary><span>Filtrar por lugar</span><small>{filtersActive ? [territory !== 'all' ? territoryLabel : '', category !== 'all' ? selectedCategoryLabel : ''].filter(Boolean).join(' · ') : ''} <b aria-hidden="true">+</b></small></summary>
         <div className={mobileStyles.filterContent}>
         <div className={styles.controlBlock}>
           <span className={styles.controlLabel}>Dónde</span>
@@ -988,28 +1140,11 @@ export default function AgendaCofradeDirectoryV4({
             </label>
           ) : null}
         </div>
-      <div className={`${styles.quickTypes} ${concertStyles.quickTypesSix}`} aria-label="Elegir tipo de acto">
-        {categoryOptions.map(([value, label]) => (
-          <button
-            type="button"
-            data-category={value}
-            className={category === value ? `${styles.quickTypeActive} ${value === 'concerts' ? concertStyles.quickTypeConcertActive : ''}` : ''}
-            aria-pressed={category === value}
-            onClick={() => chooseCategory(value)}
-            key={value}
-          >
-            <span>{label}</span>
-            <strong>{categoryCounts[value]}</strong>
-            <small>actos</small>
-          </button>
-        ))}
-      </div>
-
           <button type="button" className={mobileStyles.clearFilters} onClick={clearFilters}>Limpiar filtros</button>
         </div>
       </details>
 
-      {liveItems.length ? (
+      {liveItems.length && !boardMode ? (
         <section className={styles.livePanel} aria-labelledby="agenda-live-title">
           <div className={styles.livePanelHead}>
             <div>
@@ -1050,19 +1185,43 @@ export default function AgendaCofradeDirectoryV4({
         <p className={followStyles.hint}>Aún no sigues ninguna hermandad. Pulsa «Seguir hermandad» en su ficha y aquí verás solo sus citas.</p>
       ) : null}
 
-      <div className={`${styles.resultSummary} ${mobileStyles.resultSummary}`} aria-live="polite">
+      {/* En el tablero del día el número de actos ya va en la semana: el resumen
+          solo aparece con filtros, para poder limpiarlos (HC-AGENDA-DIA-02). */}
+      {/* En el tablero, una línea corta: el filtro puesto (con Limpiar) o el
+          acceso a tu último filtro, sin contador ni textos cortados (HC-AGENDA-DIA-04). */}
+      {boardMode && (filtersActive || mineOnly || offerSavedFilter) ? (
+        <div className={boardStyles.filterLine} aria-live="polite">
+          {category !== 'all' || territory !== 'all' || mineOnly ? (
+            <>
+              <span><strong>{filtered.length} {filtered.length === 1 ? 'acto' : 'actos'}</strong> · {[category !== 'all' ? selectedCategoryLabel : '', territory !== 'all' ? territoryLabel : '', mineOnly ? 'Mis hermandades' : ''].filter(Boolean).join(' · ')}</span>
+              <button type="button" onClick={clearFilters}>Limpiar</button>
+            </>
+          ) : offerSavedFilter ? (
+            <button type="button" className={boardStyles.savedChip} onClick={restoreSavedFilter} aria-label={`Volver a tu último filtro: ${savedFilterLabel}`}>
+              <span aria-hidden="true">↺</span> Tu último filtro: <strong>{savedFilterLabel}</strong>
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+      {boardMode ? null : <div className={`${styles.resultSummary} ${mobileStyles.resultSummary}`} aria-live="polite">
         <div>
           <strong>{filtered.length} {filtered.length === 1 ? 'acto' : 'actos'}</strong>
           <span>{selectedCategoryLabel} · {territoryLabel}</span>
+          {/* En la misma línea (sin empujar la lista al aparecer tras cargar). */}
+          {offerSavedFilter ? (
+            <button type="button" className={mobileStyles.savedFilter} onClick={restoreSavedFilter} aria-label={`Volver a tu último filtro: ${savedFilterLabel}`} title="Tu último filtro">
+              <span aria-hidden="true">↺</span>{savedFilterLabel}
+            </button>
+          ) : null}
         </div>
         {category !== 'all' || territory !== 'all' || mineOnly ? (
           <div className={styles.summaryActions}>
             <button type="button" onClick={clearFilters}>Limpiar filtros</button>
           </div>
         ) : null}
-      </div>
+      </div>}
 
-      {groups.length > 1 ? (
+      {groups.length > 1 && !boardMode ? (
         <details className={mobileStyles.monthPicker}><summary>Ir a otro mes <span aria-hidden="true">⌄</span></summary>
         <nav className={styles.monthNavigation} aria-label="Ir directamente a un mes">
           {groups.map((group) => (
@@ -1074,7 +1233,23 @@ export default function AgendaCofradeDirectoryV4({
         </nav></details>
       ) : null}
 
-      {groups.length ? (
+      {groups.length && boardMode ? (
+        <div className={boardStyles.boards}>
+          {boards.map(({ day, board }) => (
+            <AgendaDayBoardSection
+              key={day}
+              board={board}
+              title={boards.length > 1 ? new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' }).format(new Date(`${day}T12:00:00Z`)).replace(/^./, (letter) => letter.toUpperCase()) : ''}
+              onOpen={openBoardItem}
+              isMine={isMine}
+            />
+          ))}
+          <dialog ref={detailRef} className={boardStyles.detail} aria-label={detailItem?.title || 'Acto'} onClose={() => setDetailItem(null)} onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close() }}>
+            <button type="button" className={boardStyles.detailClose} onClick={() => detailRef.current?.close()} aria-label="Volver a la agenda"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+            <div className={boardStyles.detailBody}>{detailItem ? renderBoardDetail(detailItem) : null}</div>
+          </dialog>
+        </div>
+      ) : groups.length ? (
         <>
         <div className={styles.months}>
           {shownGroups.map((shownGroup) => {
@@ -1104,6 +1279,7 @@ export default function AgendaCofradeDirectoryV4({
                   {groupAgendaDays(group.visibleItems).map((day) => (
                     <div className={mobileStyles.dayGroup} key={day.key}>
                       <p className={mobileStyles.dayHeading}>
+                        {agendaRelativeDayLabel(day.date, today) ? <b className={mobileStyles.dayRelative}>{agendaRelativeDayLabel(day.date, today)}</b> : null}
                         <time dateTime={day.date || undefined}>{day.label}</time>
                         <span>{day.count} {day.count === 1 ? 'acto' : 'actos'}</span>
                       </p>

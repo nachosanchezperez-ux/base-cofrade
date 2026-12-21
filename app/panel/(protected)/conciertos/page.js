@@ -52,7 +52,7 @@ export default async function PanelConcertEventsPage({ searchParams }) {
         ))}</div> : <p className={styles.emptyText}>No hay conciertos que coincidan con este filtro.</p>}
       </section>
 
-      {canEdit ? <section className={styles.editorSection}>
+      {canEdit ? <section className={styles.editorSection} id="crear">
         <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Nuevo acto musical</span><h2>Crear concierto</h2></div><p>Puedes seleccionar varias Bandas desde el primer momento. Después podrás ordenar y describir su participación.</p></div>
         <form action={createConcertEventAction} className={`${styles.panelCard} ${styles.editorForm}`}>
           <div className={styles.formGrid}>

@@ -28,6 +28,8 @@
 .period h5 a span { color: #a72035; }
 .rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .rows li { min-width: 0; }
+/* Posiciona el lápiz del escudo (#escudos-directorio). */
+.item { position: relative; }
 
 /* Tarjeta: escudo sobre el color de la Hermandad (azul marino si no consta). */
 .row { --hc-card-color: #112339; display: flex; flex-direction: column; height: 100%; min-height: 100%; overflow: hidden; border: 1px solid #dce4eb; border-radius: 14px; background: #fff; color: #173a61; text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }
@@ -48,3 +50,6 @@
 @media (max-width: 620px) { .views button { flex-grow: 1; } .views button:last-child { flex-basis: 100%; } }
 @media (max-width: 430px) { .summary h3 { flex-basis: 100%; font-size: 20px; } .summary { min-height: 88px; } .content { padding-inline: 12px; } .copy strong { font-size: 15px; } .crest { height: 84px; } }
 @media (prefers-reduced-motion: reduce) { .index * { scroll-behavior: auto; } .row { transition: none; } }
+
+/* Mi Hilo (15/12/2026): seguir la localidad desde su grupo del directorio. */
+.localityFollow { margin-top: 10px; }

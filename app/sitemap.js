@@ -21,6 +21,7 @@ import { getGloryDirectory } from '@/lib/supabase/glory-directory';
 import { getCrewEventDirectory } from '@/lib/supabase/crew-events';
 import { getPublicIndexableEntityEntries } from '@/lib/supabase/public-indexability';
 import { getMusicalRepertoires } from '@/lib/supabase/musical-repertoires';
+import { getPublicPremiereSitemapEntries } from '@/lib/supabase/public-premieres';
 import { getPublicMarchSitemapEntries } from '@/lib/supabase/public-marches';
 import { getPublicAgentSitemapEntries } from '@/lib/supabase/public-agents';
 import { getRosaryOutings } from '@/lib/supabase/rosary-outings';
@@ -471,6 +472,13 @@ async function buildPublicSitemapSegmentEntries(segment) {
   } else if (segment === 'crucetas') {
     const musicalRepertoires = await getMusicalRepertoires(strict);
     entries.push(...musicalRepertoireEntries(musicalRepertoires));
+  } else if (segment === 'estrenos') {
+    const years = await getPublicPremiereSitemapEntries();
+    entries.push(...years.map(({ year, updatedAt }) => ({
+      url: absoluteUrl('/estrenos-musicales/' + year),
+      ...(validLastModified(updatedAt) ? { lastModified: validLastModified(updatedAt) } : {}),
+      changeFrequency: 'weekly', priority: 0.8,
+    })));
   } else if (segment === 'marchas') {
     const marches = await getPublicMarchSitemapEntries();
     // The paginated canonical reader covers every published march, including

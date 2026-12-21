@@ -5,6 +5,7 @@ import CalendarSubscribeLinks from '@/components/CalendarSubscribeLinks'
 import { localityCalendarPath } from '@/lib/agenda-ics-links'
 import ContextAgendaSection from '@/components/ContextAgendaSection'
 import DirectoryBreadcrumb from '@/components/DirectoryBreadcrumb'
+import FollowMunicipalityButton from '@/components/FollowMunicipalityButton'
 import JsonLd from '@/components/JsonLd'
 import MunicipalityTemporalSpotlight from '@/components/MunicipalityTemporalSpotlight'
 import MunicipalityEditorialSpotlight from '@/components/MunicipalityEditorialSpotlight'
@@ -133,6 +134,7 @@ export default function MunicipalityAgendaHub({ hub }) {
           <span>Cofradías, hermandades y agenda</span>
           <h1>Guía y agenda cofrade de {hub.label}</h1>
           <p>{description}</p>
+          <FollowMunicipalityButton slug={hub.slug} name={hub.label} light />
 
           <nav className={styles.quickActions} aria-label={`Qué ver en ${hub.label}`}>
             <Link href={todayHref}><small>Ahora</small><strong>Qué ver hoy</strong><span>→</span></Link>

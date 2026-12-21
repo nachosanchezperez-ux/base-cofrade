@@ -126,6 +126,21 @@
   line-height: 1.45;
 }
 
+.mine > .mineMore a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.mine > .mineMore a:hover {
+  color: #a61931;
+}
+
+
 .noResults {
   padding: 14px;
   border: 1px solid var(--line);
@@ -1164,3 +1179,109 @@ a.iconButton {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ─── Escudo y hábitos de los nazarenos ─────────────────────────────────────
+   Cómo reconocer la cofradía en la calle: el escudo lleva a su ficha y cada
+   hábito, tal como está subido a la ficha, a su cromo (#tunica-<id>). */
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.identityCrest {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(17 35 57 / 10%);
+  text-decoration: none;
+}
+
+.identityHabits {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 10px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.habit {
+  display: grid;
+  flex: none;
+  justify-items: center;
+  gap: 4px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.habitFigure {
+  display: block;
+  width: 64px;
+  height: 96px;
+}
+
+.habitFigure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.habitName {
+  max-width: 88px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* HC-CORTEJO-VISUAL-01: Cruz de Guía (pieza de Patrimonio) e insignias. */
+.stepMeta {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.stepAside {
+  display: grid;
+  flex: none;
+  justify-items: center;
+  gap: 2px;
+}
+
+.stepCredit {
+  max-width: 76px;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.stepPhoto[data-contain="true"] {
+  background: #fff;
+}
+
+.stepPhoto[data-contain="true"] img {
+  object-fit: contain;
+}
+
+/* Navegación al pie de una salida, con la misma jerarquía que la jornada. */
+.related { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--hc-border, #d8e0e9); }
+.related h4 { margin: 0 0 .65rem; }
+.related p { margin: .65rem 0 .35rem; font-size: .82rem; }
+.relatedLinks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .45rem; }
+.relatedLinks li { min-width: 0; }
+.relatedLinks a { display: flex; flex-direction: column; justify-content: center; min-height: 48px; height: 100%; padding: .55rem .65rem; border: 1px solid var(--hc-border, #d8e0e9); border-radius: .65rem; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.relatedLinks a:hover { border-color: var(--hc-navy, #112339); }
+.relatedLinks a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.relatedLinks a span { font-size: .72rem; }

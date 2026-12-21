@@ -1,0 +1,1644 @@
+[
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "5ab8c342-40e8-57be-82ee-f16c1d732450",
+      "sequence_no": 1,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "a4a9579a-f0de-4c35-b47c-b46dc579e469"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "02d75e20-c292-550a-add0-b8aaf4bf8e56",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "5ab8c342-40e8-57be-82ee-f16c1d732450"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ae28d873-487d-4dc0-a541-de95ebceb786"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "269b7617-5052-5a8d-8552-2c84a01e1e5d",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · La Macarena"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandades-de-sevilla.org/semanasanta/madrug_la_macarena.html"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "02d75e20-c292-550a-add0-b8aaf4bf8e56"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "cd739bb5-952e-58e3-8c82-8f2257a70343",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · La Macarena"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "02d75e20-c292-550a-add0-b8aaf4bf8e56"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "debf9250-9dcd-5e3c-b1b9-4e6439ce8e48",
+      "sequence_no": 0,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "58c0afcc-8702-4626-8e9a-8f58c699ba61"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "9b80a41f-7db7-5341-9f35-4355ba6782c7",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "debf9250-9dcd-5e3c-b1b9-4e6439ce8e48"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ae28d873-487d-4dc0-a541-de95ebceb786"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "81da327e-9a87-5879-8f71-bfca267da413",
+      "name": "Acompañamiento de la cruz de guía en 2026 · pasionyesperanza.com",
+      "url": "https://pasionyesperanza.com/2026/02/01/la-banda-juvenil-de-la-centuria-romana-macarena-acompanara-a-la-cruz-de-guia-de-la-paz-el-proximo-domingo-de-ramos",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "pasionyesperanza.com",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "471261a3-3c73-5e19-946c-6971109ce8d2",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · La Paz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://pasionyesperanza.com/2026/02/01/la-banda-juvenil-de-la-centuria-romana-macarena-acompanara-a-la-cruz-de-guia-de-la-paz-el-proximo-domingo-de-ramos"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "9b80a41f-7db7-5341-9f35-4355ba6782c7"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "fe95e78a-3276-510d-ba9d-4d5d62282134",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · La Paz"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "9b80a41f-7db7-5341-9f35-4355ba6782c7"
+        }
+      }
+    }
+  },
+  {
+    "table": "music_accompaniment_periods",
+    "operation": "upsert",
+    "data": {
+      "id": "525f8c35-9157-4f69-8179-d639cf7c27de"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ae28d873-487d-4dc0-a541-de95ebceb786"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "7c45b668-486b-52c4-9d79-c2968f9f05d1",
+      "scope": "Acompañamiento musical",
+      "notes": "Identificación de la formación juvenil en 2026. Se conservan las fechas y la posición registradas."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://pasionyesperanza.com/2026/02/01/la-banda-juvenil-de-la-centuria-romana-macarena-acompanara-a-la-cruz-de-guia-de-la-paz-el-proximo-domingo-de-ramos"
+        }
+      },
+      "music_accompaniment_period_id": {
+        "table": "music_accompaniment_periods",
+        "match": {
+          "id": "525f8c35-9157-4f69-8179-d639cf7c27de"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "efb2e69e-2ec5-5ae9-92ad-659681f2cfee",
+      "sequence_no": 1,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "3850c8a8-b3d1-4e85-ac9b-26c2f6e078fc"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "7c83e60e-8e7a-5f8c-9134-30e674591bd9",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "efb2e69e-2ec5-5ae9-92ad-659681f2cfee"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "75800453-5027-4e6a-91b9-911a4420d886"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "54965f8b-e582-5928-bcab-19fbad7458f5",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · Esperanza de Triana"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "7c83e60e-8e7a-5f8c-9134-30e674591bd9"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "2ab26117-ab5a-6fdb-14e5-c4af52900b4e"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ae28d873-487d-4dc0-a541-de95ebceb786"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "af791a4f-a8fb-530e-9e50-6a03d4714c5d",
+      "name": "Acompañamiento de la cruz de guía en 2026 · cofradiastv.com",
+      "url": "https://cofradiastv.com/la-centuria-juvenil-macarena-volvera-a-marcar-el-inicio-del-viernes-de-dolores-en-pino-montano",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "cofradiastv.com",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "a45b4d8f-88c5-50de-b6f2-da04630d1f30",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · Pino Montano"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://cofradiastv.com/la-centuria-juvenil-macarena-volvera-a-marcar-el-inicio-del-viernes-de-dolores-en-pino-montano"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "2ab26117-ab5a-6fdb-14e5-c4af52900b4e"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "62e451c3-7d03-54fc-b91d-20bdbea98174",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · Pino Montano"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "2ab26117-ab5a-6fdb-14e5-c4af52900b4e"
+        }
+      }
+    }
+  },
+  {
+    "table": "music_accompaniment_periods",
+    "operation": "upsert",
+    "data": {
+      "id": "8a71eb86-8674-4a02-b406-765cb5959423"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ae28d873-487d-4dc0-a541-de95ebceb786"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "fe919c1b-5521-55d1-8a78-a84948c89ac1",
+      "scope": "Acompañamiento musical",
+      "notes": "Identificación de la formación juvenil en 2026. Se conservan las fechas y la posición registradas."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://cofradiastv.com/la-centuria-juvenil-macarena-volvera-a-marcar-el-inicio-del-viernes-de-dolores-en-pino-montano"
+        }
+      },
+      "music_accompaniment_period_id": {
+        "table": "music_accompaniment_periods",
+        "match": {
+          "id": "8a71eb86-8674-4a02-b406-765cb5959423"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "e1ea09c6-de9c-5672-9294-88f4e06e5a9d",
+      "sequence_no": 0,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "2b0e4465-cf02-4f51-8155-1c13a7617d2a"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "5ea348cc-3b6d-5993-9407-7b1f93b1d550",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "e1ea09c6-de9c-5672-9294-88f4e06e5a9d"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ae28d873-487d-4dc0-a541-de95ebceb786"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "5e16e367-4c4a-5085-ba7b-2924950096d8",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · El Buen Fin"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "5ea348cc-3b6d-5993-9407-7b1f93b1d550"
+        }
+      }
+    }
+  },
+  {
+    "table": "music_accompaniment_periods",
+    "operation": "upsert",
+    "data": {
+      "id": "cc8f78ed-ab78-4926-b15f-ca5d6e0dc7d3"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ae28d873-487d-4dc0-a541-de95ebceb786"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "c3c388d0-505b-55bb-ac94-3563fd47245d",
+      "scope": "Acompañamiento musical",
+      "notes": "Identificación de la formación juvenil en 2026. Se conservan las fechas y la posición registradas."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "music_accompaniment_period_id": {
+        "table": "music_accompaniment_periods",
+        "match": {
+          "id": "cc8f78ed-ab78-4926-b15f-ca5d6e0dc7d3"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "6720a2f3-fc45-5064-8f92-c11422467f9c",
+      "sequence_no": 0,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "441a9f2b-019b-4afd-82b9-29f03d35aa84"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "15e43598-307d-5357-97d0-b1c1cc4bae36",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "6720a2f3-fc45-5064-8f92-c11422467f9c"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "c4d5e8c5-0613-44c0-ae2b-776c5cd69cf9"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "28a2c31f-1f2b-53b9-bbfa-eab7dcbc3f8a",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · Jesús Despojado"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "15e43598-307d-5357-97d0-b1c1cc4bae36"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "5c29b5ed-3a57-5333-929c-a4d4a5289339",
+      "sequence_no": 1,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "8cc774dc-62c8-4757-af33-1e62c5d60147"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "b176b51b-ab2d-58c5-bde7-0c23068dcfa2",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "5c29b5ed-3a57-5333-929c-a4d4a5289339"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "2b62f5ad-d418-4cf7-819c-86e4023b9952"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "05d6e25d-efde-5820-9545-2f8045accbb4",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · La Sed"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "b176b51b-ab2d-58c5-bde7-0c23068dcfa2"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "c0e6171e-1454-59ee-a1a3-ea745288bbd6",
+      "sequence_no": 1,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "c0160800-b000-4000-8000-000000000001"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "22a01603-c9f4-5237-bd69-d18315ad0396",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "c0e6171e-1454-59ee-a1a3-ea745288bbd6"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "5bbe416c-95b8-4f19-9d25-b5f199f2cdf0"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "19fe0364-0e3d-5b4e-81d7-0da31e5b19d2",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · San Gonzalo"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "22a01603-c9f4-5237-bd69-d18315ad0396"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "5d146cff-d6bf-5416-b29a-6f1e7d1610d5",
+      "sequence_no": 0,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "195e7c51-4e9d-4a1e-a653-2a264b26b33c"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "a90a81f4-4fd3-50f4-9235-811c3d75ab9c",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "segment",
+      "segment_end_label": "Campana"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "5d146cff-d6bf-5416-b29a-6f1e7d1610d5"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "5bbe416c-95b8-4f19-9d25-b5f199f2cdf0"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "0d3200e9-4415-5cb3-8d5f-c5ff1c599db7",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · Las Cigarreras"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.hermandades-de-sevilla.org/semanasanta/js_columna_y_azotes.html"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "a90a81f4-4fd3-50f4-9235-811c3d75ab9c"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "52ada526-35fa-5b9a-8e9d-94895d711414",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · Las Cigarreras"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "a90a81f4-4fd3-50f4-9235-811c3d75ab9c"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "4a956211-856c-5ac1-be3f-a5d72f39028d",
+      "sequence_no": 1,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "f6068289-635b-4f60-aa59-cb27151b7312"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "c1ac6950-62d9-50aa-8d3b-58f8b5c28c48",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "4a956211-856c-5ac1-be3f-a5d72f39028d"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ae28d873-487d-4dc0-a541-de95ebceb786"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "af5f5370-d6df-5d43-8572-4838801a528d",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · Las Aguas"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "c1ac6950-62d9-50aa-8d3b-58f8b5c28c48"
+        }
+      }
+    }
+  },
+  {
+    "table": "music_accompaniment_periods",
+    "operation": "upsert",
+    "data": {
+      "id": "25408b4f-f434-4b1d-9e67-8a98ae93200a"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ae28d873-487d-4dc0-a541-de95ebceb786"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "c149b938-6f12-5654-a68e-0224cf0408a2",
+      "scope": "Acompañamiento musical",
+      "notes": "Identificación de la formación juvenil en 2026. Se conservan las fechas y la posición registradas."
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "music_accompaniment_period_id": {
+        "table": "music_accompaniment_periods",
+        "match": {
+          "id": "25408b4f-f434-4b1d-9e67-8a98ae93200a"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "b58f1a1c-2642-5c2a-817a-02dd021ab13e",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · San Benito"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "a0a97df5-d52a-5007-8236-69cd29088a9d"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "5cf87f0b-cf43-5e80-ae62-901732bcc8af",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · La Trinidad"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "06eb2ea1-c835-4349-84df-052e62893e78"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "c9442512-806e-5833-a801-e4b1e9c87de7",
+      "sequence_no": 1,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "d5c987fe-552e-4a80-82d2-27f04fdb0bf8"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "8b8ee88e-083b-5d74-ae50-61e2bc466226",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "c9442512-806e-5833-a801-e4b1e9c87de7"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ae28d873-487d-4dc0-a541-de95ebceb786"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "62525b97-c154-5acc-8470-c72a51e6edf0",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · La Candelaria"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "8b8ee88e-083b-5d74-ae50-61e2bc466226"
+        }
+      }
+    }
+  },
+  {
+    "table": "music_accompaniment_periods",
+    "operation": "upsert",
+    "data": {
+      "id": "78afda1b-c942-4725-b93f-2bf2c9fc9e4b"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ae28d873-487d-4dc0-a541-de95ebceb786"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "eb0c0f32-fdd1-5138-81bb-2c0bd540d3f6",
+      "sequence_no": 1,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "932a91ef-3585-4aca-b0d9-18d0b4125501"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "d2122a55-33ff-5905-a4a0-0f8e82f6f12b",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "eb0c0f32-fdd1-5138-81bb-2c0bd540d3f6"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "61bc9d3c-73ad-41e8-96b9-44056c223823"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "1fade91d-ebcc-56fa-9120-35c9ab5dbfc0",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · La Redención"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "d2122a55-33ff-5905-a4a0-0f8e82f6f12b"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "ebaba8bb-3e45-54c9-b805-fc7d957d3eee",
+      "sequence_no": 1,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "7a98961d-da9b-4db7-82bc-daf2c857c4f1"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "5138438e-c83b-5f70-b8d6-5a682b31239c",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "ebaba8bb-3e45-54c9-b805-fc7d957d3eee"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "61bc9d3c-73ad-41e8-96b9-44056c223823"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "fdc9dedd-22b8-5190-936b-52efdc45a15e",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · La Sagrada Lanzada"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "5138438e-c83b-5f70-b8d6-5a682b31239c"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "d56c60c2-4ca3-5b11-bc74-bdf0a106d02f",
+      "sequence_no": 1,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "647d7025-7c18-4528-8224-63e0e4d9388d"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "d181e885-c234-5c82-a356-a4a8e00cb3b2",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "d56c60c2-4ca3-5b11-bc74-bdf0a106d02f"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "218bf3a6-9e00-4691-8306-bd86627a5d19"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "affe381a-c9c2-5598-9286-7e78863cd7ab",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · Santa Genoveva"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "d181e885-c234-5c82-a356-a4a8e00cb3b2"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "64c06b45-7426-57fd-9426-ce538a5032e8",
+      "sequence_no": 1,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "17000000-0000-0000-0000-000000000001"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "80715d15-f17b-5a5b-97f8-f49f21d30e9d",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "64c06b45-7426-57fd-9426-ce538a5032e8"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "218bf3a6-9e00-4691-8306-bd86627a5d19"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "92161653-7548-5e1e-8b28-a34c2904473c",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · El Baratillo"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "80715d15-f17b-5a5b-97f8-f49f21d30e9d"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "b3df6278-8054-5abf-9aa7-3c085b0cd75e",
+      "sequence_no": 1,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "ef206835-3c75-4979-a4cb-c4c1ff8416de"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "c44c017b-9e7b-599b-a169-cc503e4d72ad",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "b3df6278-8054-5abf-9aa7-3c085b0cd75e"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "218bf3a6-9e00-4691-8306-bd86627a5d19"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "e90a5a82-346a-5494-88e4-a5babf8e19ba",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · Los Gitanos"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "c44c017b-9e7b-599b-a169-cc503e4d72ad"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "8ce1e97d-00fc-58b0-99d0-0199cf42489c",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · San Roque"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "b676464a-4a10-9220-0a29-fab035970d04"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "04a3d096-fd35-58d5-8c05-138ef6468578",
+      "sequence_no": 1,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "86eb12f5-d12a-42f8-b803-860df12ad426"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "5f6d54bd-8cd0-5b61-b518-6a1ca3504b58",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "04a3d096-fd35-58d5-8c05-138ef6468578"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "c4d5e8c5-0613-44c0-ae2b-776c5cd69cf9"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "1e5316be-8e2b-5762-a942-b862cd5d5d2d",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · La Milagrosa"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "5f6d54bd-8cd0-5b61-b518-6a1ca3504b58"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_positions",
+    "operation": "upsert",
+    "data": {
+      "id": "c115103d-9d72-580b-8228-e7916e335467",
+      "sequence_no": 1,
+      "position_code": "cross_guide",
+      "position_label": "Cruz de guía",
+      "status": "draft"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "outing_id": {
+        "table": "outings",
+        "match": {
+          "id": "5f49d2a6-495e-4284-b90b-407fc1862284"
+        }
+      }
+    }
+  },
+  {
+    "table": "outing_music_assignments",
+    "operation": "upsert",
+    "data": {
+      "id": "d512db4a-84e0-54cb-9165-b3556d27cc6e",
+      "status": "draft",
+      "sequence_no": 1,
+      "participation_mode": "unspecified"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "music_position_id": {
+        "table": "outing_music_positions",
+        "match": {
+          "id": "c115103d-9d72-580b-8228-e7916e335467"
+        }
+      },
+      "band_entity_id": {
+        "table": "entities",
+        "match": {
+          "id": "ae28d873-487d-4dc0-a541-de95ebceb786"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "b5cc9f60-0ff9-5271-baf6-683dd9398637",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · Torreblanca"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "d512db4a-84e0-54cb-9165-b3556d27cc6e"
+        }
+      }
+    }
+  },
+  {
+    "table": "sources",
+    "operation": "insert",
+    "data": {
+      "id": "c7defa87-fab4-5902-bbd9-9e6c66045229",
+      "name": "Acompañamiento de la cruz de guía en 2026 · andalucialegendaria.com",
+      "url": "https://www.andalucialegendaria.com/trabajaderadeazahar/wp-content/uploads/2026/03/1774544395276SEVILLA_26.pdf",
+      "source_type": "Fuente documental",
+      "author_or_publisher": "andalucialegendaria.com",
+      "accessed_at": "2026-12-09"
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "afcbac56-0c1f-546e-aa0d-f6cf45c49797",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · La Resurrección"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://www.andalucialegendaria.com/trabajaderadeazahar/wp-content/uploads/2026/03/1774544395276SEVILLA_26.pdf"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "321843a9-a693-4b48-9f7d-c6b818c5e5fa"
+        }
+      }
+    }
+  },
+  {
+    "table": "source_links",
+    "operation": "upsert",
+    "data": {
+      "id": "0f405a0c-7b19-5d6e-bd83-c6f0d50ab2e5",
+      "scope": "Acompañamiento musical",
+      "notes": "Estación de penitencia de 2026 · cabecera · La Resurrección"
+    },
+    "on_conflict": "id",
+    "refs": {
+      "source_id": {
+        "table": "sources",
+        "match": {
+          "url": "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+        }
+      },
+      "outing_music_assignment_id": {
+        "table": "outing_music_assignments",
+        "match": {
+          "id": "321843a9-a693-4b48-9f7d-c6b818c5e5fa"
+        }
+      }
+    }
+  }
+]

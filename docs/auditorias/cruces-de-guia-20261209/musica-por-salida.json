@@ -1,0 +1,359 @@
+[
+  {
+    "hermandad": "La Macarena",
+    "salida": "a4a9579a-f0de-4c35-b47c-b46dc579e469",
+    "fecha": "2026-04-03",
+    "estado_salida": "held",
+    "puesto": "5ab8c342-40e8-57be-82ee-f16c1d732450",
+    "asignacion": "02d75e20-c292-550a-add0-b8aaf4bf8e56",
+    "formacion": "Banda de Cornetas y Tambores Juvenil de la Centuria Romana Macarena",
+    "banda_id": "ae28d873-487d-4dc0-a541-de95ebceb786",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://www.hermandades-de-sevilla.org/semanasanta/madrug_la_macarena.html",
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "La Paz",
+    "salida": "58c0afcc-8702-4626-8e9a-8f58c699ba61",
+    "fecha": "2026-03-29",
+    "estado_salida": "held",
+    "puesto": "debf9250-9dcd-5e3c-b1b9-4e6439ce8e48",
+    "asignacion": "9b80a41f-7db7-5341-9f35-4355ba6782c7",
+    "formacion": "Banda de Cornetas y Tambores Juvenil de la Centuria Romana Macarena",
+    "banda_id": "ae28d873-487d-4dc0-a541-de95ebceb786",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://pasionyesperanza.com/2026/02/01/la-banda-juvenil-de-la-centuria-romana-macarena-acompanara-a-la-cruz-de-guia-de-la-paz-el-proximo-domingo-de-ramos/",
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "Esperanza de Triana",
+    "salida": "3850c8a8-b3d1-4e85-ac9b-26c2f6e078fc",
+    "fecha": "2026-04-03",
+    "estado_salida": "held",
+    "puesto": "efb2e69e-2ec5-5ae9-92ad-659681f2cfee",
+    "asignacion": "7c83e60e-8e7a-5f8c-9134-30e674591bd9",
+    "formacion": "Banda de Cornetas y Tambores San Juan Evangelista de Triana",
+    "banda_id": "75800453-5027-4e6a-91b9-911a4420d886",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "Pino Montano",
+    "salida": "f2ed4d18-92f4-451b-89d3-91cca2517cef",
+    "fecha": "2026-03-27",
+    "estado_salida": "held",
+    "puesto": "f6f7b48e-541c-357d-5669-92c05842505e",
+    "asignacion": "2ab26117-ab5a-6fdb-14e5-c4af52900b4e",
+    "formacion": "Banda de Cornetas y Tambores Juvenil de la Centuria Romana Macarena",
+    "banda_id": "ae28d873-487d-4dc0-a541-de95ebceb786",
+    "id_anterior": "543613d9-cae7-4430-a4c9-d3160f0fc358",
+    "decision": "Corregir vínculo",
+    "tramo": "",
+    "fuentes": [
+      "https://cofradiastv.com/la-centuria-juvenil-macarena-volvera-a-marcar-el-inicio-del-viernes-de-dolores-en-pino-montano",
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "El Buen Fin",
+    "salida": "2b0e4465-cf02-4f51-8155-1c13a7617d2a",
+    "fecha": "2026-04-01",
+    "estado_salida": "held",
+    "puesto": "e1ea09c6-de9c-5672-9294-88f4e06e5a9d",
+    "asignacion": "5ea348cc-3b6d-5993-9407-7b1f93b1d550",
+    "formacion": "Banda de Cornetas y Tambores Juvenil de la Centuria Romana Macarena",
+    "banda_id": "ae28d873-487d-4dc0-a541-de95ebceb786",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "Jesús Despojado",
+    "salida": "441a9f2b-019b-4afd-82b9-29f03d35aa84",
+    "fecha": "2026-03-29",
+    "estado_salida": "held",
+    "puesto": "6720a2f3-fc45-5064-8f92-c11422467f9c",
+    "asignacion": "15e43598-307d-5357-97d0-b1c1cc4bae36",
+    "formacion": "Agrupación Musical Juvenil Virgen de los Reyes",
+    "banda_id": "c4d5e8c5-0613-44c0-ae2b-776c5cd69cf9",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "La Sed",
+    "salida": "8cc774dc-62c8-4757-af33-1e62c5d60147",
+    "fecha": "2026-04-01",
+    "estado_salida": "held",
+    "puesto": "5c29b5ed-3a57-5333-929c-a4d4a5289339",
+    "asignacion": "b176b51b-ab2d-58c5-bde7-0c23068dcfa2",
+    "formacion": "Banda de Cornetas y Tambores Jesús Nazareno de Sevilla",
+    "banda_id": "2b62f5ad-d418-4cf7-819c-86e4023b9952",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "San Gonzalo",
+    "salida": "c0160800-b000-4000-8000-000000000001",
+    "fecha": "2026-03-30",
+    "estado_salida": "held",
+    "puesto": "c0e6171e-1454-59ee-a1a3-ea745288bbd6",
+    "asignacion": "22a01603-c9f4-5237-bd69-d18315ad0396",
+    "formacion": "Banda de Cornetas y Tambores Sagrada Columna y Azotes",
+    "banda_id": "5bbe416c-95b8-4f19-9d25-b5f199f2cdf0",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "Las Cigarreras",
+    "salida": "195e7c51-4e9d-4a1e-a653-2a264b26b33c",
+    "fecha": "2026-04-02",
+    "estado_salida": "held",
+    "puesto": "5d146cff-d6bf-5416-b29a-6f1e7d1610d5",
+    "asignacion": "a90a81f4-4fd3-50f4-9235-811c3d75ab9c",
+    "formacion": "Banda de Cornetas y Tambores Sagrada Columna y Azotes",
+    "banda_id": "5bbe416c-95b8-4f19-9d25-b5f199f2cdf0",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "Hasta Campana",
+    "fuentes": [
+      "https://www.hermandades-de-sevilla.org/semanasanta/js_columna_y_azotes.html",
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "Las Aguas",
+    "salida": "f6068289-635b-4f60-aa59-cb27151b7312",
+    "fecha": "2026-03-30",
+    "estado_salida": "held",
+    "puesto": "4a956211-856c-5ac1-be3f-a5d72f39028d",
+    "asignacion": "c1ac6950-62d9-50aa-8d3b-58f8b5c28c48",
+    "formacion": "Banda de Cornetas y Tambores Juvenil de la Centuria Romana Macarena",
+    "banda_id": "ae28d873-487d-4dc0-a541-de95ebceb786",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "San Benito",
+    "salida": "24c5cc60-6a9d-5ad7-8274-38d1cd5ff51a",
+    "fecha": "2026-03-31",
+    "estado_salida": "held",
+    "puesto": "a6f12986-2c7f-5e9e-997f-2195b9a793fc",
+    "asignacion": "a0a97df5-d52a-5007-8236-69cd29088a9d",
+    "formacion": "Agrupación Musical Juvenil Sagrada Presentación",
+    "banda_id": "31d1e0bc-0047-457f-86b5-756d4d0d2a3b",
+    "id_anterior": "31d1e0bc-0047-457f-86b5-756d4d0d2a3b",
+    "decision": "Reutilizar",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "La Trinidad",
+    "salida": "a8a9b9ce-4088-43d6-af2c-0293cabcd428",
+    "fecha": "2026-04-04",
+    "estado_salida": "held",
+    "puesto": "c997d3ad-04b1-475a-ae65-f29d1eb91045",
+    "asignacion": "06eb2ea1-c835-4349-84df-052e62893e78",
+    "formacion": "Banda de Cornetas y Tambores Sagrada Columna y Azotes",
+    "banda_id": "5bbe416c-95b8-4f19-9d25-b5f199f2cdf0",
+    "id_anterior": "5bbe416c-95b8-4f19-9d25-b5f199f2cdf0",
+    "decision": "Reutilizar",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "La Candelaria",
+    "salida": "d5c987fe-552e-4a80-82d2-27f04fdb0bf8",
+    "fecha": "2026-03-31",
+    "estado_salida": "held",
+    "puesto": "c9442512-806e-5833-a801-e4b1e9c87de7",
+    "asignacion": "8b8ee88e-083b-5d74-ae50-61e2bc466226",
+    "formacion": "Banda de Cornetas y Tambores Juvenil de la Centuria Romana Macarena",
+    "banda_id": "ae28d873-487d-4dc0-a541-de95ebceb786",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "La Redención",
+    "salida": "932a91ef-3585-4aca-b0d9-18d0b4125501",
+    "fecha": "2026-03-30",
+    "estado_salida": "held",
+    "puesto": "eb0c0f32-fdd1-5138-81bb-2c0bd540d3f6",
+    "asignacion": "d2122a55-33ff-5905-a4a0-0f8e82f6f12b",
+    "formacion": "Agrupación Musical Juvenil María Santísima del Rocío",
+    "banda_id": "61bc9d3c-73ad-41e8-96b9-44056c223823",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "La Sagrada Lanzada",
+    "salida": "7a98961d-da9b-4db7-82bc-daf2c857c4f1",
+    "fecha": "2026-04-01",
+    "estado_salida": "announced",
+    "puesto": "ebaba8bb-3e45-54c9-b805-fc7d957d3eee",
+    "asignacion": "5138438e-c83b-5f70-b8d6-5a682b31239c",
+    "formacion": "Agrupación Musical Juvenil María Santísima del Rocío",
+    "banda_id": "61bc9d3c-73ad-41e8-96b9-44056c223823",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "Santa Genoveva",
+    "salida": "647d7025-7c18-4528-8224-63e0e4d9388d",
+    "fecha": "2026-03-30",
+    "estado_salida": "held",
+    "puesto": "d56c60c2-4ca3-5b11-bc74-bdf0a106d02f",
+    "asignacion": "d181e885-c234-5c82-a356-a4a8e00cb3b2",
+    "formacion": "Los Gitanos Juvenil",
+    "banda_id": "218bf3a6-9e00-4691-8306-bd86627a5d19",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "El Baratillo",
+    "salida": "17000000-0000-0000-0000-000000000001",
+    "fecha": "2026-04-01",
+    "estado_salida": "held",
+    "puesto": "64c06b45-7426-57fd-9426-ce538a5032e8",
+    "asignacion": "80715d15-f17b-5a5b-97f8-f49f21d30e9d",
+    "formacion": "Los Gitanos Juvenil",
+    "banda_id": "218bf3a6-9e00-4691-8306-bd86627a5d19",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "Los Gitanos",
+    "salida": "ef206835-3c75-4979-a4cb-c4c1ff8416de",
+    "fecha": "2026-04-03",
+    "estado_salida": "held",
+    "puesto": "b3df6278-8054-5abf-9aa7-3c085b0cd75e",
+    "asignacion": "c44c017b-9e7b-599b-a169-cc503e4d72ad",
+    "formacion": "Los Gitanos Juvenil",
+    "banda_id": "218bf3a6-9e00-4691-8306-bd86627a5d19",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "San Roque",
+    "salida": "be452611-ed05-4634-907b-31a940bacb56",
+    "fecha": "2026-03-29",
+    "estado_salida": "held",
+    "puesto": "bd7d7d7e-5bbe-98f6-90e9-37f21e265f04",
+    "asignacion": "b676464a-4a10-9220-0a29-fab035970d04",
+    "formacion": "Los Gitanos Juvenil",
+    "banda_id": "218bf3a6-9e00-4691-8306-bd86627a5d19",
+    "id_anterior": "218bf3a6-9e00-4691-8306-bd86627a5d19",
+    "decision": "Reutilizar",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "La Milagrosa",
+    "salida": "86eb12f5-d12a-42f8-b803-860df12ad426",
+    "fecha": "2026-03-28",
+    "estado_salida": "held",
+    "puesto": "04a3d096-fd35-58d5-8c05-138ef6468578",
+    "asignacion": "5f6d54bd-8cd0-5b61-b518-6a1ca3504b58",
+    "formacion": "Agrupación Musical Juvenil Virgen de los Reyes",
+    "banda_id": "c4d5e8c5-0613-44c0-ae2b-776c5cd69cf9",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "Torreblanca",
+    "salida": "5f49d2a6-495e-4284-b90b-407fc1862284",
+    "fecha": "2026-03-28",
+    "estado_salida": "held",
+    "puesto": "c115103d-9d72-580b-8228-e7916e335467",
+    "asignacion": "d512db4a-84e0-54cb-9165-b3556d27cc6e",
+    "formacion": "Banda de Cornetas y Tambores Juvenil de la Centuria Romana Macarena",
+    "banda_id": "ae28d873-487d-4dc0-a541-de95ebceb786",
+    "id_anterior": null,
+    "decision": "Vincular a la salida",
+    "tramo": "",
+    "fuentes": [
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  },
+  {
+    "hermandad": "La Resurrección",
+    "salida": "a7e8f388-2723-46d5-a4af-2a495ce03e5c",
+    "fecha": "2026-04-05",
+    "estado_salida": "held",
+    "puesto": "235ae75f-7edd-48a8-a056-3aaa089ae133",
+    "asignacion": "321843a9-a693-4b48-9f7d-c6b818c5e5fa",
+    "formacion": "Agrupación Musical Juvenil Virgen de los Reyes",
+    "banda_id": "c4d5e8c5-0613-44c0-ae2b-776c5cd69cf9",
+    "id_anterior": "c4d5e8c5-0613-44c0-ae2b-776c5cd69cf9",
+    "decision": "Reutilizar",
+    "tramo": "",
+    "fuentes": [
+      "https://www.andalucialegendaria.com/trabajaderadeazahar/wp-content/uploads/2026/03/1774544395276SEVILLA_26.pdf",
+      "https://musicofrades.com/acompanamientos-musicales-de-la-semana-santa-de-sevilla-2026/"
+    ]
+  }
+]

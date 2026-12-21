@@ -1,0 +1,13 @@
+.section { margin-top: 1.5rem; margin-bottom: 1.5rem; padding: 1rem; border: 1px dashed #a2aab5; background: #f5f7fb; color: #17273a; border-radius: 16px; }
+.head { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+.head small { font-weight: 800; color: #5b6574; font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; }
+.head h2 { font-size: clamp(1.1rem, 3.5vw, 1.4rem); margin: .25rem 0 0; }
+.head a, .edit { color: #173b69; font-weight: 800; text-decoration: none; padding: 10px 0; }
+.section p { margin: .5rem 0 1rem; font-size: .9rem; }
+.cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); }
+.card { min-width: 0; padding: 12px; background: white; border: 1px solid #dfe4eb; border-radius: 14px; display: flex; flex-direction: column; }
+.card header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; }
+.card header small { color: #5b6574; }
+.figure { position: relative; margin: 10px 0; display: flex; justify-content: center; min-height: 130px; }
+.figure img { max-width: 100%; height: min(330px, 74vw); object-fit: contain; }
+.edit { font-size: .86rem; }
