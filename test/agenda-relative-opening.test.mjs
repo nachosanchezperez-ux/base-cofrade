@@ -42,3 +42,14 @@ test('Se conservan los horarios literales sin hora y los intervalos normales con
   assert.equal(boardEntry(normal, sat, now).detailLabel, 'Reabre a las 17:30')
   assert.equal(boardEntry(normal, sat, at(sat, '16:00')).statusLabel, 'Reabre a las 17:30')
 })
+
+test('Las mismas expresiones relativas que el marcado de eventos dan una referencia, no una apertura', () => {
+  const now = at(sat, '12:00')
+  for (const timeText of ['Tras el rezo del Santo Rosario y la Salve de las 20:30', 'Al término del Rosario Vespertino', 'Al finalizar el Solemne Triduo', 'A continuación de la Eucaristía de las 20:00', 'Después de la misa de las 10:00 h · hasta finalizar la fila de devotos']) {
+    const entry = boardEntry({ ...item, daySchedules: [], timeText }, sat, now)
+    assert.equal(entry.state.kind, 'relative', timeText)
+    assert.equal(entry.statusLabel, timeText)
+  }
+  // Una franja que empieza por la hora sigue siendo una apertura normal.
+  assert.notEqual(boardEntry({ ...item, daySchedules: [], timeText: '18:00 h Eucaristía · a continuación Rosario Vespertino' }, sat, now).state.kind, 'relative')
+})
