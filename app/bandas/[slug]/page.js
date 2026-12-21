@@ -20,6 +20,7 @@ import HistoricalAccompanimentsRail from './HistoricalAccompanimentsRail'
 import { getBandBySlug as getBandBySlugUncached, youtubeEmbedUrl } from '@/lib/supabase/bands'
 import { getBandDiscography } from '@/lib/supabase/bandDiscography'
 import { getPublishedBandColors } from '@/lib/supabase/bandColors'
+import { getPublicBandFormationLinks } from '@/lib/supabase/band-formation-links'
 import { getBandOutingPublicLinks } from '@/lib/supabase/band-outing-links'
 import { getConcertEventDirectory } from '@/lib/supabase/public-directory-cache'
 import { getMusicalRepertoires } from '@/lib/supabase/musical-repertoires'
@@ -213,7 +214,7 @@ export default async function BandDetailPage({ params }) {
   const municipalityBandsHref = band.municipalitySlug ? `/bandas/localidad/${band.municipalitySlug}` : ''
   const bandDescription = withoutInternalNotes(publicText(band.description))
   const artistSpotifyUrl = band.interestLinks.find((link) => link.platform === 'spotify')?.url || ''
-  const [discography, colors, outingLinks, musicalRepertoires, concertEvents] = await Promise.all([
+  const [discography, colors, outingLinks, musicalRepertoires, concertEvents, formationLinks] = await Promise.all([
     getBandDiscography(band.id, {
       bandName: band.popularName || band.officialName,
       bandLogoPath: band.logoPath,
@@ -226,6 +227,7 @@ export default async function BandDetailPage({ params }) {
       console.error('[Hilo Cofrade] Conciertos relacionados omitidos temporalmente en la ficha de Banda', { slug: band.slug, error })
       return []
     }),
+    getPublicBandFormationLinks(band.id),
   ])
   const upcomingAgendaItems = buildBandUpcomingAgenda({ band, outingLinks, concerts: concertEvents })
   const years = [...new Set(band.premieres.map((item) => item.year))].sort((a, b) => b - a)
@@ -369,6 +371,15 @@ export default async function BandDetailPage({ params }) {
               {band.heroImagePath ? null : <FrontPhotoEdit kind="bandPhoto" targetId={band.slug} targetName={band.popularName} placement="inline" />}
               {publicText(band.headquarters) && band.headquarters !== band.municipality ? (
                 <p className={styles.overviewFact}><span>Sede y local de ensayo</span> {band.headquarters}</p>
+              ) : null}
+              {formationLinks?.length ? (
+                <nav className={styles.exploreLinks} aria-label="Formaciones vinculadas">
+                  {formationLinks.map(({ slug, name, role }) => (
+                    <Link key={slug} href={`/bandas/${slug}`}>
+                      {role === 'senior' ? 'Formación titular' : 'Formación juvenil'}: {name} →
+                    </Link>
+                  ))}
+                </nav>
               ) : null}
               {municipalityHubHref ? (
                 <nav className={styles.exploreLinks} aria-label="Seguir explorando">
