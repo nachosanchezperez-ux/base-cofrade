@@ -90,3 +90,9 @@ test('no oculta actos distintos si un registro del Consejo puede encajar con var
   })
   assert.equal(rows.length, 3)
 })
+
+test('La sección provincial de vía crucis figura en el sitemap', async () => {
+  const { readFileSync } = await import('node:fs')
+  const sitemap = readFileSync(new URL('../app/sitemap.js', import.meta.url), 'utf8')
+  assert.match(sitemap, /absoluteUrl\('\/agenda-cofrade\/via-crucis'\)/)
+})

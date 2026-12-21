@@ -153,6 +153,12 @@ const staticEntries = [
     priority: 0.9,
   },
   {
+    // Vía crucis de la provincia (#1607): sección de la Agenda enlazada desde Cuaresma.
+    url: absoluteUrl('/agenda-cofrade/via-crucis'),
+    changeFrequency: 'daily',
+    priority: 0.85,
+  },
+  {
     // Páginas por tipo de acto (29/11/2026): padre de las fichas de rosarios.
     url: absoluteUrl('/agenda-cofrade/rosarios'),
     changeFrequency: 'daily',
@@ -501,7 +507,7 @@ async function buildPublicSitemapSegmentEntries(segment) {
 // (Hermandad del Prado, 14/10/2026) aunque la ruta se regenerase cada 15.
 const getCachedPublicSitemapSegmentEntries = unstable_cache(
   buildPublicSitemapSegmentEntries,
-  ['hilo-cofrade-public-sitemap-family-v3'],
+  ['hilo-cofrade-public-sitemap-family-v4'],
   { revalidate: 900, tags: ['seo-sitemap'] }
 );
 
