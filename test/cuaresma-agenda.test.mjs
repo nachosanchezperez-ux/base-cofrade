@@ -26,6 +26,8 @@ test('Calendario de Cuaresma: quinario día a día, una convocatoria y sin otros
   assert.equal(landing.temporalCoverage,'2027-02-10/2027-03-20')
   assert.match(landing.summary,/febrero/)
   assert.ok(landing.related.some(entry => entry.href === '/igualas-y-ensayos'))
+  // La vía crucis de la provincia (#1607) se integra como sección relacionada, no como página aislada.
+  assert.ok(landing.related.some(entry => entry.href === '/agenda-cofrade/via-crucis'))
 })
 
 test('Página permanente enlazada e indexable', () => {
