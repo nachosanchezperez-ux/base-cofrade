@@ -22,7 +22,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Vigía · certificación desde el estado real (solo lectura)
-        run: node --import ./scripts/structured-ingest/register.mjs scripts/source-watch/qa-automation-06.mjs
+        run: node --import ./scripts/structured-ingest/register.mjs scripts/source-watch/qa-automation-06-tanda1.mjs
       - name: Resultados como artefacto
         if: always()
         uses: actions/upload-artifact@v4
