@@ -12,6 +12,7 @@ export default function AgendaCofradeNav({ activeSection = 'agenda', sticky = tr
         <Link data-section="agenda" className={selectedClass('agenda')} href="/agenda-cofrade#agenda" aria-current={currentPage('agenda')}>Agenda Cofrade</Link>
         <Link data-section="extraordinary" className={selectedClass('extraordinary')} href="/extraordinarias" aria-current={currentPage('extraordinary')}>Extraordinarias</Link>
         <Link data-section="glories" className={selectedClass('glories')} href="/procesiones-de-gloria" aria-current={currentPage('glories')}>Glorias</Link>
+        <Link data-section="via-crucis" className={selectedClass('via-crucis')} href="/agenda-cofrade/via-crucis" aria-current={currentPage('via-crucis')}>Vía Crucis</Link>
         <Link data-section="crew" className={selectedClass('crew')} href="/igualas-y-ensayos" aria-current={currentPage('crew')}>Igualás y ensayos</Link>
       </div>
     </nav>

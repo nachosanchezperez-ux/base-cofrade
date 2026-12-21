@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { agendaEventClock, agendaEventJsonLd, agendaEventListJsonLd } from '../lib/agenda-event-jsonld.js'
+import { agendaEventClock, agendaEventJsonLd, agendaEventListJsonLd, extraordinaryEventOrganizer } from '../lib/agenda-event-jsonld.js'
 
 const base = { key: 'rosaries:1', id: '1', category: 'rosaries', title: 'Rosario de la Aurora', date: '2026-10-24', startTime: '09:30', endTime: '11:30', municipality: 'Sevilla', place: 'Parroquia de San Isidro', organizer: 'Hermandad de Pino Montano', organizerHref: '/hermandades/pino-montano', isUpcoming: true, eventHref: '/agenda-cofrade/rosarios/aurora-2026' }
 
@@ -46,4 +46,48 @@ test('la lista no repite los actos de varios días ni incluye los pasados', () =
 test('la Agenda completa y las páginas de periodo publican la lista de eventos', () => {
   assert.match(readFileSync(new URL('../app/agenda-cofrade/page.js', import.meta.url), 'utf8'), /agendaEventListJsonLd\(upcoming/)
   assert.match(readFileSync(new URL('../components/AgendaTemporalLanding.js', import.meta.url), 'utf8'), /agendaEventListJsonLd\(landing\.items/)
+})
+
+test('Las Maravillas no hereda la hora de la misa y la banda sí figura como intérprete', () => {
+  const event = agendaEventJsonLd({
+    ...base, category: 'concerts', date: '2026-12-19', startTime: '19:30', endTime: '',
+    timeText: 'Tras la misa de las 19:30 h', relatedBrotherhoodName: 'Las Maravillas de San Diego',
+    relatedBrotherhoodHref: '/hermandades/maravillas-san-diego',
+    bands: [{ name: 'Banda del Sol', href: '/bandas/banda-del-sol' }, { name: 'Sin ficha', href: '' }],
+  })
+  assert.equal(event.startDate, '2026-12-19')
+  assert.equal(event.endDate, undefined)
+  assert.equal(event.organizer.name, 'Las Maravillas de San Diego')
+  assert.deepEqual(event.performer.map(({ name }) => name), ['Banda del Sol'])
+  assert.equal(event.offers, undefined)
+})
+
+test('el último día del besamanos aporta el cierre, no el día visible en el listado', () => {
+  const item = {
+    ...base, category: 'devotions', date: '2026-12-19', endDate: '2026-12-20',
+    startTime: '10:00', endTime: '20:00', temporalDate: '2026-12-20',
+    daySchedules: [
+      { celebrationDate: '2026-12-19', timeText: '11:00–13:00 y 19:00–20:00' },
+      { celebrationDate: '2026-12-20', timeText: '10:00–11:00 y 19:00–20:30' },
+    ],
+  }
+  assert.equal(agendaEventJsonLd(item).startDate, '2026-12-19T11:00:00+01:00')
+  assert.equal(agendaEventJsonLd(item).endDate, '2026-12-20T20:30:00+01:00')
+  assert.equal(agendaEventJsonLd({ ...item, daySchedules: item.daySchedules.slice(0, 1) }).endDate, '2026-12-20')
+  assert.equal(agendaEventJsonLd(item).performer, undefined)
+})
+
+test('el Consejo organizador no hereda el enlace de la hermandad participante', () => {
+  const item = {
+    title: 'Vía Crucis del Consejo de Hermandades de Dos Hermanas',
+    brotherhoodName: 'Amargura de Dos Hermanas', brotherhoodHref: '/hermandades/amargura-dos-hermanas',
+    organizerName: 'Consejo de Hermandades de Dos Hermanas',
+  }
+  const normalized = extraordinaryEventOrganizer(item)
+  assert.deepEqual(normalized, { name: item.organizerName, href: '' })
+  const event = agendaEventJsonLd({ ...base, schemaOrganizer: normalized })
+  assert.equal(event.organizer.name, item.organizerName)
+  assert.equal(event.organizer.url, undefined)
+  assert.equal(agendaEventJsonLd({ ...base, schemaOrganizer: extraordinaryEventOrganizer({ ...item, organizerName: '' }) }).organizer, undefined)
+  assert.equal(extraordinaryEventOrganizer({ ...item, title: 'Salida extraordinaria', organizerName: item.brotherhoodName }).href, item.brotherhoodHref)
 })
