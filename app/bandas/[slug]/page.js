@@ -370,6 +370,15 @@ export default async function BandDetailPage({ params }) {
               {publicText(band.headquarters) && band.headquarters !== band.municipality ? (
                 <p className={styles.overviewFact}><span>Sede y local de ensayo</span> {band.headquarters}</p>
               ) : null}
+              {band.formationLinks?.length ? (
+                <nav className={styles.exploreLinks} aria-label="Formaciones vinculadas">
+                  {band.formationLinks.map(({ slug, name, role }) => (
+                    <Link key={slug} href={`/bandas/${slug}`}>
+                      {role === 'senior' ? 'Formación titular' : 'Formación juvenil'}: {name} →
+                    </Link>
+                  ))}
+                </nav>
+              ) : null}
               {municipalityHubHref ? (
                 <nav className={styles.exploreLinks} aria-label="Seguir explorando">
                   <Link href={municipalityHubHref}>Guía cofrade de {band.municipality} →</Link>
