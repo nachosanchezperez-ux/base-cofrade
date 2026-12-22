@@ -11,6 +11,10 @@ import { contributionReadiness } from '@/lib/contributions/security'
 import { absoluteUrl, breadcrumbJsonLd, collectionPageJsonLd, filteredViewRobots, pageTitle, seoDescription } from '@/lib/seo'
 import { agendaSeoCopy, madridYear } from '@/lib/seo-calendar'
 import { getAgendaCofrade } from '@/lib/supabase/agenda-cofrade'
+import { getIndexableBrotherhoodDirectory } from '@/lib/supabase/indexable-brotherhood-directory'
+import { agendaTypeLinks, buildTerritorialNavigation } from '@/lib/territorial-navigation'
+import { cuaresmaSeason } from '@/lib/cuaresma-season'
+import TerritorialExplorer from '@/components/TerritorialExplorer'
 import { agendaInitialStateFromParams } from '@/lib/agenda-cofrade-url-state'
 import { isAgendaItemOver } from '@/lib/agenda-clock'
 import styles from './agenda-cofrade.module.css'
@@ -115,6 +119,12 @@ export default async function AgendaCofradePage({ searchParams } = {}) {
   await connection()
   const { title, description } = agendaSeoCopy(madridYear())
   const agendaData = await getAgendaCofrade()
+  // Las Hermandades indexables (lectura cacheada) dicen qué guías municipales son
+  // permanentes. Si falla, la Agenda se pinta igual, con las localidades de sus actos.
+  const brotherhoods = await getIndexableBrotherhoodDirectory().catch((error) => {
+    console.error('[Hilo Cofrade] Guías municipales omitidas temporalmente en la Agenda', error)
+    return []
+  })
   const { items, today } = agendaData
   const now = new Date()
   const nowIso = now.toISOString()
@@ -131,6 +141,7 @@ export default async function AgendaCofradePage({ searchParams } = {}) {
   // actos (HC-AGENDA-DIA-02). El navegador recibe ese mismo valor por defecto.
   const defaultPeriod = defaultAgendaPeriod(upcoming, today)
   if (!params.periodo) initialState.initialPeriod = defaultPeriod
+  const places = buildTerritorialNavigation({ agendaItems: items, brotherhoods, today, now })
 
   return (
     <div className={styles.page}>
@@ -165,6 +176,7 @@ export default async function AgendaCofradePage({ searchParams } = {}) {
         <AgendaCofradeDirectoryV4 key={stateKey} items={interactiveItems} today={today} initialNowIso={nowIso} defaultPeriod={defaultPeriod} {...initialState} />
         {/* Los accesos por fecha van tras la agenda: arriba ya están el día y la semana (HC-AGENDA-DIA-03). */}
         <div className={v4Styles.dateLinks}><AgendaTemporalNav /></div>
+        <TerritorialExplorer places={places} types={agendaTypeLinks(cuaresmaSeason(today)?.year)} />
         <section className={styles.relatedCalendar} aria-labelledby="calendar-cuadrillas"><div><span>Calendario especializado</span><h2 id="calendar-cuadrillas">Igualás y ensayos</h2><p>Las convocatorias de cuadrillas quedan en un espacio propio, conectado con sus Hermandades y separado de la agenda de interés general.</p></div><Link href="/igualas-y-ensayos">Ver próximas convocatorias <span>→</span></Link></section>
         <nav className={styles.relatedLinks} aria-label="Explorar contenidos relacionados"><span>Seguir explorando</span><Link href="/hermandades">Hermandades</Link><Link href="/bandas">Bandas</Link><Link href="/procesiones-de-gloria">Calendario de Glorias</Link><Link href="/extraordinarias">Calendario de extraordinarias</Link>{contributionReadiness().enabled ? <Link href="/colabora/acto">¿Falta un acto? Envíalo</Link> : null}</nav>
         <section className={styles.seoCopy} aria-labelledby="agenda-sevilla"><span>Agenda actualizada</span><h2 id="agenda-sevilla">Qué ver hoy y este fin de semana en la Sevilla cofrade</h2><p>{seoDescription('Hilo Cofrade reúne únicamente los próximos actos públicos de Sevilla capital y sus municipios en una cronología común. Procesiones, romerías, traslados, rosarios, besamanos, besapiés y conciertos permanecen conectados con sus calendarios, Bandas y Hermandades.')}</p></section>
