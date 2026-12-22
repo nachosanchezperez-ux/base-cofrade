@@ -34,7 +34,19 @@
 /* Tarjeta: escudo sobre el color de la Hermandad (azul marino si no consta). */
 .row { --hc-card-color: #112339; display: flex; flex-direction: column; height: 100%; min-height: 100%; overflow: hidden; border: 1px solid #dce4eb; border-radius: 14px; background: #fff; color: #173a61; text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }
 .row:hover { border-color: var(--hc-card-color); box-shadow: 0 6px 16px rgba(13, 41, 73, .1); }
-.crest { position: relative; display: grid; place-items: center; height: 92px; border-top: 4px solid var(--hc-card-color); background: color-mix(in srgb, var(--hc-card-color) 9%, #fff); }
+.crest {
+  position: relative; display: grid; place-items: center; height: 92px;
+  --crest-primary: var(--hc-card-main, var(--hc-card-color));
+  --crest-accent: var(--hc-card-accent, var(--crest-primary));
+  --crest-third: var(--hc-card-third, var(--crest-accent));
+  border-top: 4px solid var(--crest-primary);
+  background: linear-gradient(132deg, color-mix(in srgb, var(--crest-primary) 21%, white), color-mix(in srgb, var(--crest-accent) 32%, white));
+}
+.crest::before {
+  content: ''; position: absolute; inset: -4px 0 auto; height: 4px;
+  background: linear-gradient(90deg, var(--crest-primary) 0 64%, var(--crest-accent) 64% 91%, var(--crest-third) 91% 100%);
+  pointer-events: none;
+}
 .crestImage { width: 56px; height: 66px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(13, 41, 73, .14)); }
 .crestFallback { width: 28px; height: 28px; opacity: .5; }
 .initials { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--hc-card-color); color: #fff; font-size: 18px; font-weight: 800; letter-spacing: .02em; }
