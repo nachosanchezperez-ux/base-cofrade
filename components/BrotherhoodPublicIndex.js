@@ -27,7 +27,15 @@ function BrotherhoodRow({ item, showCrest }) {
   const secondary = directorySecondaryLabel(item)
   const name = displayName(item)
   // En la tarjeta y en el <li>: el escudo recién subido usa el mismo color.
-  const cardColor = item.color ? { '--hc-card-color': item.color } : undefined
+  const palette = item.cardPalette
+  const cardColor = {
+    ...(item.color ? { '--hc-card-color': item.color } : {}),
+    ...(palette ? {
+      '--hc-card-main': palette.primary,
+      '--hc-card-accent': palette.accent,
+      '--hc-card-third': palette.third,
+    } : {}),
+  }
   return (
     <li className={styles.item} style={cardColor}>
       <Link href={`/hermandades/${item.slug}`} prefetch={false} className={styles.row}
