@@ -37,6 +37,7 @@ globalThis.fetch = async (input, init) => {
 
 const { createClient } = await import('@supabase/supabase-js')
 const { resolveStructuredReferences, computeStructuredReview } = await import('@/lib/panel/structured-ingestion')
+const { noticeOf } = await import('@/lib/source-watch/extract')
 const { createFetcher, detectChanges, groupByOrigin, loadWatchSources, readSources, reviewGroup } = await import('@/lib/source-watch/run')
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -155,6 +156,12 @@ if (others.length) {
   lines.push('', '## Descartadas con motivo', '')
   for (const proposal of others) lines.push(`- ${proposal.title} (${proposal.kind}) · ${proposal.reasons.join(' · ')} · ${proposal.sourceUrl}`)
 }
+
+// Avisos para leer en todo el periodo (el vigía solo comunica los de 14 días) y
+// títulos que hablan de música o capataces sin llegar a aviso: mide la precisión.
+const posts = read.flatMap((source) => source.items.map((item) => ({ item, owner: source.owner, notice: noticeOf(item, source.owner, item.published || today) })))
+lines.push('', '## Avisos para leer en el periodo', '', ...posts.filter((post) => post.notice).map(({ item, owner, notice }) => `- [${notice.k}] ${item.published} · ${owner.name} · ${item.title}`))
+lines.push('', '## Títulos parecidos sin aviso', '', ...posts.filter((post) => !post.notice && /band|musical|capata|recorrido|itinerari|sede|suspend|cambio/i.test(post.item.title)).map(({ item, owner }) => `- ${item.published} · ${owner.name} · ${item.title}`))
 
 await mkdir(outDir, { recursive: true })
 await writeFile(path.join(outDir, 'watch.md'), `${lines.join('\n')}\n`)
