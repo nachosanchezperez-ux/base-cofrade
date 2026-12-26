@@ -26,7 +26,7 @@ test('Sources correspond to the selected day and reference year', () => {
   for (const [day,source] of [
     ['domingo-de-ramos',PROGRAMME_SOURCES.consejoRamos2027],
     ['lunes-santo',PROGRAMME_SOURCES.consejoLunes2027],
-    ['martes-santo',PROGRAMME_SOURCES.consejoNomina2026],
+    ['martes-santo',PROGRAMME_SOURCES.martesOrden2027],
     ['madrugada',PROGRAMME_SOURCES.consejoOrden2027],
     ['viernes-de-dolores',PROGRAMME_SOURCES.consejoPrevias2026],
   ]) assert.deepEqual(programmeOrderSources(programmeDay(day)), [source])
