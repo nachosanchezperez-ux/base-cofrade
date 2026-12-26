@@ -143,10 +143,17 @@ export default function StructuredReview({ id, canEdit, status, sourceUrl, bulkI
           </div> : null}
 
           {item.change ? <p className={local.maybe}>{CHANGE_LABELS[item.change] || item.change}: actualiza el acto existente; no lo incorpores como acto nuevo.</p> : null}
+          {item.detected ? <div>
+            <p className={local.maybe}><b>{item.detected.reason}</b></p>
+            {item.detected.diff.length ? <table className={local.diff}>
+              <thead><tr><th scope="col">Dato</th><th scope="col">Antes</th><th scope="col">Ahora</th></tr></thead>
+              <tbody>{item.detected.diff.map((entry) => <tr key={entry.field}><th scope="row">{entry.field}</th><td>{entry.before || 'No constaba'}</td><td><b>{entry.after}</b></td></tr>)}</tbody>
+            </table> : null}
+          </div> : null}
           {item.confidence ? <p className={local.soft}>Detectado por el vigía · confianza {item.confidence}</p> : null}
           {item.blocking.map((message) => <p key={message} className={local.blocking}>{message}</p>)}
           {item.duplicates.map((duplicate) => <p key={`${duplicate.table}-${duplicate.id}-${duplicate.label}`} className={duplicate.level === 'duplicate' ? local.dupe : local.maybe}>
-            {duplicate.level === 'duplicate' ? 'Ya registrado: ' : 'Parecido: '}
+            {duplicate.level === 'duplicate' ? 'Ya registrado: ' : duplicate.pending ? '' : 'Parecido: '}
             {duplicate.editorPath ? <Link href={duplicate.editorPath}>{duplicate.label}</Link> : duplicate.label}
           </p>)}
           {item.warnings.map((warning) => <p key={warning.message} className={local.soft}>{warning.message}{warning.editorPath ? <> · <Link href={warning.editorPath}>abrir</Link></> : null}</p>)}
@@ -154,6 +161,7 @@ export default function StructuredReview({ id, canEdit, status, sourceUrl, bulkI
             {item.certifier.map((issue, position) => <li key={`${issue.check}-${position}`}><b className={local[issue.priority]}>{issue.priority}</b> {issue.title}<span>{issue.evidence}</span></li>)}
           </ul> : null}
           {item.evidence ? <blockquote className={local.evidence}>«{item.evidence}»</blockquote> : null}
+          {item.confidence && item.sourceUrl ? <a className={styles.sourceLink} href={item.sourceUrl} target="_blank" rel="noreferrer">Abrir la publicación original</a> : null}
         </article>
       })}
       {!visible.length ? <div className={styles.emptyBox}>No hay registros con este filtro.</div> : null}

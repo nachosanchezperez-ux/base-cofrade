@@ -7,6 +7,8 @@ import { INGEST_CONTRACT_ID, STRUCTURED_MODEL_NAME } from '@/lib/ingest/structur
 import { computeStructuredReview, resolveStructuredReferences } from '@/lib/panel/structured-ingestion'
 import { madridToday } from '@/lib/integrity/model'
 import { WATCH_JOB } from '@/lib/source-watch/circuit'
+import { loadPendingActs } from '@/lib/panel/pending-acts'
+import { loadUpcomingOwners } from '@/lib/source-watch/run'
 import { WATCH_CONTROL, countQueries, runSourceWatch, supabaseWatchStore } from '@/lib/source-watch/cycle'
 
 // HC-AUTOMATION-03 · El vigía lanzado a mano desde el Panel, con la sesión de
@@ -27,7 +29,7 @@ export async function runSourceWatchFromPanel(_previous, formData) {
       client: counted.client,
       supabaseRequests: counted.count,
       store: supabaseWatchStore(counted.client, { modelName: STRUCTURED_MODEL_NAME }),
-      engine: { resolveStructuredReferences, computeStructuredReview },
+      engine: { resolveStructuredReferences, computeStructuredReview, loadPendingActs, loadUpcomingOwners },
       contract: INGEST_CONTRACT_ID,
       modelName: STRUCTURED_MODEL_NAME,
       today: madridToday(new Date()),

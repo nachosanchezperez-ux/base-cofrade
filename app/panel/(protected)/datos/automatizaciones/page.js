@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { requirePanelUser } from '@/lib/panel/auth'
 import { createClient } from '@/lib/supabase/server'
 import { STRUCTURED_MODEL_NAME } from '@/lib/ingest/structured/contract'
-import { GITHUB_ONLY_JOBS, ageLabel, groupRunsByJob, loadAllRuns, nextRun, weeklyMetrics } from '@/lib/panel/automations'
+import { GITHUB_ONLY_JOBS, ageLabel, groupRunsByJob, loadAllRuns, nextRun, recentNotices, weeklyMetrics } from '@/lib/panel/automations'
 import styles from '@/app/panel/panel.module.css'
 import { madridToday } from '@/lib/integrity/model'
 import { sourceCoverage, watchEnabled } from '@/lib/source-watch/circuit'
@@ -18,7 +18,7 @@ import { splitWatchDocuments } from '@/lib/panel/source-watch-documents'
 // HC-AUTOMATION-02 · Automatizaciones: solo lecturas (audit_log, Ingesta, Importar).
 export const metadata = { title: 'Automatizaciones · Panel' }
 export const dynamic = 'force-dynamic'
-// El vigía lanzado desde aquí revisa 16 webs con un presupuesto de 45 s.
+// El vigía lanzado desde aquí revisa 24 webs con un presupuesto de 45 s.
 export const maxDuration = 60
 
 const REPO = 'https://github.com/nachosanchezperez-ux/base-cofrade/actions/workflows'
@@ -36,6 +36,7 @@ const COVERAGE = [
   ['atrasada', 'Atrasadas', 'Más de 14 días sin una lectura correcta'],
   ['manual', 'Revisión manual', 'No publican un canal que el vigía pueda leer'],
 ]
+const NOTICE_LABELS = { musica: 'Acompañamiento musical', capataces: 'Capataces', recorrido: 'Recorrido', sede: 'Sede o templo', comunicado: 'Comunicado' }
 const DAY = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', timeZone: 'Europe/Madrid' })
 
 function SourceGroup({ label, help, total, sources }) {
@@ -72,7 +73,7 @@ export default async function AutomationsPage() {
   const store = supabaseWatchStore(supabase, { modelName: STRUCTURED_MODEL_NAME })
   const now = new Date()
   const [runs, openDocs, closedDocs, openBatches, sources, { checkpoint }, paused] = await Promise.all([
-    loadAllRuns(supabase, 30),
+    loadAllRuns(supabase, 60),
     selectAllRows(() => watchDocuments().eq('status', 'review')),
     watchDocuments().neq('status', 'review').limit(20),
     supabase.from('bulk_imports').select('id', { count: 'exact', head: true }).in('status', ['staging', 'ready']).eq('metadata->>origin', 'vigia'),
@@ -85,7 +86,8 @@ export default async function AutomationsPage() {
   must(closedDocs, 'No se pudieron leer las propuestas cerradas del vigía')
   const documents = splitWatchDocuments([...openDocs.data, ...closedDocs.data], now)
   const pending = { 'source-watch': documents.open.length }
-  const coverage = sourceCoverage(sources, checkpoint, { today: madridToday(now) })
+  const coverage = sourceCoverage(sources, checkpoint, { today: madridToday(now), now })
+  const notices = recentNotices(runs, now)
   const week = weeklyMetrics(runs, now)
   const lastGood = jobs.find((job) => job.job === 'source-watch')?.runs.find((run) => run.state === 'correcta')
   const next = nextRun(vercelConfig, { enabled: watchEnabled(), paused, now })
@@ -121,11 +123,21 @@ export default async function AutomationsPage() {
     </section> : null}
 
     <section className={styles.editorSection} id="fuentes-vigia" aria-labelledby="watch-sources-title">
-      <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Cobertura</span><h2 id="watch-sources-title">Webs del vigía</h2></div><p>{coverage.counts.total} webs oficiales. {paused ? 'Vigía en pausa.' : next ? `Próxima ejecución: ${new Date(next).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', dateStyle: 'short', timeStyle: 'short' })}.` : 'Sin ejecución programada.'} {lastGood ? `Última sin avisos: ${ageLabel(lastGood.at)}.` : ''}</p></div>
+      <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Cobertura</span><h2 id="watch-sources-title">Webs del vigía</h2></div><p>{coverage.counts.total} webs oficiales · {coverage.counts.day} leídas en 24 h · {coverage.counts.ever} leídas alguna vez. {paused ? 'Vigía en pausa.' : next ? `Próxima ejecución: ${new Date(next).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', dateStyle: 'short', timeStyle: 'short' })}.` : 'Sin ejecución programada.'} {lastGood ? `Última sin avisos: ${ageLabel(lastGood.at)}.` : ''}</p></div>
       <div className={styles.panelCard}><div className={styles.moduleList}>
         {COVERAGE.map(([state, label, help]) => <SourceGroup key={state} label={label} help={help} total={coverage.counts[state]} sources={coverage.list.filter((source) => source.state === state)} />)}
       </div></div>
       <p style={{ margin: '12px 0 0', fontSize: '.85rem' }}>Últimos 7 días: {week.runs} {week.runs === 1 ? 'ejecución real' : 'ejecuciones reales'}{week.failedRuns ? ` y ${week.failedRuns} fallidas` : ''} · {week.items} publicaciones · {week.documents} propuestas · {week.changes} rectificaciones o suspensiones · {week.duplicates} duplicados evitados.{week.enough ? ` Lecturas correctas: ${Math.round(100 * week.ok / Math.max(1, week.reviewed))} %.` : ' Aún no hay ejecuciones suficientes para calcular porcentajes.'}</p>
+    </section>
+
+    <section className={styles.editorSection} id="avisos-vigia" aria-labelledby="watch-notices-title">
+      <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Para leer</span><h2 id="watch-notices-title">Avisos de las webs</h2></div><p>Música, capataces, recorridos, cambios de sede y comunicados de los últimos 14 días. No generan propuesta: ábrelos y decide.</p></div>
+      <div className={styles.panelCard}><div className={styles.moduleList}>
+        {notices.length ? notices.slice(0, 40).map((notice) => <div key={notice.i}>
+          <span><strong>{notice.o}</strong><small style={{ display: 'block', marginTop: 3 }}>{NOTICE_LABELS[notice.k] || 'Aviso'} · {DAY.format(new Date(`${notice.d}T12:00:00Z`))}</small><small style={{ display: 'block', marginTop: 3, overflowWrap: 'anywhere' }}>{notice.t}</small></span>
+          <a className={styles.rowLink} href={notice.u} target="_blank" rel="noreferrer">Leer <span>→</span></a>
+        </div>) : <div><span>Sin avisos en las últimas dos semanas.</span></div>}
+      </div></div>
     </section>
 
     <section className={styles.editorSection} id="propuestas-vigia" aria-labelledby="watch-docs-title">

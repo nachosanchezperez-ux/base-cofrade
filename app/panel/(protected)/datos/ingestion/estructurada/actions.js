@@ -217,7 +217,7 @@ export async function stageStructuredImportAction(idInput, decisionsInput) {
   if (row.application_summary?.bulk_import_id) return { bulkImportId: row.application_summary.bulk_import_id, reused: true }
 
   const decisions = decisionsInput ? sanitizeDecisions(row.analysis, decisionsInput) : (row.application_summary?.review || {})
-  const review = await computeStructuredReview(supabase, row.analysis, decisions)
+  const review = await computeStructuredReview(supabase, row.analysis, decisions, { exclude: { importId: row.id } })
   const included = review.preview.items.filter((item) => item.included)
   if (!included.length) throw new Error('No hay ningún registro marcado para incorporar.')
   const critical = included.filter((item) => (review.certification.byIndex[item.index] || []).some((issue) => issue.priority === 'P0'))

@@ -55,7 +55,7 @@ for (const file of files) {
   try {
     const resolutions = await resolveStructuredReferences(client, parsed.records)
     const analysis = { document: parsed.document, records: parsed.records, resolutions }
-    const review = await computeStructuredReview(client, analysis, {})
+    const review = await computeStructuredReview(client, analysis, {}, { pending: [] })
     entry.certifier = { summary: review.certification.summary, error: review.certification.error || '' }
     entry.batchRows = review.built.records.length
     entry.tables = review.built.records.reduce((acc, record) => ({ ...acc, [record.table]: (acc[record.table] || 0) + 1 }), {})

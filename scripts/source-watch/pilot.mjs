@@ -142,7 +142,7 @@ for (const entry of pass1.reviewed) {
   for (const [position, proposal] of entry.group.entries()) {
     const item = entry.items?.[position]
     const record = proposal.record
-    lines.push(`- **${proposal.title}** · \`${proposal.id}\` · ${record.tipo} ${record.fecha || record.fecha_inicio}${record.fecha_fin ? `→${record.fecha_fin}` : ''}${record.hora ? ` ${record.hora}` : ''}${record.paso ? ` · ${record.paso}` : ''}${record.subtipo ? ` · ${record.subtipo}` : ''} · vigía: ${proposal.status}, confianza ${proposal.confidence}${item ? ` · motor: ${item.status}` : ''}`)
+    lines.push(`- **${proposal.title}** · \`${proposal.id}\` · ${record.tipo} ${record.fecha || record.fecha_inicio}${record.fecha_fin ? `→${record.fecha_fin}` : ''}${record.hora ? ` ${record.hora}` : ''}${record.paso ? ` · ${record.paso}` : ''}${record.lugar ? ` · en ${record.lugar}` : ''}${record.recorrido ? ' · con recorrido' : ''}${record.subtipo ? ` · ${record.subtipo}` : ''} · vigía: ${proposal.status}, confianza ${proposal.confidence}${item ? ` · motor: ${item.status}` : ''}`)
     lines.push(`  - Fuente: ${proposal.sourceUrl}`)
     lines.push(`  - Evidencia: «${record.evidencia.slice(0, 160)}»`)
     for (const reason of proposal.reasons) lines.push(`  - ⚠ ${reason}`)

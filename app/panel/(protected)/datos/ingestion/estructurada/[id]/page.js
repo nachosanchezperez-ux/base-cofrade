@@ -47,7 +47,7 @@ export default async function StructuredReviewPage({ params }) {
   const canEdit = ['admin', 'editor'].includes(user.role)
   const decisions = row.application_summary?.review || {}
   const staged = Boolean(row.application_summary?.bulk_import_id)
-  const review = await computeStructuredReview(supabase, row.analysis, decisions, { certify: !staged && row.status === 'review' })
+  const review = await computeStructuredReview(supabase, row.analysis, decisions, { certify: !staged && row.status === 'review', exclude: { importId: row.id, batchId: row.application_summary?.bulk_import_id } })
   const resolutions = row.analysis.resolutions || {}
 
   const items = review.preview.items.map((item) => {
@@ -68,6 +68,8 @@ export default async function StructuredReviewPage({ params }) {
       // HC-AUTOMATION-02: lo que añade el vigía de fuentes a cada registro.
       confidence: item.record.raw?.confianza || '',
       change: item.record.raw?.cambio || '',
+      // HC-VIGIA-ACTIVATION-02: qué ha cambiado y por qué.
+      detected: row.analysis.vigia?.changes?.[item.index] || null,
       sourceUrl: item.record.sourceUrl,
       facts: facts(item.record),
       certifier: review.certification.byIndex[item.index] || [],

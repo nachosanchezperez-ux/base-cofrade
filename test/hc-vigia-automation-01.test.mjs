@@ -1,7 +1,7 @@
 // HC-VIGIA-AUTOMATION-01 · Rotación, idempotencia, concurrencia y parada del Vigía.
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { pickBatch, sourceCoverage, uuidFrom } from '../lib/source-watch/circuit.js'
+import { WATCH_LIMITS, pickBatch, sourceCoverage, uuidFrom } from '../lib/source-watch/circuit.js'
 import { memoryWatchStore, runSourceWatch, supabaseWatchStore } from '../lib/source-watch/cycle.js'
 import { eventKeys, extractProposals } from '../lib/source-watch/extract.js'
 import { detectChanges, loadWatchSources, readSource, readSources } from '../lib/source-watch/run.js'
@@ -35,7 +35,7 @@ function world({ sources, posts = {}, down = new Set(), engine, clock } = {}) {
     async resolveStructuredReferences() { return {} },
     async computeStructuredReview(_client, analysis) { return { preview: { items: analysis.records.map((_, index) => ({ index, status: 'ready', duplicates: [] })) } } },
   }
-  const run = (store, options = {}) => runSourceWatch({ client, store, engine: engine || defaultEngine, fetcher, today: TODAY, dryRun: false, contract: 'c', modelName: 'm', ...options })
+  const run = (store, options = {}) => runSourceWatch({ client, store, engine: engine || defaultEngine, fetcher, today: TODAY, dryRun: false, contract: 'c', modelName: 'm', limits: { ...WATCH_LIMITS, sourcesPerRun: 16 }, ...options })
   return { state, run, client }
 }
 
@@ -165,7 +165,9 @@ test('Cobertura · revisadas, fallidas, atrasadas, pendientes y sin canal', () =
     [late]: { h: 'a', at: '2026-12-01', t: '2026-12-01T05:00:00Z' },
     [manual]: { t: '2026-12-25T05:00:00Z', s: 'sin canal' },
   }, { today: TODAY })
-  assert.deepEqual(coverage.counts, { total: 5, revisada: 1, fallida: 1, atrasada: 1, pendiente: 1, manual: 1 })
+  const { day, ever, ...counts } = coverage.counts
+  assert.deepEqual(counts, { total: 5, revisada: 1, fallida: 1, atrasada: 1, pendiente: 1, manual: 1 })
+  assert.equal(ever, 3)
 })
 
 // ── Identidad y versiones ───────────────────────────────────────────────────
