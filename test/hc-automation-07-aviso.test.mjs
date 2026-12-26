@@ -44,7 +44,7 @@ function fixture() {
   const client = {
     from(table) {
       assert.equal(table, 'entity_social_links')
-      const q = { select: () => q, eq: () => q, in: () => q, limit: async () => ({ data: links }) }
+      const q = { select: () => q, eq: () => q, in: () => q, order: () => q, range: async () => ({ data: links }) }
       return q
     },
   }

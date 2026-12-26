@@ -39,7 +39,7 @@ test('A6 · solo dudosas (confianza baja o posible duplicado): no abre propuesta
 test('A6 · ejecución: la fuente con solo dudosas se cuenta, no crea documento y el resumen lo dice', async () => {
   const posts = [post('Anuario de la hermandad', 'Se presentó el anuario. El traslado será el viernes 18 de diciembre en la casa hermandad.', 'n1')]
   const links = [{ url: 'https://hermandad.example/', entity_id: 'e1', entities: { name: owner.name, entity_type: 'brotherhood', status: 'published' } }]
-  const client = { from() { const chain = { select: () => chain, eq: () => chain, in: () => chain, limit: async () => ({ data: links, error: null }) }; return chain } }
+  const client = { from() { const chain = { select: () => chain, eq: () => chain, in: () => chain, order: () => chain, range: async () => ({ data: links, error: null }) }; return chain } }
   const wp = posts.map((entry, index) => ({ id: index + 1, link: entry.url, date_gmt: '2026-12-17T10:00:00', title: { rendered: entry.title }, content: { rendered: entry.text } }))
   const fetchImpl = async (target) => {
     const body = target.endsWith('/robots.txt') ? 'User-agent: *' : target.includes('/wp-json/') ? JSON.stringify(wp) : ''

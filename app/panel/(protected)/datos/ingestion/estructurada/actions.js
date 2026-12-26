@@ -44,13 +44,24 @@ async function loadImport(supabase, id) {
   const row = assertResult(
     await supabase
       .from('document_imports')
-      .select('id, status, source_url, source_title, model_name, analysis, application_summary')
+      .select('id, status, source_url, source_title, model_name, analysis, application_summary, updated_at')
       .eq('id', id)
       .maybeSingle(),
     'No se pudo cargar la incorporación',
   )
   if (!row || row.model_name !== STRUCTURED_MODEL_NAME || row.analysis?.mode !== 'structured') throw new Error('La incorporación estructurada no existe.')
   return row
+}
+
+// Escribe solo si nadie ha cambiado la propuesta desde que se leyó: dos editores
+// a la vez no se pisan ni generan dos lotes. Actualiza la versión en `row`.
+async function updateImport(supabase, row, values, label) {
+  const saved = assertResult(
+    await supabase.from('document_imports').update({ ...values, updated_at: new Date().toISOString() }).eq('id', row.id).eq('updated_at', row.updated_at).select('updated_at').maybeSingle(),
+    label,
+  )
+  if (!saved) throw new Error('Otra persona acaba de cambiar esta propuesta. Recarga la página para ver su versión.')
+  row.updated_at = saved.updated_at
 }
 
 // Solo se aceptan decisiones sobre registros y candidatos que existen en la propuesta.
@@ -175,10 +186,7 @@ export async function saveStructuredDecisionsAction(idInput, decisionsInput) {
     ...(row.application_summary || {}),
     review: { ...decisions, saved_at: new Date().toISOString(), saved_by: user.id },
   }
-  assertResult(
-    await supabase.from('document_imports').update({ analysis, application_summary: applicationSummary, updated_at: new Date().toISOString() }).eq('id', id),
-    'No se pudo guardar la revisión',
-  )
+  await updateImport(supabase, row, { analysis, application_summary: applicationSummary }, 'No se pudo guardar la revisión')
   await audit(supabase, user, { actionType: 'update', objectId: id, summary: 'Revisión de la ingestión estructurada guardada', changedFields: { included: Object.values(decisions.include).filter(Boolean).length, refs: Object.keys(decisions.refs).length } })
   revalidatePath(`${BASE_PATH}/${id}`)
   return { saved: true }
@@ -192,10 +200,7 @@ export async function reresolveStructuredImportAction(idInput) {
   const row = await loadImport(supabase, id)
   if (row.status !== 'review' || row.application_summary?.bulk_import_id) throw new Error('Esta incorporación ya generó su lote.')
   const resolutions = await resolveStructuredReferences(supabase, row.analysis.records)
-  assertResult(
-    await supabase.from('document_imports').update({ analysis: { ...row.analysis, resolutions, resolved_at: new Date().toISOString() }, updated_at: new Date().toISOString() }).eq('id', id),
-    'No se pudo actualizar la resolución',
-  )
+  await updateImport(supabase, row, { analysis: { ...row.analysis, resolutions, resolved_at: new Date().toISOString() } }, 'No se pudo actualizar la resolución')
   await audit(supabase, user, { actionType: 'update', objectId: id, summary: 'Entidades de la ingestión estructurada resueltas de nuevo' })
   revalidatePath(`${BASE_PATH}/${id}`)
   return { refreshed: true }
@@ -221,6 +226,9 @@ export async function stageStructuredImportAction(idInput, decisionsInput) {
   }
   const { records, planned } = review.built
 
+  // Reserva la propuesta antes de crear nada: si otra persona la está convirtiendo
+  // en lote en este momento, aquí se detiene la segunda.
+  await updateImport(supabase, row, { status: 'review' }, 'No se pudo reservar la incorporación')
   const batch = await createBulkImportAction({
     label: `Ingestión estructurada · ${row.source_title || row.source_url}`.slice(0, 180),
     sourceName: row.source_url,
@@ -254,10 +262,7 @@ export async function stageStructuredImportAction(idInput, decisionsInput) {
     planned,
     certifier_summary: review.certification.summary,
   }
-  assertResult(
-    await supabase.from('document_imports').update({ application_summary: applicationSummary, updated_at: new Date().toISOString() }).eq('id', id),
-    'No se pudo vincular la incorporación con su lote',
-  )
+  await updateImport(supabase, row, { application_summary: applicationSummary }, 'No se pudo vincular la incorporación con su lote')
   await audit(supabase, user, {
     objectId: id,
     summary: 'Ingestión estructurada convertida en lote gobernado (borrador)',
@@ -275,7 +280,8 @@ export async function discardStructuredImportAction(idInput) {
   const id = assertUuid(idInput, 'Incorporación')
   const row = await loadImport(supabase, id)
   if (row.application_summary?.bulk_import_id) throw new Error('Ya tiene un lote: cancélalo desde Importar.')
-  assertResult(await supabase.from('document_imports').update({ status: 'discarded', updated_at: new Date().toISOString() }).eq('id', id).eq('status', 'review'), 'No se pudo descartar')
+  if (row.status !== 'review') throw new Error('La incorporación ya no está en revisión.')
+  await updateImport(supabase, row, { status: 'discarded' }, 'No se pudo descartar')
   await audit(supabase, user, { actionType: 'update', objectId: id, summary: 'Ingestión estructurada descartada' })
   revalidatePath(BASE_PATH)
   return { discarded: true }

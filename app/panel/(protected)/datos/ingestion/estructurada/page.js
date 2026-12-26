@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { requirePanelUser } from '@/lib/panel/auth'
 import { createClient } from '@/lib/supabase/server'
 import { ASSISTANT_TEMPLATE, INGEST_CONTRACT_ID, STRUCTURED_MODEL_NAME } from '@/lib/ingest/structured/contract'
+import { selectAllRows } from '@/lib/supabase/query-all'
 import StructuredStart from './StructuredStart'
 import panelStyles from '@/app/panel/panel.module.css'
 
@@ -11,13 +12,18 @@ export default async function StructuredIngestionPage() {
   const user = await requirePanelUser()
   const supabase = await createClient()
   const canEdit = ['admin', 'editor'].includes(user.role)
-  const result = await supabase
+  const imports = () => supabase
     .from('document_imports')
     .select('id, source_title, source_url, status, application_summary, created_at')
     .eq('model_name', STRUCTURED_MODEL_NAME)
     .order('created_at', { ascending: false })
-    .limit(20)
-  if (result.error) throw new Error(`No se pudo cargar el historial: ${result.error.message}`)
+  // Las pendientes, todas; el límite solo recorta las ya cerradas.
+  const [open, closed] = await Promise.all([
+    selectAllRows(() => imports().eq('status', 'review')),
+    imports().neq('status', 'review').limit(20),
+  ])
+  const failed = open.error || closed.error
+  if (failed) throw new Error(`No se pudo cargar el historial: ${failed.message}`)
 
   return <div className={panelStyles.pageWrap}>
     <header className={panelStyles.pageHeader}>
@@ -28,6 +34,6 @@ export default async function StructuredIngestionPage() {
       </div>
       <Link className={panelStyles.rowLink} href="/panel/datos/ingestion">← Ingestión asistida</Link>
     </header>
-    <StructuredStart canEdit={canEdit} template={ASSISTANT_TEMPLATE} recent={result.data || []} />
+    <StructuredStart canEdit={canEdit} template={ASSISTANT_TEMPLATE} recent={[...open.data, ...closed.data]} />
   </div>
 }

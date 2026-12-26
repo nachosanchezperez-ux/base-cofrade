@@ -2,8 +2,15 @@ import Link from 'next/link'
 import { requirePanelUser } from '@/lib/panel/auth'
 import { createClient } from '@/lib/supabase/server'
 import { STRUCTURED_MODEL_NAME } from '@/lib/ingest/structured/contract'
-import { GITHUB_ONLY_JOBS, ageLabel, groupRunsByJob } from '@/lib/panel/automations'
+import { GITHUB_ONLY_JOBS, ageLabel, groupRunsByJob, loadAllRuns, nextRun, weeklyMetrics } from '@/lib/panel/automations'
 import styles from '@/app/panel/panel.module.css'
+import { madridToday } from '@/lib/integrity/model'
+import { sourceCoverage, watchEnabled } from '@/lib/source-watch/circuit'
+import { supabaseWatchStore } from '@/lib/source-watch/cycle'
+import { loadWatchSources } from '@/lib/source-watch/run'
+import { selectAllRows } from '@/lib/supabase/query-all'
+import vercelConfig from '@/vercel.json'
+import { setSourceWatchPaused } from './actions'
 import SourceWatchRunner from './SourceWatchRunner'
 import WatchDocuments from './WatchDocuments'
 import { splitWatchDocuments } from '@/lib/panel/source-watch-documents'
@@ -22,12 +29,31 @@ function must(result, label) {
   return result
 }
 
+const COVERAGE = [
+  ['revisada', 'Revisadas', 'Leídas bien en los últimos 14 días'],
+  ['pendiente', 'Pendientes', 'Todavía sin leer; van primero en el próximo lote'],
+  ['fallida', 'Con error', 'Se reintentan solas en los dos lotes siguientes'],
+  ['atrasada', 'Atrasadas', 'Más de 14 días sin una lectura correcta'],
+  ['manual', 'Revisión manual', 'No publican un canal que el vigía pueda leer'],
+]
+const DAY = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', timeZone: 'Europe/Madrid' })
+
+function SourceGroup({ label, help, total, sources }) {
+  return <div><details style={{ width: '100%' }}>
+    <summary style={{ cursor: 'pointer', minHeight: 32 }}><strong>{total}</strong> <span>{label} · {help}</span></summary>
+    {sources.length ? <ul style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: '.85rem' }}>
+      {sources.map((source) => <li key={source.origin} style={{ overflowWrap: 'anywhere' }}><a href={source.origin} target="_blank" rel="noreferrer">{source.owner}</a>{source.lastOk ? ` · leída el ${DAY.format(new Date(`${source.lastOk}T12:00:00Z`))}` : ''}{source.failures ? ` · ${source.failures} ${source.failures === 1 ? 'fallo' : 'fallos seguidos'} (${source.reason})` : source.reason ? ` · ${source.reason}` : ''}</li>)}
+    </ul> : null}
+  </details></div>
+}
+
 function RunLine({ run }) {
   const parts = []
   if (run.sourcesReviewed !== null) parts.push(`${run.sourcesReviewed} de ${run.sourcesTotal} webs`)
   if (run.proposals) parts.push(`${run.proposals.nueva} nuevas · ${run.proposals.rectificacion} rectificaciones · ${run.proposals.cancelacion} cancelaciones · ${run.proposals.duplicado} duplicadas`)
   if (run.documents !== null) parts.push(`${run.documents} a revisión`)
   if (run.anonymized !== null) parts.push(`${run.anonymized} contactos anonimizados · ${run.attachments} archivos · ${run.attempts} intentos`)
+  if (run.requests?.web) parts.push(`${run.requests.web} peticiones a webs · ${(run.requests.bytes / 1048576).toFixed(1)} MB${run.requests.supabase ? ` · ${run.requests.supabase} consultas` : ''}`)
   if (run.durationMs) parts.push(`${Math.round(run.durationMs / 100) / 10} s`)
   if (run.trigger === 'panel') parts.push(run.actor ? `a mano · ${run.actor.replace(/ · Vigía de fuentes \(manual\)$/, '')}` : 'a mano')
   return <div>
@@ -41,17 +67,28 @@ function RunLine({ run }) {
 export default async function AutomationsPage() {
   const user = await requirePanelUser()
   const supabase = await createClient()
-  const [runs, watchDocs, openBatches] = await Promise.all([
-    supabase.from('audit_log').select('id, created_at, summary, actor_label, changed_fields').eq('object_type', 'automation_run').order('created_at', { ascending: false }).limit(60),
-    // Sin `input_text` ni registros: solo lo que se muestra en la lista.
-    supabase.from('document_imports').select('id, status, source_title, created_at, vigia:analysis->vigia, src:analysis->document->source, applied:application_summary->applied_count').eq('model_name', STRUCTURED_MODEL_NAME).eq('analysis->document->>origin', 'vigia').order('created_at', { ascending: false }).limit(40),
+  // Sin `input_text` ni registros: solo lo que se muestra en la lista.
+  const watchDocuments = () => supabase.from('document_imports').select('id, status, source_title, created_at, vigia:analysis->vigia, src:analysis->document->source, applied:application_summary->applied_count').eq('model_name', STRUCTURED_MODEL_NAME).eq('analysis->document->>origin', 'vigia').order('created_at', { ascending: false })
+  const store = supabaseWatchStore(supabase, { modelName: STRUCTURED_MODEL_NAME })
+  const now = new Date()
+  const [runs, openDocs, closedDocs, openBatches, sources, { checkpoint }, paused] = await Promise.all([
+    loadAllRuns(supabase, 30),
+    selectAllRows(() => watchDocuments().eq('status', 'review')),
+    watchDocuments().neq('status', 'review').limit(20),
     supabase.from('bulk_imports').select('id', { count: 'exact', head: true }).in('status', ['staging', 'ready']).eq('metadata->>origin', 'vigia'),
+    loadWatchSources(supabase),
+    store.loadCheckpoint(),
+    store.isPaused(),
   ])
-  must(runs, 'No se pudo leer el historial de ejecuciones')
-  const jobs = groupRunsByJob(runs.data || [])
-  must(watchDocs, 'No se pudieron leer las propuestas del vigía')
-  const documents = splitWatchDocuments(watchDocs.data || [])
+  const jobs = groupRunsByJob(runs)
+  must(openDocs, 'No se pudieron leer las propuestas del vigía')
+  must(closedDocs, 'No se pudieron leer las propuestas cerradas del vigía')
+  const documents = splitWatchDocuments([...openDocs.data, ...closedDocs.data], now)
   const pending = { 'source-watch': documents.open.length }
+  const coverage = sourceCoverage(sources, checkpoint, { today: madridToday(now) })
+  const week = weeklyMetrics(runs, now)
+  const lastGood = jobs.find((job) => job.job === 'source-watch')?.runs.find((run) => run.state === 'correcta')
+  const next = nextRun(vercelConfig, { enabled: watchEnabled(), paused, now })
   const canEdit = ['admin', 'editor'].includes(user.role)
 
   return <div className={styles.pageWrap}>
@@ -75,8 +112,21 @@ export default async function AutomationsPage() {
 
     {user.role === 'admin' ? <section className={styles.editorSection} aria-labelledby="source-watch-run-title">
       <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>A mano · solo administración</span><h2 id="source-watch-run-title">Lanzar el vigía de fuentes</h2></div><p>Mientras no haya ejecución diaria, se lanza desde aquí. Cada ejecución real queda en el historial a tu nombre.</p></div>
-      <SourceWatchRunner />
+      <SourceWatchRunner failed={coverage.counts.fallida} paused={paused} />
+      <form action={setSourceWatchPaused} style={{ marginTop: 12 }}>
+        <input type="hidden" name="paused" value={paused ? 'no' : 'si'} />
+        <button className={styles.secondaryButton} type="submit">{paused ? 'Reanudar el vigía' : 'Pausar el vigía'}</button>
+        <small style={{ display: 'block', marginTop: 6 }}>{paused ? 'En pausa: no se hace ninguna ejecución real, ni a mano ni programada.' : 'La pausa detiene al momento las ejecuciones nuevas, a mano y programadas.'}</small>
+      </form>
     </section> : null}
+
+    <section className={styles.editorSection} id="fuentes-vigia" aria-labelledby="watch-sources-title">
+      <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Cobertura</span><h2 id="watch-sources-title">Webs del vigía</h2></div><p>{coverage.counts.total} webs oficiales. {paused ? 'Vigía en pausa.' : next ? `Próxima ejecución: ${new Date(next).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', dateStyle: 'short', timeStyle: 'short' })}.` : 'Sin ejecución programada.'} {lastGood ? `Última sin avisos: ${ageLabel(lastGood.at)}.` : ''}</p></div>
+      <div className={styles.panelCard}><div className={styles.moduleList}>
+        {COVERAGE.map(([state, label, help]) => <SourceGroup key={state} label={label} help={help} total={coverage.counts[state]} sources={coverage.list.filter((source) => source.state === state)} />)}
+      </div></div>
+      <p style={{ margin: '12px 0 0', fontSize: '.85rem' }}>Últimos 7 días: {week.runs} {week.runs === 1 ? 'ejecución real' : 'ejecuciones reales'}{week.failedRuns ? ` y ${week.failedRuns} fallidas` : ''} · {week.items} publicaciones · {week.documents} propuestas · {week.changes} rectificaciones o suspensiones · {week.duplicates} duplicados evitados.{week.enough ? ` Lecturas correctas: ${Math.round(100 * week.ok / Math.max(1, week.reviewed))} %.` : ' Aún no hay ejecuciones suficientes para calcular porcentajes.'}</p>
+    </section>
 
     <section className={styles.editorSection} id="propuestas-vigia" aria-labelledby="watch-docs-title">
       <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Revisión</span><h2 id="watch-docs-title">Propuestas del vigía</h2></div><p>Revisar abre la propuesta en Ingesta estructurada para aprobarla y prepararla. Descartar la cierra sin borrar nada; el vigía no vuelve a proponer esas citas.</p></div>
@@ -86,7 +136,7 @@ export default async function AutomationsPage() {
     {jobs.map((job) => <section key={job.job} className={styles.editorSection}>
       <div className={styles.sectionHeading}>
         <div><span className={styles.eyebrow}>{job.where}</span><h2>{job.label}</h2></div>
-        <p>{job.schedule} · {job.writes}. Se detiene con {job.stop}.{job.failures ? ` ${job.failures} fallos en las últimas ejecuciones.` : ''}</p>
+        <p>{job.job === 'source-watch' && next ? 'Programada' : job.schedule} · {job.writes}. Se detiene con {job.stop}.{job.failures ? ` ${job.failures} fallos en las últimas ejecuciones.` : ''}</p>
       </div>
       <div className={styles.panelCard}><div className={styles.moduleList}>
         {job.runs.length ? job.runs.map((run) => <RunLine key={run.id} run={run} />) : <div><span>Todavía no hay ninguna ejecución registrada.</span></div>}
