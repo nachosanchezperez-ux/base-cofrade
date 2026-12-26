@@ -4,6 +4,8 @@ import { INGEST_CONTRACT_ID, STRUCTURED_MODEL_NAME } from '@/lib/ingest/structur
 import { computeStructuredReview, resolveStructuredReferences } from '@/lib/panel/structured-ingestion'
 import { madridToday } from '@/lib/integrity/model'
 import { watchEnabled } from '@/lib/source-watch/circuit'
+import { loadPendingActs } from '@/lib/panel/pending-acts'
+import { loadUpcomingOwners } from '@/lib/source-watch/run'
 import { countQueries, runSourceWatch, supabaseWatchStore } from '@/lib/source-watch/cycle'
 
 // HC-AUTOMATION-02 · Vigía de fuentes programado.
@@ -36,11 +38,12 @@ export async function GET(request) {
       client: counted.client,
       supabaseRequests: counted.count,
       store: supabaseWatchStore(counted.client, { modelName: STRUCTURED_MODEL_NAME }),
-      engine: { resolveStructuredReferences, computeStructuredReview },
+      engine: { resolveStructuredReferences, computeStructuredReview, loadPendingActs, loadUpcomingOwners },
       contract: INGEST_CONTRACT_ID,
       modelName: STRUCTURED_MODEL_NAME,
       today: madridToday(new Date()),
       dryRun,
+      skipFresh: true,
     })
     const { checkpoint, ...visible } = summary
     if (summary.errors.length) console.error('[Hilo Cofrade] Vigía de fuentes con avisos', summary.errors)
