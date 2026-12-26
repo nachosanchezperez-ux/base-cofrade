@@ -9,7 +9,7 @@ import {
   canonicalText,
   classifyOutcome,
   mergeCheckpoint,
-  pickSources,
+  pickBatch,
   sha256,
   watchEnabled,
 } from '../lib/source-watch/circuit.js'
@@ -65,10 +65,10 @@ test('A2 · texto canónico: el mismo documento da siempre la misma huella', () 
 
 test('A2 · rotación de fuentes y punto de control compacto', () => {
   const sources = ['a', 'b', 'c', 'd', 'e'].map((origin) => ({ origin }))
-  assert.deepEqual(pickSources(sources, 0, 2).batch.map((s) => s.origin), ['a', 'b'])
-  assert.deepEqual(pickSources(sources, 4, 3).batch.map((s) => s.origin), ['e', 'a', 'b'])
-  assert.equal(pickSources(sources, 4, 3).nextCursor, 2)
-  assert.deepEqual(pickSources([], 3, 2), { batch: [], nextCursor: 0 })
+  const names = (checkpoint, perRun) => pickBatch(sources, checkpoint, { perRun }).map((s) => s.origin)
+  assert.deepEqual(names({}, 2), ['a', 'b'])
+  assert.deepEqual(names({ a: { at: '2026-12-02' }, b: { at: '2026-12-01' }, c: { at: '2026-12-03' }, d: { at: '2026-12-04' } }, 3), ['e', 'b', 'a'])
+  assert.deepEqual(pickBatch([], {}, { perRun: 2 }), [])
   const merged = mergeCheckpoint({ a: { h: '1' }, z: { h: '9' } }, { b: { h: '2' } }, new Set(['a', 'b']))
   assert.deepEqual(merged, { a: { h: '1' }, b: { h: '2' } })
 })
@@ -85,7 +85,7 @@ function fakeWorld({ posts }) {
   const client = {
     from(table) {
       assert.equal(table, 'entity_social_links')
-      const chain = { select: () => chain, eq: () => chain, in: () => chain, limit: async () => ({ data: links, error: null }) }
+      const chain = { select: () => chain, eq: () => chain, in: () => chain, order: () => chain, range: async () => ({ data: links, error: null }) }
       return chain
     },
   }
@@ -172,7 +172,8 @@ test('A2 · la simulación no escribe nada y un fallo del motor no avanza el pun
   const failed = await runOnce(broken, store)
   assert.equal(failed.errors.length, 1)
   assert.match(failed.errors[0], /522/)
-  assert.deepEqual(failed.checkpoint, {})
+  assert.equal(failed.checkpoint['https://hermandad.example'].h, undefined)
+  assert.equal(failed.checkpoint['https://hermandad.example'].f, 1)
   const retry = await runOnce(world, store)
   assert.equal(retry.documents.length, 1)
 })

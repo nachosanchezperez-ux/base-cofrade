@@ -4,7 +4,7 @@ import { INGEST_CONTRACT_ID, STRUCTURED_MODEL_NAME } from '@/lib/ingest/structur
 import { computeStructuredReview, resolveStructuredReferences } from '@/lib/panel/structured-ingestion'
 import { madridToday } from '@/lib/integrity/model'
 import { watchEnabled } from '@/lib/source-watch/circuit'
-import { runSourceWatch, supabaseWatchStore } from '@/lib/source-watch/cycle'
+import { countQueries, runSourceWatch, supabaseWatchStore } from '@/lib/source-watch/cycle'
 
 // HC-AUTOMATION-02 · Vigía de fuentes programado.
 // - Solo con el secreto CRON_SECRET (el mismo de la purga de Colabora); sin él, 401.
@@ -13,6 +13,7 @@ import { runSourceWatch, supabaseWatchStore } from '@/lib/source-watch/cycle'
 // - Lo único que escribe: propuestas en Ingesta estructurada (document_imports en
 //   «review», como «Preparar revisión» del Panel) y su línea en audit_log
 //   (object_type automation_run). Nunca crea lotes ni publica.
+// - Pausa inmediata desde Panel → Automatizaciones, sin volver a desplegar.
 // - No está en vercel.json: programarlo es una decisión aparte.
 
 export const dynamic = 'force-dynamic'
@@ -29,10 +30,12 @@ export async function GET(request) {
   if (!dryRun && !watchEnabled()) return Response.json({ status: 'detenido' }, { headers })
 
   const supabase = createAdminClient()
+  const counted = countQueries(supabase)
   try {
     const summary = await runSourceWatch({
-      client: supabase,
-      store: supabaseWatchStore(supabase, { modelName: STRUCTURED_MODEL_NAME }),
+      client: counted.client,
+      supabaseRequests: counted.count,
+      store: supabaseWatchStore(counted.client, { modelName: STRUCTURED_MODEL_NAME }),
       engine: { resolveStructuredReferences, computeStructuredReview },
       contract: INGEST_CONTRACT_ID,
       modelName: STRUCTURED_MODEL_NAME,
@@ -43,6 +46,7 @@ export async function GET(request) {
     if (summary.errors.length) console.error('[Hilo Cofrade] Vigía de fuentes con avisos', summary.errors)
     return Response.json(visible, { headers })
   } catch (cause) {
+    if (cause?.code === 'watch-paused') return Response.json({ status: 'en pausa' }, { headers })
     const message = cause instanceof Error ? cause.message : String(cause)
     console.error('[Hilo Cofrade] Vigía de fuentes falló', message)
     if (!dryRun) {

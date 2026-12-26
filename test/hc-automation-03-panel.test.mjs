@@ -29,7 +29,7 @@ test('A3 · resumen operativo: solo pendientes reales, cada uno con su enlace', 
 
 test('A3 · lanzado desde el Panel: propuestas y línea del historial a nombre de quien lo lanza', async () => {
   const links = [{ url: 'https://hermandad.example/', entity_id: 'e1', entities: { name: 'Hermandad de Prueba', entity_type: 'brotherhood', status: 'published' } }]
-  const client = { from() { const chain = { select: () => chain, eq: () => chain, in: () => chain, limit: async () => ({ data: links, error: null }) }; return chain } }
+  const client = { from() { const chain = { select: () => chain, eq: () => chain, in: () => chain, order: () => chain, range: async () => ({ data: links, error: null }) }; return chain } }
   const wp = [{ id: 1, link: 'https://hermandad.example/a', date_gmt: '2026-12-12T10:00:00', title: { rendered: 'Igualá de costaleros' }, content: { rendered: 'El viernes 9 de enero a las 21:00 horas.' } }]
   const fetchImpl = async (target) => {
     const body = target.endsWith('/robots.txt') ? 'User-agent: *' : target.includes('/wp-json/') ? JSON.stringify(wp) : ''
