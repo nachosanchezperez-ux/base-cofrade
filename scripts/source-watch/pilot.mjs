@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const args = Object.fromEntries(process.argv.slice(2).map((arg) => { const [key, ...rest] = arg.replace(/^--/, '').split('='); return [key, rest.join('=') || 'true'] }))
 const outDir = path.resolve(ROOT, args.out || 'watch-report')
-const MAX_SOURCES = Number(args['max-sources'] || 60)
+const MAX_SOURCES = Number(args['max-sources'] || 200)
 const LOOKBACK_DAYS = Number(args['lookback-days'] || 60)
 const today = args.today || new Date().toISOString().slice(0, 10)
 

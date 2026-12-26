@@ -4,7 +4,7 @@ import test from 'node:test'
 import { pickBatch, sourceCoverage, uuidFrom } from '../lib/source-watch/circuit.js'
 import { memoryWatchStore, runSourceWatch, supabaseWatchStore } from '../lib/source-watch/cycle.js'
 import { eventKeys, extractProposals } from '../lib/source-watch/extract.js'
-import { loadWatchSources, readSource, readSources } from '../lib/source-watch/run.js'
+import { detectChanges, loadWatchSources, readSource, readSources } from '../lib/source-watch/run.js'
 
 const TODAY = '2026-12-26'
 const at = (minute) => new Date(Date.parse('2026-12-26T05:00:00Z') + minute * 60_000)
@@ -328,4 +328,11 @@ test('Supabase · la clave repetida se reconoce y un fallo del registro no pasa 
   assert.equal(await repeated.insertAudit([{}]), false)
   await assert.rejects(supabaseWatchStore(client({ code: '500', message: 'caída' }), { modelName: 'm' }).insertAudit([{}]), /caída/)
   assert.match(uuidFrom('a', 'b'), /^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
+})
+
+test('Piloto · dos webs de WordPress con el mismo número de entrada no se confunden', () => {
+  const [a, b] = origins(2)
+  const read = [a, b].map((origin) => ({ origin, owner: { type: 'brotherhood', name: origin }, items: [{ guid: 'wp:12', url: `${origin}/p`, title: `Noticia ${origin}`, text: 'x', published: TODAY }] }))
+  const first = detectChanges(read, {}, { today: TODAY })
+  assert.deepEqual(detectChanges(read, first.nextState, { today: TODAY }).counts, { items: 2, new: 0, modified: 0, unchanged: 2 })
 })
