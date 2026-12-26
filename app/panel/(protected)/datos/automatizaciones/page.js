@@ -36,7 +36,7 @@ const COVERAGE = [
   ['atrasada', 'Atrasadas', 'Más de 14 días sin una lectura correcta'],
   ['manual', 'Revisión manual', 'No publican un canal que el vigía pueda leer'],
 ]
-const NOTICE_LABELS = { musica: 'Acompañamiento musical', capataces: 'Capataces', recorrido: 'Recorrido', sede: 'Sede o templo', comunicado: 'Comunicado' }
+const NOTICE_LABELS = { suspension: 'Suspensión', musica: 'Acompañamiento musical', capataces: 'Capataces', recorrido: 'Recorrido', sede: 'Sede o templo', comunicado: 'Comunicado' }
 const DAY = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', timeZone: 'Europe/Madrid' })
 
 function SourceGroup({ label, help, total, sources }) {
@@ -131,7 +131,7 @@ export default async function AutomationsPage() {
     </section>
 
     <section className={styles.editorSection} id="avisos-vigia" aria-labelledby="watch-notices-title">
-      <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Para leer</span><h2 id="watch-notices-title">Avisos de las webs</h2></div><p>Música, capataces, recorridos, cambios de sede y comunicados de los últimos 14 días. No generan propuesta: ábrelos y decide.</p></div>
+      <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Para leer</span><h2 id="watch-notices-title">Avisos de las webs</h2></div><p>Suspensiones, música, capataces, recorridos, cambios de sede y comunicados de los últimos 14 días. No generan propuesta: ábrelos y decide.</p></div>
       <div className={styles.panelCard}><div className={styles.moduleList}>
         {notices.length ? notices.slice(0, 40).map((notice) => <div key={notice.i}>
           <span><strong>{notice.o}</strong><small style={{ display: 'block', marginTop: 3 }}>{NOTICE_LABELS[notice.k] || 'Aviso'} · {DAY.format(new Date(`${notice.d}T12:00:00Z`))}</small><small style={{ display: 'block', marginTop: 3, overflowWrap: 'anywhere' }}>{notice.t}</small></span>

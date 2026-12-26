@@ -139,6 +139,11 @@ test('Avisos · música, capataces, recorrido, sede y comunicados se avisan sin 
   assert.equal(kind('Cambio en el itinerario del Vía Crucis'), 'recorrido')
   assert.equal(kind('Cierre temporal de la Capilla'), 'sede')
   assert.equal(kind('Comunicado de la Junta de Gobierno'), 'comunicado')
+  assert.equal(kind('Aprobación del horario e itinerario del Domingo de Resurrección 2027'), 'recorrido')
+  // Casos reales de las webs (26/12/2026).
+  assert.equal(kind('Suspendida la Zambomba Benéfica'), 'suspension')
+  assert.equal(kind('AVISO OFICIAL: SUSPENSIÓN DE LA CONVIVENCIA EN EL ROCÍO'), 'suspension')
+  assert.equal(kind('REAPERTURA DEL COSTURERO DE LA HERMANDAD'), undefined)
   assert.equal(kind('Concierto de la Banda del Sol'), undefined)
   assert.equal(kind('Feliz Navidad'), undefined)
   assert.equal(noticeOf(item('Comunicado', 'x', { published: '2026-11-20' }), owner, TODAY), null)
@@ -163,6 +168,16 @@ test('Avisos · cada uno se comunica una sola vez, también si la web falla o ca
   assert.deepEqual((await run()).notices.map((notice) => notice.k), ['capataces'])
   assert.equal((await run({ force: true })).notices.length, 0)
   assert.deepEqual(sourceEntry({ h: 'x', at: TODAY, n: 1, v: ['a'] }, { failure: 429, tried: 't' }).v, ['a'])
+})
+
+test('Webs · la que ya se leía y pierde su canal es un fallo que se reintenta, no una web sin canal', async () => {
+  const { state, run } = setup({ posts: [['Hola', 'x']] })
+  await run()
+  state.posts = []
+  const [entry] = Object.values((await run()).checkpoint)
+  assert.equal(entry.f, 1)
+  assert.equal(entry.s, 'sin canal')
+  assert.ok(entry.h)
 })
 
 test('Avisos · el Panel los reúne sin repetir y con los más recientes primero', () => {
