@@ -11,6 +11,7 @@ import {
   isHolyWeekStep,
   orderSteps,
   positionMove,
+  programmeOrderSources,
   routeLegs,
   routePoints,
   sortDayItems,
@@ -84,10 +85,20 @@ test('el Lunes Santo 2027 mantiene el orden de 2026: abre San Pablo y cierra el 
   assert.equal(lunes.entries.length, 9)
 })
 
-test('el Martes Santo muestra el orden de 2026 numerado pero sin flechas de cambio', () => {
+test('el Martes Santo 2027 muestra el orden acordado y conserva las posiciones de referencia', () => {
   const martes = day('martes-santo')
-  assert.equal(martes.status, 'reference2026')
-  assert.equal(positionMove(martes, { prev: 3 }, 1), 0)
+  assert.equal(martes.status, 'approved')
+  assert.deepEqual(martes.entries.map(({ slug }) => slug), [
+    'hermandad-cerro-del-aguila-sevilla', 'san-benito', 'hermandad-candelaria-sevilla', 'san-esteban',
+    'hermandad-del-dulce-nombre-sevilla', 'hermandad-los-javieres-sevilla',
+    'hermandad-de-los-estudiantes-sevilla', 'santa-cruz',
+  ])
+  assert.deepEqual(martes.entries.map((entry, i) => positionMove(martes, entry, i + 1)), [0, 2, 0, -2, 1, -1, 0, 0])
+  assert.ok(martes.entries.every((entry) => !entry.times))
+  assert.match(martes.note, /tramos parciales/)
+  assert.match(martes.note, /Horarios e itinerarios completos de 2027 pendientes/)
+  assert.match(programmeOrderSources(martes)[0].url, /nuevo-orden-martes-santo/)
+  assert.ok(programmeOrderSources().some((source) => source.url === programmeOrderSources(martes)[0].url))
 })
 
 test('los pasos de gloria no entran en el cortejo de Semana Santa', () => {
