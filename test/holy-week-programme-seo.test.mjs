@@ -78,7 +78,12 @@ test('vísperas: salida procesional; jornada pendiente: lo dice', () => {
   const sinHora = programmeEventDescription(vd, { ...baratillo, departure: '', arrival: '', position: null })
   assert.equal(sinHora, 'Horario de 2027 pendiente de publicación.')
   assert.match(programmeEventDescription(pendingDay, { ...baratillo, position: null }), /aún no ha aprobado el orden de paso/)
-  assert.match(programmeEventDescription(programmeDay('martes-santo'), baratillo), /orden de 2026, a falta del de 2027/)
+  const martes = programmeDay('martes-santo')
+  const description = programmeEventDescription(martes, { ...baratillo, position: 6 })
+  assert.match(description, /Puesto 6 en el orden de paso/)
+  assert.match(description, /Horario de 2027 pendiente/)
+  assert.doesNotMatch(description, /orden de 2026, a falta del de 2027/)
+  assert.match(programmeEventDescription({ ...martes, status: 'reference2026' }, baratillo), /orden de 2026, a falta del de 2027/)
 })
 
 test('ItemList del orden de paso por jornada, sin orden en la jornada pendiente', () => {
