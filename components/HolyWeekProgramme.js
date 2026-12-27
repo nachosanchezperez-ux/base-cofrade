@@ -13,7 +13,7 @@ import {
   toggleFollowed,
   writeFollowed,
 } from '@/lib/followed-brotherhoods'
-import { dayPath, daySeo, normalizeSearch, programmeCountLabel } from '@/lib/holy-week-programme'
+import { REFERENCE_YEAR, dayPath, daySeo, normalizeSearch, programmeCountLabel } from '@/lib/holy-week-programme'
 import {
   ALL_PROVINCE,
   CAPITAL_MUNICIPALITY,
@@ -339,7 +339,7 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
                   {step.bands.map((band) => <button key={band.slug} type="button" className={styles.band} onClick={() => onPull(band.name)}>
                     <BandBadge band={band} />
                     <span className={styles.bandText}>
-                      {band.segment ? <small>{band.segment}</small> : null}
+                      {band.segment || band.reference ? <small>{[band.segment, band.reference ? `Ref. ${REFERENCE_YEAR}` : ''].filter(Boolean).join(' · ')}</small> : null}
                       <span>{band.name}</span>
                     </span>
                   </button>)}
