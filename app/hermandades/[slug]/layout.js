@@ -1,29 +1,19 @@
 import { Suspense } from 'react'
 import HiloMovementsSection from '@/components/HiloMovementsSection'
-import BrotherhoodHistoricalMusicPortal from '@/components/BrotherhoodHistoricalMusicPortal'
 import ProgrammeReturn from '@/components/ProgrammeReturn'
-import { getCachedHistoricalMusicByBrotherhoodSlug } from '@/lib/supabase/brotherhood-page-cached'
 
 export const dynamic = 'force-static'
 
+// El archivo musical por pasos ya no se monta aquí: va dentro de la sección
+// «Acompañamientos» de la página (page.js), que se hidrata con ella. Desde el
+// layout se colaba en esa sección antes de tiempo y daba el error #418.
 export default async function BrotherhoodDetailLayout({ children, params }) {
   const { slug } = await params
-  let historicalMusic = []
-
-  try {
-    historicalMusic = await getCachedHistoricalMusicByBrotherhoodSlug(slug)
-  } catch (error) {
-    console.error('[Hilo Cofrade] No se pudo preparar la experiencia del histórico musical', {
-      slug,
-      error: error instanceof Error ? error.message : String(error),
-    })
-  }
 
   return (
     <>
       {children}
       <Suspense fallback={null}><HiloMovementsSection entityHref={`/hermandades/${slug}`} /></Suspense>
-      <BrotherhoodHistoricalMusicPortal items={historicalMusic} />
       <ProgrammeReturn />
     </>
   )
