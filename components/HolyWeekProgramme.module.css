@@ -283,6 +283,14 @@
   list-style: none;
 }
 
+/* --entity-ink: el color de la Hermandad, algo más oscuro, para textos e iconos:
+   los tonos claros (el turquesa de la Candelaria) no se leían sobre su tinte. */
+.item,
+.relatedLinks a {
+  --entity-ink: var(--entity-color);
+  --entity-ink: color-mix(in srgb, var(--entity-color) 64%, #0b1524);
+}
+
 .item {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -694,7 +702,7 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  color: var(--entity-color);
+  color: var(--entity-ink);
   font-size: 16px;
   font-weight: 800;
 }
@@ -708,7 +716,7 @@
   height: 26px;
   margin-left: 2px;
   border-radius: 50%;
-  background: var(--entity-color);
+  background: var(--entity-ink);
   color: #fff;
   font-size: 15px;
   line-height: 1;
@@ -728,7 +736,7 @@
   height: 44px;
   border: 0;
   background: transparent;
-  color: var(--entity-color, var(--ink));
+  color: var(--entity-ink, var(--ink));
   cursor: pointer;
   isolation: isolate;
   position: relative;
@@ -759,7 +767,7 @@
 }
 
 .iconButton[data-active='true']::before {
-  background: var(--entity-color, var(--ink));
+  background: var(--entity-ink, var(--ink));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1347,7 +1355,7 @@ a.iconButton {
   border-radius: 12px;
   background: #f4f6f9;
   background: color-mix(in srgb, var(--entity-color) 7%, #fff);
-  color: var(--entity-color);
+  color: var(--entity-ink);
   text-decoration: none;
   overflow-wrap: anywhere;
   transition: background-color .16s ease;
@@ -1366,7 +1374,7 @@ a.iconButton {
   background: color-mix(in srgb, var(--entity-color) 7%, #fff);
 }
 .item .times strong {
-  color: var(--entity-color);
+  color: var(--entity-ink);
   font-size: 26px;
   line-height: 1.2;
 }
