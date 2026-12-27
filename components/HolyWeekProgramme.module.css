@@ -288,7 +288,13 @@
 .item,
 .relatedLinks a {
   --entity-ink: var(--entity-color);
-  --entity-ink: color-mix(in srgb, var(--entity-color) 64%, #0b1524);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .item,
+  .relatedLinks a {
+    --entity-ink: color-mix(in srgb, var(--entity-color) 64%, #0b1524);
+  }
 }
 
 .item {
