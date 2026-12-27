@@ -256,13 +256,16 @@ function RelatedProgramme({ days, day, item, onRelated }) {
       <p>{section.label}</p>
       <ul className={styles.relatedLinks}>
         {section.items.map(({ day: targetDay, item: target }) => <li key={`${targetDay.id}--${target.key}`}>
-          <Link href={itemShareUrl(targetDay.id, target, '')} prefetch={false} onClick={(event) => {
+          <Link href={itemShareUrl(targetDay.id, target, '')} prefetch={false} style={{ '--entity-color': target.color || 'var(--hc-navy, #112339)' }} onClick={(event) => {
             if (targetDay.id !== day.id || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
             event.preventDefault()
             onRelated(targetDay.id, target)
           }}>
-            <span>{section.showDay ? targetDay.name : municipalityOf(target).name}</span>
-            <strong>{target.name}</strong>
+            <Crest item={target} size={32} />
+            <span className={styles.relatedText}>
+              <small>{section.showDay ? targetDay.name : municipalityOf(target).name}</small>
+              <strong>{target.name}</strong>
+            </span>
           </Link>
         </li>)}
       </ul>
@@ -362,7 +365,7 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
       {/* El enlace a la ficha va siempre en el HTML (aunque el panel esté
           cerrado) para que los buscadores sigan el hilo hasta cada Hermandad. */}
       <div className={styles.actions}>
-        <Link href={item.href} className={styles.fichaLink}><span>Conoce {item.sentenceName}&nbsp;<span aria-hidden="true">→</span></span></Link>
+        <Link href={item.href} className={styles.fichaLink}><span>Conoce {item.sentenceName}&nbsp;<span className={styles.fichaArrow} aria-hidden="true">→</span></span></Link>
         <button type="button" className={styles.iconButton} data-active={followed ? 'true' : undefined} aria-pressed={followed} aria-label={followed ? 'Quitar de mi programa' : 'Añadir a mi programa'} onClick={onFollow}>
           <StarIcon filled={followed} />
         </button>
