@@ -13,11 +13,13 @@ import {
   toggleFollowed,
   writeFollowed,
 } from '@/lib/followed-brotherhoods'
-import { dayPath, daySeo, normalizeSearch, programmeCountLabel } from '@/lib/holy-week-programme'
+import { REFERENCE_YEAR, dayPath, daySeo, normalizeSearch, programmeCountLabel } from '@/lib/holy-week-programme'
 import {
   ALL_PROVINCE,
   CAPITAL_MUNICIPALITY,
   blockStatusLabel,
+  dayBands,
+  dayBandsHeading,
   dayShareText,
   dayShareUrl,
   filterItems,
@@ -66,6 +68,25 @@ function Crest({ item, size = 48 }) {
   // Todos los escudos a la misma medida, encuadrados por su silueta.
   if (item.crestPath) return <FramedCrest src={item.crestPath} size={size} fill={1} className={styles.crest} />
   return <span className={styles.crestFallback} style={{ '--crest-size': `${size}px`, '--entity-color': item.color || 'var(--hc-navy, #112339)' }} aria-hidden="true" />
+}
+
+// Bandas de la jornada en el municipio elegido (Sevilla, un pueblo o toda la
+// provincia), con su escudo y enlace natural a la ficha de la Banda.
+function DayBands({ day, items, municipality, municipalityName }) {
+  const bands = dayBands(items, { withMunicipality: municipality === ALL_PROVINCE })
+  if (!bands.length) return null
+  return <section className={styles.dayBands} aria-labelledby="bandas-jornada">
+    <h2 id="bandas-jornada">{dayBandsHeading(day.name, municipality, municipalityName)}</h2>
+    <ul>
+      {bands.map((band) => <li key={band.slug}>
+        <BandBadge band={band} size={36} />
+        <span>
+          <Link href={band.href}>{band.name}</Link>
+          <small>{band.brotherhoods.map((brotherhood) => brotherhood.name).join(' · ')}</small>
+        </span>
+      </li>)}
+    </ul>
+  </section>
 }
 
 // Escudo de banda a tamaño fijo (srcset 1x/2x): el componente compartido pide
@@ -235,13 +256,16 @@ function RelatedProgramme({ days, day, item, onRelated }) {
       <p>{section.label}</p>
       <ul className={styles.relatedLinks}>
         {section.items.map(({ day: targetDay, item: target }) => <li key={`${targetDay.id}--${target.key}`}>
-          <Link href={itemShareUrl(targetDay.id, target, '')} prefetch={false} onClick={(event) => {
+          <Link href={itemShareUrl(targetDay.id, target, '')} prefetch={false} style={{ '--entity-color': target.color || 'var(--hc-navy, #112339)' }} onClick={(event) => {
             if (targetDay.id !== day.id || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
             event.preventDefault()
             onRelated(targetDay.id, target)
           }}>
-            <span>{section.showDay ? targetDay.name : municipalityOf(target).name}</span>
-            <strong>{target.name}</strong>
+            <Crest item={target} size={32} />
+            <span className={styles.relatedText}>
+              <small>{section.showDay ? targetDay.name : municipalityOf(target).name}</small>
+              <strong>{target.name}</strong>
+            </span>
           </Link>
         </li>)}
       </ul>
@@ -329,7 +353,7 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
                   {step.bands.map((band) => <button key={band.slug} type="button" className={styles.band} onClick={() => onPull(band.name)}>
                     <BandBadge band={band} />
                     <span className={styles.bandText}>
-                      {band.segment ? <small>{band.segment}</small> : null}
+                      {band.segment || band.reference ? <small>{[band.segment, band.reference ? `Ref. ${REFERENCE_YEAR}` : ''].filter(Boolean).join(' · ')}</small> : null}
                       <span>{band.name}</span>
                     </span>
                   </button>)}
@@ -352,7 +376,7 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
       {/* El enlace a la ficha va siempre en el HTML (aunque el panel esté
           cerrado) para que los buscadores sigan el hilo hasta cada Hermandad. */}
       <div className={styles.actions}>
-        <Link href={item.href} className={styles.fichaLink}><span>Conoce {item.sentenceName}&nbsp;<span aria-hidden="true">→</span></span></Link>
+        <Link href={item.href} className={styles.fichaLink}><span>Conoce {item.sentenceName}&nbsp;<span className={styles.fichaArrow} aria-hidden="true">→</span></span></Link>
         <button type="button" className={styles.iconButton} data-active={followed ? 'true' : undefined} aria-pressed={followed} aria-label={followed ? 'Quitar de mi programa' : 'Añadir a mi programa'} onClick={onFollow}>
           <StarIcon filled={followed} />
         </button>
@@ -772,6 +796,8 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
           {dayIndex > 0 ? <Link href={dayPath(days[dayIndex - 1].id)}><span>‹ Anterior</span><strong>{days[dayIndex - 1].name}</strong></Link> : <span />}
           {dayIndex < days.length - 1 ? <Link href={dayPath(days[dayIndex + 1].id)} data-next="true"><span>Sigue con ›</span><strong>{days[dayIndex + 1].name}</strong></Link> : null}
         </nav>
+
+        {mode === 'day' ? <DayBands day={day} items={baseItems} municipality={municipality} municipalityName={selectedName} /> : null}
       </section> : null}
     </div>
   </div>

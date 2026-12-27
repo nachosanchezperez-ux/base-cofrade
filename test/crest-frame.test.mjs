@@ -44,8 +44,8 @@ test('escudos con distintas proporciones y márgenes acaban a la misma medida', 
 
 test('el programa de mano usa el escudo encuadrado para hermandades y bandas', () => {
   const component = readFileSync(new URL('../components/HolyWeekProgramme.js', import.meta.url), 'utf8')
-  const shell = readFileSync(new URL('../app/semana-santa-sevilla-2027/ProgrammeShell.js', import.meta.url), 'utf8')
   assert.match(component, /<FramedCrest src=\{item\.crestPath\}/)
   assert.match(component, /<FramedCrest src=\{band\.logoPath\}/)
-  assert.match(shell, /<FramedCrest src=\{band\.logoPath\}/)
+  // La lista «Bandas del …» (ahora con el municipio elegido) usa el mismo escudo.
+  assert.match(component, /function DayBands[\s\S]*?<BandBadge band=\{band\}/)
 })
