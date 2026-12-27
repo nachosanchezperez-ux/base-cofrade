@@ -7,6 +7,7 @@ import {
   clientProgrammeDays,
   dayBands,
   dayBandsHeading,
+  referenceMusicPeriods,
   dayShareUrl,
   filterItems,
   filterOptions,
@@ -377,4 +378,43 @@ test('las bandas de la jornada siguen al municipio elegido', () => {
   const component = read('components/HolyWeekProgramme.js')
   assert.match(component, /<DayBands day=\{day\} items=\{baseItems\} municipality=\{municipality\}/)
   assert.doesNotMatch(read('app/semana-santa-sevilla-2027/ProgrammeShell.js'), /DayBands|dayBands/)
+})
+
+test('provincia: la banda de 2026 entra como referencia solo donde no consta la de 2027', () => {
+  const period = (over) => ({ brotherhood_entity_id: 'sangre', band_entity_id: 'b', step_entity_id: 'cristo', position: '', outing_type: 'Jueves Santo', is_current: false, year_from: 2026, year_to: 2026, ...over })
+  const province = new Set(['sangre', 'columna'])
+  const rows = [
+    period({ band_entity_id: 'tejera' }),                                        // Cristo: solo 2026 → referencia
+    period({ band_entity_id: 'vieja', step_entity_id: 'palio' }),                 // Palio: hay 2027 → fuera
+    period({ band_entity_id: 'adios', step_entity_id: 'palio', year_from: 2019 }), // despedida tras años → fuera
+    period({ band_entity_id: 'cruz', step_entity_id: null, position: 'Cruz de guía' }),
+    period({ brotherhood_entity_id: 'capital', band_entity_id: 'x' }),            // capital → fuera
+    period({ brotherhood_entity_id: 'columna', band_entity_id: 'sin-dia', outing_type: '' }), // 2027 sin jornada en el mismo paso → fuera
+  ]
+  const live = [
+    period({ band_entity_id: 'nueva', step_entity_id: 'palio', year_from: 2027, year_to: null, is_current: true }),
+    period({ brotherhood_entity_id: 'columna', band_entity_id: 'actual', is_current: true, year_from: null, year_to: null, outing_type: 'Viernes Santo' }),
+  ]
+  const result = referenceMusicPeriods(rows, live, province)
+  assert.deepEqual(result.map((item) => item.band_entity_id), ['tejera', 'cruz'])
+  assert.ok(result.every((item) => item.reference === true))
+})
+
+test('la banda de referencia se marca en el programa y no va como intérprete de 2027', () => {
+  const band = (slug, reference) => ({ slug, name: slug, href: `/bandas/${slug}`, ...(reference ? { reference: true } : {}) })
+  const sangre = { key: 'sangre', name: 'La Sangre', href: '/hermandades/sangre-ecija', scope: 'provincia', municipality: 'Écija', municipalitySlug: 'ecija', cortejo: [{ title: 'Cristo', bands: [band('tejera', true)] }, { title: 'Palio', bands: [band('guillena')] }] }
+  const [guillena, tejera] = dayBands([sangre], { withMunicipality: true })
+  assert.equal(tejera.brotherhoods[0].name, 'La Sangre (Écija · ref. 2026)')
+  assert.equal(guillena.brotherhoods[0].name, 'La Sangre (Écija)')
+  assert.equal(dayBands([sangre])[1].brotherhoods[0].name, 'La Sangre (ref. 2026)')
+
+  const event = programmeDayJsonLd({ id: 'jueves-santo', name: 'Jueves Santo', date: '2027-03-25', items: [] }, [], [sangre])
+  const performers = JSON.stringify(event).match(/"MusicGroup"/g) || []
+  assert.equal(performers.length, 1)
+  assert.doesNotMatch(JSON.stringify(event), /bandas\/tejera/)
+
+  assert.match(read('components/HolyWeekProgramme.js'), /band\.reference \? `Ref\. \$\{REFERENCE_YEAR\}`/)
+  const loader = read('lib/supabase/holy-week-programme.js')
+  assert.match(loader, /year_to\.eq\.\$\{REFERENCE_YEAR\}/)
+  assert.match(loader, /referenceMusicPeriods\(musicRows\.filter\(holyWeek\), live, provinceIds\)/)
 })
