@@ -3,11 +3,11 @@ import assert from 'node:assert/strict'
 import { programmeNazarenos, slimProgrammeItem } from '../lib/holy-week-programme-app.js'
 import { PROGRAMME_DAYS } from '../lib/holy-week-programme.js'
 
-const amor = { penitents_count: 358, total_nazarenos_count: 1900, acolytes_count: 31, monaguillos_count: 0, total_procession_count: 1956 }
+const amor = { penitents_count: 358, total_nazarenos_count: 1900, acolytes_count: 31, monaguillos_count: 0, musical_accompaniment_count: 25, total_procession_count: 1956 }
 
 test('nazarenos: total con penitentes, cortejo y punto de millar', () => {
   assert.deepEqual(programmeNazarenos({ row: amor }), {
-    year: 2026, total: '1.900', totalNote: 'Incluye 358 penitentes', cortejo: '1.956', cortejoNote: '31 acólitos',
+    year: 2026, total: '1.900', totalNote: 'Incluye 358 penitentes', cortejo: '1.956', cortejoNote: '31 acólitos y 25 de acompañamiento',
   })
 })
 
