@@ -450,6 +450,7 @@
 
 .times div {
   display: grid;
+  align-content: start;
   padding: 10px 12px;
   border-radius: 8px;
   background: #f6f7f9;
