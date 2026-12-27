@@ -18,6 +18,8 @@ import {
   ALL_PROVINCE,
   CAPITAL_MUNICIPALITY,
   blockStatusLabel,
+  dayBands,
+  dayBandsHeading,
   dayShareText,
   dayShareUrl,
   filterItems,
@@ -66,6 +68,25 @@ function Crest({ item, size = 48 }) {
   // Todos los escudos a la misma medida, encuadrados por su silueta.
   if (item.crestPath) return <FramedCrest src={item.crestPath} size={size} fill={1} className={styles.crest} />
   return <span className={styles.crestFallback} style={{ '--crest-size': `${size}px`, '--entity-color': item.color || 'var(--hc-navy, #112339)' }} aria-hidden="true" />
+}
+
+// Bandas de la jornada en el municipio elegido (Sevilla, un pueblo o toda la
+// provincia), con su escudo y enlace natural a la ficha de la Banda.
+function DayBands({ day, items, municipality, municipalityName }) {
+  const bands = dayBands(items, { withMunicipality: municipality === ALL_PROVINCE })
+  if (!bands.length) return null
+  return <section className={styles.dayBands} aria-labelledby="bandas-jornada">
+    <h2 id="bandas-jornada">{dayBandsHeading(day.name, municipality, municipalityName)}</h2>
+    <ul>
+      {bands.map((band) => <li key={band.slug}>
+        <BandBadge band={band} size={36} />
+        <span>
+          <Link href={band.href}>{band.name}</Link>
+          <small>{band.brotherhoods.map((brotherhood) => brotherhood.name).join(' · ')}</small>
+        </span>
+      </li>)}
+    </ul>
+  </section>
 }
 
 // Escudo de banda a tamaño fijo (srcset 1x/2x): el componente compartido pide
@@ -764,6 +785,8 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
           {dayIndex > 0 ? <Link href={dayPath(days[dayIndex - 1].id)}><span>‹ Anterior</span><strong>{days[dayIndex - 1].name}</strong></Link> : <span />}
           {dayIndex < days.length - 1 ? <Link href={dayPath(days[dayIndex + 1].id)} data-next="true"><span>Sigue con ›</span><strong>{days[dayIndex + 1].name}</strong></Link> : null}
         </nav>
+
+        {mode === 'day' ? <DayBands day={day} items={baseItems} municipality={municipality} municipalityName={selectedName} /> : null}
       </section> : null}
     </div>
   </div>

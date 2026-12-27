@@ -5,6 +5,8 @@ import {
   ALL_PROVINCE,
   blockStatusLabel,
   clientProgrammeDays,
+  dayBands,
+  dayBandsHeading,
   dayShareUrl,
   filterItems,
   filterOptions,
@@ -347,4 +349,32 @@ test('seguir en el programa enlaza jornada y municipio sin repetir una hermandad
   assert.deepEqual(result.sameDay.map(({ item }) => item.key), ['dolores'])
   assert.deepEqual(result.sameMunicipality.map(({ item }) => item.key), ['soledad'])
   assert.equal(relatedProgrammeItems([madruga], madruga, dolores).sameMunicipality.length, 0)
+})
+
+test('las bandas de la jornada siguen al municipio elegido', () => {
+  const band = (slug, name) => ({ slug, name, href: `/bandas/${slug}`, logoPath: `/logos/${slug}.png`, logoBackground: '' })
+  const capital = { key: 'sed', name: 'La Sed', href: '/hermandades/sed', cortejo: [{ bands: [band('oliva', 'Oliva de Salteras')] }] }
+  const ecija = { key: 'confalon', name: 'Confalón', href: '/hermandades/confalon', scope: 'provincia', municipality: 'Écija', municipalitySlug: 'ecija', cortejo: [{ bands: [band('guillena', 'Villa de Guillena')] }, { bands: [band('guillena', 'Villa de Guillena')] }] }
+  const benacazon = { key: 'vera-cruz', name: 'Vera Cruz', href: '/hermandades/vera-cruz-benacazon', scope: 'provincia', municipality: 'Benacazón', municipalitySlug: 'benacazon', cortejo: [{ bands: [band('guillena', 'Villa de Guillena'), band('paterna', 'Municipal Paterna del Campo')] }] }
+  const cena = { key: 'cena', name: 'Sagrada Cena de Dos Hermanas', href: '/hermandades/cena-dos-hermanas', scope: 'provincia', municipality: 'Dos Hermanas', municipalitySlug: 'dos-hermanas', cortejo: [{ bands: [band('valme', 'Valme')] }] }
+  const day = { name: 'Jueves Santo', items: [capital], provinceItems: [ecija, benacazon, cena] }
+
+  assert.deepEqual(dayBands(itemsForMunicipality(day, 'sevilla')).map((entry) => entry.slug), ['oliva'])
+  const enEcija = dayBands(itemsForMunicipality(day, 'ecija'))
+  assert.deepEqual(enEcija.map((entry) => entry.slug), ['guillena'])
+  assert.deepEqual(enEcija[0].brotherhoods, [{ name: 'Confalón', href: '/hermandades/confalon' }])
+  assert.equal(enEcija[0].logoPath, '/logos/guillena.png')
+
+  const provincia = dayBands(itemsForMunicipality(day, ALL_PROVINCE), { withMunicipality: true })
+  assert.deepEqual(provincia.map((entry) => entry.slug), ['paterna', 'valme', 'guillena'])
+  assert.deepEqual(provincia.find((entry) => entry.slug === 'valme').brotherhoods.map((item) => item.name), ['Sagrada Cena de Dos Hermanas'])
+  assert.deepEqual(provincia.find((entry) => entry.slug === 'guillena').brotherhoods.map((item) => item.name), ['Confalón (Écija)', 'Vera Cruz (Benacazón)'])
+
+  assert.equal(dayBandsHeading('Jueves Santo', 'ecija', 'Écija'), 'Bandas del Jueves Santo en Écija')
+  assert.equal(dayBandsHeading('Jueves Santo', ALL_PROVINCE, 'la provincia'), 'Bandas del Jueves Santo en la provincia')
+  assert.equal(dayBandsHeading('Jueves Santo', 'sevilla', 'Sevilla'), 'Bandas del Jueves Santo en Sevilla')
+
+  const component = read('components/HolyWeekProgramme.js')
+  assert.match(component, /<DayBands day=\{day\} items=\{baseItems\} municipality=\{municipality\}/)
+  assert.doesNotMatch(read('app/semana-santa-sevilla-2027/ProgrammeShell.js'), /DayBands|dayBands/)
 })

@@ -724,7 +724,8 @@ export default async function HermandadDetailPage({ params, reading: readingOver
                   alt={media.alt || `Fotografía de ${paso.nombre}`}
                   fill
                   sizes="(max-width: 900px) calc(100vw - 40px), 50vw"
-                  style={{ objectPosition: getStepPhotoFraming(paso.slug).card }}
+                  // El encuadre guardado desde el lápiz (#pasos-encuadre) manda.
+                  style={{ objectPosition: (media.focusX !== 50 || media.focusY !== 50 ? media.focusPosition : '') || getStepPhotoFraming(paso.slug).card }}
                 />
                 {media.credit ? (
                   <small className="processional-photo-credit">
