@@ -2,6 +2,7 @@ import { groupUpcomingAccompaniments } from '@/lib/music-accompaniment-effective
 import Link from 'next/link';
 import BrotherhoodReadingLayout from '@/components/BrotherhoodReadingLayout';
 import BrotherhoodQuickFacts from '@/components/BrotherhoodQuickFacts';
+import BrotherhoodHistoricalMusicPortal from '@/components/BrotherhoodHistoricalMusicPortal';
 import readingStyles from '@/components/BrotherhoodReadingLayout.module.css';
 import { usesBrotherhoodReading } from '@/lib/brotherhood-reading-rollout';
 import { usesBrotherhoodChapters } from '@/lib/brotherhood-chapters-rollout';
@@ -87,6 +88,7 @@ import {
   getCachedBrotherhoodCrossGuidePhoto,
   getCachedBrotherhoodCrewEvents,
   getCachedBrotherhoodMusicalHeritage,
+  getCachedHistoricalMusicByBrotherhoodSlug,
   getCachedBrotherhoodRepertoires,
 } from '@/lib/supabase/brotherhood-page-cached';
 import { crossGuideCardData } from '@/lib/brotherhood-cross-guide';
@@ -225,7 +227,7 @@ export default async function HermandadDetailPage({ params, reading: readingOver
     ...h.pasos.map((paso) => [paso.id, 'step']),
     ...(h.participacionesConsejo || []).map((participacion) => [participacion.id, 'event']),
   ]);
-  const [entityCoverMedia, musicalHeritage, authoritativeCrestPath, musicalRepertoires, crewEvents, agendaData, indexableBrotherhoods, chapterMovements, chapterConceptualTitulars, chapterCrossGuide] = await Promise.all([
+  const [entityCoverMedia, musicalHeritage, authoritativeCrestPath, musicalRepertoires, crewEvents, agendaData, indexableBrotherhoods, chapterMovements, chapterConceptualTitulars, chapterCrossGuide, historicalMusic] = await Promise.all([
     getCachedBrotherhoodCoverMedia(
       [...coverEntityTypes.keys()],
       Object.fromEntries(coverEntityTypes)
@@ -253,6 +255,12 @@ export default async function HermandadDetailPage({ params, reading: readingOver
     chapters ? getBrotherhoodConceptualTitulars(h.id) : [],
     // Foto de la Cruz de Guía que abre el cortejo (HC-CRUZ-GUIA-01).
     chapters && h.pasos?.length ? getCachedBrotherhoodCrossGuidePhoto(h.id) : { photo: null, piece: null },
+    // Archivo musical por pasos (cronología): antes se montaba desde el layout y
+    // se colaba en esta sección antes de que React la hidratara (error #418).
+    h.acompanamientos?.length ? getCachedHistoricalMusicByBrotherhoodSlug(slug).catch((error) => {
+      console.error('[Hilo Cofrade] No se pudo preparar la experiencia del histórico musical', { slug, error: error instanceof Error ? error.message : String(error) });
+      return [];
+    }) : [],
   ]);
   // Miga y cabecera: «Sevilla» lleva a las hermandades de la localidad; si no hay
   // listado, a su guía cofrade (que también se enlaza desde ese listado).
@@ -927,6 +935,8 @@ export default async function HermandadDetailPage({ params, reading: readingOver
         <div className="music-history-grid">{documentedHistoricalAccompaniments.map((a) => (
           <article key={a.id}>{publicText(a.periodo) ? <span className="music-period">{publicText(a.periodo)}</span> : null}<h3>{a.bandaSlug ? <Link href={`/bandas/${a.bandaSlug}`}>{publicText(a.banda)} <span aria-hidden="true">↗</span></Link> : publicText(a.banda)}</h3>{publicText(a.paso) ? <p>{publicText(a.paso)}</p> : null}{publicText(a.tipo) ? <small>{publicText(a.tipo)}</small> : null}</article>
         ))}</div>
+        {/* Dentro de la sección: se hidrata con ella y solo después cambia el listado por la cronología. */}
+        <BrotherhoodHistoricalMusicPortal items={historicalMusic} />
       </div></section>}
   </>);
   const newsSection = (<>
