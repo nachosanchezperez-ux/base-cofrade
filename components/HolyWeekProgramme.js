@@ -235,13 +235,16 @@ function RelatedProgramme({ days, day, item, onRelated }) {
       <p>{section.label}</p>
       <ul className={styles.relatedLinks}>
         {section.items.map(({ day: targetDay, item: target }) => <li key={`${targetDay.id}--${target.key}`}>
-          <Link href={itemShareUrl(targetDay.id, target, '')} prefetch={false} onClick={(event) => {
+          <Link href={itemShareUrl(targetDay.id, target, '')} prefetch={false} style={{ '--entity-color': target.color || 'var(--hc-navy, #112339)' }} onClick={(event) => {
             if (targetDay.id !== day.id || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
             event.preventDefault()
             onRelated(targetDay.id, target)
           }}>
-            <span>{section.showDay ? targetDay.name : municipalityOf(target).name}</span>
-            <strong>{target.name}</strong>
+            <Crest item={target} size={32} />
+            <span className={styles.relatedText}>
+              <small>{section.showDay ? targetDay.name : municipalityOf(target).name}</small>
+              <strong>{target.name}</strong>
+            </span>
           </Link>
         </li>)}
       </ul>
