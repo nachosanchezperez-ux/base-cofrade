@@ -62,6 +62,15 @@ export function swapRenderedImage(anchor, photo) {
   image.removeAttribute('sizes')
   image.src = photo.path
   if (photo.alt) image.alt = photo.alt
+  if (photo.focusPosition) image.style.objectPosition = photo.focusPosition
+  return true
+}
+
+// Encuadre nuevo de la foto que ya está (#pasos-encuadre): se mueve al momento.
+export function refocusRenderedImage(anchor, focusPosition) {
+  const image = anchor?.parentElement?.querySelector('img')
+  if (!image || !focusPosition) return false
+  image.style.objectPosition = focusPosition
   return true
 }
 
@@ -101,7 +110,8 @@ export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName =
   if (!visible || !targetId) return null
 
   function handleSaved(photo) {
-    // Solo cambió el crédito: la foto sigue en su sitio; basta con recargar.
+    // Solo cambió el crédito o el encuadre: la foto sigue en su sitio.
+    if (photo?.creditOnly && photo.focusPosition && hasPhoto) refocusRenderedImage(buttonRef.current, photo.focusPosition)
     if (photo?.path && !photo.creditOnly) {
       // Con imagen previa se cambia en su sitio; sin ella, este bloque la pinta.
       if (!(hasPhoto && swapRenderedImage(buttonRef.current, photo))) {

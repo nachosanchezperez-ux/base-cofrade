@@ -21,6 +21,7 @@ import {
   loadEntityCoverPhotoAction,
   prepareEntityCoverPhotoUploadAction,
   saveEntityCoverCreditAction,
+  saveEntityCoverFocusAction,
   saveEntityCoverPhotoAction,
 } from '@/app/panel/(protected)/hermandades/foto-portada-actions'
 import {
@@ -45,6 +46,7 @@ import {
 } from '@/app/panel/(protected)/agenda/foto-culto-actions'
 import { BAND_LOGO_TYPES } from '@/lib/band-photo-upload'
 import { CREST_TYPES, crestSizeAdvice } from '@/lib/brotherhood-crest-upload'
+import { DEFAULT_FOCUS, focusFromPoint, focusPosition, nudgeFocus, sameFocus } from '@/lib/photo-focus'
 import { createClient as createBrowserSupabaseClient } from '@/lib/supabase/client'
 import { ACCEPTED, MAX_BYTES, Thumb, prepareFile, readImageSize } from './photo-sheet-helpers'
 import styles from './CrewEventPhotoEditor.module.css'
@@ -122,6 +124,12 @@ const KINDS = {
     prepare: prepareEntityCoverPhotoUploadAction,
     save: saveEntityCoverPhotoAction,
     saveCredit: saveEntityCoverCreditAction,
+    // Punto de encuadre (#pasos-encuadre): qué parte queda a la vista cuando el
+    // hueco recorta la foto. Las vistas previas imitan el cortejo y las tarjetas.
+    focus: {
+      save: saveEntityCoverFocusAction,
+      frames: [{ label: 'Cortejo', aspect: '4 / 5' }, { label: 'Tarjetas', aspect: '4 / 3' }],
+    },
     presentations: false,
     credit: true,
     aspect: () => '4 / 3',
@@ -256,6 +264,8 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
   const [presentation, setPresentation] = useState('cover')
   const [credit, setCredit] = useState('')
   const [alt, setAlt] = useState('')
+  const [focus, setFocus] = useState(DEFAULT_FOCUS)
+  const dragging = useRef(false)
   const [phase, setPhase] = useState('')
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -279,6 +289,7 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
         setContext(result.context)
         setPresentation(result.context.hero?.fit === 'contain' ? 'contain' : 'cover')
         if (config.saveCredit) setCredit(result.context.hero?.credit || '')
+        if (config.focus) setFocus(result.context.hero?.focus || DEFAULT_FOCUS)
       })
     return () => { alive = false }
   }, [targetId, config])
@@ -299,6 +310,8 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
     setUpload({ ...prepared, url: URL.createObjectURL(prepared.file) })
     // Foto nueva, crédito nuevo: no se arrastra el de la foto anterior.
     if (config.saveCredit) setCredit('')
+    // Y encuadre nuevo: empieza en el centro.
+    if (config.focus) setFocus(DEFAULT_FOCUS)
     // Un cartel suele ser vertical: se propone como cartel, sin imponerlo.
     if (config.presentations && prepared.width && prepared.height) setPresentation(prepared.height > prepared.width * 1.25 ? 'contain' : 'cover')
   }
@@ -315,6 +328,10 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
     formData.set('alt_text', alt.trim())
     if (upload.width) formData.set('width', String(upload.width))
     if (upload.height) formData.set('height', String(upload.height))
+    if (config.focus) {
+      formData.set('focus_x', String(focus.x))
+      formData.set('focus_y', String(focus.y))
+    }
     setError('')
     startTransition(async () => {
       try {
@@ -339,31 +356,60 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
     })
   }
 
-  // Solo el crédito de la foto actual (sin subir otra).
+  // Solo el crédito y/o el encuadre de la foto actual (sin subir otra).
   const currentCredit = context?.hero?.credit || ''
   const creditOnly = Boolean(config.saveCredit && !upload && context?.hero && context?.creditEditable)
   const creditChanged = creditOnly && credit.trim() !== currentCredit
+  const focusEditable = Boolean(config.focus && context?.hero)
+  const focusChanged = Boolean(focusEditable && !upload && !sameFocus(focus, context.hero.focus || DEFAULT_FOCUS))
+  const detailsOnly = !upload && (creditChanged || focusChanged)
 
-  function saveCredit() {
-    if (!creditChanged || pending || !context?.canEdit) return
-    const formData = new FormData()
-    formData.set(config.idField, targetId)
-    formData.set('credit', credit.trim())
+  function saveDetails() {
+    if (!detailsOnly || pending || !context?.canEdit) return
     setError('')
     startTransition(async () => {
       try {
         setPhase('Guardando…')
-        const result = await config.saveCredit(formData)
-        if (result?.error) throw new Error(result.error)
+        let savedCredit = currentCredit
+        let savedFocus = ''
+        if (focusChanged) {
+          const formData = new FormData()
+          formData.set(config.idField, targetId)
+          formData.set('focus_x', String(focus.x))
+          formData.set('focus_y', String(focus.y))
+          const result = await config.focus.save(formData)
+          if (result?.error) throw new Error(result.error)
+          savedFocus = result.focusPosition || focusPosition(focus)
+        }
+        if (creditChanged) {
+          const formData = new FormData()
+          formData.set(config.idField, targetId)
+          formData.set('credit', credit.trim())
+          const result = await config.saveCredit(formData)
+          if (result?.error) throw new Error(result.error)
+          savedCredit = result.credit ?? credit.trim()
+        }
         setPhase('')
-        setNotice(result.message || 'Crédito guardado.')
-        onSaved?.({ ...context.hero, credit: result.credit ?? credit.trim(), creditOnly: true })
+        setNotice(focusChanged && creditChanged ? 'Encuadre y crédito guardados.' : focusChanged ? 'Encuadre guardado.' : 'Crédito guardado.')
+        onSaved?.({ ...context.hero, credit: savedCredit, creditOnly: true, ...(savedFocus ? { focusPosition: savedFocus } : {}) })
         window.setTimeout(() => dialogRef.current?.close(), 900)
       } catch (nextError) {
         setPhase('')
-        setError(nextError instanceof Error ? nextError.message : 'No se ha podido guardar el crédito.')
+        setError(nextError instanceof Error ? nextError.message : 'No se ha podido guardar.')
       }
     })
+  }
+
+  // Tocar o arrastrar sobre la foto fija el punto que siempre debe verse.
+  function pointFocus(event) {
+    if (pending || !context?.canEdit) return
+    setFocus(focusFromPoint(event, event.currentTarget.getBoundingClientRect()))
+  }
+  function keyFocus(event) {
+    const next = nudgeFocus(focus, event.key, event.shiftKey)
+    if (!next) return
+    event.preventDefault()
+    setFocus(next)
   }
 
   const previewSrc = upload?.url || context?.hero?.path || ''
@@ -391,7 +437,35 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
             </label>
           </div>
 
-          {previewSrc ? (
+          {previewSrc && config.focus ? (
+            <div className={styles.editorArea}>
+              <div
+                className={styles.focusFrame}
+                onPointerDown={(event) => { dragging.current = true; event.currentTarget.setPointerCapture?.(event.pointerId); pointFocus(event) }}
+                onPointerMove={(event) => { if (dragging.current) pointFocus(event) }}
+                onPointerUp={() => { dragging.current = false }}
+                onPointerCancel={() => { dragging.current = false }}
+                onKeyDown={keyFocus}
+                tabIndex={context.canEdit ? 0 : -1}
+                role="application"
+                aria-label="Encuadre: toca la foto en el punto que siempre debe verse. Flechas para moverlo."
+              >
+                <Thumb src={previewSrc} alt="" width={900} height={900} className={styles.focusImage} />
+                <span className={styles.focusDot} style={{ left: `${focus.x}%`, top: `${focus.y}%` }} aria-hidden="true" />
+              </div>
+              <div className={styles.previews} aria-hidden="true">
+                {config.focus.frames.map((frame) => (
+                  <figure key={frame.label}>
+                    <span className={styles.mobileFrame} style={{ width: 'auto', height: 120, aspectRatio: frame.aspect }}>
+                      <Thumb src={previewSrc} width={400} height={400} style={{ objectFit: 'cover', objectPosition: focusPosition(focus) }} />
+                    </span>
+                    <figcaption>{frame.label}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <small className={styles.hint}>{upload ? 'Nueva. ' : ''}Toca la foto en el punto que siempre debe verse (la cabeza de la imagen, por ejemplo).</small>
+            </div>
+          ) : previewSrc ? (
             <div className={styles.editorArea}>
               <div className={styles.previews} aria-hidden="true">
                 <figure>
@@ -441,7 +515,7 @@ export default function FrontPhotoSheet({ kind = 'outing', targetId, targetName,
 
       <footer className={styles.sheetFoot}>
         <small aria-live="polite">{phase}</small>
-        <button type="button" className={styles.save} onClick={creditOnly ? saveCredit : save} disabled={(creditOnly ? !creditChanged : !upload) || pending || !context?.canEdit} hidden={context ? !context.canEdit : false}>{pending ? 'Guardando…' : 'Guardar'}</button>
+        <button type="button" className={styles.save} onClick={upload ? save : saveDetails} disabled={(upload ? false : !detailsOnly) || pending || !context?.canEdit} hidden={context ? !context.canEdit : false}>{pending ? 'Guardando…' : 'Guardar'}</button>
       </footer>
     </dialog>
   )
