@@ -465,6 +465,12 @@
   font-weight: 800;
 }
 
+.times small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
 .origin,
 .empty {
   margin: 0;

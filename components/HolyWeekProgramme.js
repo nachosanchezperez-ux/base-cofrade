@@ -288,6 +288,17 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
         </div>
       </div> : null}
 
+      {item.nazarenos ? <div className={styles.block}>
+        <div className={styles.blockHead}>
+          <h4>En la calle</h4>
+          <span className={styles.reference}>Recuento {item.nazarenos.year}</span>
+        </div>
+        <div className={styles.times}>
+          <div><span>Nazarenos</span><strong>{item.nazarenos.total}</strong>{item.nazarenos.totalNote ? <small>{item.nazarenos.totalNote}</small> : null}</div>
+          {item.nazarenos.cortejo ? <div><span>Cortejo completo</span><strong>{item.nazarenos.cortejo}</strong>{item.nazarenos.cortejoNote ? <small>{item.nazarenos.cortejoNote}</small> : null}</div> : null}
+        </div>
+      </div> : null}
+
       {hasTimes ? <div className={styles.block}>
         <div className={styles.blockHead}>
           <h4>Horario</h4>

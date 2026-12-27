@@ -24,5 +24,5 @@ test('provincia con varias salidas: cortejo por jornada desde su música publica
   assert.match(source, /const linkedIds = byDay \? \[\] :/)
   assert.match(source, /const extras = byDay \? null :/)
   // Nueva forma de los datos: clave de caché nueva.
-  assert.match(source, /programme-v11-cortejo-por-jornada/)
+  assert.match(source, /programme-v12-nazarenos/)
 })

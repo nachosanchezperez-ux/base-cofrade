@@ -84,6 +84,7 @@ export default function ProgrammeShell({ days, activeDayId, mode, breadcrumb, ey
         <p>
           {mode === 'day' && day?.status !== 'approved' ? 'Orden de paso de referencia 2026: ' : 'Fuentes del orden de paso: '}{orderSources.map((source, index) => <span key={source.url}>{index ? ' · ' : ''}<a href={source.url} rel="noopener noreferrer" target="_blank">{source.label}</a></span>)}.
           Horarios de vísperas: <a href={PROGRAMME_SOURCES.consejoPrevias2026.url} rel="noopener noreferrer" target="_blank">nómina de 2026 del Consejo</a>.
+          Nazarenos de la capital en 2026: recuento del Consejo recopilado por <a href={PROGRAMME_SOURCES.nazarenos2026.url} rel="noopener noreferrer" target="_blank">Semana Santa Open Data</a>.
           Cortejo, bandas, horarios y recorridos de referencia: Hilo Cofrade.
           Provincia: la salida de Semana Santa de cada Hermandad en Hilo Cofrade.
         </p>
