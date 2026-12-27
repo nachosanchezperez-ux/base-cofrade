@@ -14,6 +14,7 @@ import {
   writeFollowed,
 } from '@/lib/followed-brotherhoods'
 import { REFERENCE_YEAR, dayPath, daySeo, normalizeSearch, programmeCountLabel } from '@/lib/holy-week-programme'
+import { PROGRAMME_RETURN_KEY, programmeReturnEntry } from '@/lib/programme-return'
 import {
   ALL_PROVINCE,
   CAPITAL_MUNICIPALITY,
@@ -610,7 +611,19 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
       ? CAPITAL_MUNICIPALITY.name
       : facets.province.find((entry) => entry.slug === municipality)?.name || ''
 
-  return <div className={styles.programme}>
+  // Al ir a la ficha de una Hermandad desde su cofradía, se recuerda dónde
+  // volver («‹ Programa» en la ficha). Captura: vale para escudo, hábitos y
+  // «Conoce…», sin tocar cada enlace.
+  const rememberReturn = (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a[href^="/hermandades/"]') : null
+    const card = link?.closest('li[id*="--"]')
+    if (!link || !card) return
+    const entry = programmeReturnEntry({ href: link.getAttribute('href'), itemId: card.id, days, activeDayId: activeDay, search: window.location.search })
+    if (!entry) return
+    try { window.sessionStorage.setItem(PROGRAMME_RETURN_KEY, JSON.stringify(entry)) } catch { /* sin almacenamiento, sin botón */ }
+  }
+
+  return <div className={styles.programme} onClickCapture={rememberReturn}>
     <div className={styles.searchBar}>
       <label className={styles.search}>
         <SearchIcon />

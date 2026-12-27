@@ -1,0 +1,73 @@
+/* «Volver al programa»: píldora azul marino abajo a la izquierda, a la altura
+   del botón «Volver arriba» (que queda a la derecha). En móvil, por encima de
+   la barra inferior. */
+.back {
+  position: fixed;
+  left: 16px;
+  bottom: 24px;
+  z-index: 66;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  max-width: calc(100vw - 32px - 46px - 16px);
+  padding: 6px 16px 6px 10px;
+  border-radius: 999px;
+  background: #112339;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(13, 41, 73, .28);
+}
+
+.back svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.back span {
+  display: grid;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.back strong {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.back small {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: .82;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.back:focus-visible {
+  outline: 3px solid #175f99;
+  outline-offset: 3px;
+}
+
+@media (max-width: 899px) {
+  .back {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Con el aviso «Añadir a inicio» a la vista, se aparta como «Volver arriba». */
+  :global(body:has(aside[aria-label="Instalar Hilo Cofrade"])) .back {
+    display: none;
+  }
+}
+
+@media print {
+  .back {
+    display: none;
+  }
+}

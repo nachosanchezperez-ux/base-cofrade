@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import HiloMovementsSection from '@/components/HiloMovementsSection'
 import BrotherhoodHistoricalMusicPortal from '@/components/BrotherhoodHistoricalMusicPortal'
+import ProgrammeReturn from '@/components/ProgrammeReturn'
 import { getCachedHistoricalMusicByBrotherhoodSlug } from '@/lib/supabase/brotherhood-page-cached'
 
 export const dynamic = 'force-static'
@@ -23,6 +24,7 @@ export default async function BrotherhoodDetailLayout({ children, params }) {
       {children}
       <Suspense fallback={null}><HiloMovementsSection entityHref={`/hermandades/${slug}`} /></Suspense>
       <BrotherhoodHistoricalMusicPortal items={historicalMusic} />
+      <ProgrammeReturn />
     </>
   )
 }
