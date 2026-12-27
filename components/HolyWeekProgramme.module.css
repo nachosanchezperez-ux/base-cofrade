@@ -464,6 +464,7 @@
 
 .times div {
   display: grid;
+  align-content: start;
   padding: 10px 12px;
   border-radius: 8px;
   background: #f6f7f9;
@@ -477,6 +478,12 @@
 .times strong {
   font-size: 22px;
   font-weight: 800;
+}
+
+.times small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
 }
 
 .origin,
