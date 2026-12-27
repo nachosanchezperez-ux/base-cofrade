@@ -695,8 +695,29 @@
   gap: 6px;
   min-height: 44px;
   color: var(--entity-color);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* Lo que llama es la flecha, maciza y en el color de la Hermandad; el nombre
+   sigue siendo un enlace natural, sin pastilla (decisión de Nacho, 7/11/2026). */
+.fichaArrow {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--entity-color);
+  color: #fff;
   font-size: 15px;
-  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+  transition: transform .16s ease;
+}
+
+.fichaLink:hover .fichaArrow {
+  transform: translateX(3px);
 }
 
 .iconButton {
@@ -706,12 +727,45 @@
   height: 44px;
   border: 0;
   background: transparent;
-  color: #5a6578;
+  color: var(--entity-color, var(--ink));
   cursor: pointer;
+  isolation: isolate;
+  position: relative;
+}
+
+/* Círculo suave de 38 px; la zona táctil sigue siendo de 44. */
+.iconButton::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 50%;
+  background: #eef1f5;
+  background: color-mix(in srgb, currentColor 11%, #fff);
+  content: '';
+  transition: background-color .16s ease, transform .16s ease;
+}
+
+.iconButton:hover::before {
+  background: color-mix(in srgb, currentColor 20%, #fff);
+}
+
+.iconButton:active::before {
+  transform: scale(.92);
 }
 
 .iconButton[data-active='true'] {
-  color: #b01b32;
+  color: #fff;
+}
+
+.iconButton[data-active='true']::before {
+  background: var(--entity-color, var(--ink));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fichaArrow,
+  .iconButton::before {
+    transition: none;
+  }
 }
 
 /* Jornadas contiguas */

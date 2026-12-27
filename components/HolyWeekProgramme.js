@@ -341,7 +341,7 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
       {/* El enlace a la ficha va siempre en el HTML (aunque el panel esté
           cerrado) para que los buscadores sigan el hilo hasta cada Hermandad. */}
       <div className={styles.actions}>
-        <Link href={item.href} className={styles.fichaLink}><span>Conoce {item.sentenceName}&nbsp;<span aria-hidden="true">→</span></span></Link>
+        <Link href={item.href} className={styles.fichaLink}><span>Conoce {item.sentenceName}&nbsp;<span className={styles.fichaArrow} aria-hidden="true">→</span></span></Link>
         <button type="button" className={styles.iconButton} data-active={followed ? 'true' : undefined} aria-pressed={followed} aria-label={followed ? 'Quitar de mi programa' : 'Añadir a mi programa'} onClick={onFollow}>
           <StarIcon filled={followed} />
         </button>
