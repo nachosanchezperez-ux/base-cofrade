@@ -1,4 +1,3 @@
-import FramedCrest from '@/components/FramedCrest'
 import Link from 'next/link'
 import HolyWeekProgramme from '@/components/HolyWeekProgramme'
 import ProgrammeOfflineSave from '@/components/ProgrammeOfflineSave'
@@ -15,43 +14,6 @@ export function programmeDateLabels() {
       .replace('.', '')
     return [day.id, { long, short }]
   }))
-}
-
-// Bandas que suenan en la jornada, cada una una sola vez y con las cofradías a
-// las que acompaña. Enlace natural a la ficha de la Banda.
-export function dayBands(day) {
-  const bySlug = new Map()
-  for (const item of day?.items || []) {
-    for (const step of item.cortejo || []) {
-      for (const band of step.bands || []) {
-        const entry = bySlug.get(band.slug) || { ...band, brotherhoods: [] }
-        if (!entry.brotherhoods.some((brotherhood) => brotherhood.href === item.href)) {
-          entry.brotherhoods.push({ name: item.name, href: item.href })
-        }
-        bySlug.set(band.slug, entry)
-      }
-    }
-  }
-  return [...bySlug.values()].sort((a, b) => a.name.localeCompare(b.name, 'es'))
-}
-
-function DayBands({ day }) {
-  const bands = dayBands(day)
-  if (!bands.length) return null
-  return <section className={styles.bands} aria-labelledby="bandas-jornada">
-    <h2 id="bandas-jornada">Bandas del {day.name}</h2>
-    <ul>
-      {bands.map((band) => <li key={band.slug}>
-        {band.logoPath
-          ? <span className={styles.bandLogo} style={{ background: band.logoBackground || '#fff' }} aria-hidden="true"><FramedCrest src={band.logoPath} size={26} fill={1} /></span>
-          : <span className={styles.bandEmpty} aria-hidden="true">♪</span>}
-        <span>
-          <Link href={band.href}>{band.name}</Link>
-          <small>{band.brotherhoods.map((brotherhood) => brotherhood.name).join(' · ')}</small>
-        </span>
-      </li>)}
-    </ul>
-  </section>
 }
 
 export default function ProgrammeShell({ days, activeDayId, mode, breadcrumb, eyebrow, heading, lead }) {
@@ -71,8 +33,6 @@ export default function ProgrammeShell({ days, activeDayId, mode, breadcrumb, ey
       <ProgrammeOfflineSave />
       {/* Solo la jornada de la página viaja completa al navegador. */}
       <HolyWeekProgramme key={activeDayId} days={clientProgrammeDays(days, activeDayId)} activeDayId={activeDayId} dateLabels={programmeDateLabels()} mode={mode} />
-
-      {mode === 'day' ? <DayBands day={day} /> : null}
 
       <nav className={styles.related} aria-label="Más sobre la Semana Santa 2027">
         {mode === 'day' ? <Link href={PROGRAMME_PATH}>Programa de mano completo de 2027 <span aria-hidden="true">›</span></Link> : null}
