@@ -356,7 +356,8 @@ test('las bandas de la jornada siguen al municipio elegido', () => {
   const capital = { key: 'sed', name: 'La Sed', href: '/hermandades/sed', cortejo: [{ bands: [band('oliva', 'Oliva de Salteras')] }] }
   const ecija = { key: 'confalon', name: 'Confalón', href: '/hermandades/confalon', scope: 'provincia', municipality: 'Écija', municipalitySlug: 'ecija', cortejo: [{ bands: [band('guillena', 'Villa de Guillena')] }, { bands: [band('guillena', 'Villa de Guillena')] }] }
   const benacazon = { key: 'vera-cruz', name: 'Vera Cruz', href: '/hermandades/vera-cruz-benacazon', scope: 'provincia', municipality: 'Benacazón', municipalitySlug: 'benacazon', cortejo: [{ bands: [band('guillena', 'Villa de Guillena'), band('paterna', 'Municipal Paterna del Campo')] }] }
-  const day = { name: 'Jueves Santo', items: [capital], provinceItems: [ecija, benacazon] }
+  const cena = { key: 'cena', name: 'Sagrada Cena de Dos Hermanas', href: '/hermandades/cena-dos-hermanas', scope: 'provincia', municipality: 'Dos Hermanas', municipalitySlug: 'dos-hermanas', cortejo: [{ bands: [band('valme', 'Valme')] }] }
+  const day = { name: 'Jueves Santo', items: [capital], provinceItems: [ecija, benacazon, cena] }
 
   assert.deepEqual(dayBands(itemsForMunicipality(day, 'sevilla')).map((entry) => entry.slug), ['oliva'])
   const enEcija = dayBands(itemsForMunicipality(day, 'ecija'))
@@ -365,7 +366,8 @@ test('las bandas de la jornada siguen al municipio elegido', () => {
   assert.equal(enEcija[0].logoPath, '/logos/guillena.png')
 
   const provincia = dayBands(itemsForMunicipality(day, ALL_PROVINCE), { withMunicipality: true })
-  assert.deepEqual(provincia.map((entry) => entry.slug), ['paterna', 'guillena'])
+  assert.deepEqual(provincia.map((entry) => entry.slug), ['paterna', 'valme', 'guillena'])
+  assert.deepEqual(provincia.find((entry) => entry.slug === 'valme').brotherhoods.map((item) => item.name), ['Sagrada Cena de Dos Hermanas'])
   assert.deepEqual(provincia.find((entry) => entry.slug === 'guillena').brotherhoods.map((item) => item.name), ['Confalón (Écija)', 'Vera Cruz (Benacazón)'])
 
   assert.equal(dayBandsHeading('Jueves Santo', 'ecija', 'Écija'), 'Bandas del Jueves Santo en Écija')
