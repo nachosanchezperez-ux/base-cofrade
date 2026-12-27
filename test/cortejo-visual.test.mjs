@@ -152,7 +152,8 @@ test('foto de portada de paso e insignia: solo editores, sin redirecciones, nada
   const actions = read('app/panel/(protected)/hermandades/foto-portada-actions.js')
   assert.match(actions, /^'use server'/)
   assert.doesNotMatch(actions, /requirePanel(User|Editor)\(|redirect\(/)
-  assert.equal((actions.match(/const auth = await panelEditor\(\)\n  if \(auth\.error\) return auth/g) || []).length, 3)
+  // Preparar, guardar, crédito y encuadre (#pasos-encuadre).
+  assert.equal((actions.match(/const auth = await panelEditor\(\)\n  if \(auth\.error\) return auth/g) || []).length, 4)
   assert.match(actions, /panelEditor\(\{ editing: false \}\)/)
   // HC-AGENDA-LAPIZ-01: también la imagen titular, desde la Agenda.
   // HC-AGENDA-LAPIZ-02: y el cartel o la foto de un concierto.

@@ -237,8 +237,10 @@ function Step({ step, number, mainCount, editable = false }) {
   return <li className={`${styles.stop} ${step.media?.path ? styles.withPhoto : ''}`}>
     {/* Ficha visual (6/12/2026): con foto, el paso abre a todo el ancho con su
         número encima; sin foto, el número sobre el hilo del cortejo. */}
+    {/* Encuadre: el punto guardado con el lápiz (#pasos-encuadre) y, si no
+        hay, el fijo de lib/step-photo-framing. */}
     {step.media?.path ? <figure className={styles.photo}>
-      <Image src={step.media.path} alt={step.media.alt || `Fotografía de ${step.nombre}`} fill sizes="(max-width: 899px) calc(100vw - 32px), 460px" style={{ objectPosition: step.framing || photoPosition(step.media) || 'center' }} />
+      <Image src={step.media.path} alt={step.media.alt || `Fotografía de ${step.nombre}`} fill sizes="(max-width: 899px) calc(100vw - 32px), 460px" style={{ objectPosition: photoPosition(step.media) || step.framing || 'center' }} />
       {number && mainCount > 1 ? <span className={styles.photoNumber} aria-hidden="true">{number}</span> : null}
       {editable ? <FrontPhotoEdit kind="step" targetId={step.id} targetName={step.nombre} hasPhoto /> : null}
     </figure> : <span className={styles.marker} aria-hidden="true">{number || '·'}</span>}

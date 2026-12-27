@@ -5,6 +5,7 @@ import { revalidatePath, revalidateTag } from 'next/cache'
 import { normalizeCrossGuideCredit } from '@/lib/brotherhood-cross-guide'
 import { imageDimension, planCoverLink } from '@/lib/crew-photo-edit'
 import { panelEditor } from '@/lib/panel/front-auth'
+import { focusColumns, focusPosition, linkFocus, parseFocus, sameFocus } from '@/lib/photo-focus'
 import { assertStoredImageUpload, imageUploadMetadata } from '@/lib/panel/signed-image-upload'
 import { createClient } from '@/lib/supabase/server'
 import { revalidateAgendaPhotos } from '@/lib/panel/revalidate-agenda'
@@ -72,14 +73,14 @@ async function loadContext(supabase, entityId) {
   const brotherhoods = brotherhoodIds.length
     ? (await supabase.from('entities').select('id, slug').in('id', brotherhoodIds)).data || []
     : []
-  const links = await supabase.from('entity_media').select('id, media_asset_id, relation_type, is_cover, sort_order, fit_mode').eq('entity_id', entityId)
+  const links = await supabase.from('entity_media').select('id, media_asset_id, relation_type, is_cover, sort_order, fit_mode, focus_x, focus_y, mobile_focus_x, mobile_focus_y').eq('entity_id', entityId)
   if (links.error) throw new Error(`No se pudo comprobar la foto actual: ${links.error.message}`)
   const usable = (links.data || []).filter((link) => !['hero', 'logo'].includes(link.relation_type)).sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
   const current = usable.find((link) => link.is_cover) || usable.find((link) => link.relation_type === 'cover') || usable[0] || null
   const asset = current
     ? (await supabase.from('media_assets').select('id, storage_path, alt_text, title, author_name, rights_status').eq('id', current.media_asset_id).in('rights_status', PUBLIC_RIGHTS).maybeSingle()).data
     : null
-  return { entity: entity.data, brotherhoods, links: links.data || [], asset: asset?.storage_path ? asset : null, currentFit: current?.fit_mode || '' }
+  return { entity: entity.data, brotherhoods, links: links.data || [], asset: asset?.storage_path ? asset : null, currentFit: current?.fit_mode || '', currentLink: asset?.storage_path ? current : null }
 }
 
 function publicUrl(supabase, path) {
@@ -131,6 +132,8 @@ export async function loadEntityCoverPhotoAction(entityId) {
           alt: context.asset.alt_text || context.asset.title || context.entity.name,
           credit: normalizeCrossGuideCredit(context.asset.author_name),
           fit: context.entity.entity_type === 'event' ? (context.currentFit === 'contain' ? 'contain' : 'cover') : fitFor(context.entity),
+          // Punto de encuadre guardado (#pasos-encuadre).
+          focus: linkFocus(context.currentLink),
         } : null,
       },
     }
@@ -179,6 +182,8 @@ export async function saveEntityCoverPhotoAction(formData) {
     const credit = normalizeCrossGuideCredit(value(formData, 'credit'))
     const alt = (value(formData, 'alt_text') || context.entity.name).slice(0, 500)
     const fit = fitFor(context.entity, value(formData, 'presentation'))
+    // Punto de encuadre elegido al subir (#pasos-encuadre); sin él, el centro.
+    const focus = fit === 'cover' ? parseFocus(value(formData, 'focus_x'), value(formData, 'focus_y')) : null
     const asset = await supabase.from('media_assets').insert({
       storage_path: storagePath,
       media_type: 'image',
@@ -205,6 +210,7 @@ export async function saveEntityCoverPhotoAction(formData) {
       sort_order: 0,
       is_cover: true,
       fit_mode: fit,
+      ...(focus ? focusColumns(focus) : {}),
       notes: fromAgenda(context.entity) ? 'Desde la Agenda' : 'Desde el cortejo de la ficha',
     }).select('id').single()
     if (insert.error) throw new Error(`No se pudo vincular la foto: ${insert.error.message}`)
@@ -219,7 +225,7 @@ export async function saveEntityCoverPhotoAction(formData) {
     try { refresh(context) } catch (error) { console.error('[Hilo Cofrade] Foto guardada, pero no se pudo revalidar toda la navegación', error) }
     return {
       saved: true,
-      photo: { path: publicUrl(supabase, storagePath), alt, credit, fit },
+      photo: { path: publicUrl(supabase, storagePath), alt, credit, fit, ...(focus ? { focusPosition: focusPosition(focus) } : {}) },
       message: context.entity.entity_type === 'event'
         ? 'Guardado. Es la foto del acto en la Agenda y en la portada.'
         : context.entity.entity_type === 'image'
@@ -264,6 +270,48 @@ export async function saveEntityCoverCreditAction(formData) {
     return { saved: true, credit, message: credit ? 'Crédito guardado.' : 'Crédito retirado.' }
   } catch (error) {
     console.error('[Hilo Cofrade] No se pudo guardar el crédito', error)
+    return { error: message(error) }
+  }
+}
+
+// Solo el encuadre de la foto actual, sin volver a subirla (#pasos-encuadre):
+// el punto que debe quedar a la vista cuando el hueco la recorta (cortejo,
+// tarjetas, ficha, Programa de Mano, igualás). Pasos e imágenes; las piezas se
+// ven enteras y no tienen encuadre.
+export async function saveEntityCoverFocusAction(formData) {
+  const auth = await panelEditor()
+  if (auth.error) return auth
+  try {
+    const supabase = await createClient()
+    const context = await loadContext(supabase, value(formData, 'entity_id'))
+    if (!COVER_TYPES.includes(context.entity.entity_type)) throw new Error('Esta foto se ve entera: no tiene encuadre.')
+    if (!context.currentLink) throw new Error('Este elemento todavía no tiene foto. Sube una primero.')
+    const focus = parseFocus(value(formData, 'focus_x'), value(formData, 'focus_y'))
+    if (!focus) throw new Error('No se pudo leer el punto de encuadre.')
+    const previous = linkFocus(context.currentLink)
+    if (sameFocus(previous, focus)) return { saved: true, unchanged: true, focusPosition: focusPosition(focus), message: 'El encuadre no ha cambiado.' }
+    const updated = await supabase.from('entity_media').update(focusColumns(focus)).eq('id', context.currentLink.id).select('id')
+    if (updated.error) throw new Error(`No se pudo guardar el encuadre: ${updated.error.message}`)
+    if (!updated.data?.length) throw new Error('No tienes permiso para cambiar esta foto.')
+    await audit(supabase, auth, context, {
+      objectType: 'entity_media',
+      objectId: context.currentLink.id,
+      summary: `Encuadre de la foto cambiado desde ${fromAgenda(context.entity) ? 'la Agenda' : 'el cortejo'}: ${context.entity.name}`,
+      changes: {
+        source: context.entity.entity_type === 'image' ? 'front_agenda_image_focus' : 'front_cortejo_focus',
+        ...focusColumns(focus),
+        previous: {
+          focus_x: context.currentLink.focus_x ?? null,
+          focus_y: context.currentLink.focus_y ?? null,
+          mobile_focus_x: context.currentLink.mobile_focus_x ?? null,
+          mobile_focus_y: context.currentLink.mobile_focus_y ?? null,
+        },
+      },
+    })
+    try { refresh(context) } catch (error) { console.error('[Hilo Cofrade] Encuadre guardado, pero no se pudo revalidar toda la navegación', error) }
+    return { saved: true, focusPosition: focusPosition(focus), message: 'Encuadre guardado.' }
+  } catch (error) {
+    console.error('[Hilo Cofrade] No se pudo guardar el encuadre', error)
     return { error: message(error) }
   }
 }
