@@ -180,7 +180,8 @@ export default function CrewEventPhotoSheet({ eventId, eventName, onClose, onSav
         if (result?.error) throw new Error(result.error)
         setPhase('')
         setNotice(result.message || 'Foto guardada.')
-        onSaved(result.photo)
+        // Con las demás convocatorias que tenían la misma foto (#igualas-foto-replica).
+        onSaved(result.photo, result.alsoEventIds || [])
         window.setTimeout(() => dialogRef.current?.close(), 900)
       } catch (nextError) {
         setPhase('')

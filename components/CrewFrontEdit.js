@@ -53,7 +53,18 @@ export default function CrewFrontEdit({ kind = 'photo', eventId, eventName, hasP
       {open ? (
         <Suspense fallback={null}>
           {isPhoto ? (
-            <CrewEventPhotoSheet eventId={eventId} eventName={eventName} onClose={() => setOpen(false)} onSaved={(photo) => onSaved?.(photo)} />
+            <CrewEventPhotoSheet
+              eventId={eventId}
+              eventName={eventName}
+              onClose={() => setOpen(false)}
+              onSaved={(photo, alsoEventIds = []) => {
+                onSaved?.(photo, alsoEventIds)
+                // Otras convocatorias del mismo Paso o con la misma foto
+                // (#igualas-foto-replica): llegan con la página nueva.
+                router.refresh()
+                window.setTimeout(() => router.refresh(), 6000)
+              }}
+            />
           ) : (
             <CrewEventQuickSheet
               eventId={eventId}
