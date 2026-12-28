@@ -3,6 +3,7 @@ import EntityWorkspaceNav from '@/components/panel/EntityWorkspaceNav'
 export default function DataWorkspaceLayout({ children }) {
   const items = [
     { label: 'Resumen', href: '/panel/datos', match: 'exact', mark: '01' },
+    { label: 'Semáforo', href: '/panel/datos/semaforo', mark: '01b' },
     { label: 'Salud', href: '/panel/datos/salud', mark: '02' },
     { label: 'Referencias', href: '/panel/datos/referencias', mark: '03' },
     { label: 'Importar', href: '/panel/datos/importar', mark: '04' },
