@@ -143,3 +143,8 @@
 .savedAgenda { position: absolute; inset: 0; z-index: 2; margin: 0; }
 .savedAgenda img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .savedAgenda .pencil[data-placement="saved"] { top: auto; right: 4px; bottom: 4px; width: 28px; height: 28px; }
+
+/* Foto que llena su hueco (Vírgenes Coronadas, #coronadas-lapiz-foto): la
+   recién subida tapa el escudo o el hilo hasta que llega la página nueva. */
+.savedCover { position: absolute; inset: 0; z-index: 2; margin: 0; }
+.savedCover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }

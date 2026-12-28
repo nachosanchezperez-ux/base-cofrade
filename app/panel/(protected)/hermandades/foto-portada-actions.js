@@ -96,6 +96,9 @@ function refresh(context) {
   if (context.entity.entity_type === 'event') revalidateAgendaPhotos()
   if (context.entity.entity_type === 'image') {
     revalidateTag('public-image-detail', { expire: 0 })
+    // Vírgenes Coronadas usa la portada de la imagen (#coronadas-lapiz-foto).
+    revalidateTag('virgenes-coronadas', { expire: 0 })
+    revalidatePath('/virgenes-coronadas')
     if (context.entity.slug) revalidatePath(`/imagenes/${context.entity.slug}`)
     // Agenda, sus páginas (rutas de besamanos incluidas) y la portada.
     revalidateAgendaPhotos()

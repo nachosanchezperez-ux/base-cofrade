@@ -32,6 +32,8 @@ import styles from './FrontPhotoEdit.module.css'
 //                  (#bandas-lapiz); targetId es su slug. placement="bandLogo",
 //                  lápiz en el logotipo de la cabecera; placement="bandCard",
 //                  lápiz en la tarjeta del directorio de Bandas.
+//   placement="cover" → foto que llena su hueco (Vírgenes Coronadas): sin foto,
+//                  la recién subida tapa el escudo o el hilo al momento.
 //
 // Al guardar, la foto se ve al momento (#foto-front-al-momento): la página
 // cacheada se regenera en segundo plano y la primera recarga aún trae la
@@ -50,6 +52,7 @@ const SAVED_CLASSES = {
   bandLogo: styles.savedBandLogo,
   bandCard: styles.savedBandCard,
   agenda: styles.savedAgenda,
+  cover: styles.savedCover,
 }
 
 // Sustituye la imagen ya pintada por el servidor (next/image: src y srcset).
@@ -125,7 +128,7 @@ export default function FrontPhotoEdit({ kind = 'outing', targetId, targetName =
 
   // Hueco sin imagen ya rellenado: se pinta la nueva con su lápiz encima.
   const addsInGap = placement === 'empty' || placement === 'crestEmpty'
-  const fillsGap = addsInGap || placement === 'directory' || placement === 'bandLogo' || placement === 'agenda' || (placement === 'bandCard' && Boolean(saved?.box))
+  const fillsGap = addsInGap || placement === 'directory' || placement === 'bandLogo' || placement === 'agenda' || placement === 'cover' || (placement === 'bandCard' && Boolean(saved?.box))
   const showSaved = Boolean(saved?.path) && fillsGap
   const label = `${hasPhoto || saved ? 'Cambiar' : 'Añadir'} ${TARGET_LABELS[kind] || 'foto'}: ${targetName}`
   const addButton = (addsInGap && !showSaved) || (placement === 'inline' && !saved)
