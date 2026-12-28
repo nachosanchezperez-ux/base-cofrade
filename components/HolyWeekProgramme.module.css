@@ -544,31 +544,52 @@
   line-height: 1.3;
 }
 
+/* Bandas del cortejo: escudo y nombre, sin cápsula alrededor (28/12/2026).
+   Una por línea; tocarla sigue «tirando del hilo» de la banda en el buscador. */
 .bands {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  gap: 2px;
+  margin-top: 4px;
 }
 
 .band {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 4px 12px 4px 4px;
-  border: 1px solid #dde2e9;
-  border-radius: 99px;
-  background: #fff;
+  gap: 10px;
+  min-height: 48px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
   color: var(--ink);
   font: inherit;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   text-align: left;
   cursor: pointer;
 }
 
-.band > span:first-child {
-  border-radius: 50%;
+.band:hover .bandText > span {
+  color: #175f99;
+}
+
+.band:focus-visible {
+  outline: 2px solid #175f99;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.band .bandLogo,
+.band .bandEmpty {
+  width: 40px;
+  height: 40px;
+}
+
+.bandCrest {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
 }
 
 /* Recorrido */
