@@ -302,6 +302,11 @@
   min-height: 24px;
 }
 
+/* El año queda encima de la foto recién subida con el lápiz (#coronadas-lapiz-foto). */
+.media > .year {
+  z-index: 3;
+}
+
 /* Lápiz de edición rápida (#coronadas-lapiz): redondo, discreto y con área
    táctil de 40 px. Solo existe para quien tiene la sesión del Panel. */
 .pencil {
@@ -468,6 +473,11 @@
 @media (max-width: 719px) {
   .grid {
     gap: 20px;
+  }
+
+  /* El lápiz de la foto es para PC (#coronadas-lapiz-foto). */
+  .media > [data-placement="cover"] {
+    display: none;
   }
 
   .card {

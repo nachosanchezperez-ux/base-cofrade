@@ -145,11 +145,17 @@ const KINDS = {
     prepare: prepareEntityCoverPhotoUploadAction,
     save: saveEntityCoverPhotoAction,
     saveCredit: saveEntityCoverCreditAction,
+    // Encuadre (#coronadas-lapiz-foto): Vírgenes Coronadas la ve en 4:5 y la
+    // Agenda, cuadrada.
+    focus: {
+      save: saveEntityCoverFocusAction,
+      frames: [{ label: 'Coronadas', aspect: '4 / 5' }, { label: 'Agenda', aspect: '1 / 1' }],
+    },
     presentations: false,
     credit: true,
     aspect: () => '1 / 1',
     empty: 'Sin foto. La Agenda muestra el escudo de la Hermandad o la inicial.',
-    reach: () => 'Es la foto de la imagen: su ficha, la Agenda (en sus cultos sin foto propia) y las rutas de besamanos. Mejor con el rostro centrado; en la Agenda se ve cuadrada y pequeña.',
+    reach: () => 'Es la foto de la imagen: su ficha, Vírgenes Coronadas, la Agenda (en sus cultos sin foto propia) y las rutas de besamanos. Toca el rostro para que siempre quede a la vista.',
   },
   cult: {
     label: 'Foto o cartel del culto',

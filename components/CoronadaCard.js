@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import CoronationFrontEdit from '@/components/CoronationFrontEdit'
 import EntityVisualFallback from '@/components/EntityVisualFallback'
+import FrontPhotoEdit from '@/components/FrontPhotoEdit'
 import styles from './CoronadasExplorer.module.css'
 
 const ACT_STATUS_SUFFIX = { unconfirmed: ' · sin confirmar', postponed: ' · aplazada', suspended: ' · suspendida', cancelled: ' · cancelada' }
@@ -100,6 +101,9 @@ export default function CoronadaCard({ item, priority = false, headingLevel = 3 
     <article className={styles.card} style={style} id={`coronada-${item.id}`}>
       <div className={`${styles.media} ${item.photo?.src ? styles.mediaPhoto : styles.mediaIdentity}`}>
         <Visual item={item} priority={priority} />
+        {/* Lápiz de la foto de la imagen (#coronadas-lapiz-foto): solo con la
+            sesión del Panel y, en móvil, oculto (la miniatura es pequeña). */}
+        <FrontPhotoEdit kind="image" targetId={item.id} targetName={item.name} hasPhoto={Boolean(item.photo?.src)} placement="cover" />
         {item.year ? (
           <span className={styles.year}>
             <small>{item.isInProcess ? (/^Cabildo/.test(item.acts.at(-1)?.label || '') ? 'Cabildo' : 'Expediente') : item.isUpcoming ? 'Prevista' : item.kindLabel === 'Coronada' ? 'Coronada' : item.kindLabel}</small>
