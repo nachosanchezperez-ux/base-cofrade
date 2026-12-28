@@ -18,6 +18,7 @@ import { getPublicBandsDirectory } from '@/lib/supabase/bands-directory-public';
 import { getHermandadesDirectory } from '@/lib/supabase/brotherhood-directory';
 import { getExtraordinaryDirectory } from '@/lib/supabase/extraordinary-directory';
 import { getGloryDirectory } from '@/lib/supabase/glory-directory';
+import { getGloryOutingsWithOwnPage } from '@/lib/supabase/glory-sitemap';
 import { getCrewEventDirectory } from '@/lib/supabase/crew-events';
 import { getPublicIndexableEntityEntries } from '@/lib/supabase/public-indexability';
 import { getMusicalRepertoires } from '@/lib/supabase/musical-repertoires';
@@ -459,7 +460,7 @@ async function buildPublicSitemapSegmentEntries(segment) {
   } else if (segment === 'agenda') {
     // Sequence the source groups to avoid multiplying their internal fan-out.
     const extraordinaryOutings = await getExtraordinaryDirectory(strict);
-    const gloryOutings = await getGloryDirectory(strict);
+    const gloryOutings = await getGloryOutingsWithOwnPage(await getGloryDirectory(strict));
     const crewEvents = await getCrewEventDirectory(strict);
     const rosaryOutings = await getRosaryOutings(strict);
 
