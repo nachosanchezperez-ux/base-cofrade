@@ -92,9 +92,13 @@ function DayBands({ day, items, municipality, municipalityName }) {
 
 // Escudo de banda a tamaño fijo (srcset 1x/2x): el componente compartido pide
 // un srcset completo que, multiplicado por cada banda, encarecía la página.
-function BandBadge({ band, size = 32 }) {
+function BandBadge({ band, size = 32, bare = false }) {
   if (!band.logoPath) return <span className={styles.bandEmpty} aria-hidden="true">♪</span>
-  // El dibujo, a la misma medida en todas, dentro del círculo de la banda.
+  // En el cortejo (bare), el escudo suelto, sin círculo: solo lleva fondo la
+  // banda que tiene color propio para su logo. En las listas, dentro del círculo.
+  if (bare && !band.logoBackground) {
+    return <span className={styles.bandCrest} aria-hidden="true"><FramedCrest src={band.logoPath} size={size} fill={1} /></span>
+  }
   return <span className={styles.bandLogo} style={{ background: band.logoBackground || '#fff' }} aria-hidden="true">
     <FramedCrest src={band.logoPath} size={Math.round(size * 0.72)} fill={1} />
   </span>
@@ -352,7 +356,7 @@ function ProgrammeItem({ item, day, open, onToggle, followed, onFollow, onPull, 
                 {step.silent && !step.bands.length ? <span className={styles.silent}>Sin acompañamiento musical</span> : null}
                 {step.bands.length ? <div className={styles.bands}>
                   {step.bands.map((band) => <button key={band.slug} type="button" className={styles.band} onClick={() => onPull(band.name)}>
-                    <BandBadge band={band} />
+                    <BandBadge band={band} size={40} bare />
                     <span className={styles.bandText}>
                       {band.segment || band.reference ? <small>{[band.segment, band.reference ? `Ref. ${REFERENCE_YEAR}` : ''].filter(Boolean).join(' · ')}</small> : null}
                       <span>{band.name}</span>
