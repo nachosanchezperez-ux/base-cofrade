@@ -5,10 +5,17 @@ import { getPanelTrafficLight } from '@/lib/panel/work-traffic-light'
 import { TRAFFIC_LIGHTS } from '@/lib/work-traffic-light'
 import { plural } from '@/lib/plural'
 import styles from '@/app/panel/panel.module.css'
+import HolyWeekView from './HolyWeekView'
 import light from './semaforo.module.css'
 
+// Lo primero, la Semana Santa (petición del 29/12/2026); el resto sigue a un toque.
+const HOLY_WEEK_VIEWS = {
+  penitencia: 'Penitencia',
+  'bandas-semana-santa': 'Bandas Semana Santa',
+}
+
 const VIEWS = {
-  hoy: 'Hoy',
+  hoy: 'Todas: hoy',
   municipios: 'Municipios',
   hermandades: 'Hermandades',
   bandas: 'Bandas',
@@ -26,11 +33,10 @@ export const metadata = { title: 'Semáforo de trabajo · Datos · Panel' }
 
 function href({ view, color, q }) {
   const params = new URLSearchParams()
-  if (view !== 'hoy') params.set('vista', view)
+  params.set('vista', view)
   if (color) params.set('color', color)
   if (q) params.set('q', q)
-  const query = params.toString()
-  return `/panel/datos/semaforo${query ? `?${query}` : ''}`
+  return `/panel/datos/semaforo?${params}`
 }
 
 function Dot({ value }) {
@@ -91,10 +97,36 @@ function MunicipalityRow({ item }) {
   )
 }
 
+function Heading() {
+  return (
+    <header className={styles.pageHeader}>
+      <div>
+        <span className={styles.eyebrow}>Calidad editorial</span>
+        <h1>Semáforo de trabajo</h1>
+        <p>Dónde merece la pena trabajar hoy. Solo ordena: no publica ni cambia nada.</p>
+      </div>
+      <Link className={styles.secondaryButton} href="/panel/datos">← Datos</Link>
+    </header>
+  )
+}
+
+function Tabs({ view, promote = true }) {
+  return (
+    <nav className={light.tabs} aria-label="Vistas del semáforo">
+      {Object.entries({ ...HOLY_WEEK_VIEWS, ...VIEWS }).filter(([key]) => key !== 'difundir' || promote).map(([key, label]) => (
+        <Link key={key} href={href({ view: key })} aria-current={key === view ? 'page' : undefined}>{label}</Link>
+      ))}
+    </nav>
+  )
+}
+
 export default async function WorkTrafficLightPage({ searchParams }) {
   await requirePanelUser()
   const query = await searchParams
-  const view = Object.hasOwn(VIEWS, query?.vista) ? query.vista : 'hoy'
+  const view = Object.hasOwn(VIEWS, query?.vista) || Object.hasOwn(HOLY_WEEK_VIEWS, query?.vista) ? query.vista : 'penitencia'
+  if (Object.hasOwn(HOLY_WEEK_VIEWS, view)) {
+    return <div className={styles.pageWrap}><Heading /><Tabs view={view} /><HolyWeekView view={view} query={query} /></div>
+  }
   const color = view !== 'hoy' && view !== 'difundir' && Object.hasOwn(TRAFFIC_LIGHTS, query?.color) ? query.color : ''
   const q = view === 'hoy' ? '' : String(query?.q || '').trim()
   const needle = q.toLocaleLowerCase('es')
@@ -115,14 +147,8 @@ export default async function WorkTrafficLightPage({ searchParams }) {
 
   return (
     <div className={styles.pageWrap}>
-      <header className={styles.pageHeader}>
-        <div>
-          <span className={styles.eyebrow}>Calidad editorial</span>
-          <h1>Semáforo de trabajo</h1>
-          <p>Dónde merece la pena trabajar hoy. Solo ordena: no publica ni cambia nada.</p>
-        </div>
-        <Link className={styles.secondaryButton} href="/panel/datos">← Datos</Link>
-      </header>
+      <Heading />
+      <Tabs view={view} promote={data.visible !== null} />
 
       <section className={`${styles.metricGrid} ${light.counts}`} aria-label="Estado de las fichas">
         {Object.entries(TRAFFIC_LIGHTS).map(([key, item]) => (
@@ -132,12 +158,6 @@ export default async function WorkTrafficLightPage({ searchParams }) {
       </section>
 
       {GOOGLE_NOTICE[data.google.state] ? <div className={styles.readOnlyNotice}>{GOOGLE_NOTICE[data.google.state]}</div> : null}
-
-      <nav className={light.tabs} aria-label="Vistas del semáforo">
-        {Object.entries(VIEWS).filter(([key]) => key !== 'difundir' || data.visible !== null).map(([key, label]) => (
-          <Link key={key} href={href({ view: key })} aria-current={key === view ? 'page' : undefined}>{label}</Link>
-        ))}
-      </nav>
 
       {view !== 'hoy' ? (
         <form className={light.filters}>
