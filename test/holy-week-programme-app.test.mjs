@@ -424,3 +424,11 @@ test('las bandas de la jornada salen también en la portada del programa', () =>
   assert.doesNotMatch(component, /mode === 'day' \? <DayBands/)
   assert.match(component, /\n\s*<DayBands day=\{day\} items=\{baseItems\}/)
 })
+
+test('las pestañas leen «Viernes de Dolores», «Sábado de Pasión» y «Domingo de Ramos»', async () => {
+  const { PROGRAMME_DAYS } = await import('../lib/holy-week-programme.js')
+  const short = Object.fromEntries(PROGRAMME_DAYS.map((day) => [day.id, day.short]))
+  assert.equal(short['viernes-de-dolores'], 'Viernes de Dolores')
+  assert.equal(short['sabado-de-pasion'], 'Sábado de Pasión')
+  assert.equal(short['domingo-de-ramos'], 'Domingo de Ramos')
+})
