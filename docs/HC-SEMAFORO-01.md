@@ -26,3 +26,14 @@ La clave no se copia en el repositorio, en chats ni en el VPS. Sin ella, el Pane
 ## Parar
 
 Borrar las dos variables y desplegar, o quitar la cuenta de servicio en Search Console (efecto inmediato en la siguiente lectura; la caché dura 6 h). Para retirarlo todo, revertir la PR.
+
+## HC-SEMAFORO-02 · Semana Santa
+
+Dos vistas nuevas, y la primera es la que se abre por defecto:
+
+- **Penitencia:** Pasos, Banda, Horario, Recorrido, Túnica y Escudo.
+- **Bandas Semana Santa:** Contrato 2027, Dirección, Logotipo, Fundación y Web o redes. Entran las que tienen contrato para 2027 o tocaron en la Semana Santa de 2026.
+
+Cada casilla dice «✓», «2026» (solo consta la última Semana Santa) o «—» (falta), y lleva a la pantalla donde se edita. Color: rojo si faltan tres o más, ámbar uno o dos, verde ninguno; un dato de 2026 no baja el color.
+
+Usa las reglas del Programa de mano (`pairProvinceOutings`, `programmeSchedule`, `programmeMusicPeriods`, `SILENT`): al cambiar `PROGRAMME_YEAR` y las jornadas, el Semáforo pasa a la temporada siguiente. Un resumen genérico («Itinerario oficial con tránsito por la Carrera Oficial») no cuenta como recorrido.
