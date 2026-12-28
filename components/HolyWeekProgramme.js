@@ -814,7 +814,8 @@ export default function HolyWeekProgramme({ days = [], activeDayId = '', dateLab
           {dayIndex < days.length - 1 ? <Link href={dayPath(days[dayIndex + 1].id)} data-next="true"><span>Sigue con ›</span><strong>{days[dayIndex + 1].name}</strong></Link> : null}
         </nav>
 
-        {mode === 'day' ? <DayBands day={day} items={baseItems} municipality={municipality} municipalityName={selectedName} /> : null}
+        {/* También en la portada (panel de la jornada en curso): sigue al chip de municipio. */}
+        <DayBands day={day} items={baseItems} municipality={municipality} municipalityName={selectedName} />
       </section> : null}
     </div>
   </div>

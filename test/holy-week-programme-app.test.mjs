@@ -418,3 +418,9 @@ test('la banda de referencia se marca en el programa y no va como intérprete de
   assert.match(loader, /year_to\.eq\.\$\{REFERENCE_YEAR\}/)
   assert.match(loader, /referenceMusicPeriods\(musicRows\.filter\(holyWeek\), live, provinceIds\)/)
 })
+
+test('las bandas de la jornada salen también en la portada del programa', () => {
+  const component = read('components/HolyWeekProgramme.js')
+  assert.doesNotMatch(component, /mode === 'day' \? <DayBands/)
+  assert.match(component, /\n\s*<DayBands day=\{day\} items=\{baseItems\}/)
+})
