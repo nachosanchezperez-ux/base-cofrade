@@ -170,7 +170,7 @@ function EventCard({ event, isMine = false, onPhotoSaved }) {
   const caption = crewPhotoCaption(event.photo)
   return (
     <article className={styles.card} id={event.anchor} data-photo={event.photo ? 'true' : undefined}>
-      <CardVisual event={event} editSlot={<CrewFrontEdit kind="photo" eventId={event.id} eventName={event.title} hasPhoto={Boolean(event.photo)} onSaved={(photo) => onPhotoSaved?.(event.id, photo)} />} />
+      <CardVisual event={event} editSlot={<CrewFrontEdit kind="photo" eventId={event.id} eventName={event.title} hasPhoto={Boolean(event.photo)} onSaved={(photo, alsoEventIds) => onPhotoSaved?.(event.id, photo, alsoEventIds)} />} />
 
       <div className={styles.cardHead}>
         <div className={styles.cardTopline}>
@@ -277,7 +277,13 @@ export default function CrewEventDirectory({ events: initialEvents, summary = nu
     () => sourceEvents.map((item) => (Object.hasOwn(savedPhotos, item.id) ? { ...item, photo: savedPhotos[item.id] } : item)),
     [sourceEvents, savedPhotos],
   )
-  const savePhoto = (id, photo) => setSavedPhotos((current) => ({ ...current, [id]: photo }))
+  // La foto guardada se pinta al momento en su tarjeta y en las de las demás
+  // convocatorias que tenían la misma (#igualas-foto-replica).
+  const savePhoto = (id, photo, alsoEventIds = []) => setSavedPhotos((current) => {
+    const next = { ...current, [id]: photo }
+    for (const other of alsoEventIds || []) if (other && other !== id) next[other] = photo
+    return next
+  })
   const [phase, setPhase] = useState('upcoming')
   const [day, setDay] = useState('')
   const [when, setWhen] = useState('all')
@@ -491,7 +497,7 @@ export default function CrewEventDirectory({ events: initialEvents, summary = nu
             <ShareActions share={crewEventShare(featured, { hasPage: hasCrewEventPage(featured.detailHref) })} contentType="iguala" analytics={{ event_type: featured.eventType || featured.eventTypeLabel, municipality: featured.municipality, placement: 'featured' }} />
             <div className={styles.featuredEdit}>
               <CrewFrontEdit kind="data" eventId={featured.id} eventName={featured.title} />
-              {featured.photo ? null : <CrewFrontEdit kind="photo" eventId={featured.id} eventName={featured.title} onSaved={(photo) => savePhoto(featured.id, photo)} className={styles.inlineEdit} />}
+              {featured.photo ? null : <CrewFrontEdit kind="photo" eventId={featured.id} eventName={featured.title} onSaved={(photo, alsoEventIds) => savePhoto(featured.id, photo, alsoEventIds)} className={styles.inlineEdit} />}
             </div>
           </div>
           {/* La destacada también enseña la foto (o el cartel) de la convocatoria;
@@ -508,7 +514,7 @@ export default function CrewEventDirectory({ events: initialEvents, summary = nu
                 style={{ objectFit: featured.photo.fit === 'contain' ? 'contain' : 'cover' }}
               />
               {crewPhotoCaption(featured.photo) ? <small className={styles.featuredCredit}>{crewPhotoCaption(featured.photo)}</small> : null}
-              <CrewFrontEdit kind="photo" eventId={featured.id} eventName={featured.title} hasPhoto onSaved={(photo) => savePhoto(featured.id, photo)} />
+              <CrewFrontEdit kind="photo" eventId={featured.id} eventName={featured.title} hasPhoto onSaved={(photo, alsoEventIds) => savePhoto(featured.id, photo, alsoEventIds)} />
             </div>
           ) : featured.crestPath ? (
             <Image className={styles.featuredCrest} src={featured.crestPath} alt={`Escudo de ${featured.brotherhoodName}`} width={150} height={150} />

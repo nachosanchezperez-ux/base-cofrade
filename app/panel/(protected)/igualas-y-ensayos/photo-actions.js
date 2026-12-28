@@ -8,6 +8,8 @@ import {
   assertCrewPhotoStoragePath,
   crewPhotoFraming,
   crewPhotoStorageRoot,
+  crewPhotoPreviousAssets,
+  crewPhotoSiblings,
   crewPhotoTargets,
   defaultCrewPhotoAlt,
   imageDimension,
@@ -160,6 +162,33 @@ async function rollback(supabase, undos = [], { assetId = null, storagePath = ''
   if (storagePath) await supabase.storage.from('hilo-media').remove([storagePath])
 }
 
+// Igualás y ensayos de la misma Hermandad cuya portada propia es una de las
+// fotos que se están cambiando (#igualas-foto-replica).
+async function findSiblingEvents(supabase, context, assetIds) {
+  if (!assetIds.length || !context.brotherhood?.id) return []
+  const links = await supabase
+    .from('entity_media')
+    .select('entity_id, is_cover')
+    .in('media_asset_id', assetIds)
+    .eq('is_cover', true)
+  if (links.error) throw new Error(`No se pudieron buscar las convocatorias con la misma foto: ${links.error.message}`)
+  const candidateIds = [...new Set((links.data || []).map((link) => link.entity_id).filter((id) => id && id !== context.event.id))]
+  if (!candidateIds.length) return []
+  const [events, entities] = await Promise.all([
+    supabase.from('events').select('entity_id, event_category, brotherhood_entity_id').in('entity_id', candidateIds),
+    supabase.from('entities').select('id').in('id', candidateIds).eq('entity_type', 'event').neq('status', 'archived'),
+  ])
+  if (events.error) throw new Error(`No se pudieron cargar las convocatorias con la misma foto: ${events.error.message}`)
+  if (entities.error) throw new Error(`No se pudieron cargar las convocatorias con la misma foto: ${entities.error.message}`)
+  const live = new Set((entities.data || []).map((item) => item.id))
+  return crewPhotoSiblings({
+    links: links.data || [],
+    events: (events.data || []).filter((event) => live.has(event.entity_id)),
+    eventId: context.event.id,
+    brotherhoodId: context.brotherhood.id,
+  })
+}
+
 function refresh(context, step) {
   // Calendario de igualás, Agenda (Hoy, Mañana, Fin de semana) y portada.
   revalidateTag('public-crew-events', { expire: 0 })
@@ -210,9 +239,18 @@ export async function saveCrewEventPhotoAction(formData) {
       createdAsset = true
     }
 
+    // Las demás igualás y ensayos que enseñaban esta misma foto como suya
+    // reciben la nueva (o el nuevo encuadre).
+    const previousAssetIds = crewPhotoPreviousAssets({ mode, eventId: context.event.id, stepId: step?.id, covers: context.covers })
+    const siblingIds = await findSiblingEvents(supabase, context, previousAssetIds)
+
     const linkIds = []
-    for (const target of targets) {
-      const note = target.role === 'step' ? 'Portada del Paso (desde igualás)' : (mode === 'poster' ? 'Cartel de la convocatoria' : 'Foto de la convocatoria')
+    for (const target of [...targets, ...siblingIds.map((entityId) => ({ entityId, role: 'sibling' }))]) {
+      const note = target.role === 'step'
+        ? 'Portada del Paso (desde igualás)'
+        : target.role === 'sibling'
+        ? 'Misma foto que otra convocatoria (cambiada desde igualás)'
+        : (mode === 'poster' ? 'Cartel de la convocatoria' : 'Foto de la convocatoria')
       try {
         const { undo, linkId } = await setCover(supabase, target.entityId, assetId, framing, note)
         undos.push(undo)
@@ -238,6 +276,9 @@ export async function saveCrewEventPhotoAction(formData) {
         media_asset_id: assetId,
         reused_asset: !createdAsset,
         targets: targets.map((target) => target.entityId),
+        // #igualas-foto-replica: otras convocatorias con la misma foto.
+        replicated_event_ids: siblingIds,
+        previous_asset_ids: previousAssetIds,
         link_ids: linkIds,
         framing,
         upload_mode: createdAsset ? 'signed_direct' : 'existing_asset',
@@ -252,12 +293,17 @@ export async function saveCrewEventPhotoAction(formData) {
     }
 
     const next = await getCrewEventPhotoContext(supabase, context.event.id)
+    const base = mode === 'step'
+      ? `Foto guardada en la convocatoria y en ${step.shortName || step.name}.`
+      : (mode === 'poster' ? 'Cartel guardado en la convocatoria.' : 'Foto guardada en la convocatoria.')
+    const also = siblingIds.length === 1
+      ? ' También en otra convocatoria que tenía la misma foto.'
+      : siblingIds.length > 1 ? ` También en ${siblingIds.length} convocatorias más que tenían la misma foto.` : ''
     return {
       saved: true,
       photo: next?.photo || null,
-      message: mode === 'step'
-        ? `Foto guardada en la convocatoria y en ${step.shortName || step.name}.`
-        : (mode === 'poster' ? 'Cartel guardado en la convocatoria.' : 'Foto guardada en la convocatoria.'),
+      alsoEventIds: siblingIds,
+      message: `${base}${also}`,
     }
   } catch (error) {
     await rollback(supabase, undos, { assetId: createdAsset ? assetId : null, storagePath })
