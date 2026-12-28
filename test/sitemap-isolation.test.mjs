@@ -27,6 +27,11 @@ async function harness({ fail = '', delay = 0 } = {}) {
       calls.push(['indexability']);
       return [...brotherhoods, ...bandDirectory, ...images, ...steps];
     },
+    // Procesiones que no redirigen a la ficha de su Hermandad.
+    getGloryOutingsWithOwnPage: async (outings) => {
+      calls.push(['getGloryOutingsWithOwnPage']);
+      return outings;
+    },
     getIndexableBrotherhoodDirectory: async () => {
       calls.push(['getIndexableBrotherhoodDirectory']);
       return [{ id: 'h2', slug: 'hermandad-rinconada', localidad: 'La Rinconada' }];
@@ -77,7 +82,7 @@ const readersBySegment = {
   autores: ['getPublicAgentSitemapEntries'],
   crucetas: ['getMusicalRepertoires'],
   estrenos: ['getPublicPremiereSitemapEntries'],
-  agenda: ['getExtraordinaryDirectory', 'getGloryDirectory', 'getCrewEventDirectory', 'getRosaryOutings', 'getIndexableBrotherhoodDirectory'],
+  agenda: ['getExtraordinaryDirectory', 'getGloryDirectory', 'getGloryOutingsWithOwnPage', 'getCrewEventDirectory', 'getRosaryOutings', 'getIndexableBrotherhoodDirectory'],
 };
 for (const [segment, expected] of Object.entries(readersBySegment)) {
   test(`sitemap ${segment} only loads its required sources`, async () => {
@@ -87,7 +92,7 @@ for (const [segment, expected] of Object.entries(readersBySegment)) {
     assert.ok(entries.length);
     assert.deepEqual(sitemapEntriesForSegment(entries, segment), entries);
     for (const [name, options] of api.calls) {
-      if (!['indexability', 'getIndexableBrotherhoodDirectory'].includes(name) && !name.endsWith('SitemapEntries')) {
+      if (!['indexability', 'getGloryOutingsWithOwnPage', 'getIndexableBrotherhoodDirectory'].includes(name) && !name.endsWith('SitemapEntries')) {
         assert.equal(options.throwOnError, true);
       }
     }
