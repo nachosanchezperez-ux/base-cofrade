@@ -603,7 +603,6 @@ export default function ExtraordinaryDirectory({ outings }) {
                   )
                 })}
               </div>
-              </div>
             </section>
           ))}
         </div>
