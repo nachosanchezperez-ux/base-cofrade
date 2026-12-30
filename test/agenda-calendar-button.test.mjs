@@ -45,10 +45,12 @@ test('el pie de la Agenda y la etiqueta «Extraordinario» no bajan de 11px', ()
   assert.match(tail, /\.relatedLinks>span\{font-size:11px\}/)
 })
 
-test('las listas de periodo llevan «Calendario» junto a la acción y compartir en iconos', () => {
-  const list = read('components/AgendaTemporalEventList.js')
-  assert.match(list, /<CalendarAddLink\s+href=\{item\.date \? `\/calendario\/acto\//)
-  assert.match(list, /iconsOnly/)
+test('las listas de periodo abren la ficha con «Añadir al calendario» primero y comparten en iconos', () => {
+  // HC-AGENDA-DIA-06: cada acto se abre en la ficha del tablero del día.
+  const sheet = read('components/AgendaActSheet.js')
+  assert.match(sheet, /<ShareActions compact calendarFirst/)
+  assert.match(sheet, /calendarHref=\{item\.date \? `\/calendario\/acto\//)
+  assert.match(read('components/AgendaTemporalEventList.js'), /iconsOnly/)
   const share = read('components/ShareActions.js')
   assert.match(share, /export function CalendarAddLink/)
   assert.match(share, /aria-label=\{`Añadir al calendario: \$\{title\}`\}/)

@@ -9,7 +9,7 @@ function read(path) {
 test('la Agenda conserva y entrega el recorrido al componente interactivo', () => {
   const source = read('lib/supabase/agenda-cofrade.js')
   const page = read('app/agenda-cofrade/page.js')
-  const directory = read('components/AgendaCofradeDirectoryV4.js')
+  const directory = read('components/AgendaCofradeDirectoryV4.js') + read('components/AgendaActDetailParts.js')
 
   assert.match(source, /routeText: item\.routeSummary \|\| ''/)
   assert.match(page, /routeText: item\.routeText/)
@@ -21,7 +21,7 @@ test('la Agenda conserva y entrega el recorrido al componente interactivo', () =
 })
 
 test('el recorrido compacto de Agenda se presenta por tramos y puntos', () => {
-  const directory = read('components/AgendaCofradeDirectoryV4.js')
+  const directory = read('components/AgendaCofradeDirectoryV4.js') + read('components/AgendaActDetailParts.js')
   const styles = read('components/AgendaCofradeDirectoryV4Routes.module.css')
 
   assert.match(directory, /routeSections/)

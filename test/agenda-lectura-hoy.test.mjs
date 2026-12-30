@@ -59,21 +59,17 @@ test('la organizadora que empieza por el lugar sustituye al lugar', () => {
   assert.equal(organizerIncludesPlace('Hermandad de la Soledad', 'Parroquia de Santa María'), false)
 })
 
-test('Hoy en móvil: lista antes, compartir en una línea y cultos sin hora explícitos', () => {
+test('Hoy en móvil: compartir en una línea y actos sin hora explícitos', () => {
   const list = read('components/AgendaTemporalEventList.js')
-  assert.match(list, /agendaDisplayTitle\(item\)/)
-  assert.match(list, /data-status=\{status\?\.kind\}/)
   assert.match(list, /className=\{styles\.periodShareIcons\} compact iconsOnly/)
-  assert.match(list, /data-single=\{groups\.length === 1/)
-  assert.match(list, /Hora por confirmar<\/span>/)
   const css = read('components/AgendaTemporalEventList.module.css')
   assert.match(css, /\.periodShareFull\{display:none!important\}/)
-  assert.match(css, /\.dayGroup\[data-single\] \.dayHeading\{position:absolute/)
+  assert.match(read('lib/agenda-day-board.js'), /Horario por confirmar/)
   assert.match(read('lib/home-agenda-now.js'), /title: agendaDisplayTitle\(item\)/)
 })
 
-test('la organizadora sin ficha se ve aunque la cita tenga banda enlazada', () => {
-  const list = read('components/AgendaTemporalEventList.js')
-  assert.match(list, /agendaThreadLinks\(item\)\.some\(\(link\) => link\.kind === 'brotherhood'\)/)
-  assert.doesNotMatch(list, /link\.kind === 'brotherhood' \|\| link\.kind === 'band'/)
+test('la ficha del acto nombra a la organizadora aunque no tenga ficha', () => {
+  const sheet = read('components/AgendaActSheet.js')
+  assert.match(sheet, /\{item\.organizer \? <p>\{item\.organizer\}<\/p> : null\}/)
+  assert.match(sheet, /\{item\.organizerHref \? <Link href=\{item\.organizerHref\}>Abrir<\/Link> : null\}/)
 })

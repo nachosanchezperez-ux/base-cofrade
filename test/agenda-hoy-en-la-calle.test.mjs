@@ -32,10 +32,11 @@ test('el próximo tramo depende de la hora de Madrid', () => {
   assert.equal(madridMinutes(new Date('2026-10-20T22:00:00Z')), 0)
 })
 
-test('Hoy muestra «Ahora en la calle» y cada cita sus tramos', () => {
+test('Hoy pone arriba lo que está abierto o en la calle (tablero del día)', () => {
+  // HC-AGENDA-DIA-06: el grupo «Abierto ahora» sustituye al bloque «Ahora en la calle».
+  const board = readFileSync(new URL('../lib/agenda-day-board.js', import.meta.url), 'utf8')
+  assert.match(board, /En la calle/)
+  assert.match(board, /Abierto ahora/)
   const list = readFileSync(new URL('../components/AgendaTemporalEventList.js', import.meta.url), 'utf8')
-  assert.match(list, /landing\.period === 'today' \? <LiveNow items=\{landing\.items\} \/> : null/)
-  assert.match(list, /agendaScheduleSteps\(item\)\.length > 1/)
-  const css = readFileSync(new URL('../components/AgendaTemporalEventList.module.css', import.meta.url), 'utf8')
-  assert.match(css, /prefers-reduced-motion:reduce\)\{\.livePulse\{animation:none\}/)
+  assert.match(list, /nowIso=\{landing\.nowIso/)
 })

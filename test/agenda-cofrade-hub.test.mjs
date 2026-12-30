@@ -25,7 +25,7 @@ test('un rosario extraordinario aparece una sola vez y conserva su carácter', (
 })
 
 test('la Agenda pública muestra solo actos próximos y elimina el acceso histórico', () => {
-  const directory = read('components/AgendaCofradeDirectoryV4.js')
+  const directory = read('components/AgendaCofradeDirectoryV4.js') + read('components/AgendaActDetailParts.js') + read('components/AgendaActSheet.js')
   const fromUrl = read('lib/agenda-cofrade-url-state.js')
   const page = read('app/agenda-cofrade/page.js')
   const seoCalendar = read('lib/seo-calendar.js')

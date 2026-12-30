@@ -10,34 +10,32 @@ import { agendaRelativeDayLabel, readSavedAgendaFilter, sameAgendaFilter, savedA
 import { agendaLocationMatches, agendaMunicipalityOptions } from '@/lib/agenda-cofrade-location'
 import { getProcessionLiveState } from '@/lib/procession-live-status'
 import { isAgendaItemOver } from '@/lib/agenda-clock'
-import { routeSummarySections } from '@/lib/procession-route'
 import { agendaTemporalDateInfo, agendaTemporalRangeDate, withAgendaTemporalDay } from '@/lib/agenda-temporal-display'
 import { agendaEventAnchor, agendaDirectionsHref, isOutingEvent, schedulePrecision, scheduleTimeHint } from '@/lib/agenda-event-presentation'
-import { agendaItemShare, agendaItemSharePath } from '@/lib/share'
+import { agendaItemShare } from '@/lib/share'
 import { agendaInitialStateFromParams } from '@/lib/agenda-cofrade-url-state'
 import { AGENDA_VIEW_STATE_KEY, agendaFilterSearch, agendaHashAfterFilterChange, agendaRestoreScrollTop, readAgendaView, serializeAgendaView } from '@/lib/agenda-view-state'
 import AgendaEventThread from '@/components/AgendaEventThread'
 import FrontPhotoEdit from '@/components/FrontPhotoEdit'
 import { agendaPhotoEditTarget } from '@/lib/agenda-event-photo'
 import ShareActions from '@/components/ShareActions'
+import { ConcertRepertoire, EventActions, EventFollow, EventRoute, trackAgendaEventOpen } from '@/components/AgendaActDetailParts'
+import { AgendaActDialog, AgendaActSheet, sameKindOthers } from '@/components/AgendaActSheet'
 import HomeDiscoverIcon from '@/components/HomeDiscoverIcon'
 import useFollowedBrotherhoods from '@/components/useFollowedBrotherhoods'
 import { agendaPriorityTier } from '@/lib/agenda-priority'
-import { agendaItemBrotherhoodSlugs, brotherhoodSlugFromHref } from '@/lib/followed-brotherhoods'
-import FollowBrotherhoodButton from '@/components/FollowBrotherhoodButton'
+import { agendaItemBrotherhoodSlugs } from '@/lib/followed-brotherhoods'
 import CalendarSubscribeLinks from '@/components/CalendarSubscribeLinks'
-import { brotherhoodCalendarPath, followedCalendarPath } from '@/lib/agenda-ics-links'
+import { followedCalendarPath } from '@/lib/agenda-ics-links'
 import followStyles from './AgendaMyBrotherhoods.module.css'
 import { trackEvent } from '@/lib/analytics/client'
 import styles from './AgendaCofradeDirectoryV4.module.css'
 import concertStyles from './AgendaCofradeDirectoryV4Concerts.module.css'
-import routeStyles from './AgendaCofradeDirectoryV4Routes.module.css'
 import visualStyles from './AgendaCofradeDirectoryV4Visuals.module.css'
 import mobileStyles from './AgendaCofradeDirectoryMobile.module.css'
 import { agendaJointPart, agendaJointSummary, groupAgendaDays, isPasacallesJoint, pasacallesProgramme } from '@/lib/agenda-day-groups'
-import { ActVisual, AgendaDayBoardSection, AgendaDayHeader, AgendaKindTabs, StatusTag } from '@/components/AgendaDayBoard'
-import AgendaFrontEdit from '@/components/AgendaFrontEdit'
-import { boardEntry, boardWeek, buildAgendaDayBoard } from '@/lib/agenda-day-board'
+import { AgendaDayBoardSection, AgendaDayHeader, AgendaKindTabs } from '@/components/AgendaDayBoard'
+import { boardWeek, buildAgendaDayBoard } from '@/lib/agenda-day-board'
 import { isAgendaDayPeriod } from '@/lib/agenda-cofrade-url-state'
 import boardStyles from './AgendaDayBoard.module.css'
 
@@ -215,236 +213,6 @@ function EventVisual({ item }) {
   )
 }
 
-// Seguir la Hermandad del acto y añadir todos sus actos al calendario
-// (#agenda-mi-agenda), desde el detalle de la cita.
-function EventFollow({ item }) {
-  const concert = item.category === 'concerts'
-  const slug = brotherhoodSlugFromHref(concert ? item.relatedBrotherhoodHref : item.organizerHref)
-  const name = concert ? item.relatedBrotherhoodName : item.organizer
-  if (!slug || !name) return null
-  return (
-    <div className={followStyles.eventFollow}>
-      <FollowBrotherhoodButton slug={slug} name={name} municipality={item.municipality || ''} placement="agenda_detalle" compact />
-      <CalendarSubscribeLinks path={brotherhoodCalendarPath(slug)} label={name} scope="brotherhood" className={followStyles.subscribe} />
-    </div>
-  )
-}
-
-function trackAgendaEventOpen(item) {
-  trackEvent('agenda_event_open', {
-    event_name: item.title,
-    event_type: item.category,
-    municipality: item.municipality,
-    event_date: item.date,
-    agenda_type: AGENDA_TYPE,
-  })
-}
-
-function trackAgendaEntityClick(item, destinationType, destinationName, linkContext) {
-  trackEvent('entity_click', {
-    source_entity_type: 'evento',
-    source_entity_name: item.title,
-    destination_entity_type: destinationType,
-    destination_entity_name: destinationName,
-    link_context: linkContext,
-  })
-}
-
-// Acciones del detalle: la ficha propia del acto, si la tiene, y su calendario
-// especializado. Hermandad, imágenes, pasos, bandas y guía local van en el hilo
-// (AgendaEventThread), con su nombre.
-function EventActions({ item }) {
-  const ownPage = agendaItemSharePath(item)
-  const hasOwnPage = Boolean(item.href) && ownPage === item.href && !ownPage.startsWith('/agenda-cofrade#')
-  const showCalendar = item.categoryHref && item.categoryHref !== item.href && item.category !== 'concerts'
-  if (!hasOwnPage && !showCalendar) return null
-  return (
-    <div className={styles.cardActions}>
-      {hasOwnPage ? <Link href={item.href} onClick={() => trackAgendaEventOpen(item)}>Ver ficha publicada <span>→</span></Link> : null}
-      {showCalendar ? (
-        <Link
-          href={item.categoryHref}
-          onClick={() => trackEvent('related_content_click', {
-            source_type: 'evento',
-            destination_type: 'agenda',
-            destination_name: 'Calendario',
-            section_name: 'agenda_event_actions',
-          })}
-        >Ver calendario</Link>
-      ) : null}
-    </div>
-  )
-}
-
-function EventRoute({ item, inline = false }) {
-  const routeText = String(item.routeText || '').trim()
-  if (!routeText) return null
-
-  const sections = routeSummarySections(routeText)
-  const pointCount = sections.reduce((total, section) => total + section.points.length, 0)
-  const Container = inline ? 'section' : 'details'
-  const Heading = inline ? 'h5' : 'summary'
-
-  return (
-    <Container className={routeStyles.route}>
-      <Heading>
-        <span>{inline ? 'Recorrido' : 'Ver recorrido'}</span>
-        <small>{pointCount ? `${pointCount} ${pointCount === 1 ? 'punto' : 'puntos'}` : item.categoryLabel || 'Recorrido'}</small>
-      </Heading>
-      {sections.length ? (
-        <div className={routeStyles.routeSections}>
-          {sections.map((section) => (
-            <section className={routeStyles.routeSection} key={section.id}>
-              <strong>{section.label}</strong>
-              <ol className={routeStyles.routePoints}>
-                {section.points.map((point, index) => (
-                  <li key={`${section.id}-${index}-${point}`}>{point}</li>
-                ))}
-              </ol>
-            </section>
-          ))}
-        </div>
-      ) : (
-        <p className={routeStyles.routeFallback}>{routeText}</p>
-      )}
-    </Container>
-  )
-}
-
-function repertoireData(value = '') {
-  const raw = String(value).trim()
-  if (!raw) return { entries: [], presenter: '' }
-
-  const presenterMatch = raw.match(/(?:^|[.;]\s*|\n\s*)Presenta:\s*(.+?)\.?\s*$/i)
-  const presenter = presenterMatch?.[1]?.trim().replace(/\.$/, '') || ''
-  const repertoireText = (presenterMatch ? raw.slice(0, presenterMatch.index) : raw)
-    .trim()
-    .replace(/^repertorio\s*:\s*/i, '')
-
-  const entries = repertoireText
-    .split(/\n|;\s*/)
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .filter((line) => !/^repertorio\s*:?$/i.test(line))
-    .map((line, index) => {
-      const premiereMatch = line.match(/\((estreno(?: absoluto)?)\)/i)
-      const clean = line
-        .replace(/\s*\(estreno(?: absoluto)?\)\s*/i, ' ')
-        .replace(/^repertorio\s*:\s*/i, '')
-        .trim()
-      const [title, ...authorParts] = clean.split(/\s+—\s+/)
-      const author = authorParts.join(' — ').trim().replace(/\.$/, '')
-
-      return {
-        key: `${index}-${clean}`,
-        title: title || clean,
-        author,
-        premiereLabel: premiereMatch
-          ? premiereMatch[1].replace(/^./, (letter) => letter.toUpperCase())
-          : '',
-      }
-    })
-
-  return { entries, presenter }
-}
-
-function concertProgramsForDisplay(item) {
-  const structured = Array.isArray(item.programs)
-    ? item.programs.filter((program) => Array.isArray(program.entries) && program.entries.length)
-    : []
-
-  if (structured.length) {
-    return {
-      structured: true,
-      presenter: '',
-      programs: structured.map((program) => ({
-        ...program,
-        entries: program.entries.map((entry, index) => ({
-          ...entry,
-          key: entry.id || `${program.id || 'program'}-${entry.order || index + 1}-${entry.title}`,
-        })),
-      })),
-    }
-  }
-
-  const legacy = repertoireData(item.repertoireText)
-  if (!legacy.entries.length) return { structured: false, presenter: '', programs: [] }
-
-  return {
-    structured: false,
-    presenter: legacy.presenter,
-    programs: [{
-      id: 'legacy',
-      title: 'Repertorio',
-      programKind: 'legacy',
-      bandName: '',
-      entries: legacy.entries,
-    }],
-  }
-}
-
-function ConcertRepertoire({ item, inline = false }) {
-  const { structured, presenter, programs } = concertProgramsForDisplay(item)
-  const entryCount = programs.reduce((total, program) => total + program.entries.length, 0)
-  if (!entryCount) return null
-
-  const Container = inline ? 'section' : 'details'
-  const Heading = inline ? 'h5' : 'summary'
-  const headingLabel = structured
-    ? (inline ? 'Programa musical' : 'Ver programa')
-    : (inline ? 'Repertorio' : 'Ver repertorio')
-
-  return (
-    <Container className={concertStyles.repertoire}>
-      <Heading>
-        <span>{headingLabel}</span>
-        <small>{entryCount} {entryCount === 1 ? 'marcha' : 'marchas'}</small>
-      </Heading>
-      <div className={concertStyles.programGroups}>
-        {programs.map((program) => (
-          <section className={concertStyles.programGroup} key={program.id || program.title}>
-            {structured ? (
-              <div className={concertStyles.programGroupHeader}>
-                <div>
-                  <strong>{program.title || 'Programa musical'}</strong>
-                  {program.bandName ? <small>{program.bandName}</small> : null}
-                </div>
-                <span>{program.programKind === 'performed' ? 'Interpretado' : 'Programa anunciado'}</span>
-              </div>
-            ) : null}
-            <ol className={concertStyles.repertoireList}>
-              {program.entries.map((entry) => (
-                <li className={concertStyles.repertoireItem} key={entry.key}>
-                  <span className={concertStyles.repertoireNumber} aria-hidden="true" />
-                  <div>
-                    <strong>
-                      {entry.href ? (
-                        <Link
-                          href={entry.href}
-                          onClick={() => trackAgendaEntityClick(item, 'marcha', entry.title, 'agenda_concert_program')}
-                          data-analytics-skip-entity="true"
-                        >{entry.title}</Link>
-                      ) : entry.title}
-                    </strong>
-                    {entry.author ? <span>{entry.author}</span> : null}
-                  </div>
-                  {entry.premiereLabel ? <b>{entry.premiereLabel}</b> : null}
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))}
-      </div>
-      {presenter ? (
-        <p className={concertStyles.repertoirePresenter}>
-          <span>Presenta</span>
-          <strong>{presenter}</strong>
-        </p>
-      ) : null}
-    </Container>
-  )
-}
-
 export default function AgendaCofradeDirectoryV4({
   items,
   today,
@@ -617,18 +385,11 @@ export default function AgendaCofradeDirectoryV4({
   }, [boardMode, filtered, liveNow, period, today])
 
   // Ficha completa de un acto del tablero: la misma tarjeta de siempre, abierta.
-  const detailRef = useRef(null)
   const [detailItem, setDetailItem] = useState(null)
   const openBoardItem = useCallback((item) => {
     setDetailItem(item)
     trackAgendaEventOpen(item)
   }, [])
-  useEffect(() => {
-    if (!detailItem) return
-    const dialog = detailRef.current
-    if (dialog && !dialog.open) dialog.showModal()
-    if (dialog) dialog.scrollTop = 0
-  }, [detailItem])
   const [visibleCount, setVisibleCount] = useState(AGENDA_PAGE_SIZE)
   // Al cambiar de filtro se vuelve a la primera tanda; no al montar ni cuando el
   // cambio lo provoca la restauración de la vista al volver.
@@ -863,91 +624,8 @@ export default function AgendaCofradeDirectoryV4({
   // —horarios por día, música, recorrido, hilo, seguir— sigue más abajo.
   function renderBoardDetail(item) {
     const day = item.temporalDate || (period === 'tomorrow' ? addDays(today, 1) : isAgendaDayPeriod(period) ? period : today)
-    const entry = boardEntry(item, day, liveNow)
-    const urgent = entry.urgency === 'solo-hoy' || entry.urgency === 'ultimo-dia'
-    const dayInfo = agendaTemporalDateInfo(day)
-    const dayLabel = day === today ? 'Hoy' : day === addDays(today, 1) ? 'Mañana' : dayInfo.weekdayLabel
-    const timeText = item.timeText || (item.startTime ? `${item.startTime}${item.endTime ? `–${item.endTime}` : ''} h` : '')
-    const directions = agendaDirectionsHref(item.place, item.municipality)
     const sameDay = boards.find((entryBoard) => entryBoard.day === day)?.board
-    const others = sameDay
-      ? [sameDay.featured, ...sameDay.groups.flatMap((group) => [...group.cards, ...group.rows])]
-          .filter((other) => other && other.key !== item.key && other.item.category === item.category)
-          .sort((a, b) => Number(Boolean(b.item.imagePath)) - Number(Boolean(a.item.imagePath)))
-          .slice(0, 2)
-      : []
-    return (
-      <article className={boardStyles.sheet} data-category={item.category}>
-        <div className={boardStyles.sheetHero}>
-          <ActVisual item={item} sizes="(max-width: 720px) 100vw, 680px" priority />
-          <span className={boardStyles.sheetTags}>
-            <span className={boardStyles.sheetType}>{item.categoryLabel}</span>
-            <StatusTag entry={entry} urgent={urgent} />
-          </span>
-          <AgendaFrontEdit item={item} />
-        </div>
-        <div className={boardStyles.sheetBand}>
-          {item.organizer ? <p>{item.organizer}</p> : null}
-          <h2>{item.title}</h2>
-          {isMine(item) ? <small><span aria-hidden="true">★</span> Tu hermandad</small> : null}
-        </div>
-        <div className={boardStyles.sheetActions}>
-          <ShareActions compact calendarFirst share={agendaItemShare(item)} contentType="agenda" analytics={{ event_type: item.category, municipality: item.municipality }} calendarHref={item.date ? `/calendario/acto/${agendaEventAnchor(item)}.ics` : ''} />
-        </div>
-        {eventScheduleChange(item).status !== 'announced' ? <EventScheduleNotice item={item} /> : null}
-        <dl className={boardStyles.sheetRows}>
-          <div>
-            <dt>Cuándo</dt>
-            <dd><strong>{dayLabel}{timeText ? `, ${timeText}` : ''}</strong><span>{item.endDate && item.endDate !== item.date ? `Del ${shortDate(item.date)} al ${shortDate(item.endDate)}` : dayInfo.weekdayLabel}{entry.urgency ? <b> · {entry.urgency === 'solo-hoy' ? 'solo este día' : entry.urgency === 'ultimo-dia' ? 'último día' : 'mañana es el último día'}</b> : null}</span></dd>
-          </div>
-          <div>
-            <dt>Dónde</dt>
-            <dd><strong>{item.place || item.municipality || 'Por confirmar'}</strong>{item.place && item.municipality ? <span>{item.municipality}</span> : null}</dd>
-            {directions ? <a href={directions} target="_blank" rel="noreferrer">Cómo llegar</a> : null}
-          </div>
-          {item.organizer ? (
-            <div>
-              <dt>{item.category === 'concerts' ? 'Organiza' : 'Hermandad'}</dt>
-              <dd><strong>{item.organizer}</strong></dd>
-              {item.organizerHref ? <Link href={item.organizerHref}>Abrir</Link> : null}
-            </div>
-          ) : null}
-        </dl>
-        <div className={`${boardStyles.sheetMore} ${mobileStyles.eventDetailBody}`}>
-          {item.daySchedules?.length > 1 ? (
-            <section className={mobileStyles.daySchedules} aria-label="Horarios por día">
-              <h5>Horarios por día</h5>
-              {item.daySchedules.map((scheduleDay, index) => (
-                <p key={`${scheduleDay.celebrationDate}-${index}`}><time dateTime={scheduleDay.celebrationDate}>{agendaTemporalDateInfo(scheduleDay.celebrationDate).weekdayLabel}</time><strong>{scheduleDay.timeText || (scheduleDay.startTime ? `${scheduleDay.startTime}${scheduleDay.endTime ? `–${scheduleDay.endTime}` : ''} h` : 'Por confirmar')}</strong></p>
-              ))}
-            </section>
-          ) : null}
-          {item.schedule?.length ? <section className={mobileStyles.eventTimetable}><h5>Horarios del acto</h5>{item.schedule.map((row) => <div key={row.id}><strong>{row.time || row.timeText || 'Por confirmar'}</strong><span>{row.label}<small>{agendaScheduleDateLabel(row, item)}</small>{row.notes ? <small>{row.notes}</small> : null}</span></div>)}</section> : null}
-          {item.music?.length ? <section className={mobileStyles.eventMusic}><h5>Acompañamiento musical</h5>{item.music.map((band, index) => <p key={band.id || index}>{band.href ? <Link href={band.href}>{band.name}</Link> : <strong>{band.name}</strong>}{band.context ? <small>{band.context}</small> : null}</p>)}</section> : null}
-          {item.summary && item.summary !== item.routeText ? <p>{item.summary}</p> : null}
-          {item.imageCredit ? <p className={mobileStyles.photoCredit}>{item.imageKind === 'poster' ? item.imageCredit.replace(/^Fotografía/, 'Cartel') : item.imageCredit}</p> : null}
-          {item.routeText && ['processions', 'transfers', 'rosaries', 'romeries'].includes(item.category) ? <EventRoute item={item} inline /> : null}
-          {item.category === 'concerts' ? <ConcertRepertoire item={item} inline /> : null}
-          <a href={`#${agendaEventAnchor(item)}`}>Enlace a este acto</a>
-          <AgendaEventThread item={item} includeMunicipality />
-          <EventFollow item={item} />
-          <EventActions item={item} />
-        </div>
-        {others.length ? (
-          <section className={boardStyles.sheetOthers} aria-label={`Otros actos de ${item.categoryLabel?.toLowerCase() || 'este tipo'}`}>
-            <h3>{item.category === 'devotions' ? 'Otros cultos y besamanos' : `Más ${item.categoryLabel?.toLowerCase() || 'actos'}`} {day === today ? 'hoy' : 'ese día'}</h3>
-            <div className={boardStyles.grid}>
-              {others.map((other) => (
-                <button type="button" key={other.key} className={boardStyles.hit} onClick={() => setDetailItem(other.item)}>
-                  <span className={boardStyles.frame}><ActVisual item={other.item} sizes="(max-width: 720px) 50vw, 300px" /><StatusTag entry={other} urgent={false} /></span>
-                  <span className={boardStyles.text}><strong>{other.item.title}</strong><span className={boardStyles.subline}>{other.item.place}</span></span>
-                </button>
-              ))}
-            </div>
-          </section>
-        ) : null}
-      </article>
-    )
+    return <AgendaActSheet item={item} day={day} today={today} now={liveNow} others={sameKindOthers(sameDay, item)} onOpen={setDetailItem} mine={isMine(item)} />
   }
 
   // Actos conjuntos (#agenda-por-dia): una tarjeta con lo común y, desplegadas,
@@ -1244,10 +922,7 @@ export default function AgendaCofradeDirectoryV4({
               isMine={isMine}
             />
           ))}
-          <dialog ref={detailRef} className={boardStyles.detail} aria-label={detailItem?.title || 'Acto'} onClose={() => setDetailItem(null)} onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close() }}>
-            <button type="button" className={boardStyles.detailClose} onClick={() => detailRef.current?.close()} aria-label="Volver a la agenda"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-            <div className={boardStyles.detailBody}>{detailItem ? renderBoardDetail(detailItem) : null}</div>
-          </dialog>
+          <AgendaActDialog item={detailItem} onClose={() => setDetailItem(null)}>{detailItem ? renderBoardDetail(detailItem) : null}</AgendaActDialog>
         </div>
       ) : groups.length ? (
         <>

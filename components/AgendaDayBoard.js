@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useState } from 'react'
 import AgendaFrontEdit from '@/components/AgendaFrontEdit'
 import { formatBoardTime, URGENCY_LABELS } from '@/lib/agenda-day-board'
@@ -55,6 +56,37 @@ export function StatusTag({ entry, urgent }) {
   )
 }
 
+// Tarjeta del tablero para calendarios que no son de la Agenda (Glorias,
+// Extraordinarias, Igualás, portada): misma imagen, etiqueta de tipo, aviso de
+// estado o fecha sobre la foto y el título debajo (HC-AGENDA-DIA-06). Enlaza a
+// la ficha de su calendario.
+export function BoardTile({ visual, href = '', onClick, typeLabel = '', tag = '', tagTone = 'later', title, organizer = '', subline = '', hero = false, priority = false, mine = false, children }) {
+  const plate = !(visual?.imagePath && visual.imageKind !== 'fallback')
+  const body = (
+    <>
+      <span className={styles.frame}>
+        <ActVisual item={visual} sizes={hero ? '(max-width: 720px) 100vw, 720px' : '(max-width: 720px) 50vw, 260px'} priority={priority} />
+        {!plate && typeLabel ? <span className={styles.type}>{typeLabel}</span> : null}
+        {tag ? <span className={styles.status} data-tone={tagTone}>{tagTone === 'open' ? <i aria-hidden="true" /> : null}{tag}</span> : null}
+      </span>
+      <span className={styles.text}>
+        <strong>{title}</strong>
+        {organizer ? <span className={styles.organizer}>{organizer}</span> : null}
+        {subline ? <span className={styles.subline}>{subline}</span> : null}
+        {mine ? <span className={styles.mine}><span aria-hidden="true">★</span> Tu hermandad</span> : null}
+      </span>
+    </>
+  )
+  return (
+    <article className={hero ? styles.hero : styles.card} data-category={visual?.category}>
+      {href
+        ? <Link href={href} className={styles.hit} onClick={onClick}>{body}</Link>
+        : <button type="button" className={styles.hit} onClick={onClick}>{body}</button>}
+      {children}
+    </article>
+  )
+}
+
 function Subline({ entry, withOrganizer = false }) {
   const { item } = entry
   const urgency = entry.urgency ? URGENCY_LABELS[entry.urgency].toLowerCase() : ''
@@ -67,6 +99,27 @@ function Subline({ entry, withOrganizer = false }) {
   )
 }
 
+// Con enlace propio (eventHref), la tarjeta es un enlace de verdad: lo siguen
+// los buscadores y se abre en otra pestaña con Ctrl o el botón central. Un
+// toque normal abre la ficha en el diálogo (HC-AGENDA-DIA-06).
+function Hit({ item, onOpen, className, label, children }) {
+  if (item.eventHref) {
+    return (
+      <a
+        href={item.eventHref}
+        className={className}
+        aria-label={label}
+        onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+          event.preventDefault()
+          onOpen(item)
+        }}
+      >{children}</a>
+    )
+  }
+  return <button type="button" className={className} onClick={() => onOpen(item)} aria-label={label}>{children}</button>
+}
+
 function Card({ entry, size, onOpen, isMine }) {
   const { item } = entry
   const hero = size === 'hero'
@@ -74,7 +127,7 @@ function Card({ entry, size, onOpen, isMine }) {
   const plate = !(item.imagePath && item.imageKind !== 'fallback')
   return (
     <article className={hero ? styles.hero : styles.card} data-category={item.category}>
-      <button type="button" className={styles.hit} onClick={() => onOpen(item)} aria-label={`${item.title}. ${entry.statusLabel}`}>
+      <Hit item={item} onOpen={onOpen} className={styles.hit} label={`${item.title}. ${entry.statusLabel}`}>
         <span className={styles.frame}>
           <ActVisual item={item} sizes={hero ? '(max-width: 720px) 100vw, 720px' : '(max-width: 720px) 50vw, 260px'} priority={hero} />
           {!plate ? <span className={styles.type}>{item.categoryLabel}</span> : null}
@@ -86,7 +139,7 @@ function Card({ entry, size, onOpen, isMine }) {
           <Subline entry={entry} />
           {isMine ? <span className={styles.mine}><span aria-hidden="true">★</span> Tu hermandad</span> : null}
         </span>
-      </button>
+      </Hit>
       <AgendaFrontEdit item={item} />
     </article>
   )
@@ -101,7 +154,7 @@ function Row({ entry, onOpen, muted }) {
   const crest = item.imageKind === 'crest' ? item.imagePath : item.imageFallbackPath
   return (
     <li className={styles.rowItem} data-muted={muted ? 'true' : undefined}>
-      <button type="button" className={styles.row} onClick={() => onOpen(item)}>
+      <Hit item={item} onOpen={onOpen} className={styles.row}>
         {state.kind !== 'relative' ? <span className={styles.time} data-open={state.kind === 'open' ? 'true' : undefined}>
           <small>{lead}</small>
           <strong>{minutes !== undefined && minutes !== null && !(state.kind === 'open' && !state.knownEnd) ? formatBoardTime(minutes) : '—'}</strong>
@@ -113,7 +166,7 @@ function Row({ entry, onOpen, muted }) {
         </span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {crest ? <img className={styles.rowCrest} src={crest} alt="" loading="lazy" width="36" height="40" /> : null}
-      </button>
+      </Hit>
       <AgendaFrontEdit item={item} placement="row" />
     </li>
   )
@@ -147,14 +200,14 @@ function Group({ group, onOpen, isMine }) {
   )
 }
 
-export function AgendaDayBoardSection({ board, title = '', onOpen, isMine = () => false }) {
+export function AgendaDayBoardSection({ board, title = '', titleId = undefined, onOpen, isMine = () => false }) {
   if (!board.total) return null
   const { lead, aside } = splitBoardGroups(board.groups)
   const hasLead = Boolean(board.featured || lead.length)
   const split = hasLead && aside.length > 0
   return (
     <div className={styles.board} data-split={split ? 'true' : undefined}>
-      {title ? <h3 className={styles.dayTitle}>{title}</h3> : null}
+      {title ? <h3 className={styles.dayTitle} id={titleId}>{title}</h3> : null}
       {hasLead ? (
         <div className={styles.lead}>
           {board.featured ? (

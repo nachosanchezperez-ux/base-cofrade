@@ -16,12 +16,24 @@ function madridToday() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date())
 }
 
-export default function AgendaTemporalNav({ active = '' }) {
+export default function AgendaTemporalNav({ active = '', variant = 'bar', className = '' }) {
   // El acceso a Adviento aparece del 1 de noviembre al 6 de enero.
   const today = madridToday()
   const links = adventSeason(today)?.visible || active === 'advent' ? [...baseLinks, adventLink] : [...baseLinks]
   if (cuaresmaSeason(today)?.visible || active === 'cuaresma') links.push({ key: 'cuaresma', href: '/agenda-cofrade/cuaresma', label: `Cuaresma ${cuaresmaSeason(today)?.year || ''}`, copy: 'Cultos, vía crucis y conciertos' })
   if (esperanzaWindow(today)?.homeVisible) links.push({ key: 'esperanza', href: ESPERANZA_ROUTE_PATH, label: 'La Esperanza', copy: 'Besamanos · 18 de diciembre' })
+  // Dentro de la cabecera azul de las páginas de periodo (HC-AGENDA-DIA-06):
+  // botones redondeados, sin la barra fija.
+  if (variant === 'pills') {
+    return (
+      <nav className={className} aria-label="Agenda Cofrade por fecha">
+        <Link href="/agenda-cofrade">Agenda</Link>
+        {links.map((item) => (
+          <Link href={item.href} aria-current={active === item.key ? 'page' : undefined} key={item.key}>{item.label}</Link>
+        ))}
+      </nav>
+    )
+  }
   return (
     <nav className={styles.nav} aria-label="Agenda Cofrade por fecha">
       <div className="shell">

@@ -10,7 +10,7 @@ const migration = source('supabase/migrations/20261009123758_concert_programs.sq
 const loader = source('lib/supabase/concert-events.js')
 const agenda = source('lib/supabase/agenda-cofrade.js')
 const page = source('app/agenda-cofrade/page.js')
-const directory = source('components/AgendaCofradeDirectoryV4.js')
+const directory = source('components/AgendaCofradeDirectoryV4.js') + source('components/AgendaActDetailParts.js')
 
 test('los programas de concierto tienen modelo propio y no reutilizan las crucetas procesionales', () => {
   assert.match(migration, /create table if not exists public\.concert_programs/)

@@ -36,6 +36,6 @@ test('igualás: la página pasa las convocatorias compactas y solo la primera pa
 test('escudos y miniaturas de las listas sin el srcset de 16 anchos', () => {
   const crew = read('components/CrewEventDirectory.js')
   assert.doesNotMatch(crew, /sizes="78px"|sizes="150px"/)
-  const list = read('components/AgendaTemporalEventList.js')
-  assert.match(list, /media\.variant === 'thumb' \? \(\s*<Image[\s\S]*?width=\{104\}[\s\S]*?height=\{104\}/)
+  // Filas del tablero: el escudo va en <img> de 36×40, sin srcset.
+  assert.match(read('components/AgendaDayBoard.js'), /<img className=\{styles\.rowCrest\} src=\{crest\} alt="" loading="lazy" width="36" height="40" \/>/)
 })

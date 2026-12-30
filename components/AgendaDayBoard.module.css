@@ -1151,3 +1151,139 @@
 .board > .aside:first-child > section:first-child > .groupTitle {
   margin-top: 12px;
 }
+
+/* Tarjetas y filas con enlace propio (HC-AGENDA-DIA-06). */
+a.hit,
+a.row {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Tablero en páginas de periodo: varios días seguidos. */
+.explorer {
+  display: grid;
+  gap: 8px;
+}
+
+.explorerDays {
+  display: grid;
+  gap: 36px;
+}
+
+.explorerMore {
+  justify-self: center;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 20px;
+  border: 1px solid #112339;
+  border-radius: 999px;
+  background: #fff;
+  color: #112339;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.explorerEmpty {
+  padding: 28px 0;
+  color: #5b6472;
+}
+
+.explorerEmpty strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #112339;
+  font-size: 17px;
+}
+
+/* Cabecera azul de una página de periodo: el H1 de la página va dentro. */
+.periodHeader .headerTitle {
+  font-size: clamp(24px, 6.4vw, 28px);
+  line-height: 1.12;
+}
+
+.periodHeader .periodSummary {
+  margin: 8px 0 0;
+  color: #c9d2de;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.periodLinks {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  overflow-x: auto;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+  scrollbar-width: none;
+}
+
+.periodLinks::-webkit-scrollbar {
+  display: none;
+}
+
+.periodLinks a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  color: #dfe5ee;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.periodLinks a[aria-current='page'] {
+  border-color: #fff;
+  background: #fff;
+  color: #112339;
+}
+
+@media (min-width: 1024px) {
+  .periodHeader {
+    display: block;
+    padding: 20px 24px 16px;
+  }
+
+  .periodHeader .headerTitle {
+    font-size: 34px;
+  }
+
+  .periodHeader .periodSummary {
+    max-width: 760px;
+    font-size: 15px;
+  }
+}
+
+/* Calendarios con BoardTile (Glorias, Extraordinarias, Igualás, portada). */
+.hit[href] {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tileGroup + .tileGroup {
+  margin-top: 8px;
+}
+
+.tileGroupTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tileGroupTitle small {
+  color: #5b6472;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  .tileGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+}

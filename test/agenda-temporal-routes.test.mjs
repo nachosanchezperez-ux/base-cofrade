@@ -26,25 +26,21 @@ test('la Agenda principal enlaza sus landings temporales canónicas', () => {
 })
 
 
-test('las landings temporales usan cronología propia y navegación responsive', () => {
+test('las landings temporales usan el tablero del día y la navegación por periodos', () => {
   const landing = read('components/AgendaTemporalLanding.js')
   const events = read('components/AgendaTemporalEventList.js')
-  const landingCss = read('components/AgendaTemporalLanding.module.css')
-  const navCss = read('components/AgendaTemporalNav.module.css')
+  const nav = read('components/AgendaTemporalNav.js')
+  const boardCss = read('components/AgendaDayBoard.module.css')
 
   assert.match(landing, /AgendaTemporalEventList/)
-  // #1264: cabecera breve, periodo y filtros compactos antes del listado; las
-  // guías locales quedan después, como continuación.
-  assert.match(landing, /<PeriodFilters landing=\{landing\} \/>/)
-  assert.ok(landing.indexOf('<AgendaTemporalNav') < landing.indexOf('<PeriodFilters landing'))
+  // HC-AGENDA-DIA-06: H1 dentro de la cabecera azul y los periodos como botones.
+  assert.match(landing, /<h1 className=\{boardStyles\.headerTitle\}>\{landing\.heading\}<\/h1>/)
+  assert.match(landing, /<AgendaTemporalNav active=\{landing\.period\} variant="pills"/)
   assert.ok(landing.indexOf('<AgendaTemporalEventList landing') < landing.indexOf('styles.localGuides'))
   assert.doesNotMatch(landing, /Organiza tu visita|De un vistazo/)
-  assert.match(events, /groupByDate/)
-  assert.match(events, /Hora/)
-  assert.match(events, /<AgendaEventThread item=\{item\} compact className=\{styles\.thread\} \/>/)
-  assert.match(landingCss, /overflow-x:auto/)
-  assert.match(navCss, /position:sticky/)
-  assert.match(navCss, /overflow-x:auto/)
+  assert.match(events, /<AgendaBoardExplorer/)
+  assert.match(nav, /variant === 'pills'/)
+  assert.match(boardCss, /\.periodLinks \{[^}]*overflow-x: auto/)
 })
 
 
@@ -52,33 +48,25 @@ test('la micro UX móvil mantiene targets táctiles y señales de scroll', () =>
   const landing = read('components/AgendaTemporalLanding.js')
   const landingCss = read('components/AgendaTemporalLanding.module.css')
   const navCss = read('components/AgendaTemporalNav.module.css')
-  const events = read('components/AgendaTemporalEventList.js')
-  const eventCss = read('components/AgendaTemporalEventList.module.css')
+  const boardCss = read('components/AgendaDayBoard.module.css')
 
   assert.match(landing, /Desliza →/)
   assert.match(landingCss, /min-height:44px/)
   assert.match(landingCss, /scrollbar-width:none/)
   assert.match(navCss, /flex:0 0 108px/)
   assert.match(navCss, /min-height:42px/)
-  assert.match(events, /styles\.municipality/)
-  assert.match(eventCss, /font-variant-numeric:tabular-nums/)
-  assert.match(eventCss, /min-height:40px/)
+  // Pestañas de tipo con desvanecido y botones de periodo de 32px.
+  assert.match(boardCss, /mask-image: linear-gradient\(to right, #000 82%, transparent\)/)
+  assert.match(boardCss, /\.periodLinks a \{[^}]*min-height: 32px/)
 })
 
 
-test('la cronología aplica un código visual sobrio por tipo de acto', () => {
-  const landing = read('components/AgendaTemporalLanding.js')
-  const landingCss = read('components/AgendaTemporalLanding.module.css')
-  const events = read('components/AgendaTemporalEventList.js')
-  const eventCss = read('components/AgendaTemporalEventList.module.css')
-
-  assert.match(landing, /data-category=\{category\.key\}/)
-  assert.match(events, /data-category=\{item\.category \|\| 'other'\}/)
+test('el tablero distingue el tipo de acto en cada tarjeta y en las pestañas', () => {
+  const board = read('components/AgendaDayBoard.js')
+  assert.match(board, /data-category=\{item\.category\}/)
+  assert.match(board, /data-category=\{value\}/)
+  const explorer = read('components/AgendaBoardExplorer.js')
   for (const category of ['processions', 'transfers', 'rosaries', 'romeries', 'devotions', 'concerts']) {
-    assert.match(landingCss, new RegExp(`data-category=["']${category}["']`))
-    assert.match(eventCss, new RegExp(`data-category=["']${category}["']`))
+    assert.match(explorer, new RegExp(`\\['${category}', `))
   }
-  assert.match(eventCss, /--event-accent/)
-  assert.match(eventCss, /--event-soft/)
-  assert.match(eventCss, /width:3px/)
 })

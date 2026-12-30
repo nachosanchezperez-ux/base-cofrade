@@ -49,16 +49,13 @@ test('las fotos se leen por lotes y solo para actos próximos sin foto propia', 
   assert.match(read('lib/supabase/agenda-cofrade.js'), /withAgendaPhotos\(await withAgendaRelations/)
 })
 
-test('la lista muestra la foto propia en grande y la del titular o el escudo en miniatura', () => {
-  const list = read('components/AgendaTemporalEventList.js')
-  assert.match(list, /variant: 'feature'/)
-  assert.match(list, /photo\.source === 'titular'/)
-  assert.match(list, /item\.crestPath\) return \{ variant: 'thumb'/)
-  assert.match(list, /data-media=\{media\?\.variant\}/)
-  assert.match(list, /<figcaption>\{media\.credit\}<\/figcaption>/)
-  const css = read('components/AgendaTemporalEventList.module.css')
-  assert.match(css, /\[data-fit="contain"\] \.mediaFrame\{aspect-ratio:4\/5/)
-  assert.match(css, /\.photoCredit\{[^}]*font-size:12px/)
+test('las páginas de periodo pintan la foto del acto, del titular o el escudo en el tablero', () => {
+  // HC-AGENDA-DIA-06: la misma imagen que la Agenda (ActVisual) y su crédito en la ficha.
+  const board = read('components/AgendaDayBoard.js')
+  assert.match(board, /export function ActVisual/)
+  assert.match(read('lib/agenda-board-item.js'), /imageCredit: item\.photo\?\.credit \|\| ''/)
+  assert.match(read('components/AgendaActSheet.js'), /item\.imageKind === 'poster' \? item\.imageCredit\.replace\(\/\^Fotografía\/, 'Cartel'\)/)
+  assert.match(read('components/AgendaTemporalEventList.js'), /<AgendaBoardExplorer/)
 })
 
 test('las salidas pueden marcar su imagen como cartel y la Agenda la lee', () => {

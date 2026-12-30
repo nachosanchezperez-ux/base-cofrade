@@ -46,10 +46,9 @@ test('una coronación canónica va la primera de su día, por delante de besaman
   assert.deepEqual(landing.items.map((item) => item.key), ['c', 'r', 'p', 'b', 'f'])
 })
 
-test('las listas muestran los cultos del día aparte y la Agenda completa ordena igual', () => {
-  const list = read('components/AgendaTemporalEventList.js')
-  assert.match(list, /group\.items\.filter\(\(item\) => !isSecondaryCult\(item\)\)/)
-  assert.match(list, /<DayCults items=\{group\.items\.filter\(isSecondaryCult\)\} \/>/)
+test('las listas ponen primero lo destacado del día y la Agenda completa ordena igual', () => {
+  assert.match(read('lib/agenda-day-board.js'), /export function pickBoardFeatured/)
+  assert.match(read('components/AgendaTemporalEventList.js'), /<AgendaBoardExplorer/)
   assert.match(read('components/AgendaCofradeDirectoryV4.js'), /\|\$\{agendaPriorityTier\(first\)\}\|/)
 })
 
