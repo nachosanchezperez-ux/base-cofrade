@@ -6,19 +6,16 @@ const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8')
 
 test('Glory directory renders outing photographs when hero images exist', async () => {
   const component = await read('components/GloryDirectory.js')
-
-  assert.match(component, /featured\.heroImagePath/)
-  assert.match(component, /outing\.heroImagePath/)
-  assert.match(component, /alt=\{outing\.heroImageAlt\}/)
-  assert.doesNotMatch(component, /unoptimized=\{(?:featured|outing)\.heroImagePath\.startsWith\('\/'\)\}/)
-  assert.match(component, /!featured\.heroImagePath && featured\.crestPath/)
+  // HC-AGENDA-DIA-06: tarjetas del tablero con la foto de la salida o el escudo.
+  assert.match(component, /imagePath: outing\.heroImagePath \|\| outing\.crestPath/)
+  assert.match(component, /imageAlt: outing\.heroImagePath \? outing\.heroImageAlt/)
+  assert.match(component, /visual=\{gloryVisual\(featured\)\}/)
+  assert.match(component, /visual=\{gloryVisual\(outing\)\}/)
+  assert.doesNotMatch(component, /unoptimized=/)
 })
 
 test('Glory procession photographs stay visible on mobile cards', async () => {
-  const css = await read('components/GloryDirectoryPhotos.module.css')
-
-  assert.match(css, /@media \(max-width: 820px\)/)
-  assert.match(css, /\.cardMainWithPhoto\s*\{[^}]*padding-right:/s)
-  assert.match(css, /\.cardPhoto\s*\{[^}]*position:\s*absolute/s)
-  assert.match(css, /@media \(max-width: 560px\)/)
+  const board = await read('components/AgendaDayBoard.module.css')
+  assert.match(board, /\.frame \{/)
+  assert.match(board, /\.visual\[data-kind='crest'\]/)
 })

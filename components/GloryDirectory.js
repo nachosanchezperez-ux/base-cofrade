@@ -1,14 +1,12 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { gloryDisplayTitle, gloryRepeatsBrotherhood } from '@/lib/glory-display'
 import { trackEvent } from '@/lib/analytics/client'
-import BrotherhoodDirectoryCrestImage from './BrotherhoodDirectoryCrestImage'
+import { BoardTile } from './AgendaDayBoard'
+import board from './AgendaDayBoard.module.css'
 import styles from './GloryDirectory.module.css'
-import crestStyles from './GloryDirectoryCrests.module.css'
-import photoStyles from './GloryDirectoryPhotos.module.css'
 import { plural } from '@/lib/plural'
 
 const AGENDA_TYPE = 'glorias'
@@ -27,6 +25,19 @@ function groupByMonth(items) {
   }
 
   return groups
+}
+
+// Imagen del tablero: la foto de la salida y, si no, el escudo de la Hermandad.
+function gloryVisual(outing) {
+  return {
+    imagePath: outing.heroImagePath || outing.crestPath || '',
+    imageKind: outing.heroImagePath ? (outing.heroImageFit === 'contain' ? 'poster' : 'photo') : outing.crestPath ? 'crest' : 'fallback',
+    imageAlt: outing.heroImagePath ? outing.heroImageAlt : `Escudo de ${outing.brotherhoodName}`,
+    category: 'processions',
+    categoryLabel: 'Gloria',
+    title: outing.title,
+    place: outing.municipality,
+  }
 }
 
 function statusLabel(item) {
@@ -102,79 +113,30 @@ export default function GloryDirectory({ outings }) {
 
   return (
     <div className={styles.directory}>
+      {/* Próxima salida con el tablero del día (HC-AGENDA-DIA-06): foto o escudo
+          grande, aviso sobre la imagen y salida y entrada debajo. */}
       {featured ? (
-        <article className={styles.featured}>
-          <div className={`${styles.featuredVisual} ${featured.heroImagePath ? photoStyles.featuredVisualWithPhoto : ''}`}>
-            {featured.heroImagePath ? (
-              <Image
-                src={featured.heroImagePath}
-                alt={featured.heroImageAlt}
-                fill
-                priority
-                className={photoStyles.featuredPhoto}
-                sizes="(max-width: 820px) 100vw, 38vw"
-              />
-            ) : null}
-            <div className={`${styles.featuredDate} ${featured.heroImagePath ? photoStyles.featuredDateOnPhoto : ''}`} aria-label={featured.dateParts.label}>
-              <strong>{featured.dateParts.day}</strong>
-              <span>{featured.dateParts.month}</span>
-              <small>{featured.dateParts.year}</small>
-            </div>
-            {!featured.heroImagePath && featured.crestPath ? (
-              <div className={crestStyles.featuredCrestFrame}>
-                <BrotherhoodDirectoryCrestImage
-                  src={featured.crestPath}
-                  alt={`Escudo de ${featured.brotherhoodName}`}
-                  width={160}
-                  height={180}
-                  className={crestStyles.featuredCrest}
-                  sizes="160px"
-                  priority
-                  maxScale={1.8}
-                  fallback=""
-                  fallbackClassName={crestStyles.hiddenFallback}
-                />
-              </div>
-            ) : null}
-            <span className={`${styles.featuredBadge} ${featured.heroImagePath ? photoStyles.photoForeground : ''}`}>
-              {featured.urgencyLabel || 'PRÓXIMA'}
-            </span>
-          </div>
-
-          <div className={styles.featuredCopy}>
-            <span className={styles.kicker}>Próxima salida</span>
-            <h2><Link href={featured.detailHref} onClick={() => trackGloryOpen(featured)}>{gloryDisplayTitle(featured.title, featured.year)}</Link></h2>
-            {featured.brotherhoodHref ? (
-              <Link className={styles.brotherhoodLink} href={featured.brotherhoodHref} onClick={() => trackGloryBrotherhood(featured)} data-analytics-skip-entity="true">
-                {gloryRepeatsBrotherhood(gloryDisplayTitle(featured.title, featured.year), featured.brotherhoodName) ? 'Ficha de la hermandad →' : featured.brotherhoodName}
-              </Link>
-            ) : gloryRepeatsBrotherhood(gloryDisplayTitle(featured.title, featured.year), featured.brotherhoodName) ? null : (
-              <strong className={styles.brotherhoodLink}>{featured.brotherhoodName}</strong>
-            )}
-            <p className={styles.location}>{featured.municipality || 'Localidad por confirmar'}</p>
-
-            <div className={styles.featuredFacts}>
-              <div>
-                <span>Fecha</span>
-                <strong>{featured.dateParts.weekdayLabel || featured.dateParts.label}</strong>
-              </div>
-              <div>
-                <span>Salida</span>
-                <strong>{featured.departureTime || 'Por confirmar'}</strong>
-              </div>
-              <div>
-                <span>Entrada</span>
-                <strong>{featured.returnTime || 'Por confirmar'}</strong>
-              </div>
-            </div>
-
-            {featured.description ? <p className={styles.featuredDescription}>{featured.description}</p> : null}
-
-            <Link className={styles.primaryAction} href={featured.detailHref} onClick={() => trackGloryOpen(featured)}>
-              Ver detalles <span>→</span>
+        <section className={styles.featuredBoard} aria-label="Próxima salida">
+          <h2 className={board.groupTitle}>Próxima salida</h2>
+          <BoardTile
+            hero
+            priority
+            visual={gloryVisual(featured)}
+            href={featured.detailHref}
+            onClick={() => trackGloryOpen(featured)}
+            typeLabel="Gloria"
+            tag={featured.urgencyLabel || 'Próxima'}
+            tagTone="urgent"
+            title={gloryDisplayTitle(featured.title, featured.year)}
+            organizer={gloryRepeatsBrotherhood(gloryDisplayTitle(featured.title, featured.year), featured.brotherhoodName) ? '' : featured.brotherhoodName}
+            subline={[featured.dateParts.weekdayLabel || featured.dateParts.label, `Salida ${featured.departureTime || 'Por confirmar'}`, `Entrada ${featured.returnTime || 'Por confirmar'}`, featured.municipality].filter(Boolean).join(' · ')}
+          />
+          {featured.brotherhoodHref ? (
+            <Link className={styles.tileLink} href={featured.brotherhoodHref} onClick={() => trackGloryBrotherhood(featured)} data-analytics-skip-entity="true">
+              {gloryRepeatsBrotherhood(gloryDisplayTitle(featured.title, featured.year), featured.brotherhoodName) ? 'Ficha de la hermandad →' : `${featured.brotherhoodName} →`}
             </Link>
-          </div>
-        </article>
+          ) : null}
+        </section>
       ) : null}
 
       <section className={styles.explorer} aria-labelledby="calendario-glorias">
@@ -256,68 +218,20 @@ export default function GloryDirectory({ outings }) {
           <div className={styles.months}>
             {monthGroups.map((group) => (
               <section className={styles.monthGroup} key={group.key} aria-labelledby={`gloria-${group.key}`}>
-                <div className={styles.monthHeading}>
-                  <h3 id={`gloria-${group.key}`}>{group.label}</h3>
-                  <span>{group.items.length}</span>
-                </div>
-
-                <div className={styles.list}>
+                <h3 className={`${board.groupTitle} ${board.tileGroupTitle}`} id={`gloria-${group.key}`}>{group.label} <small>{group.items.length}</small></h3>
+                <div className={`${board.grid} ${board.tileGrid}`}>
                   {group.items.map((outing) => (
-                    <article className={styles.card} key={outing.id}>
-                      <time className={styles.dateBlock} dateTime={outing.date}>
-                        <strong>{outing.dateParts.day || '—'}</strong>
-                        <span>{outing.dateParts.month || 'FECHA'}</span>
-                      </time>
-
-                      <div className={`${styles.cardMain} ${outing.heroImagePath ? photoStyles.cardMainWithPhoto : ''}`}>
-                        <div className={styles.cardTopline}>
-                          <span>{outing.municipality || 'Localidad por confirmar'}</span>
-                          <small data-status={outing.eventStatus}>{statusLabel(outing)}</small>
-                        </div>
-                        <h4><Link href={outing.detailHref} onClick={() => trackGloryOpen(outing)}>{gloryDisplayTitle(outing.title, outing.year)}</Link></h4>
-                        {outing.brotherhoodHref ? (
-                          <Link className={styles.organizer} href={outing.brotherhoodHref} onClick={() => trackGloryBrotherhood(outing)} data-analytics-skip-entity="true">{gloryRepeatsBrotherhood(gloryDisplayTitle(outing.title, outing.year), outing.brotherhoodName) ? 'Ficha de la hermandad →' : outing.brotherhoodName}</Link>
-                        ) : gloryRepeatsBrotherhood(gloryDisplayTitle(outing.title, outing.year), outing.brotherhoodName) ? null : (
-                          <strong className={styles.organizer}>{outing.brotherhoodName}</strong>
-                        )}
-
-                        <div className={styles.cardFooter}>
-                          <div className={styles.cardFacts}>
-                            {outing.departureTime ? <span><b>Salida</b>{outing.departureTime}</span> : null}
-                            {outing.returnTime ? <span><b>Entrada</b>{outing.returnTime}</span> : null}
-                            {outing.routeSummary ? <span><b>Recorrido</b>Disponible</span> : null}
-                          </div>
-                          <Link className={styles.detailLink} href={outing.detailHref} onClick={() => trackGloryOpen(outing)}>
-                            Ver ficha <span>→</span>
-                          </Link>
-                        </div>
-                      </div>
-
-                      {outing.heroImagePath ? (
-                        <div className={photoStyles.cardPhoto}>
-                          <Image
-                            src={outing.heroImagePath}
-                            alt={outing.heroImageAlt}
-                            fill
-                            sizes="(max-width: 560px) 62px, (max-width: 820px) 70px, 92px"
-                          />
-                        </div>
-                      ) : outing.crestPath ? (
-                        <div className={`${styles.cardCrest} ${crestStyles.cardCrestFrame}`} aria-hidden="true">
-                          <BrotherhoodDirectoryCrestImage
-                            src={outing.crestPath}
-                            alt=""
-                            width={82}
-                            height={82}
-                            sizes="82px"
-                            maxScale={1.8}
-                            className={crestStyles.cardCrestImage}
-                            fallback=""
-                            fallbackClassName={crestStyles.hiddenFallback}
-                          />
-                        </div>
-                      ) : null}
-                    </article>
+                    <BoardTile
+                      key={outing.id}
+                      visual={gloryVisual(outing)}
+                      href={outing.detailHref}
+                      onClick={() => trackGloryOpen(outing)}
+                      typeLabel="Gloria"
+                      tag={outing.isUpcoming ? [outing.dateParts.day && `${Number(outing.dateParts.day)} ${String(outing.dateParts.month || '').toLowerCase()}`, outing.departureTime].filter(Boolean).join(' · ') : statusLabel(outing)}
+                      tagTone={outing.isUpcoming ? 'later' : 'muted'}
+                      title={gloryDisplayTitle(outing.title, outing.year)}
+                      subline={[outing.municipality || 'Localidad por confirmar', gloryRepeatsBrotherhood(gloryDisplayTitle(outing.title, outing.year), outing.brotherhoodName) ? '' : outing.brotherhoodName].filter(Boolean).join(' · ')}
+                    />
                   ))}
                 </div>
               </section>

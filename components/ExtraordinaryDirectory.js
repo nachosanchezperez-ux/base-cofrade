@@ -1,6 +1,9 @@
 'use client'
 
 import Image from 'next/image'
+import { BoardTile } from './AgendaDayBoard'
+import { AgendaActDialog } from './AgendaActSheet'
+import board from './AgendaDayBoard.module.css'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import styles from './ExtraordinaryDirectory.module.css'
@@ -158,6 +161,20 @@ function trackExtraordinaryBrotherhood(outing) {
   })
 }
 
+// Imagen del tablero: foto de la salida, de su imagen o de su Hermandad; si no,
+// el escudo; si no, la lámina con el tipo de salida.
+function extraordinaryVisual(outing) {
+  return {
+    imagePath: outing.photo?.src || outing.crestPath || '',
+    imageKind: outing.photo?.src ? (outing.photo.fit === 'contain' ? 'poster' : 'photo') : outing.crestPath ? 'crest' : 'fallback',
+    imageAlt: outing.photo?.src ? (outing.photo.alt || outing.title) : outing.brotherhoodName ? `Escudo de ${outing.brotherhoodName}` : '',
+    category: 'processions',
+    categoryLabel: extraordinaryKindBadge(outing.kind),
+    title: outing.title,
+    place: territoryLabel(outing),
+  }
+}
+
 function hasDetails(item) {
   return Boolean(
     item.scheduleSteps?.length
@@ -169,7 +186,7 @@ function hasDetails(item) {
   )
 }
 
-function ExtraordinaryCard({ outing, isNext, isOpen, onToggle, highlighted }) {
+function ExtraordinaryCard({ outing, isNext, isOpen, onToggle, highlighted, inDialog = false }) {
   const music = outing.music || []
   const tile = extraordinaryDateTile(outing)
   const timeLine = extraordinaryTimeLine(outing)
@@ -185,8 +202,8 @@ function ExtraordinaryCard({ outing, isNext, isOpen, onToggle, highlighted }) {
 
   return (
     <article
-      className={styles.card}
-      id={outing.anchor}
+      className={`${styles.card} ${inDialog ? styles.dialogCard : ''}`}
+      id={inDialog ? undefined : outing.anchor}
       data-scope={outing.territory}
       data-archive={outing.isUpcoming ? undefined : 'true'}
       data-highlight={highlighted ? 'true' : undefined}
@@ -295,7 +312,7 @@ function ExtraordinaryCard({ outing, isNext, isOpen, onToggle, highlighted }) {
         ) : null}
 
         <div className={styles.cardActions}>
-          {hasDetails(outing) ? (
+          {hasDetails(outing) && !inDialog ? (
             <button
               type="button"
               className={styles.cardDetailLink}
@@ -430,12 +447,10 @@ export default function ExtraordinaryDirectory({ outings }) {
   }
 
   const toggleCard = useCallback((outing) => {
-    setOpenId((current) => {
-      const next = current === outing.id ? '' : outing.id
-      if (next) trackExtraordinaryOpen(outing)
-      return next
-    })
+    setOpenId(outing.id)
+    trackExtraordinaryOpen(outing)
   }, [])
+  const openOuting = openId ? visible.find((item) => item.id === openId) || null : null
 
   return (
     <section className={styles.directory} id="calendario-extraordinarias" aria-labelledby="extraordinarias-list-title">
@@ -565,17 +580,29 @@ export default function ExtraordinaryDirectory({ outings }) {
                 <span>{plural(group.items.length, 'cita', 'citas')}</span>
               </div>
 
-              <div className={styles.list}>
-                {group.items.map((outing) => (
-                  <ExtraordinaryCard
-                    key={outing.id}
-                    outing={outing}
-                    isNext={outing.id === nextId}
-                    isOpen={openId === outing.id}
-                    highlighted={highlightId === outing.id}
-                    onToggle={toggleCard}
-                  />
-                ))}
+              {/* Tablero del día (HC-AGENDA-DIA-06): la foto o el escudo en grande y,
+                  al tocar, la ficha completa de la salida en un diálogo. */}
+              <div className={`${board.grid} ${board.tileGrid}`}>
+                {group.items.map((outing) => {
+                  const tile = extraordinaryDateTile(outing)
+                  const date = tile ? [tile.day, tile.month].filter(Boolean).join(' ') : ''
+                  const next = outing.id === nextId
+                  return (
+                    <BoardTile
+                      key={outing.id}
+                      id={outing.anchor}
+                      highlighted={highlightId === outing.id}
+                      visual={extraordinaryVisual(outing)}
+                      onClick={() => toggleCard(outing)}
+                      typeLabel={extraordinaryKindBadge(outing.kind)}
+                      tag={!outing.isUpcoming ? statusLabel(outing) : outing.confirmation === 'pending' ? `${date ? `${date} · ` : ''}Por confirmar` : [next ? 'Próxima' : '', date, outing.departureTime].filter(Boolean).join(' · ')}
+                      tagTone={!outing.isUpcoming || outing.confirmation === 'pending' ? 'muted' : next ? 'urgent' : 'later'}
+                      title={outing.title}
+                      subline={[territoryLabel(outing), outing.brotherhoodName].filter(Boolean).join(' · ')}
+                    />
+                  )
+                })}
+              </div>
               </div>
             </section>
           ))}
@@ -586,6 +613,9 @@ export default function ExtraordinaryDirectory({ outings }) {
           <span>Prueba con otra provincia, otro año o vuelve a mostrar todas las citas.</span>
         </div>
       )}
+      <AgendaActDialog item={openOuting} onClose={() => setOpenId('')} closeLabel="Volver a las extraordinarias">
+        {openOuting ? <ExtraordinaryCard outing={openOuting} isNext={openOuting.id === nextId} isOpen inDialog onToggle={() => {}} /> : null}
+      </AgendaActDialog>
     </section>
   )
 }

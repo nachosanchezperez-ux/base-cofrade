@@ -60,7 +60,7 @@ export function StatusTag({ entry, urgent }) {
 // Extraordinarias, Igualás, portada): misma imagen, etiqueta de tipo, aviso de
 // estado o fecha sobre la foto y el título debajo (HC-AGENDA-DIA-06). Enlaza a
 // la ficha de su calendario.
-export function BoardTile({ visual, href = '', onClick, typeLabel = '', tag = '', tagTone = 'later', title, organizer = '', subline = '', hero = false, priority = false, mine = false, children }) {
+export function BoardTile({ id, visual, href = '', onClick, typeLabel = '', tag = '', tagTone = 'later', title, organizer = '', subline = '', hero = false, priority = false, mine = false, highlighted = false, children }) {
   const plate = !(visual?.imagePath && visual.imageKind !== 'fallback')
   const body = (
     <>
@@ -78,7 +78,7 @@ export function BoardTile({ visual, href = '', onClick, typeLabel = '', tag = ''
     </>
   )
   return (
-    <article className={hero ? styles.hero : styles.card} data-category={visual?.category}>
+    <article id={id} className={hero ? styles.hero : styles.card} data-category={visual?.category} data-highlight={highlighted ? 'true' : undefined}>
       {href
         ? <Link href={href} className={styles.hit} onClick={onClick}>{body}</Link>
         : <button type="button" className={styles.hit} onClick={onClick}>{body}</button>}

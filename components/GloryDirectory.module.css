@@ -719,3 +719,35 @@
     gap: 10px 14px;
   }
 }
+
+/* Tablero del día (HC-AGENDA-DIA-06): próxima salida en grande y cada mes en
+   tarjetas con la foto o el escudo, como en la Agenda. */
+.featuredBoard {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.featuredBoard .tileLink,
+.tileLink {
+  justify-self: start;
+  color: var(--hc-red, #b71f37);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.months {
+  display: grid;
+  gap: 28px;
+}
+
+.monthGroup {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .featuredBoard {
+    max-width: 760px;
+  }
+}

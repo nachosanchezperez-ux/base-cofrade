@@ -14,6 +14,9 @@ import styles from './CrewEventDirectory.module.css'
 import { hasCrewEventPage } from '@/lib/crew-event-url-policy'
 import { crewPhotoCaption } from '@/lib/crew-event-photo'
 import CrewFrontEdit from '@/components/CrewFrontEdit'
+import { BoardTile } from '@/components/AgendaDayBoard'
+import { AgendaActDialog } from '@/components/AgendaActSheet'
+import board from './AgendaDayBoard.module.css'
 import { CREW_QUICK_TYPES, CREW_WHEN_OPTIONS, crewFilterOptions, crewFiltersFromSearch, crewFiltersToSearch, crewQuickTypeMatches, crewTwoWeekCalendar, crewWhenMatches, groupCrewByMonth, previewMonthGroups, shortCrewStepName, slugCrewPlace } from '@/lib/crew-directory-view'
 
 const AGENDA_TYPE = 'igualas_ensayos'
@@ -163,13 +166,26 @@ function TwoWeekCalendar({ days = [], selected = '', onSelect }) {
   )
 }
 
-function EventCard({ event, isMine = false, onPhotoSaved }) {
+// Imagen del tablero: la foto de la convocatoria o el escudo de la Hermandad.
+function crewVisual(event) {
+  return {
+    imagePath: event.photo?.path || event.crestPath || '',
+    imageKind: event.photo?.path ? (event.photo.fit === 'contain' ? 'poster' : 'photo') : event.crestPath ? 'crest' : 'fallback',
+    imageAlt: event.photo?.alt || (event.brotherhoodName ? `Escudo de ${event.brotherhoodName}` : ''),
+    category: 'devotions',
+    categoryLabel: event.eventTypeLabel || 'Convocatoria',
+    title: event.title,
+    place: event.municipality,
+  }
+}
+
+function EventCard({ event, isMine = false, onPhotoSaved, inDialog = false }) {
   const time = event.timeText || event.startTime || 'Hora por confirmar'
   const primaryAgent = event.agents.find((item) => item.isPrimary) || event.agents[0]
   const hasPage = hasCrewEventPage(event.detailHref)
   const caption = crewPhotoCaption(event.photo)
   return (
-    <article className={styles.card} id={event.anchor} data-photo={event.photo ? 'true' : undefined}>
+    <article className={`${styles.card} ${inDialog ? styles.dialogCard : ''}`} id={inDialog ? undefined : event.anchor} data-photo={event.photo ? 'true' : undefined}>
       <CardVisual event={event} editSlot={<CrewFrontEdit kind="photo" eventId={event.id} eventName={event.title} hasPhoto={Boolean(event.photo)} onSaved={(photo, alsoEventIds) => onPhotoSaved?.(event.id, photo, alsoEventIds)} />} />
 
       <div className={styles.cardHead}>
@@ -272,6 +288,7 @@ export default function CrewEventDirectory({ events: initialEvents, summary = nu
   // Foto recién guardada desde la web (#igualas-foto-front): se ve al momento
   // en su tarjeta y en la destacada, sin esperar a que se regenere la página.
   const [savedPhotos, setSavedPhotos] = useState({})
+  const [openEventId, setOpenEventId] = useState('')
   const sourceEvents = allEvents || initialEvents
   const events = useMemo(
     () => sourceEvents.map((item) => (Object.hasOwn(savedPhotos, item.id) ? { ...item, photo: savedPhotos[item.id] } : item)),
@@ -350,6 +367,8 @@ export default function CrewEventDirectory({ events: initialEvents, summary = nu
     if (!target.isUpcoming) setPhase('archive')
     setExpanded((current) => new Set([...current, target.monthKey]))
     setScrollTarget(anchor)
+    // Un enlace compartido abre la convocatoria en su ficha (HC-AGENDA-DIA-06).
+    setOpenEventId(target.id)
   }, [events, complete, loadAll, hashTick])
   const scrollTries = useRef(0)
   useEffect(() => {
@@ -404,6 +423,7 @@ export default function CrewEventDirectory({ events: initialEvents, summary = nu
   // La destacada no se repite como primera tarjeta de la lista sin filtros.
   const listed = phase === 'upcoming' && !hasFilters && featured ? filtered.filter((item) => item.id !== featured.id) : filtered
   const monthTotals = useMemo(() => (complete || !summary?.monthTotals ? null : new Map(Object.entries(summary.monthTotals))), [complete, summary])
+  const openEvent = openEventId ? events.find((item) => item.id === openEventId) || null : null
   const groups = previewMonthGroups(groupCrewByMonth(listed), { expanded, showAll: hasFilters, totals: monthTotals })
   const calendarDays = useMemo(() => (complete || !summary?.calendarDays ? crewTwoWeekCalendar(upcoming, today) : summary.calendarDays), [complete, summary, upcoming, today])
 
@@ -583,8 +603,24 @@ export default function CrewEventDirectory({ events: initialEvents, summary = nu
             {groups.map((group) => (
               <section className={styles.monthGroup} key={group.key} aria-labelledby={`crew-events-${group.key}`}>
                 <div className={styles.monthHeading}><h3 id={`crew-events-${group.key}`}>{group.label}</h3><span>{group.total}</span></div>
+                {/* Tablero del día (HC-AGENDA-DIA-06): foto o escudo en grande y, al
+                    tocar, la convocatoria completa en un diálogo. */}
+                <div className={`${board.grid} ${board.tileGrid}`}>
+                  {group.shown.map((event) => (
+                    <BoardTile
+                      key={event.id}
+                      id={event.anchor}
+                      visual={crewVisual(event)}
+                      onClick={() => { setOpenEventId(event.id); trackCrewOpen(event) }}
+                      typeLabel={event.eventTypeLabel}
+                      tag={[`${Number(event.dateParts.day) || ''} ${String(event.dateParts.month || '').toLowerCase()}`.trim(), event.startTime].filter(Boolean).join(' · ')}
+                      title={event.title}
+                      subline={[event.municipality, event.brotherhoodName].filter(Boolean).join(' · ')}
+                      mine={isMine(event)}
+                    />
+                  ))}
+                </div>
                 <div className={styles.list}>
-                  {group.shown.map((event) => <EventCard event={event} key={event.id} isMine={isMine(event)} onPhotoSaved={savePhoto} />)}
                   {group.hidden ? (
                     expanded.has(group.key) ? (
                       <button type="button" className={styles.moreButton} disabled aria-busy="true">Cargando las {group.hidden} restantes…</button>
@@ -602,6 +638,9 @@ export default function CrewEventDirectory({ events: initialEvents, summary = nu
           <div className={styles.filteredEmpty}><strong>No hay convocatorias con estos filtros</strong><span>Prueba con otra fecha, Hermandad o tipo de cita.</span></div>
         )}
       </section>
+      <AgendaActDialog item={openEvent} onClose={() => setOpenEventId('')} closeLabel="Volver a las igualás">
+        {openEvent ? <EventCard event={openEvent} isMine={isMine(openEvent)} onPhotoSaved={savePhoto} inDialog /> : null}
+      </AgendaActDialog>
     </div>
   )
 }

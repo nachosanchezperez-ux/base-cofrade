@@ -42,7 +42,7 @@ test('el hero de Imagen abarata el fondo duplicado y precarga el sujeto LCP', ()
 test('Glorias permite a Next optimizar las fotografías locales', () => {
   const source = read('components/GloryDirectory.js')
 
-  assert.doesNotMatch(source, /unoptimized=\{featured\.heroImagePath\.startsWith\('\/'\)\}/)
-  assert.doesNotMatch(source, /unoptimized=\{outing\.heroImagePath\.startsWith\('\/'\)\}/)
-  assert.match(source, /featured\.heroImagePath[\s\S]*\bpriority\b/)
+  assert.doesNotMatch(source, /unoptimized=/)
+  // La próxima salida carga su foto con prioridad.
+  assert.match(source, /<BoardTile\s+hero\s+priority/)
 })

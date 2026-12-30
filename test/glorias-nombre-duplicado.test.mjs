@@ -13,6 +13,6 @@ test('glorias: no se repite el nombre cuando el título coincide con la Hermanda
 })
 
 test('glorias: el listado, la destacada y la ficha usan la comprobación', () => {
-  assert.equal((readFileSync(new URL('../components/GloryDirectory.js', import.meta.url), 'utf8').match(/gloryRepeatsBrotherhood\(/g) || []).length, 4)
+  assert.equal((readFileSync(new URL('../components/GloryDirectory.js', import.meta.url), 'utf8').match(/gloryRepeatsBrotherhood\(/g) || []).length >= 3, true)
   assert.match(readFileSync(new URL('../app/procesiones-de-gloria/[slug]/page.js', import.meta.url), 'utf8'), /gloryRepeatsBrotherhood\(displayTitle, item\.brotherhoodName\)/)
 })

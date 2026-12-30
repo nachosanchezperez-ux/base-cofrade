@@ -262,3 +262,11 @@ button.twoWeeksDay:focus-visible{outline:3px solid #123a6733;outline-offset:2px}
 /* Un enlace a una convocatoria la deja a la vista, no bajo la cabecera fija. */
 .card,.featured{scroll-margin-top:96px}
 @media(max-width:720px){.card,.featured{scroll-margin-top:190px}}
+
+/* Convocatoria completa dentro del diálogo del tablero (HC-AGENDA-DIA-06). */
+.dialogCard.dialogCard {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}

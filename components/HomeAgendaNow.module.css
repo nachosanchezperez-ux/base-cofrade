@@ -550,3 +550,51 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Mismo lenguaje que el tablero del día de la Agenda (HC-AGENDA-DIA-06): los
+   periodos en la franja azul y la fecha de cada cita en una hoja azul. */
+.tabs {
+  padding: 6px;
+  border-radius: 14px;
+  background: #112339;
+}
+
+.tab {
+  color: #dfe5ee;
+}
+
+.tab b {
+  background: rgb(255 255 255 / .14);
+  color: #fff;
+}
+
+.tabActive {
+  background: #fff;
+  color: #112339;
+  box-shadow: none;
+}
+
+.tabActive b {
+  background: #112339;
+  color: #fff;
+}
+
+.tabNow {
+  color: #ffb3bf;
+}
+
+.leaf {
+  border-top: 0;
+  border-radius: 10px;
+  background: #112339;
+  color: #fff;
+}
+
+.row[data-live] .leaf {
+  background: #b01b32;
+}
+
+.leafWeekday,
+.leafMonth {
+  color: #c9d2de;
+}
