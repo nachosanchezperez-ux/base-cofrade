@@ -1197,9 +1197,17 @@ a.row {
 }
 
 /* Cabecera azul de una página de periodo: el H1 de la página va dentro. */
+.periodHeader {
+  min-width: 0;
+  overflow: hidden;
+}
+
 .periodHeader .headerTitle {
-  font-size: clamp(24px, 6.4vw, 28px);
-  line-height: 1.12;
+  /* La escala global de H1 (#hc-app, app/typography.css) usa ids. */
+  margin: 4px 0 0 !important;
+  font-size: clamp(24px, 6.4vw, 28px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.01em !important;
 }
 
 .periodHeader .periodSummary {
@@ -1250,7 +1258,7 @@ a.row {
   }
 
   .periodHeader .headerTitle {
-    font-size: 34px;
+    font-size: 34px !important;
   }
 
   .periodHeader .periodSummary {

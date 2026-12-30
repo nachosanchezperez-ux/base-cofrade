@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import AgendaBoardExplorer, { explorerDays } from '@/components/AgendaBoardExplorer'
+import AgendaBoardExplorer from '@/components/AgendaBoardExplorer'
+import { explorerDays } from '@/lib/agenda-board-days'
 import { agendaBoardItem } from '@/lib/agenda-board-item'
 import styles from './ContextAgendaSection.module.css'
 

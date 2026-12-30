@@ -5,10 +5,11 @@
 /* Tablero del día (HC-AGENDA-DIA-06): migas, cabecera azul y periodos arriba. */
 .boardTop{display:grid;gap:10px;padding-top:12px}
 .boardTop>nav:first-child{margin:0}
+.boardTop>*{min-width:0}
 
 /* Sin citas: qué se ha consultado y adónde ir. */
-.empty{padding:34px 0 40px;background:#f8fafb}
-.empty h2{margin:0;color:#102b47;font-family:Georgia,'Times New Roman',serif;font-size:clamp(26px,3.4vw,34px);font-weight:500;line-height:1.08}
+.empty{padding:24px 0 36px}
+.empty h2{margin:0;color:#112339;font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.15}
 .empty time{display:block;margin-top:8px;color:#a61931;font-size:13px;font-weight:850}
 .empty p{max-width:640px;margin:10px 0 0;color:#5f6e7a;font-size:13px;line-height:1.55}
 .emptyActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}

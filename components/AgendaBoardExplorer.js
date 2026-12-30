@@ -8,6 +8,7 @@ import useFollowedBrotherhoods from '@/components/useFollowedBrotherhoods'
 import { agendaItemBrotherhoodSlugs } from '@/lib/followed-brotherhoods'
 import { withAgendaTemporalDay } from '@/lib/agenda-temporal-display'
 import { buildAgendaDayBoard } from '@/lib/agenda-day-board'
+import { agendaItemOnDay } from '@/lib/agenda-board-days'
 import styles from './AgendaDayBoard.module.css'
 
 // Tablero del día fuera de la portada de la Agenda (HC-AGENDA-DIA-06): las
@@ -29,21 +30,6 @@ function dayTitle(day, today) {
     .format(new Date(`${day}T12:00:00Z`))
   const nice = label.charAt(0).toUpperCase() + label.slice(1)
   return day === today ? `Hoy · ${nice}` : nice
-}
-
-export function agendaItemOnDay(item, day) {
-  return Boolean(item?.date) && item.date <= day && (item.endDate || item.date) >= day
-}
-
-// Días del periodo con algún acto, en orden.
-export function explorerDays(items = [], { from = '', to = '' } = {}) {
-  const days = new Set()
-  for (const item of items) {
-    if (item.temporalDate) { days.add(item.temporalDate); continue }
-    // Varios días sin día de periodo: desde el primero que queda por delante.
-    if (item.date) days.add(from && item.date < from && (item.endDate || item.date) >= from ? from : item.date)
-  }
-  return [...days].filter((day) => (!from || day >= from) && (!to || day <= to)).sort()
 }
 
 export default function AgendaBoardExplorer({
