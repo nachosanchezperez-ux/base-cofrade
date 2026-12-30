@@ -2,7 +2,7 @@
 .page{min-height:100vh;background:#f6f4ef;color:#112339}
 .top{display:grid;gap:10px;padding-top:12px;padding-bottom:4px}
 .content{padding-top:20px;padding-bottom:56px}
-.heading{margin:18px 0 8px;color:#112339;font-size:20px;font-weight:800;line-height:1.2}
+.heading{margin:18px 0 8px;color:#112339;font-size:20px!important;font-weight:800;line-height:1.2!important;letter-spacing:0!important}
 .note{margin:0 0 6px;color:#5b6472;font-size:14px}
 .empty{margin:8px 0 0;color:#5b6472;font-size:15px}
 .pending{margin-top:28px}

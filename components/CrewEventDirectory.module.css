@@ -265,6 +265,11 @@ button.twoWeeksDay:focus-visible{outline:3px solid #123a6733;outline-offset:2px}
 
 /* Convocatoria completa dentro del diálogo del tablero (HC-AGENDA-DIA-06). */
 .dialogCard.dialogCard {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 64px 16px 28px;
   margin: 0;
   border: 0;
   border-radius: 0;

@@ -100,7 +100,7 @@ export function AgendaActSheet({ item, day, today, now, others = [], onOpen = ()
       </div>
       {others.length ? (
         <section className={boardStyles.sheetOthers} aria-label={`Otros actos de ${item.categoryLabel?.toLowerCase() || 'este tipo'}`}>
-          <h3>{item.category === 'devotions' ? 'Otros cultos y besamanos' : `Más ${item.categoryLabel?.toLowerCase() || 'actos'}`} {day === today ? 'hoy' : 'ese día'}</h3>
+          <h3>{item.category === 'devotions' ? 'Otros cultos y besamanos' : 'Otros actos del mismo tipo'} {day === today ? 'hoy' : 'ese día'}</h3>
           <div className={boardStyles.grid}>
             {others.map((other) => (
               <button type="button" key={other.key} className={boardStyles.hit} onClick={() => onOpen(other.item)}>

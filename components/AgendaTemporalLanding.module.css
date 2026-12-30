@@ -9,7 +9,7 @@
 
 /* Sin citas: qué se ha consultado y adónde ir. */
 .empty{padding:24px 0 36px}
-.empty h2{margin:0;color:#112339;font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.15}
+.empty h2{margin:0;color:#112339;font-size:clamp(20px,3vw,26px)!important;font-weight:800;line-height:1.15!important;letter-spacing:-.01em!important}
 .empty time{display:block;margin-top:8px;color:#a61931;font-size:13px;font-weight:850}
 .empty p{max-width:640px;margin:10px 0 0;color:#5f6e7a;font-size:13px;line-height:1.55}
 .emptyActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -17,10 +17,10 @@
 .emptyActions a[data-primary="true"]{border-color:#a61931;color:#fff;background:#a61931}
 
 /* Guías locales: continuación secundaria, tras el listado. */
-.localGuides{padding:26px 0 34px;border-top:1px solid #e3e7ea;background:#f8fafb}
+.localGuides{padding:26px 0 34px;border-top:1px solid #e3ded5}
 .localGuides header{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px}
 .localGuides header span{flex-basis:100%;color:#a61931;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-.localGuides h2{margin:0;color:#173047;font-size:17px;line-height:1.2}
+.localGuides h2{margin:0;color:#112339;font-size:18px!important;line-height:1.2!important;letter-spacing:0!important}
 .localGuides>div>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 .localGuides a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;min-width:0;min-height:54px;padding:11px;border:1px solid #e1e5e8;border-radius:12px;background:#fff;text-decoration:none}
 .localGuides a span{overflow:hidden;color:#173047;font-size:14px;font-weight:850;text-overflow:ellipsis;white-space:nowrap}
@@ -62,13 +62,13 @@
 .keyDays small { color: #5b6670; font-size: 13px; }
 
 /* Igualás y ensayos del periodo (#agenda-rapidos): lista compacta, hora a la izquierda. */
-.crewCalls{padding:18px 0 6px;background:#fff}
+.crewCalls{padding:16px 0 6px}
 .crewCalls header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
-.crewCalls h2{margin:0;color:#102b47;font-family:Georgia,'Times New Roman',serif;font-size:clamp(21px,2.6vw,27px);font-weight:500;line-height:1.15}
+.crewCalls h2{margin:0;color:#112339;font-size:18px!important;font-weight:800;line-height:1.2!important;letter-spacing:-.01em!important}
 .crewCalls header a{flex:0 0 auto;color:#a61931;font-size:14px;font-weight:850;text-decoration:none}
 .crewCalls ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.crewCalls li a{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:center;padding:11px 14px;border:1px solid #e1e7ec;border-left:3px solid #a61931;border-radius:12px;background:#f8fafb;color:#102b47;text-decoration:none}
-.crewCalls li a:hover{border-color:#c9d3db;border-left-color:#a61931}
+.crewCalls li a{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:center;padding:11px 14px;border:1px solid #e3ded5;border-radius:12px;background:#fff;color:#112339;text-decoration:none}
+.crewCalls li a:hover{border-color:#112339}
 .crewCalls time{display:grid;gap:2px;color:#102b47;font-size:16px;font-weight:900;line-height:1.1}
 .crewCalls time small{color:#7b8996;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
 .crewCalls li span{display:grid;gap:3px;min-width:0}

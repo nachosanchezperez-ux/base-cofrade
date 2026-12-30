@@ -4,7 +4,7 @@
 .section{scroll-margin-top:150px;padding:20px 0 48px}
 .header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
 .header>div>span{display:block;color:#a51d34;font-size:12px;font-weight:800}
-.header h2{margin:2px 0 0;color:#112339;font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.header h2{margin:2px 0 0;color:#112339;font-size:20px!important;font-weight:800;line-height:1.2!important;letter-spacing:-.01em!important}
 .header>strong{flex:none;color:#5b6472;font-size:13px;font-weight:700}
 
 /* Compartir el periodo entero (#agenda-compartir). */
@@ -26,5 +26,5 @@
 }
 
 @media (min-width:1024px){
-  .header h2{font-size:22px}
+  .header h2{font-size:22px!important}
 }

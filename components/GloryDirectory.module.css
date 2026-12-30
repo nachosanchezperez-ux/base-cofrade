@@ -728,6 +728,13 @@
   margin-bottom: 28px;
 }
 
+.featuredBoard h2 {
+  margin: 4px 0 0;
+  font-size: 20px !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+}
+
 .featuredBoard .tileLink,
 .tileLink {
   justify-self: start;
@@ -750,4 +757,13 @@
   .featuredBoard {
     max-width: 760px;
   }
+}
+
+/* «ENERO DE 2027» → «Enero de 2027», como en la Agenda. */
+.months h3 {
+  text-transform: lowercase;
+}
+
+.months h3::first-letter {
+  text-transform: uppercase;
 }
