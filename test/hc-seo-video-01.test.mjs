@@ -157,12 +157,13 @@ test('el reproductor va en el HTML, sin autoplay, y respeta el rechazo', () => {
   assert.doesNotMatch(player, /autoplay/i)
   assert.match(player, /useSyncExternalStore/)
   assert.match(player, /ANALYTICS_CONSENT_EVENT/)
-  // Antes de hidratar: marca antes del iframe y retirada de src después.
-  assert.ok(player.indexOf('html={MARK_SCRIPT}') < player.indexOf('<iframe'))
-  assert.ok(player.indexOf('html={STRIP_SCRIPT}') > player.indexOf('<iframe'))
-  // Chrome descarga los iframes con display:none aunque sean «lazy».
-  const css = read('components/MarchMainVideo.module.css')
-  assert.doesNotMatch(css, /iframe \{\s*display: none/)
+  // El iframe nace sin src: así ningún navegador puede empezar a cargarlo antes
+  // de saber si se rechazó (los hay que no aplazan los iframes «lazy»).
+  const iframe = player.slice(player.indexOf('<iframe'), player.indexOf('/>', player.indexOf('<iframe')))
+  assert.match(iframe, /data-src=\{video\.embedUrl\}/)
+  assert.doesNotMatch(iframe, /\ssrc=/)
+  assert.ok(player.indexOf('html={LOAD_SCRIPT}') > player.indexOf('<iframe'))
+  assert.match(player, /!=='denied'/)
 })
 
 test('el pie del vídeo conserva el enlace a la banda que lo interpreta', () => {

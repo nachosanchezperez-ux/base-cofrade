@@ -13,12 +13,11 @@ import styles from './MarchMainVideo.module.css'
 // porque Google no ve los vídeos que hay que pulsar para cargar. Nunca se
 // reproduce solo.
 //
-// Quien rechazó las cookies no conecta con YouTube hasta que lo pide. Antes de
-// hidratar lo aplican dos scripts en línea: el primero marca el marco (el CSS
-// saca el iframe de la vista y, al ser «lazy», no se descarga) y el segundo le
-// quita la dirección. No vale display:none: Chrome descarga esos iframes.
-const MARK_SCRIPT = `try{if(localStorage.getItem('${ANALYTICS_CONSENT_KEY}')==='denied')document.currentScript.parentElement.dataset.consent='denied'}catch(e){}`
-const STRIP_SCRIPT = `(function(p){if(p.dataset.consent==='denied')p.querySelector('iframe').removeAttribute('src')})(document.currentScript.parentElement)`
+// Quien rechazó las cookies no conecta con YouTube hasta que lo pide. El iframe
+// nace sin dirección (data-src) y el script en línea se la pone al leer la
+// página, salvo rechazo. Ponerla y quitarla después no basta: hay navegadores que
+// no aplazan los iframes «lazy» y empiezan a cargarlos al momento.
+const LOAD_SCRIPT = `(function(f){var c=null;try{c=localStorage.getItem('${ANALYTICS_CONSENT_KEY}')}catch(e){}if(c!=='denied')f.src=f.dataset.src})(document.currentScript.parentElement.querySelector('iframe'))`
 
 // Se ejecuta solo en el HTML del servidor; al navegar dentro de la web manda React.
 function InlineScript({ html }) {
@@ -47,27 +46,30 @@ const dateFormat = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'lo
 
 export default function MarchMainVideo({ video, marchName }) {
   const choice = useSyncExternalStore(subscribe, readChoice, serverChoice)
-  const [requested, setRequested] = useState(false)
-  const frameRef = useRef(null)
-  const blocked = choice === 'denied' && !requested
+  // El permiso vale solo para este vídeo.
+  const [requested, setRequested] = useState('')
+  const iframeRef = useRef(null)
+  const blocked = choice === 'denied' && requested !== video.embedUrl
 
-  // React ya manda: se retira la marca del script en línea.
+  // Al navegar dentro de la web o al dar permiso no hay script en línea.
   useEffect(() => {
-    if (choice !== 'server') delete frameRef.current?.dataset.consent
-  }, [choice, requested])
+    const iframe = iframeRef.current
+    if (choice !== 'server' && iframe && !iframe.hasAttribute('src')) iframe.src = iframe.dataset.src
+  }, [choice, blocked, video.embedUrl])
 
   return (
     <figure className={styles.video}>
-      <div className={styles.frame} ref={frameRef} suppressHydrationWarning>
-        <InlineScript html={MARK_SCRIPT} />
+      <div className={styles.frame}>
         {blocked ? (
           <div className={styles.blocked}>
             <p>Has rechazado las cookies. Este vídeo se carga desde YouTube, que puede recibir datos técnicos de tu visita.</p>
-            <button type="button" onClick={() => setRequested(true)}>Cargar el vídeo</button>
+            <button type="button" onClick={() => setRequested(video.embedUrl)}>Cargar el vídeo</button>
           </div>
         ) : (
           <iframe
-            src={video.embedUrl}
+            key={video.embedUrl}
+            ref={iframeRef}
+            data-src={video.embedUrl}
             title={`Vídeo de ${marchName}: ${video.name}`}
             width="1280"
             height="720"
@@ -78,7 +80,7 @@ export default function MarchMainVideo({ video, marchName }) {
             suppressHydrationWarning
           />
         )}
-        <InlineScript html={STRIP_SCRIPT} />
+        <InlineScript html={LOAD_SCRIPT} />
       </div>
       <figcaption>
         <span>{video.name}</span>

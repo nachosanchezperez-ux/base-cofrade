@@ -18,11 +18,6 @@
   border: 0;
 }
 
-/* Fuera de la vista por abajo: así «lazy» no lo descarga (display:none sí). */
-.frame[data-consent='denied'] iframe {
-  transform: translateY(20000px);
-}
-
 .blocked {
   display: grid;
   height: 100%;
