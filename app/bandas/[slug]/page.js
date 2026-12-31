@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
+import YoutubeFrame from '@/components/YoutubeFrame'
 import SourcesBlock from '@/components/SourcesBlock'
 import ContributeToEntity from '@/components/ContributeToEntity'
 import OfficialLinks from '@/components/OfficialLinks'
@@ -572,7 +573,7 @@ export default async function BandDetailPage({ params }) {
                 const embed = youtubeEmbedUrl(item.videoUrl)
                 return (
                   <article className={styles.premiereCard} key={item.id}>
-                    {embed ? <div className={styles.videoWrap}><iframe src={embed} title={`${item.title}, de ${item.composerName}`} loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div> : null}
+                    {embed ? <YoutubeFrame className={styles.videoWrap} src={embed} title={`${item.title}, de ${item.composerName}`} /> : null}
                     <div className={styles.premiereCopy}>
                       <span>{item.type || 'Novedad musical'}</span>
                       <h4>{item.title}</h4>
