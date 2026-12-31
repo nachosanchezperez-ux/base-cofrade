@@ -41,6 +41,6 @@ test('no se funden dedicatorias con fecha distinta ni con texto propio', () => {
 test('la ficha usa la fusión y pinta la Hermandad bajo la Imagen', () => {
   const loader = read('lib/supabase/public-marches.js')
   assert.match(loader, /mergeMarchDedications\(dedications\.map/)
-  assert.match(loader, /public-march-detail-v6-dedicatorias/)
+  assert.match(loader, /public-march-detail-v7-video/)
   assert.match(read('app/marchas/[slug]/page.js'), /Hermandad · \{dedication\.brotherhood\.href/)
 })

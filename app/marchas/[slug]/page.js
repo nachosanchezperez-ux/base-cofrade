@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
+import MarchMainVideo from '@/components/MarchMainVideo'
 import SiteBreadcrumb from '@/components/SiteBreadcrumb'
 import EntityLastUpdated from '@/components/EntityLastUpdated'
 import { EntityChapters, chapterNavItems } from '@/components/EntityChapters'
 import { getPublicMarchBySlug } from '@/lib/supabase/public-marches'
 import { groupReleasesForDisplay } from '@/lib/bands/discography'
+import { listeningsWithoutMainVideo, marchVideoJsonLd } from '@/lib/march-video'
 import { absoluteUrl, breadcrumbJsonLd, marchHeadingByline, marchSeoTitle, socialMetadata } from '@/lib/seo'
 import styles from './marcha.module.css'
 
@@ -96,6 +98,8 @@ export default async function MarchDetailPage({ params }) {
   const headingByline = marchHeadingByline(march.authors.filter((author) => author.role === 'composer').map((author) => author.name))
 
   const palette = march.palette || {}
+  // El vídeo principal va arriba; en «Escuchar» quedan las demás versiones.
+  const listenings = listeningsWithoutMainVideo(march.listenings, march.video)
   const hasFicha = Boolean(march.compositionYear || march.musicType || march.premiere || march.premiereBand)
   const identityBlocks = [hasFicha, march.authors.length > 0, march.dedications.length > 0].filter(Boolean).length
   const crucetasVisible = march.repertoireHistory.length > CRUCETAS_FOLD_THRESHOLD
@@ -106,7 +110,7 @@ export default async function MarchDetailPage({ params }) {
   // Cifras como accesos a su sección; ninguna a 0 (decisión 19/10/2026).
   const metrics = [
     { href: '#crucetas', count: march.documentedPerformances, label: metricLabel(march.documentedPerformances, 'interpretación documentada', 'interpretaciones documentadas') },
-    { href: '#escuchar', count: march.listenings.length, label: metricLabel(march.listenings.length, 'escucha disponible', 'escuchas disponibles') },
+    { href: '#escuchar', count: listenings.length, label: metricLabel(listenings.length, 'escucha disponible', 'escuchas disponibles') },
     { href: '#discografia', count: march.discographyHistory.length, label: metricLabel(march.discographyHistory.length, 'aparición discográfica', 'apariciones discográficas') },
   ].filter((metric) => metric.count > 0)
 
@@ -147,6 +151,8 @@ export default async function MarchDetailPage({ params }) {
           }),
       }} />
 
+      {march.video ? <JsonLd data={marchVideoJsonLd(march.video, absoluteUrl(march.href))} /> : null}
+
       <header className={styles.hero} aria-labelledby="entity-hero-title">
         <div className={`shell ${styles.heroShell}`}>
           <SiteBreadcrumb
@@ -157,13 +163,14 @@ export default async function MarchDetailPage({ params }) {
             tone="dark"
             showAccent={false}
           />
-          <div className={styles.heroBody}>
+          <div className={styles.heroBody} data-has-video={march.video ? 'true' : undefined}>
             <span>{march.workType}</span>
             {/* Hay varias «Esperanza» o «Macarena»: el compositor forma parte del H1. */}
             <h1 id="entity-hero-title">
               {march.name}
               {headingByline ? <span className={styles.titleQualifier}><span className="sr-only">, </span>{headingByline}</span> : null}
             </h1>
+            {march.video ? <MarchMainVideo video={march.video} marchName={march.name} /> : null}
             {march.summary ? <p>{march.summary}</p> : null}
           </div>
           {metrics.length ? (
@@ -184,7 +191,7 @@ export default async function MarchDetailPage({ params }) {
         name={march.name}
         items={chapterNavItems([
           { id: 'resumen', label: 'Inicio', icon: 'inicio', show: Boolean(identityBlocks) },
-          { id: 'escuchar', label: 'Escuchar', icon: 'escuchar', show: march.listenings.length > 0 },
+          { id: 'escuchar', label: 'Escuchar', icon: 'escuchar', show: listenings.length > 0 },
           { id: 'crucetas', label: 'Crucetas', icon: 'cortejo', show: march.repertoireHistory.length > 0 },
           { id: 'discografia', label: 'Discografía', icon: 'disco', show: march.discographyHistory.length > 0 },
         ])}
@@ -220,12 +227,12 @@ export default async function MarchDetailPage({ params }) {
         </section>
       ) : null}
 
-      {march.listenings.length ? (
+      {listenings.length ? (
         <section className={styles.listenSection} id="escuchar" data-chapter="escuchar">
           <div className="shell">
             <header className={styles.sectionHeading}><h2>Escuchar la marcha</h2></header>
             <div className={styles.listenGrid}>
-              {march.listenings.map((listening) => (
+              {listenings.map((listening) => (
                 <article className={styles.listenCard} key={listening.url}>
                   <a
                     className={styles.listenPlay}
