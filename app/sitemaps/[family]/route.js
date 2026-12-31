@@ -1,4 +1,5 @@
 import { getPublicSitemapSegmentEntries } from '@/app/sitemap';
+import { getMarchVideoSitemapEntries } from '@/lib/supabase/march-videos';
 import {
   renderSitemapXml,
 } from '@/lib/seo-sitemap-segments';
@@ -10,7 +11,11 @@ export const revalidate = 900;
 export async function GET(_request, { params }) {
   const { family } = await params;
   const segment = family.endsWith('.xml') ? family.slice(0, -4) : family;
-  const entries = await getPublicSitemapSegmentEntries(segment);
+  // Vídeos: repite URL de Marchas con sus datos de vídeo, por eso no es una
+  // familia más del reparto (cada URL pertenece a una sola).
+  const entries = segment === 'videos'
+    ? await getMarchVideoSitemapEntries()
+    : await getPublicSitemapSegmentEntries(segment);
 
   if (!entries) {
     return new Response('Sitemap no encontrado', { status: 404 });
