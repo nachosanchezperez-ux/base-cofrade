@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
   activeMarchVideoEntry,
+  activeMarchVideoKey,
   listeningsWithoutMainVideo,
   marchVideoIssues,
   marchVideoJsonLd,
@@ -77,11 +78,22 @@ test('el registro del piloto es íntegro: sin duplicados y con todos los datos v
   for (const item of MARCH_VIDEOS) assert.deepEqual(marchVideoIssues(item), [], item.slug)
 })
 
-test('primera fase: solo Soberana Entrega está activa', () => {
+test('piloto completo: cinco fichas activas y ninguna más', () => {
   assert.deepEqual(
-    MARCH_VIDEOS.filter((item) => item.active).map((item) => item.slug),
-    ['marcha-soberana-entrega-miguel-angel-font-morgado'],
+    MARCH_VIDEOS.filter((item) => item.active).map((item) => item.videoId).sort(),
+    ['Ae_kZJHwFnA', 'RwI7D1qz89M', 'WUR4mdiIXhc', 'WrEa2WtSHIQ', 'uBViSM3aGig'].sort(),
   )
+  // «¡Reina!» no tiene miniatura grande: YouTube devuelve un relleno de 120×90.
+  assert.match(MARCH_VIDEOS.find((item) => item.videoId === 'WrEa2WtSHIQ').thumbnailUrl, /hqdefault\.jpg$/)
+})
+
+test('activar una ficha renueva su caché y la del sitemap, no las demás', () => {
+  const registry = [{ ...entry, slug: 'a' }, { ...entry, marchId: 'm2', slug: 'b', active: false }]
+  assert.equal(activeMarchVideoKey('a', registry), 'RwI7D1qz89M')
+  assert.equal(activeMarchVideoKey('b', registry), '')
+  assert.equal(activeMarchVideoKey('sin-video', registry), '')
+  assert.match(read('lib/supabase/public-marches.js'), /activeMarchVideoKey\(slug\)/)
+  assert.match(read('lib/supabase/march-videos.js'), /activeMarchVideoKey\(item\.slug\)/)
 })
 
 test('VideoObject lleva los datos verificados y se vincula a la composición', () => {
