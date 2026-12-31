@@ -3,55 +3,8 @@
 }
 
 .frame {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 14px;
-  background: #07131f;
-}
-
-.frame iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.blocked {
-  display: grid;
-  height: 100%;
-  align-content: center;
-  justify-items: center;
-  gap: 14px;
-  padding: 16px;
-  text-align: center;
-}
-
-.frame .blocked p {
-  max-width: 44ch;
-  margin: 0;
-  color: rgba(255, 255, 255, .86);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.blocked button {
-  min-height: 44px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 999px;
-  color: #102943;
-  background: #fff;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.blocked button:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
 }
 
 .video figcaption {

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import YoutubeFrame from '@/components/YoutubeFrame'
 import { isExtraordinaryEvent } from '@/lib/brotherhood-extraordinary-events'
 import BrotherhoodOutingImage from './BrotherhoodOutingImage'
 import styles from './BrotherhoodOutingsSection.module.css'
@@ -144,16 +145,7 @@ function Video({ outing }) {
         <div><span>Archivo audiovisual</span><strong>{outing.video.titulo}</strong></div>
         {outing.video.autor ? <small>Canal oficial · {outing.video.autor}</small> : null}
       </div>
-      <div className={styles.videoFrame}>
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(outing.video.id)}?rel=0`}
-          title={outing.video.titulo}
-          loading="lazy"
-          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-        />
-      </div>
+      <YoutubeFrame className={styles.videoFrame} src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(outing.video.id)}?rel=0`} title={outing.video.titulo} />
       <a href={outing.video.url} target="_blank" rel="noreferrer">Ver en el canal de la Hermandad ↗</a>
     </aside>
   )

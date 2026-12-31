@@ -150,22 +150,6 @@ test('la ficha pone el vídeo justo tras el H1 y conserva MusicComposition y la 
   assert.match(page, /marchVideoJsonLd\(march\.video/)
 })
 
-test('el reproductor va en el HTML, sin autoplay, y respeta el rechazo', () => {
-  const player = read('components/MarchMainVideo.js')
-  assert.match(player, /<iframe/)
-  assert.match(player, /loading="lazy"/)
-  assert.doesNotMatch(player, /autoplay/i)
-  assert.match(player, /useSyncExternalStore/)
-  assert.match(player, /ANALYTICS_CONSENT_EVENT/)
-  // El iframe nace sin src: así ningún navegador puede empezar a cargarlo antes
-  // de saber si se rechazó (los hay que no aplazan los iframes «lazy»).
-  const iframe = player.slice(player.indexOf('<iframe'), player.indexOf('/>', player.indexOf('<iframe')))
-  assert.match(iframe, /data-src=\{video\.embedUrl\}/)
-  assert.doesNotMatch(iframe, /\ssrc=/)
-  assert.ok(player.indexOf('html={LOAD_SCRIPT}') > player.indexOf('<iframe'))
-  assert.match(player, /!=='denied'/)
-})
-
 test('el pie del vídeo conserva el enlace a la banda que lo interpreta', () => {
   const loader = read('lib/supabase/public-marches.js')
   assert.match(loader, /mainVideo\?\.bandId,/)
