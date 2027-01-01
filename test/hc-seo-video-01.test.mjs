@@ -87,6 +87,16 @@ test('piloto completo: cinco fichas activas y ninguna más', () => {
   assert.match(MARCH_VIDEOS.find((item) => item.videoId === 'WrEa2WtSHIQ').thumbnailUrl, /hqdefault\.jpg$/)
 })
 
+test('segundo lote (HC-SEO-VIDEO-03): cinco fichas preparadas, sin activar', () => {
+  const pending = MARCH_VIDEOS.filter((item) => !item.active)
+  assert.deepEqual(
+    pending.map((item) => item.videoId).sort(),
+    ['-QWKNslapww', 'CFZlQIR67xM', 'EyEbK6QCPCk', 'OFUuMuDte3w', 'n7nckOZQceI'].sort(),
+  )
+  for (const item of pending) assert.equal(activeMarchVideoEntry(item.marchId), null, item.slug)
+  assert.equal(new Set(MARCH_VIDEOS.map((item) => item.slug)).size, 10)
+})
+
 test('activar una ficha renueva su caché y la del sitemap, no las demás', () => {
   const registry = [{ ...entry, slug: 'a' }, { ...entry, marchId: 'm2', slug: 'b', active: false }]
   assert.equal(activeMarchVideoKey('a', registry), 'RwI7D1qz89M')
