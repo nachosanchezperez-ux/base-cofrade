@@ -1,27 +1,18 @@
 'use client'
 
-import { eventScheduleChange } from '@/lib/event-schedule-change'
-import { agendaScheduleDateLabel } from '@/lib/agenda-schedule-steps'
 import EventScheduleNotice from '@/components/EventScheduleNotice'
-import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { agendaRelativeDayLabel, readSavedAgendaFilter, sameAgendaFilter, savedAgendaFilterLabel, writeSavedAgendaFilter } from '@/lib/agenda-saved-filter'
 import { agendaLocationMatches, agendaMunicipalityOptions } from '@/lib/agenda-cofrade-location'
 import { getProcessionLiveState } from '@/lib/procession-live-status'
 import { isAgendaItemOver } from '@/lib/agenda-clock'
-import { agendaTemporalDateInfo, agendaTemporalRangeDate, withAgendaTemporalDay } from '@/lib/agenda-temporal-display'
-import { agendaEventAnchor, agendaDirectionsHref, isOutingEvent, schedulePrecision, scheduleTimeHint } from '@/lib/agenda-event-presentation'
-import { agendaItemShare } from '@/lib/share'
+import { agendaTemporalRangeDate, withAgendaTemporalDay } from '@/lib/agenda-temporal-display'
+import { agendaEventAnchor } from '@/lib/agenda-event-presentation'
 import { agendaInitialStateFromParams } from '@/lib/agenda-cofrade-url-state'
 import { AGENDA_VIEW_STATE_KEY, agendaFilterSearch, agendaHashAfterFilterChange, agendaRestoreScrollTop, readAgendaView, serializeAgendaView } from '@/lib/agenda-view-state'
-import AgendaEventThread from '@/components/AgendaEventThread'
-import FrontPhotoEdit from '@/components/FrontPhotoEdit'
-import { agendaPhotoEditTarget } from '@/lib/agenda-event-photo'
-import ShareActions from '@/components/ShareActions'
-import { ConcertRepertoire, EventActions, EventFollow, EventRoute, trackAgendaEventOpen } from '@/components/AgendaActDetailParts'
+import { trackAgendaEventOpen } from '@/components/AgendaActDetailParts'
 import { AgendaActDialog, AgendaActSheet, sameKindOthers } from '@/components/AgendaActSheet'
-import HomeDiscoverIcon from '@/components/HomeDiscoverIcon'
 import useFollowedBrotherhoods from '@/components/useFollowedBrotherhoods'
 import { agendaPriorityTier } from '@/lib/agenda-priority'
 import { agendaItemBrotherhoodSlugs } from '@/lib/followed-brotherhoods'
@@ -30,10 +21,8 @@ import { followedCalendarPath } from '@/lib/agenda-ics-links'
 import followStyles from './AgendaMyBrotherhoods.module.css'
 import { trackEvent } from '@/lib/analytics/client'
 import styles from './AgendaCofradeDirectoryV4.module.css'
-import concertStyles from './AgendaCofradeDirectoryV4Concerts.module.css'
-import visualStyles from './AgendaCofradeDirectoryV4Visuals.module.css'
 import mobileStyles from './AgendaCofradeDirectoryMobile.module.css'
-import { agendaJointPart, agendaJointSummary, groupAgendaDays, isPasacallesJoint, pasacallesProgramme } from '@/lib/agenda-day-groups'
+import { groupAgendaDays } from '@/lib/agenda-day-groups'
 import { AgendaDayBoardSection, AgendaDayHeader, AgendaKindTabs } from '@/components/AgendaDayBoard'
 import { boardWeek, buildAgendaDayBoard } from '@/lib/agenda-day-board'
 import { isAgendaDayPeriod } from '@/lib/agenda-cofrade-url-state'
@@ -54,15 +43,6 @@ const categoryOptions = [
 // La agenda completa pintaba más de 100 tarjetas (~700 KB de HTML). Se muestran
 // por tandas; el resto llega con «Ver más», al elegir un mes o desde un enlace.
 const AGENDA_PAGE_SIZE = 24
-
-const visualFallbacks = {
-  processions: { icon: 'step', label: 'Procesión' },
-  transfers: { icon: 'step', label: 'Traslado' },
-  rosaries: { icon: 'image', label: 'Rosario' },
-  romeries: { icon: 'step', label: 'Romería' },
-  devotions: { icon: 'image', label: 'Culto' },
-  concerts: { icon: 'band', label: 'Concierto' },
-}
 
 function addDays(value, amount) {
   const date = new Date(`${value}T12:00:00Z`)
@@ -111,15 +91,6 @@ function compareDisplayItems(first, second) {
     .localeCompare(`${second?.temporalDate || second?.date || '9999-12-31'}|${agendaPriorityTier(second)}|${second?.startTime || '23:59'}`)
 }
 
-// Un acto dentro de una tarjeta conjunta: se abre también el desplegable que lo contiene.
-function openAncestors(element) {
-  let parent = element?.parentElement?.closest('details')
-  while (parent) {
-    parent.open = true
-    parent = parent.parentElement?.closest('details')
-  }
-}
-
 function groupByMonth(items) {
   const groups = []
   const byKey = new Map()
@@ -150,68 +121,7 @@ function monthAnchor(key) {
   return `agenda-v4-${String(key || 'sin-fecha').replace(/[^a-z0-9-]/gi, '-')}`
 }
 
-const EVENT_VISUAL_SIZE = 128
-// Mismo estilo en línea que next/image aplica con `fill`.
-const EVENT_VISUAL_FILL_STYLE = Object.freeze({
-  position: 'absolute',
-  height: '100%',
-  width: '100%',
-  left: 0,
-  top: 0,
-  right: 0,
-  bottom: 0,
-  color: 'transparent',
-})
 
-function EventVisual({ item }) {
-  const fallback = item.imageFallbackPath || ''
-  const [src, setSrc] = useState(item.imagePath || fallback)
-  const [kind, setKind] = useState(item.imageKind || (src ? 'crest' : 'fallback'))
-  const emptyVisual = visualFallbacks[item.category] || { icon: 'agenda', label: 'Acto' }
-  // Lápiz de la foto de la imagen titular (HC-AGENDA-LAPIZ-01): solo con la
-  // sesión del Panel; el público no ve ni descarga nada más.
-  const edit = agendaPhotoEditTarget(item)
-  const pencil = edit ? <FrontPhotoEdit kind="image" placement="agenda" targetId={edit.id} targetName={edit.name} hasPhoto={edit.hasPhoto} /> : null
-
-  if (!src) {
-    return (
-      <div className={`${styles.cardVisual} ${visualStyles.visualContainer} ${mobileStyles.visual} ${visualStyles.fallbackFrame}`}>
-        <span className={visualStyles.fallbackMark} aria-hidden="true"><HomeDiscoverIcon name={emptyVisual.icon} /></span>
-        <small aria-hidden="true">{emptyVisual.label}</small>
-        {pencil}
-      </div>
-    )
-  }
-
-  function handleError() {
-    if (fallback && src !== fallback) {
-      setSrc(fallback)
-      setKind('crest')
-      return
-    }
-    setSrc('')
-    setKind('fallback')
-  }
-
-  return (
-    <div className={`${styles.cardVisual} ${visualStyles.visualContainer} ${mobileStyles.visual} ${kind === 'photo' ? visualStyles.photoFrame : visualStyles.crestFrame}`}>
-      {/* Tamaño fijo con el mismo estilo que aplica `fill`: la imagen se ve igual,
-          pero el srcset pasa de ~16 anchos (16–3840 px) a 1x/2x. Se muestra a 126 px
-          como máximo. */}
-      <Image
-        key={src}
-        src={src}
-        alt={item.imageAlt || ''}
-        width={EVENT_VISUAL_SIZE}
-        height={EVENT_VISUAL_SIZE}
-        style={EVENT_VISUAL_FILL_STYLE}
-        className={kind === 'photo' ? styles.cardPhoto : styles.cardCrest}
-        onError={handleError}
-      />
-      {pencil}
-    </div>
-  )
-}
 
 export default function AgendaCofradeDirectoryV4({
   items,
@@ -271,10 +181,7 @@ export default function AgendaCofradeDirectoryV4({
     } catch {}
   }, [period, category, territory, municipality, mineOnly])
 
-  function openEvent(item) {
-    const detail = document.getElementById(`${agendaEventAnchor(item)}-detail`)
-    if (detail) { openAncestors(detail); detail.open = true; detail.querySelector('summary')?.focus() }
-  }
+  const [detailItem, setDetailItem] = useState(null)
 
   useEffect(() => {
     function openSharedEvent() {
@@ -282,18 +189,16 @@ export default function AgendaCofradeDirectoryV4({
       if (!id.startsWith('acto-')) return
       const item = items.find((entry) => agendaEventAnchor(entry) === id)
       if (!item) return
+      // Un enlace compartido abre la ficha del acto directamente (HC-AGENDA-DIA-07),
+      // sin cambiar el día ni los filtros que el lector tenía.
       keepHashOnce.current = true
-      setPeriod('upcoming'); setCategory('all'); setTerritory('all'); setMunicipality(''); setMineOnly(false)
-      setVisibleCount(Number.POSITIVE_INFINITY)
-      window.requestAnimationFrame(() => {
-        const detail = document.getElementById(`${id}-detail`)
-        if (detail) { openAncestors(detail); detail.open = true; detail.querySelector('summary')?.focus(); document.getElementById(id)?.scrollIntoView({ block: 'start' }) }
-      })
+      const visibleDate = item.date < today && (item.endDate || item.date) >= today ? today : item.date
+      setDetailItem(visibleDate ? withAgendaTemporalDay(item, visibleDate) : item)
     }
     openSharedEvent()
     window.addEventListener('hashchange', openSharedEvent)
     return () => window.removeEventListener('hashchange', openSharedEvent)
-  }, [items])
+  }, [items, today])
 
 
   useEffect(() => {
@@ -385,7 +290,6 @@ export default function AgendaCofradeDirectoryV4({
   }, [boardMode, filtered, liveNow, period, today])
 
   // Ficha completa de un acto del tablero: la misma tarjeta de siempre, abierta.
-  const [detailItem, setDetailItem] = useState(null)
   const openBoardItem = useCallback((item) => {
     setDetailItem(item)
     trackAgendaEventOpen(item)
@@ -541,136 +445,10 @@ export default function AgendaCofradeDirectoryV4({
       root?.removeEventListener('click', onClick, true)
     }
   }, [saveView])
-  function renderCard(item, { title = item.title } = {}) {
-                    const displayDateInfo = item.temporalDateInfo || item.dateInfo || agendaTemporalDateInfo(item.date)
-                    const cardLiveState = ['processions', 'transfers', 'rosaries'].includes(item.category)
-                      ? getProcessionLiveState({
-                          date: item.date,
-                          endDate: item.endDate,
-                          startTime: item.startTime,
-                          endTime: item.endTime,
-                        }, liveNow)
-                      : { state: 'upcoming', isLive: false }
-
-                    return (
-                    <article className={`${styles.card} ${visualStyles.visualCard} ${mobileStyles.card} ${item.category === 'concerts' ? concertStyles.concertCard : ''} ${cardLiveState.isLive ? styles.cardLive : ''}`} key={item.key} id={agendaEventAnchor(item)} data-category={item.category} data-live={cardLiveState.isLive ? 'true' : undefined}>
-                      <time className={`${styles.dateBlock} ${mobileStyles.dateBlock}`} dateTime={item.temporalDate || item.date || undefined}>
-                        <em className={mobileStyles.weekday}>{displayDateInfo.weekdayLabel?.split(',')[0]?.split(' ')[0]}</em>
-                        <strong>{displayDateInfo.day}</strong>
-                        <span>{displayDateInfo.month}</span>
-                        {displayDateInfo.year && String(displayDateInfo.year) !== currentYear ? <small>{displayDateInfo.year}</small> : null}
-                      </time>
-                      <div className={`${styles.cardBody} ${mobileStyles.cardBody}`}>
-                        {eventScheduleChange(item).status !== 'rescheduled' ? <EventScheduleNotice item={item} /> : null}
-                        {isOutingEvent(item) && !item.timeText ? (
-                          <div className={mobileStyles.outingTimes}>
-                            <div><span>Salida</span><strong>{item.startTime || scheduleTimeHint(item.schedule, 'departure') || 'Por confirmar'}</strong><small>{schedulePrecision(item.schedule, 'departure')}</small></div>
-                            <div><span>Entrada</span><strong>{item.endTime || scheduleTimeHint(item.schedule, 'arrival') || 'Por confirmar'}</strong><small>{schedulePrecision(item.schedule, 'arrival')}</small></div>
-                          </div>
-                        ) : (() => {
-                          // Sin hora concreta («Según calendario anual», «Por confirmar»), el
-                          // horario va como texto normal: no merece el mayor peso de la tarjeta.
-                          const scheduleText = item.timeText || (item.startTime ? `${item.startTime}${item.endTime ? `–${item.endTime}` : ''} h` : 'Por confirmar')
-                          const literal = !/\d{1,2}[:.]\d{2}/.test(scheduleText)
-                          return <span className={mobileStyles.schedule} data-literal={literal ? 'true' : undefined}><b>Horario</b><strong>{scheduleText}</strong></span>
-                        })()}
-                        <div className={styles.cardTopline}>
-                          <span data-category={item.category}>{item.categoryLabel}</span>
-                          {item.isExtraordinary && item.category === 'rosaries' ? <b>Extraordinario</b> : null}
-                          {cardLiveState.isLive ? <small className={styles.liveBadge}><i aria-hidden="true" /> En curso</small> : null}
-                          {isMine(item) ? <small className={followStyles.badge} title="Sigues a esta hermandad"><span aria-hidden="true">★</span> Tu hermandad</small> : null}
-                        </div>
-                        <h4><button type="button" className={mobileStyles.eventTitle} onClick={() => openEvent(item)} aria-controls={`${agendaEventAnchor(item)}-detail`}>{title}</button></h4>
-                        {item.organizer ? <p className={`${styles.organizer} ${mobileStyles.organizer}`}>{item.organizer}</p> : null}
-                        {item.endDate && item.endDate !== item.date ? <p className={mobileStyles.dateRange}>Del {shortDate(item.date)} al {shortDate(item.endDate)}{item.endDate.slice(0, 4) !== currentYear ? ` de ${item.endDate.slice(0, 4)}` : ''}</p> : null}
-                        <div className={`${styles.cardFacts} ${mobileStyles.cardFacts}`}>
-                          <span><b>Localidad</b>{item.municipality && item.municipalityHref ? <Link href={item.municipalityHref} prefetch={false} className={styles.municipalityLink} title={`Guía cofrade de ${item.municipality}`}>{item.municipality}</Link> : item.municipality || 'Por confirmar'}</span>
-                          {item.place ? <span><b>Lugar</b>{item.place}</span> : null}
-                        </div>
-                        <ShareActions compact calendarFirst share={agendaItemShare(item)} contentType="agenda" analytics={{ event_type: item.category, municipality: item.municipality }} calendarHref={item.date ? `/calendario/acto/${agendaEventAnchor(item)}.ics` : ''} />
-                        <details id={`${agendaEventAnchor(item)}-detail`} className={mobileStyles.eventDetails} onToggle={(event) => { if (event.currentTarget.open) trackAgendaEventOpen(item) }}>
-                          <summary><span>{item.routeText ? 'Detalles y recorrido' : 'Detalles del acto'}</span><b aria-hidden="true">+</b></summary>
-                          <div className={mobileStyles.eventDetailBody}>
-                            {item.daySchedules?.length > 1 ? (
-                              <section className={mobileStyles.daySchedules} aria-label="Horarios por día">
-                                <h5>Horarios por día</h5>
-                                {item.daySchedules.map((day, index) => (
-                                  <p key={`${day.celebrationDate}-${index}`}><time dateTime={day.celebrationDate}>{agendaTemporalDateInfo(day.celebrationDate).weekdayLabel}</time><strong>{day.timeText || (day.startTime ? `${day.startTime}${day.endTime ? `–${day.endTime}` : ''} h` : 'Por confirmar')}</strong></p>
-                                ))}
-                              </section>
-                            ) : null}
-                            {item.schedule?.length ? <section className={mobileStyles.eventTimetable}><h5>Horarios del acto</h5>{item.schedule.map((row) => <div key={row.id}><strong>{row.time || row.timeText || 'Por confirmar'}</strong><span>{row.label}<small>{agendaScheduleDateLabel(row, item)}</small>{row.notes ? <small>{row.notes}</small> : null}</span></div>)}</section> : null}
-                            {item.music?.length ? <section className={mobileStyles.eventMusic}><h5>Acompañamiento musical</h5>{item.music.map((band, index) => <p key={band.id || index}>{band.href ? <Link href={band.href}>{band.name}</Link> : <strong>{band.name}</strong>}{band.context ? <small>{band.context}</small> : null}</p>)}</section> : null}
-                            {agendaDirectionsHref(item.place, item.municipality) ? <a href={agendaDirectionsHref(item.place, item.municipality)} target="_blank" rel="noreferrer">{isOutingEvent(item) ? 'Cómo llegar a la salida' : 'Cómo llegar'} ↗</a> : null}
-                            {item.summary && item.summary !== item.routeText ? <p>{item.summary}</p> : null}
-                            {item.imageCredit ? <p className={mobileStyles.photoCredit}>{item.imageKind === 'poster' ? item.imageCredit.replace(/^Fotografía/, 'Cartel') : item.imageCredit}</p> : null}
-                            {item.routeText && ['processions', 'transfers', 'rosaries', 'romeries'].includes(item.category) ? <EventRoute item={item} inline /> : null}
-                            {item.category === 'concerts' ? <ConcertRepertoire item={item} inline /> : null}
-                            <a href={`#${agendaEventAnchor(item)}`}>Enlace a este acto</a>
-                            <AgendaEventThread item={item} includeMunicipality />
-                            <EventFollow item={item} />
-                            <EventActions item={item} />
-                          </div>
-                        </details>
-                      </div>
-                      <EventVisual item={item} />
-                    </article>
-                    )
-  }
-
-  // Ficha de un acto del tablero (maqueta C, HC-AGENDA-DIA-02): la foto manda;
-  // debajo, una franja azul con el nombre, los botones de siempre (calendario,
-  // WhatsApp, compartir) y Cuándo · Dónde · Hermandad. Lo demás de la tarjeta
-  // —horarios por día, música, recorrido, hilo, seguir— sigue más abajo.
   function renderBoardDetail(item) {
     const day = item.temporalDate || (period === 'tomorrow' ? addDays(today, 1) : isAgendaDayPeriod(period) ? period : today)
     const sameDay = boards.find((entryBoard) => entryBoard.day === day)?.board
     return <AgendaActSheet item={item} day={day} today={today} now={liveNow} others={sameKindOthers(sameDay, item)} onOpen={setDetailItem} mine={isMine(item)} />
-  }
-
-  // Actos conjuntos (#agenda-por-dia): una tarjeta con lo común y, desplegadas,
-  // las tarjetas de cada imagen (conservan su ancla para los enlaces compartidos).
-  function renderJointCard(joint) {
-    const summary = agendaJointSummary(joint.items)
-    const isPasacalles = isPasacallesJoint(joint.title, summary.category)
-    if (isPasacalles) return (
-      <article className={`${styles.card} ${mobileStyles.card} ${mobileStyles.jointCard}`} key={joint.key} id={joint.key} data-category={summary.category}>
-        <div className={`${styles.cardBody} ${mobileStyles.cardBody}`}>
-          <div className={styles.cardTopline}><span data-category={summary.category}>Pasacalles</span><b>{summary.count} bandas</b></div>
-          <h4>{joint.title}</h4><p>Ayuntamiento de Sevilla · {summary.municipality}</p>
-          <ul>{pasacallesProgramme(joint.items).map(part => <li key={part.key}><strong>{part.time} h</strong> · {part.href ? <Link href={part.href}>{part.name}</Link> : part.name}</li>)}</ul>
-          {joint.items[0]?.summary ? <p>{joint.items[0].summary}</p> : null}
-          <details className={`${mobileStyles.eventDetails} ${mobileStyles.jointDetails}`}><summary>Ver fichas y detalles</summary><div className={`${styles.cards} ${mobileStyles.jointList}`}>{joint.items.map(item => renderCard({ ...item, summary: item.summary === joint.items[0]?.summary ? '' : item.summary }, { title: agendaJointPart(item.title) }))}</div></details>
-        </div>
-      </article>
-    )
-    const noun = /besamanos|besapi[eé]s/i.test(joint.title) ? (summary.count === 1 ? 'imagen' : 'imágenes') : 'actos'
-    return (
-      <article className={`${styles.card} ${mobileStyles.card} ${mobileStyles.jointCard}`} key={joint.key} id={joint.key} data-category={summary.category}>
-        <div className={`${styles.cardBody} ${mobileStyles.cardBody}`}>
-          <div className={styles.cardTopline}>
-            <span data-category={summary.category}>{summary.categoryLabel}</span>
-            <b>Acto conjunto</b>
-          </div>
-          <h4>{joint.title}</h4>
-          <p className={`${styles.organizer} ${mobileStyles.organizer}`}>
-            {summary.count} {noun}{summary.organizerCount > 1 ? ` · ${summary.organizerCount} hermandades` : ''}
-          </p>
-          {summary.endDate && summary.endDate !== summary.date ? <p className={mobileStyles.dateRange}>Del {shortDate(summary.date)} al {shortDate(summary.endDate)}</p> : null}
-          <div className={`${styles.cardFacts} ${mobileStyles.cardFacts}`}>
-            {summary.timeText ? <span><b>Horario</b>{summary.timeText}</span> : null}
-            <span><b>Localidad</b>{summary.municipality || 'Varias'}</span>
-            {summary.place ? <span><b>Lugar</b>{summary.place}</span> : null}
-          </div>
-          <details className={`${mobileStyles.eventDetails} ${mobileStyles.jointDetails}`}>
-            <summary><span>Ver {noun === 'actos' ? 'los' : 'las'} {summary.count} {noun}</span><b aria-hidden="true">+</b></summary>
-            <div className={`${styles.cards} ${mobileStyles.jointList}`}>
-              {joint.items.map((item) => renderCard(item, { title: agendaJointPart(item.title) }))}
-            </div>
-          </details>
-        </div>
-      </article>
-    )
   }
 
   const shownGroups = useMemo(() => groupByMonth(filtered.slice(0, visibleCount)), [filtered, visibleCount])
@@ -922,7 +700,6 @@ export default function AgendaCofradeDirectoryV4({
               isMine={isMine}
             />
           ))}
-          <AgendaActDialog item={detailItem} onClose={() => setDetailItem(null)}>{detailItem ? renderBoardDetail(detailItem) : null}</AgendaActDialog>
         </div>
       ) : groups.length ? (
         <>
@@ -950,19 +727,26 @@ export default function AgendaCofradeDirectoryV4({
                     ))}
                   </div>
                 </div>
-                <div className={mobileStyles.days}>
-                  {groupAgendaDays(group.visibleItems).map((day) => (
-                    <div className={mobileStyles.dayGroup} key={day.key}>
-                      <p className={mobileStyles.dayHeading}>
-                        {agendaRelativeDayLabel(day.date, today) ? <b className={mobileStyles.dayRelative}>{agendaRelativeDayLabel(day.date, today)}</b> : null}
-                        <time dateTime={day.date || undefined}>{day.label}</time>
-                        <span>{day.count} {day.count === 1 ? 'acto' : 'actos'}</span>
-                      </p>
-                      <div className={`${styles.cards} ${mobileStyles.dayCards}`}>
-                        {day.entries.map((entry) => (entry.kind === 'joint' ? renderJointCard(entry) : renderCard(entry.item)))}
-                      </div>
-                    </div>
-                  ))}
+                {/* «Próximos» con el tablero del día (HC-AGENDA-DIA-07): cada día del
+                    mes, dos tarjetas con imagen y el resto en filas; cada acto
+                    abre la misma ficha que en Hoy. */}
+                <div className={boardStyles.explorerDays}>
+                  {groupAgendaDays(group.visibleItems).map((day) => {
+                    const dayItems = day.entries.flatMap((entry) => (entry.kind === 'joint' ? entry.items : [entry.item]))
+                    const dayBoard = buildAgendaDayBoard(dayItems.map((item) => withAgendaTemporalDay(item, day.date)), { day: day.date, now: liveNow, withFeatured: false, maxCards: 2 })
+                    const relative = agendaRelativeDayLabel(day.date, today)
+                    return (
+                      <AgendaDayBoardSection
+                        key={day.key}
+                        board={dayBoard}
+                        title={relative ? `${relative} · ${day.label}` : day.label}
+                        titleId={`agenda-dia-${day.date}`}
+                        onOpen={openBoardItem}
+                        isMine={isMine}
+                        anchors
+                      />
+                    )
+                  })}
                 </div>
               </section>
             )
@@ -981,6 +765,7 @@ export default function AgendaCofradeDirectoryV4({
           <button type="button" className={mobileStyles.clearFilters} onClick={() => { clearFilters(); choosePeriod('upcoming') }}>Ver todos los próximos actos</button>
         </div>
       )}
+      <AgendaActDialog item={detailItem} onClose={() => setDetailItem(null)}>{detailItem ? renderBoardDetail(detailItem) : null}</AgendaActDialog>
     </section>
   )
 }

@@ -14,6 +14,7 @@ import AgendaCofradeNav from '@/components/AgendaCofradeNav'
 import AgendaRelationLinks from '@/components/AgendaRelationLinks'
 import ProcessionRoute from '@/components/ProcessionRoute'
 import { buildProcessionRoute } from '@/lib/procession-route'
+import { extraordinaryDateStatusLabel, extraordinarySchedulePending } from '@/lib/extraordinary-visual'
 import { getExtraordinaryDetail } from '@/lib/supabase/extraordinary-detail'
 import {
   absoluteUrl,
@@ -341,10 +342,11 @@ export default async function ExtraordinaryDetailPage({ params }) {
                 <div className={styles.dateFact}>
                   <span>{dateLabel ? 'Fecha' : 'Año'}</span>
                   <strong>{dateLabel || item.year}</strong>
+                  {dateLabel && extraordinaryDateStatusLabel(item) ? <small>{extraordinaryDateStatusLabel(item)}</small> : null}
                 </div>
               ) : null}
-              {item.departureTime ? <div><span>Salida</span><strong>{item.departureTime}</strong></div> : null}
-              {entry ? <div><span>Entrada</span><strong>{entry}</strong></div> : null}
+              {item.departureTime && (!item.isUpcoming || item.confirmation !== 'pending') ? <div><span>Salida</span><strong>{item.departureTime}</strong></div> : extraordinarySchedulePending(item) ? <div><span>Salida</span><strong>Horario por confirmar</strong></div> : null}
+              {entry && (!item.isUpcoming || item.confirmation !== 'pending') ? <div><span>Entrada</span><strong>{entry}</strong></div> : null}
               <div><span>Tipo</span><strong>{item.outingType}</strong></div>
             </div>
           </div>

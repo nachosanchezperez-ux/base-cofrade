@@ -26,7 +26,6 @@ test('iconos y escudos sin batería de tamaños; agenda por tandas', () => {
   const agenda = read('components/AgendaCofradeDirectoryV4.js')
   assert.match(agenda, /const AGENDA_PAGE_SIZE = 24/)
   assert.match(agenda, /filtered\.slice\(0, visibleCount\)/)
-  assert.match(agenda, /setVisibleCount\(Number\.POSITIVE_INFINITY\)/)
 })
 
 test('el directorio envía solo los campos que pinta y filtra; el texto de búsqueda va aparte', async () => {

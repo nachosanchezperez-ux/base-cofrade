@@ -7,7 +7,7 @@ function read(path) {
 }
 
 test('la Agenda expone Hermandad, localidad y calendario desde cada tarjeta', () => {
-  const source = read('components/AgendaCofradeDirectoryV4.js') + read('components/AgendaActDetailParts.js')
+  const source = (read('components/AgendaCofradeDirectoryV4.js') + read('components/AgendaActSheet.js') + read('components/AgendaActDetailParts.js') + read('components/AgendaDayBoard.js'))
   const data = read('lib/supabase/agenda-cofrade.js')
 
   const thread = read('lib/agenda-event-relations.js')

@@ -5,7 +5,7 @@ import test from 'node:test'
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 
 test('las tarjetas de la Agenda ponen «Añadir al calendario» como acción principal', () => {
-  const directory = read('components/AgendaCofradeDirectoryV4.js')
+  const directory = (read('components/AgendaCofradeDirectoryV4.js') + read('components/AgendaActSheet.js') + read('components/AgendaActDetailParts.js') + read('components/AgendaDayBoard.js'))
   assert.match(directory, /<ShareActions compact calendarFirst [^>]*calendarHref=\{item\.date \? `\/calendario\/acto\//)
 
   const share = read('components/ShareActions.js')

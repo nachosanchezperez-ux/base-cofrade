@@ -1,5 +1,5 @@
 /* Vía Crucis de la provincia con el lenguaje del tablero del día (HC-AGENDA-DIA-06). */
-.page{min-height:100vh;background:#f6f4ef;color:#112339}
+.page{min-height:100vh;background:#fff;color:#112339}
 .top{display:grid;gap:10px;padding-top:12px;padding-bottom:4px}
 .content{padding-top:20px;padding-bottom:56px}
 .heading{margin:18px 0 8px;color:#112339;font-size:20px!important;font-weight:800;line-height:1.2!important;letter-spacing:0!important}

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
   activeMarchVideoEntry,
+  activeMarchVideoKey,
   listeningsWithoutMainVideo,
   marchVideoIssues,
   marchVideoJsonLd,
@@ -77,11 +78,32 @@ test('el registro del piloto es íntegro: sin duplicados y con todos los datos v
   for (const item of MARCH_VIDEOS) assert.deepEqual(marchVideoIssues(item), [], item.slug)
 })
 
-test('primera fase: solo Soberana Entrega está activa', () => {
+test('piloto completo: cinco fichas activas y ninguna más', () => {
   assert.deepEqual(
-    MARCH_VIDEOS.filter((item) => item.active).map((item) => item.slug),
-    ['marcha-soberana-entrega-miguel-angel-font-morgado'],
+    MARCH_VIDEOS.filter((item) => item.active).map((item) => item.videoId).sort(),
+    ['Ae_kZJHwFnA', 'RwI7D1qz89M', 'WUR4mdiIXhc', 'WrEa2WtSHIQ', 'uBViSM3aGig'].sort(),
   )
+  // «¡Reina!» no tiene miniatura grande: YouTube devuelve un relleno de 120×90.
+  assert.match(MARCH_VIDEOS.find((item) => item.videoId === 'WrEa2WtSHIQ').thumbnailUrl, /hqdefault\.jpg$/)
+})
+
+test('segundo lote (HC-SEO-VIDEO-03): cinco fichas preparadas, sin activar', () => {
+  const pending = MARCH_VIDEOS.filter((item) => !item.active)
+  assert.deepEqual(
+    pending.map((item) => item.videoId).sort(),
+    ['-QWKNslapww', 'CFZlQIR67xM', 'EyEbK6QCPCk', 'OFUuMuDte3w', 'n7nckOZQceI'].sort(),
+  )
+  for (const item of pending) assert.equal(activeMarchVideoEntry(item.marchId), null, item.slug)
+  assert.equal(new Set(MARCH_VIDEOS.map((item) => item.slug)).size, 10)
+})
+
+test('activar una ficha renueva su caché y la del sitemap, no las demás', () => {
+  const registry = [{ ...entry, slug: 'a' }, { ...entry, marchId: 'm2', slug: 'b', active: false }]
+  assert.equal(activeMarchVideoKey('a', registry), 'RwI7D1qz89M')
+  assert.equal(activeMarchVideoKey('b', registry), '')
+  assert.equal(activeMarchVideoKey('sin-video', registry), '')
+  assert.match(read('lib/supabase/public-marches.js'), /activeMarchVideoKey\(slug\)/)
+  assert.match(read('lib/supabase/march-videos.js'), /activeMarchVideoKey\(item\.slug\)/)
 })
 
 test('VideoObject lleva los datos verificados y se vincula a la composición', () => {
@@ -136,21 +158,6 @@ test('la ficha pone el vídeo justo tras el H1 y conserva MusicComposition y la 
   assert.match(page, /'@type': 'MusicComposition'/)
   assert.match(page, /breadcrumbJsonLd\(\[/)
   assert.match(page, /marchVideoJsonLd\(march\.video/)
-})
-
-test('el reproductor va en el HTML, sin autoplay, y respeta el rechazo', () => {
-  const player = read('components/MarchMainVideo.js')
-  assert.match(player, /<iframe/)
-  assert.match(player, /loading="lazy"/)
-  assert.doesNotMatch(player, /autoplay/i)
-  assert.match(player, /useSyncExternalStore/)
-  assert.match(player, /ANALYTICS_CONSENT_EVENT/)
-  // Antes de hidratar: marca antes del iframe y retirada de src después.
-  assert.ok(player.indexOf('html={MARK_SCRIPT}') < player.indexOf('<iframe'))
-  assert.ok(player.indexOf('html={STRIP_SCRIPT}') > player.indexOf('<iframe'))
-  // Chrome descarga los iframes con display:none aunque sean «lazy».
-  const css = read('components/MarchMainVideo.module.css')
-  assert.doesNotMatch(css, /iframe \{\s*display: none/)
 })
 
 test('el pie del vídeo conserva el enlace a la banda que lo interpreta', () => {

@@ -95,6 +95,7 @@ test('cada calendario por tipo existe y está en el sitemap', async () => {
 })
 
 test('la localidad de cada acto de la Agenda enlaza su guía', async () => {
-  const agendaList = await source('components/AgendaCofradeDirectoryV4.js')
-  assert.match(agendaList, /item\.municipalityHref \? <Link href=\{item\.municipalityHref\}/)
+  const agendaList = await source('components/AgendaActSheet.js')
+  // HC-AGENDA-DIA-07: la ficha enlaza la guía local desde el hilo del acto.
+  assert.match(agendaList, /<AgendaEventThread item=\{item\} includeMunicipality \/>/)
 })

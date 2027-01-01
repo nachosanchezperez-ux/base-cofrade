@@ -36,9 +36,10 @@ test('título y resumen del acto conjunto', () => {
   assert.equal(summary.organizerCount, 2)
 })
 
-test('la Agenda pinta cabeceras de día y abre el conjunto al llegar por enlace', () => {
+test('la Agenda pinta cabeceras de día y abre la ficha al llegar por enlace', () => {
   const source = readFileSync(new URL('../components/AgendaCofradeDirectoryV4.js', import.meta.url), 'utf8')
   assert.match(source, /groupAgendaDays\(group\.visibleItems\)/)
-  assert.match(source, /function renderJointCard\(joint\)/)
-  assert.equal((source.match(/openAncestors\(detail\)/g) || []).length, 2)
+  // HC-AGENDA-DIA-07: cada día de «Próximos» es un tablero con anclas; el enlace abre la ficha.
+  assert.match(source, /anchors\n\s+\/>/)
+  assert.match(source, /setDetailItem\(visibleDate \? withAgendaTemporalDay\(item, visibleDate\) : item\)/)
 })

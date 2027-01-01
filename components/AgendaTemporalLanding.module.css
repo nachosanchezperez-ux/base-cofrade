@@ -1,6 +1,6 @@
 /* Landings Hoy · Mañana · Fin de semana (#1264): cabecera breve, periodo y una
    fila compacta de filtros antes del listado. Las guías locales van después. */
-.page{min-height:100vh;background:#f6f4ef;color:#102b47}
+.page{min-height:100vh;background:#fff;color:#102b47}
 
 /* Tablero del día (HC-AGENDA-DIA-06): migas, cabecera azul y periodos arriba. */
 .boardTop{display:grid;gap:10px;padding-top:12px}
