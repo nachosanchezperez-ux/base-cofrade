@@ -8,6 +8,7 @@ import { EntityChapters, chapterNavItems } from '@/components/EntityChapters'
 import { getPublicMarchBySlug } from '@/lib/supabase/public-marches'
 import { groupReleasesForDisplay } from '@/lib/bands/discography'
 import { listeningsWithoutMainVideo, marchVideoJsonLd } from '@/lib/march-video'
+import { marchSeoDescription } from '@/lib/march-seo'
 import { absoluteUrl, breadcrumbJsonLd, marchHeadingByline, marchSeoTitle, socialMetadata } from '@/lib/seo'
 import styles from './marcha.module.css'
 
@@ -77,9 +78,7 @@ export async function generateMetadata({ params }) {
   const march = await getPublicMarchBySlug(slug)
   if (!march) return { title: 'Marcha no encontrada', robots: { index: false, follow: false } }
 
-  const composers = march.authors.filter((author) => author.role === 'composer').map((author) => author.name).join(', ')
-  const description = [composers ? `Obra de ${composers}.` : '', march.documentedPerformances ? `${countLabel(march.documentedPerformances)} ${metricLabel(march.documentedPerformances, 'documentada', 'documentadas')} en crucetas musicales.` : '', march.listenings.length ? 'Grabaciones disponibles.' : ''].filter(Boolean).join(' ')
-
+  const description = marchSeoDescription(march)
   const title = marchSeoTitle(
     march.name,
     march.authors.filter((author) => author.role === 'composer').map((author) => author.name)
