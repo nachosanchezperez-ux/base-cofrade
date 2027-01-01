@@ -43,7 +43,7 @@
    e Igualás abren igual que la Agenda. El H1 va dentro, en blanco; la
    entradilla y los recuentos, en gris claro. */
 :global(.page-top).compactPage {
-  background: #f6f4ef;
+  background: #fff;
 }
 
 .compactIntro.compactIntro {
