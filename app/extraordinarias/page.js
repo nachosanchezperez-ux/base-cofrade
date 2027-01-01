@@ -210,7 +210,7 @@ export default async function ExtraordinariasPage() {
           <span className="eyebrow">Cómo leer la agenda</span>
           <h2 id="guia-extraordinarias-sevilla">Qué encontrarás en el calendario</h2>
           <p>Las próximas citas aparecen primero y las ya celebradas pasan al archivo. Sevilla capital y provincia son el núcleo documental de Hilo Cofrade; el calendario recoge también las salidas extraordinarias del resto de Andalucía, aunque su hermandad no tenga todavía ficha.</p>
-          <p>Cada cita reúne solo datos confirmados: motivo, imagen, horarios, itinerario y música. Si la fecha o la hora no están confirmadas, se indica «Por confirmar» en lugar de completarlas sin documentación. Cada tarjeta tiene su propio enlace para compartirla.</p>
+          <p>Cada cita reúne solo datos confirmados: motivo, imagen, horarios, itinerario y música. La fecha y el horario se confirman por separado: una salida con fecha anunciada puede mostrar «Horario por confirmar» hasta que se publique la hora. Si la fecha es provisional, se indica «Fecha por confirmar». Cada tarjeta tiene su propio enlace para compartirla.</p>
         </section>
       </div>
     </section>
