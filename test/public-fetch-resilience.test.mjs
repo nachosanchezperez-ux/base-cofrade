@@ -39,8 +39,9 @@ test('la cola limita la concurrencia real sin perder lecturas', async () => {
   const resilientFetch = createPublicQueryFetch(fakeFetch, {
     env: testEnv({ SUPABASE_PUBLIC_QUERY_MAX_CONCURRENCY: '2' }),
   })
-  const requests = Array.from({ length: 4 }, () => (
-    resilientFetch('https://example.test/rest/v1/entities', { method: 'GET' })
+  const requests = Array.from({ length: 4 }, (_, index) => (
+    // Distintas entre sí: las iguales en espera se comparten (public-fetch-compartidas).
+    resilientFetch(`https://example.test/rest/v1/entities?offset=${index}`, { method: 'GET' })
   ))
 
   await new Promise((resolve) => setTimeout(resolve, 0))
