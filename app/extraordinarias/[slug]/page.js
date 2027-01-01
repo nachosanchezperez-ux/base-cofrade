@@ -340,8 +340,9 @@ export default async function ExtraordinaryDetailPage({ params }) {
               {/* Actos históricos sin fecha exacta: se muestra el año documentado. */}
               {dateLabel || item.year ? (
                 <div className={styles.dateFact}>
-                  <span>{dateLabel ? (extraordinaryDateStatusLabel(item) || 'Fecha') : 'Año'}</span>
+                  <span>{dateLabel ? 'Fecha' : 'Año'}</span>
                   <strong>{dateLabel || item.year}</strong>
+                  {dateLabel && extraordinaryDateStatusLabel(item) ? <small>{extraordinaryDateStatusLabel(item)}</small> : null}
                 </div>
               ) : null}
               {item.departureTime && (!item.isUpcoming || item.confirmation !== 'pending') ? <div><span>Salida</span><strong>{item.departureTime}</strong></div> : extraordinarySchedulePending(item) ? <div><span>Salida</span><strong>Horario por confirmar</strong></div> : null}
