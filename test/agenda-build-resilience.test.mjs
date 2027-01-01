@@ -6,6 +6,7 @@ import { agendaEventDetailHref } from '../lib/agenda-event-url-policy.js'
 import { withProcessionLiveState } from '../lib/procession-live-status.js'
 import { pickAgendaPhoto } from '../lib/agenda-event-photo.js'
 import { dateTimeFormat } from '../lib/intl-format.js'
+import { packCacheEntry, unpackCacheEntry } from '../lib/packed-cache-entry.js'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 
@@ -59,6 +60,8 @@ function agendaFixture() {
   dependencies.withProcessionLiveState = withProcessionLiveState
   dependencies.agendaMunicipalityHref = () => ''
   dependencies.dateTimeFormat = dateTimeFormat
+  dependencies.packCacheEntry = packCacheEntry
+  dependencies.unpackCacheEntry = unpackCacheEntry
   dependencies.unstable_cache = (loader, keys, options) => {
     cacheOptions = { keys, ...options }
     const cache = new Map()

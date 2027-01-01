@@ -47,6 +47,6 @@ test('el calendario ancla cada tarjeta y abre el histórico si el enlace apunta 
 test('la caché del calendario de igualás no reutiliza entradas sin ancla', () => {
   const cache = readFileSync(new URL('../lib/supabase/public-directory-cache.js', import.meta.url), 'utf8')
   // The cached shape gained `anchor`/new `detailHref`: v1 entries must not be served.
-  assert.match(cache, /'public-directory-crew-events-strict-v3-capataz'/)
+  assert.match(cache, /'public-directory-crew-events-strict-v4-packed'/)
   assert.doesNotMatch(cache, /'public-directory-crew-events-strict-v1'/)
 })
