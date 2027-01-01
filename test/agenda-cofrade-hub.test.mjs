@@ -25,7 +25,7 @@ test('un rosario extraordinario aparece una sola vez y conserva su carácter', (
 })
 
 test('la Agenda pública muestra solo actos próximos y elimina el acceso histórico', () => {
-  const directory = read('components/AgendaCofradeDirectoryV4.js') + read('components/AgendaActDetailParts.js') + read('components/AgendaActSheet.js')
+  const directory = (read('components/AgendaCofradeDirectoryV4.js') + read('components/AgendaActSheet.js') + read('components/AgendaActDetailParts.js') + read('components/AgendaDayBoard.js'))
   const fromUrl = read('lib/agenda-cofrade-url-state.js')
   const page = read('app/agenda-cofrade/page.js')
   const seoCalendar = read('lib/seo-calendar.js')
@@ -68,14 +68,15 @@ test('Agenda conserva una procesión nocturna aunque su fecha de salida sea ayer
 })
 
 test('Agenda Cofrade destaca todas las procesiones que están en curso', () => {
-  const directory = read('components/AgendaCofradeDirectoryV4.js')
+  const directory = (read('components/AgendaCofradeDirectoryV4.js') + read('components/AgendaActSheet.js') + read('components/AgendaActDetailParts.js') + read('components/AgendaDayBoard.js'))
   const page = read('app/agenda-cofrade/page.js')
 
   assert.match(directory, /getProcessionLiveState/)
   assert.match(directory, /Ahora mismo/)
   assert.match(directory, /procesiones en curso/)
   assert.match(directory, /setInterval\(\(\) => setNowIso/)
-  assert.match(directory, /cardLiveState\.isLive/)
+  // HC-AGENDA-DIA-07: en el tablero, «En la calle» y el grupo «Abierto ahora».
+  assert.match(read('lib/agenda-day-board.js'), /En la calle/)
   assert.match(page, /initialNowIso=\{nowIso\}/)
 })
 
@@ -100,9 +101,9 @@ test('besamanos y besapiés parten de cultos y ediciones publicadas', () => {
 
 test('la Agenda oculta el año actual y solo lo muestra al cambiar de año', () => {
   const directory = read('components/AgendaCofradeDirectoryV4.js')
-
-  assert.match(directory, /const currentYear = String\(today \|\| ''\)\.slice\(0, 4\)/)
-  assert.match(directory, /displayDateInfo\.year && String\(displayDateInfo\.year\) !== currentYear/)
+  // HC-AGENDA-DIA-07: el año va en la cabecera de cada mes de «Próximos», no en cada tarjeta.
+  assert.match(directory, /<h3 id=\{`\$\{anchor\}-title`\}>\{group\.label\}<\/h3>/)
+  assert.match(directory, /groupByMonth\(filtered\.slice\(0, visibleCount\)\)/)
 })
 
 // 15/10/2026: el listado viajaba dos veces en el HTML (reserva de Suspense + versión
@@ -117,10 +118,10 @@ test('la Agenda pinta el listado una sola vez y lee los filtros en el servidor',
 })
 
 test('los escudos y fotos de la Agenda usan tamaño fijo (srcset 1x/2x)', () => {
-  const directory = read('components/AgendaCofradeDirectoryV4.js')
-  const visual = directory.slice(directory.indexOf('function EventVisual'), directory.indexOf('function trackAgendaEventOpen'))
-  assert.doesNotMatch(visual, /\bfill\b\s*\n/)
-  assert.match(visual, /width=\{EVENT_VISUAL_SIZE\}/)
-  assert.match(directory, /const EVENT_VISUAL_SIZE = 128/)
-  assert.match(directory, /position: 'absolute',\n  height: '100%',\n  width: '100%'/)
+  const board = read('components/AgendaDayBoard.js')
+  const visual = board.slice(board.indexOf('export function ActVisual'), board.indexOf('export function StatusTag'))
+  // Escudos a tamaño fijo; las fotos, con sizes ajustado a la tarjeta.
+  assert.match(visual, /width=\{160\} height=\{180\}/)
+  assert.match(visual, /sizes=\{sizes\}/)
+  assert.match(board, /'\(max-width: 720px\) 50vw, 260px'/)
 })

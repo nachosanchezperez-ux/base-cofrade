@@ -12,11 +12,11 @@ test('la Agenda prioriza foto, usa escudo de respaldo y nunca deja el hueco visu
   assert.match(source, /imageFallbackPath/)
   assert.match(source, /imageKind/)
 
-  const directory = read('components/AgendaCofradeDirectoryV4.js')
-  assert.match(directory, /visualFallbacks/)
-  assert.match(directory, /onError=\{handleError\}/)
-  assert.match(directory, /setSrc\(fallback\)/)
-  assert.match(directory, /fallbackFrame/)
+  // HC-AGENDA-DIA-07: la imagen del tablero cae al escudo y, si no hay, a la lámina del tipo.
+  const board = read('components/AgendaDayBoard.js')
+  assert.match(board, /const src = failed \? item\.imageFallbackPath : item\.imagePath/)
+  assert.match(board, /onError=\{\(\) => setFailed\(true\)\}/)
+  assert.match(board, /item\.imageFallbackPath \? 'crest' : 'fallback'/)
 })
 
 test('las extraordinarias recuperan también el escudo de su Hermandad', () => {

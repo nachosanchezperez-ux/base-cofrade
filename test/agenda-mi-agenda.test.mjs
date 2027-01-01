@@ -30,7 +30,7 @@ test('reúne los actos de varias hermandades sin repetir y sin los pasados', () 
 test('un acto es «tuyo» por su organizadora o por la Hermandad relacionada', () => {
   assert.deepEqual(agendaItemBrotherhoodSlugs({ organizerHref: '/bandas/x', relatedBrotherhoodHref: '/hermandades/la-trinidad' }), ['la-trinidad'])
   assert.deepEqual(agendaItemBrotherhoodSlugs({ organizerHref: '/hermandades/a', relatedBrotherhoodHref: '/hermandades/a' }), ['a'])
-  const directory = read('components/AgendaCofradeDirectoryV4.js')
+  const directory = (read('components/AgendaCofradeDirectoryV4.js') + read('components/AgendaActSheet.js') + read('components/AgendaActDetailParts.js') + read('components/AgendaDayBoard.js'))
   assert.match(directory, /const isMine = \(item\) => agendaItemBrotherhoodSlugs\(item\)/)
   assert.match(directory, /<EventFollow item=\{item\} \/>/)
   assert.match(directory, /followedCalendarPath\(followed\.map/)

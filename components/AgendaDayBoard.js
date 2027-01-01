@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { agendaEventAnchor } from '@/lib/agenda-event-presentation'
 import { useState } from 'react'
 import AgendaFrontEdit from '@/components/AgendaFrontEdit'
 import { formatBoardTime, URGENCY_LABELS } from '@/lib/agenda-day-board'
@@ -120,13 +121,13 @@ function Hit({ item, onOpen, className, label, children }) {
   return <button type="button" className={className} onClick={() => onOpen(item)} aria-label={label}>{children}</button>
 }
 
-function Card({ entry, size, onOpen, isMine }) {
+function Card({ entry, size, onOpen, isMine, anchors = false }) {
   const { item } = entry
   const hero = size === 'hero'
   const urgent = hero && (entry.urgency === 'solo-hoy' || entry.urgency === 'ultimo-dia')
   const plate = !(item.imagePath && item.imageKind !== 'fallback')
   return (
-    <article className={hero ? styles.hero : styles.card} data-category={item.category}>
+    <article id={anchors ? agendaEventAnchor(item) : undefined} className={hero ? styles.hero : styles.card} data-category={item.category}>
       <Hit item={item} onOpen={onOpen} className={styles.hit} label={`${item.title}. ${entry.statusLabel}`}>
         <span className={styles.frame}>
           <ActVisual item={item} sizes={hero ? '(max-width: 720px) 100vw, 720px' : '(max-width: 720px) 50vw, 260px'} priority={hero} />
@@ -145,7 +146,7 @@ function Card({ entry, size, onOpen, isMine }) {
   )
 }
 
-function Row({ entry, onOpen, muted }) {
+function Row({ entry, onOpen, muted, anchors = false }) {
   const { item, state } = entry
   const minutes = state.kind === 'open' ? state.until : state.kind === 'upcoming' ? state.at : state.sessions?.[0]?.start
   const lead = state.kind === 'open'
@@ -153,7 +154,7 @@ function Row({ entry, onOpen, muted }) {
     : state.kind === 'upcoming' && state.reopens ? 'reabre' : state.kind === 'upcoming' && item.category === 'devotions' && /besaman|besapi/i.test(item.categoryLabel || '') ? 'abre' : ''
   const crest = item.imageKind === 'crest' ? item.imagePath : item.imageFallbackPath
   return (
-    <li className={styles.rowItem} data-muted={muted ? 'true' : undefined}>
+    <li id={anchors ? agendaEventAnchor(entry.item) : undefined} className={styles.rowItem} data-muted={muted ? 'true' : undefined}>
       <Hit item={item} onOpen={onOpen} className={styles.row}>
         {state.kind !== 'relative' ? <span className={styles.time} data-open={state.kind === 'open' ? 'true' : undefined}>
           <small>{lead}</small>
@@ -182,25 +183,27 @@ export function splitBoardGroups(groups = []) {
   return { lead: groups.slice(0, last + 1), aside: groups.slice(last + 1) }
 }
 
-function Group({ group, onOpen, isMine }) {
+function Group({ group, onOpen, isMine, anchors }) {
   return (
     <section aria-label={group.title}>
       <h3 className={styles.groupTitle} data-live={group.key === 'open' ? 'true' : undefined}>{group.key === 'open' ? <i aria-hidden="true" /> : null}{group.title}</h3>
       {group.cards.length ? (
         <div className={styles.grid}>
-          {group.cards.map((entry) => <Card key={entry.key} entry={entry} size="half" onOpen={onOpen} isMine={isMine(entry.item)} />)}
+          {group.cards.map((entry) => <Card key={entry.key} entry={entry} size="half" onOpen={onOpen} isMine={isMine(entry.item)} anchors={anchors} />)}
         </div>
       ) : null}
       {group.rows.length ? (
         <ul className={styles.rows}>
-          {group.rows.map((entry) => <Row key={entry.key} entry={entry} onOpen={onOpen} muted={group.key === 'ended'} />)}
+          {group.rows.map((entry) => <Row key={entry.key} entry={entry} onOpen={onOpen} muted={group.key === 'ended'} anchors={anchors} />)}
         </ul>
       ) : null}
     </section>
   )
 }
 
-export function AgendaDayBoardSection({ board, title = '', titleId = undefined, onOpen, isMine = () => false }) {
+// anchors: cada acto lleva su ancla (#acto-…) cuando aparece una sola vez en la
+// página, como en «Próximos»; así los enlaces compartidos y la vuelta atrás lo encuentran.
+export function AgendaDayBoardSection({ board, title = '', titleId = undefined, onOpen, isMine = () => false, anchors = false }) {
   if (!board.total) return null
   const { lead, aside } = splitBoardGroups(board.groups)
   const hasLead = Boolean(board.featured || lead.length)
@@ -213,15 +216,15 @@ export function AgendaDayBoardSection({ board, title = '', titleId = undefined, 
           {board.featured ? (
             <section aria-label="Destacado">
               <h3 className={styles.groupTitle}>Destacado</h3>
-              <Card entry={board.featured} size="hero" onOpen={onOpen} isMine={isMine(board.featured.item)} />
+              <Card entry={board.featured} size="hero" onOpen={onOpen} isMine={isMine(board.featured.item)} anchors={anchors} />
             </section>
           ) : null}
-          {lead.map((group) => <Group key={group.key} group={group} onOpen={onOpen} isMine={isMine} />)}
+          {lead.map((group) => <Group key={group.key} group={group} onOpen={onOpen} isMine={isMine} anchors={anchors} />)}
         </div>
       ) : null}
       {aside.length ? (
         <div className={styles.aside}>
-          {aside.map((group) => <Group key={group.key} group={group} onOpen={onOpen} isMine={isMine} />)}
+          {aside.map((group) => <Group key={group.key} group={group} onOpen={onOpen} isMine={isMine} anchors={anchors} />)}
         </div>
       ) : null}
     </div>

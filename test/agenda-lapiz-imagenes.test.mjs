@@ -48,8 +48,9 @@ test('guarda la portada de la imagen, como el Panel, y refresca Agenda y ficha',
 })
 
 test('el lápiz va en la miniatura de la Agenda y de las rutas, y la hoja conoce el tipo', () => {
-  const agenda = read('components/AgendaCofradeDirectoryV4.js')
-  assert.match(agenda, /<FrontPhotoEdit kind="image" placement="agenda"/)
+  // HC-AGENDA-DIA-07: en la Agenda, el lápiz de la tarjeta y de la ficha (foto del acto, titular, escudo y datos).
+  assert.match(read('components/AgendaDayBoard.js'), /import AgendaFrontEdit from '@\/components\/AgendaFrontEdit'/)
+  assert.match(read('lib/agenda-front-edit.js'), /kind: 'image'/)
   assert.match(read('components/InmaculadaRoute.js'), /<FrontPhotoEdit kind="image" placement="agenda"/)
   assert.match(read('app/agenda-cofrade/page.js'), /imageSource: item\.photo\?\.source/)
   const sheet = read('components/panel/FrontPhotoSheet.js')

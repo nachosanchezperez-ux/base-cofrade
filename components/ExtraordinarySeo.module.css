@@ -6,3 +6,19 @@
 @media(max-width:900px){.monthGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.temporal>header,.coronations>header{grid-template-columns:1fr;gap:7px}.temporal>header>span,.coronations>header>span{grid-column:auto}}
 @media(max-width:640px){.summary{grid-template-columns:1fr;padding:16px}.stats{grid-template-columns:1fr 1fr}.temporal,.coronations{margin-top:36px;padding-top:20px}.temporal h2,.coronations h2{font-size:25px}.monthGrid,.coronationLinks{grid-template-columns:1fr}.monthHead{min-height:54px}.monthHead h3{font-size:14px}.monthLinks span{font-size:12px}.guide{margin-top:34px;padding:22px 18px}.guide h2{font-size:25px}.guide p{font-size:12px}}
 @media(max-width:390px){.stats{grid-template-columns:1fr}}
+
+/* HC-AGENDA-DIA-07: «por meses» y «coronaciones» con el lenguaje del tablero del día. */
+.temporal,.coronations{border-top-color:#e3ded5}
+.temporal h2,.coronations h2{color:#112339!important;font-size:22px!important;font-weight:800!important;line-height:1.15!important;letter-spacing:-.01em!important}
+.temporal :global(.eyebrow),.coronations :global(.eyebrow){color:#b01b32!important;font-size:12px!important;font-weight:800!important;letter-spacing:0!important;text-transform:none!important}
+.monthCard{border-color:#e3ded5;border-radius:12px}
+.monthHead h3{color:#112339!important;font-size:15px!important;font-weight:800!important;letter-spacing:0!important}
+.monthHead h3::first-letter{text-transform:uppercase}
+.monthHead span{border-radius:6px;background:#112339;color:#fff}
+.monthHead::after{background:#f1ece3;color:#112339}
+.monthLinks{border-top-color:#f1ece3}
+.monthLinks a:hover{background:#f6f4ef}
+.monthLinks span{color:#112339}
+.coronationLinks a{border-color:#e3ded5;border-left:4px solid #b01b32;border-radius:12px}
+.coronationLinks strong{color:#112339;font-size:14px}
+@media(min-width:900px){.temporal h2,.coronations h2{font-size:26px!important}}
