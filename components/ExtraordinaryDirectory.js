@@ -15,6 +15,8 @@ import EntityVisualFallback from '@/components/EntityVisualFallback'
 import {
   extraordinaryCountdown,
   extraordinaryDateTile,
+  extraordinaryDateStatusLabel,
+  extraordinaryUpcomingTag,
   extraordinaryKindBadge,
   extraordinaryTimeLine,
   musicContextLabel,
@@ -190,6 +192,7 @@ function ExtraordinaryCard({ outing, isNext, isOpen, onToggle, highlighted, inDi
   const music = outing.music || []
   const tile = extraordinaryDateTile(outing)
   const timeLine = extraordinaryTimeLine(outing)
+  const dateStatus = extraordinaryDateStatusLabel(outing)
   const countdown = extraordinaryCountdown(outing.daysLeft)
   const chip = cardStatus(outing, isNext)
   const share = shareFor(outing)
@@ -217,9 +220,9 @@ function ExtraordinaryCard({ outing, isNext, isOpen, onToggle, highlighted, inDi
       <div className={styles.cardHead}>
         <div className={styles.cardTopline}>
           <span className={styles.territoryBadge} data-scope={outing.territory}>{territoryLabel(outing)}</span>
-          {chip || outing.confirmation === 'pending' ? (
+          {chip || dateStatus ? (
             <span className={styles.cardStatus}>
-              {outing.confirmation === 'pending' ? <small data-status="pending">Por confirmar</small> : null}
+              {dateStatus ? <small data-status={outing.confirmation === 'pending' ? 'pending' : outing.eventStatus}>{dateStatus}</small> : null}
               {chip ? <small data-status={outing.eventStatus} data-next={isNext ? 'true' : undefined}>{chip}</small> : null}
             </span>
           ) : null}
@@ -595,7 +598,7 @@ export default function ExtraordinaryDirectory({ outings }) {
                       visual={extraordinaryVisual(outing)}
                       onClick={() => toggleCard(outing)}
                       typeLabel={extraordinaryKindBadge(outing.kind)}
-                      tag={!outing.isUpcoming ? statusLabel(outing) : outing.confirmation === 'pending' ? `${date ? `${date} · ` : ''}Por confirmar` : [next ? 'Próxima' : '', date, outing.departureTime].filter(Boolean).join(' · ')}
+                      tag={!outing.isUpcoming ? statusLabel(outing) : extraordinaryUpcomingTag(outing, date, next)}
                       tagTone={!outing.isUpcoming || outing.confirmation === 'pending' ? 'muted' : next ? 'urgent' : 'later'}
                       title={outing.title}
                       subline={[territoryLabel(outing), outing.brotherhoodName].filter(Boolean).join(' · ')}
