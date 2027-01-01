@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs'
 import {
   extraordinaryCountdown,
   extraordinaryDateTile,
+  extraordinaryDateStatusLabel,
+  extraordinarySchedulePending,
+  extraordinaryUpcomingTag,
   extraordinaryKindBadge,
   extraordinaryTimeLine,
   musicContextLabel,
@@ -69,4 +72,33 @@ test('la página usa el calendario visual y vuelve al directorio si sus extras f
 test('el tramo genérico de la música no se repite en cada banda', () => {
   assert.equal(musicContextLabel('Acompañamiento musical'), '')
   assert.equal(musicContextLabel('Paso de palio'), 'Paso de palio')
+})
+
+
+test('la fecha confirmada no depende del horario de salida', () => {
+  const confirmed = { isUpcoming: true, datePrecision: 'day', confirmation: 'confirmed' }
+  const pending = { ...confirmed, confirmation: 'pending' }
+  assert.equal(extraordinaryDateStatusLabel(confirmed), 'Fecha confirmada')
+  assert.equal(extraordinarySchedulePending(confirmed), true)
+  assert.equal(extraordinaryTimeLine(confirmed), 'Horario por confirmar')
+  assert.equal(extraordinaryUpcomingTag(confirmed, '1 nov'), '1 nov · Horario por confirmar')
+  assert.equal(extraordinaryDateStatusLabel(pending), 'Fecha por confirmar')
+  assert.equal(extraordinaryUpcomingTag(pending, '7 feb'), '7 feb · Fecha por confirmar')
+  assert.equal(extraordinarySchedulePending(pending), false)
+  const timed = { ...confirmed, departureTime: '18:30' }
+  assert.equal(extraordinarySchedulePending(timed), false)
+  assert.equal(extraordinaryUpcomingTag(timed, '3 ene', true), 'Próxima · 3 ene · 18:30')
+  assert.equal(extraordinaryUpcomingTag({ ...pending, departureTime: '18:30' }, '7 feb'), '7 feb · Fecha por confirmar')
+  assert.equal(extraordinaryDateStatusLabel({ ...confirmed, datePrecision: 'month' }), 'Fecha por concretar')
+  assert.equal(extraordinaryDateStatusLabel({ ...confirmed, isUpcoming: false }), '')
+  assert.equal(extraordinaryTimeLine({ ...confirmed, isUpcoming: false }), '')
+})
+
+test('calendario y ficha aplican las mismas etiquetas de confirmación', () => {
+  const card = read('components/ExtraordinaryDirectory.js')
+  const detail = read('app/extraordinarias/[slug]/page.js')
+  assert.match(card, /extraordinaryUpcomingTag\(outing, date, next\)/)
+  assert.match(card, /extraordinaryDateStatusLabel\(outing\)/)
+  assert.match(detail, /extraordinaryDateStatusLabel\(item\)/)
+  assert.match(detail, /extraordinarySchedulePending\(item\)/)
 })
