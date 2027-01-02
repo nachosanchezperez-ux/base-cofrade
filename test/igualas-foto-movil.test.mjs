@@ -121,7 +121,7 @@ test('las acciones exigen editor, reutilizan media_assets/entity_media e invalid
   assert.match(actions, /await rollback\(/)
   assert.doesNotMatch(actions, /\.from\('media_assets'\)\.delete\(\)\.eq\('id', existingId\)/)
   const cache = read('lib/supabase/public-directory-cache.js')
-  assert.match(cache, /'public-directory-crew-events-photos-v3-paso'\],\s*\/\/[^\n]*\n\s*\{ revalidate: 300, tags: \['public-crew-events'\] \}/)
+  assert.match(cache, /'public-directory-crew-events-photos-v4-packed'\],\s*\/\/[^\n]*\n\s*\{ revalidate: 300, tags: \['public-crew-events'\] \}/)
 })
 
 test('desde la web: lápiz solo con sesión del Panel y hoja cargada al tocarlo', () => {
